@@ -12,7 +12,7 @@ operators:
   - moment
   - sparse
   - norm_preserving
-ranks: [2, 4, 8, 16, 32]
+ranks: [1, 2, 4, 8]  # capped at 8: the paper's r=32 is not run (see docs/RESEARCH_PLAN.md)
 placements: [all, attention, mlp]
 short_horizons: [5, 10, 20]
 final_horizon: 100

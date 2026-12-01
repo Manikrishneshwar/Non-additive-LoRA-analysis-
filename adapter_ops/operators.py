@@ -6,6 +6,7 @@ independent of PEFT to permit unit tests without transformer dependencies.
 """
 from __future__ import annotations
 import torch
+import torch.nn.functional as F
 
 SUPPORTED = (
     "additive", "hadamard", "polynomial", "orthogonal", "moment", "sparse", "norm_preserving"
@@ -61,11 +62,16 @@ def orthogonal_delta(base: torch.Tensor, A: torch.Tensor, P: torch.Tensor) -> to
 
 def sparse_forward(z: torch.Tensor, B: torch.Tensor, *, group_size: int,
                    top_k: int, scale: float) -> tuple[torch.Tensor, torch.Tensor]:
-    """Route rank groups by activation magnitude, fixed per sequence.
+    """Route rank groups by activation magnitude, independently for every token.
 
     z = input @ A.T, shape (batch,time,rank) or (batch,rank).
-    Returns adapter contribution and binary (batch,n_groups) mask.  The router
-    is an inexpensive *heuristic* baseline, not a learned reward router.
+    Returns the adapter contribution and a binary mask of shape (..., n_groups),
+    one row per token.  A token's routing depends only on its own activation,
+    so it is causal, ignores padding, and is identical in teacher-forced
+    training, prefill, and KV-cached one-token decoding.  (Averaging scores
+    over the sequence would leak future/answer tokens at train time and cannot
+    be reproduced when decoding.)  The router is an inexpensive *heuristic*
+    baseline, not a learned reward router.
     """
     if z.ndim not in (2, 3):
         raise ValueError("expected 2D or 3D activation")
@@ -75,16 +81,12 @@ def sparse_forward(z: torch.Tensor, B: torch.Tensor, *, group_size: int,
     n = rank // group_size
     if not 1 <= top_k <= n:
         raise ValueError("top_k out of range")
-    grouped = z.reshape(*z.shape[:-1], n, group_size)
-    if z.ndim == 3:
-        scores = grouped.detach().square().sum(-1).mean(1)  # (batch,n)
-    else:
-        scores = grouped.detach().square().sum(-1)
+    # Score in float32 so near-ties are not decided by bf16 rounding.
+    grouped = z.detach().float().reshape(*z.shape[:-1], n, group_size)
+    scores = grouped.square().sum(-1)  # (..., n_groups), per token
     chosen = scores.topk(top_k, dim=-1).indices
-    mask = torch.zeros_like(scores).scatter_(1, chosen, 1.0)
-    rank_mask = mask.repeat_interleave(group_size, dim=-1)
-    if z.ndim == 3:
-        rank_mask = rank_mask.unsqueeze(1)
+    mask = torch.zeros_like(scores).scatter_(-1, chosen, 1.0)
+    rank_mask = mask.repeat_interleave(group_size, dim=-1).to(z.dtype)
     return (z * rank_mask) @ B.T * scale, mask
 
 
@@ -118,3 +120,43 @@ class MomentTracker:
     def gates(self) -> torch.Tensor:
         rel = self.var.clamp_min(0).sqrt() / self.mean.abs().clamp_min(1e-6)
         return (1 / (1+self.penalty * rel)).clamp(0.05, 1.0)
+
+
+# --- Forward passes that never keep a weight-sized tensor for backward ----------
+# adapter_delta() builds the dense (out, in) update. Applied per layer that stores
+# a weight-sized tensor (fp32: ~14 GB across Qwen3-4B's 252 target matrices), far
+# beyond a 20 GB GPU slice. The functions below give the same output (see tests).
+
+def moment_forward(x: torch.Tensor, A: torch.Tensor, B: torch.Tensor,
+                   gate: torch.Tensor, scale: float) -> torch.Tensor:
+    """x -> scale * B diag(gate) A x, exactly, with no dense update."""
+    return F.linear(F.linear(x, A) * gate, B) * scale
+
+
+def polynomial_forward(x: torch.Tensor, A: torch.Tensor, B: torch.Tensor,
+                       scale: float, lam: float) -> torch.Tensor:
+    """x -> (m + lam * m*m) x for m = scale * B A, exactly, in factored form.
+
+    M*M (elementwise) = sum over pairs i <= j of w_ij (b_i * b_j)(a_i * a_j)^T,
+    with w = 1 on the diagonal and 2 off it, so it is a rank-r(r+1)/2 LoRA.
+    """
+    r = A.shape[0]
+    iu = torch.triu_indices(r, r, device=A.device)
+    w = torch.where(iu[0] == iu[1], 1.0, 2.0).to(A.dtype)
+    A2 = A[iu[0]] * A[iu[1]]
+    B2 = B[:, iu[0]] * B[:, iu[1]] * w
+    first = F.linear(F.linear(x, A), B) * scale
+    second = F.linear(F.linear(x, A2), B2) * (lam * scale * scale)
+    return first + second
+
+
+def orthogonal_forward(x: torch.Tensor, W: torch.Tensor, A: torch.Tensor,
+                       P: torch.Tensor) -> torch.Tensor:
+    """x -> x (W (Q - I))^T for the low-rank Cayley Q, without a dense update.
+
+    Meant to run under activation recomputation: it casts W to A's dtype, and
+    that copy is weight-sized, so it must not be kept for backward.
+    """
+    D = orthogonal_low_rank_core(A, P).to(A.dtype)
+    WU = W.to(A.dtype) @ A.T
+    return F.linear(F.linear(x, A) @ D.T, WU)
