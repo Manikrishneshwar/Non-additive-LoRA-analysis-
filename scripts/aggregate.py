@@ -15,7 +15,8 @@ def summarize(root: Path):
         r=json.loads(res.read_text())
         data.append({
             **{k:m.get(k) for k in ('dataset','method','operator','rank','alpha',
-                                      'placement','n_tasks','seed')},
+                                      'placement','n_tasks','seed','lr',
+                                      'group_size','top_k','items_per_task','task_offset','model')},
             'final_retention':r.get('avg_final_accuracy'),
             'immediate_acquisition':r.get('avg_immediate_accuracy'),
             'forgetting':r.get('avg_forgetting'),

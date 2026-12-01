@@ -1,0 +1,75 @@
+\documentclass{article}
+% Standalone Overleaf-ready preview; all required files are in this ZIP.
+% To use the authentic NeurIPS 2024 style, see main_official_style.tex.
+\usepackage{neurips_2024_preview}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,booktabs,array,microtype}
+\usepackage{hyperref,url}
+\hypersetup{colorlinks=true,linkcolor=black,urlcolor=blue,citecolor=black}
+\newcommand{\W}{W_0}
+\newcommand{\M}{M}
+\newcommand{\Had}{\odot}
+\title{Custom project: Beyond Additive LoRA\\[3pt]
+Weight-Update Operators and Sparse Rank Decomposition\\[3pt]
+for Long-Horizon Continual Memorization}
+\author{Project Team\\Johns Hopkins University\\\texttt{[Add team members and emails]}}
+\begin{document}
+\maketitle
+\begin{abstract}
+Continual supervised fine-tuning with LoRA forgets earlier tasks, and \emph{ComposeCL} \cite{zhang2026composecl} shows that composing complementary anchors (generative replay, self-distillation, weight regularization) with merged LoRA delays forgetting over 100 sequential tasks. All of its adapters, however, use the standard additive update $W'=W_0+BA$. We hold the ComposeCL backbone, task stream, anchors, and training recipe fixed and change only the \emph{update operator}: multiplicative, polynomial, orthogonal, moment-gated, and sparsely decomposed LoRA. We measure retention on previously learned associations, forgetting, acquisition of new tasks, and GPU cost on short task horizons, within a budget of about 60 A100-hours. For the sparse variant we split a stored rank of 8 into groups of rank 1, 2 and 4 and compare against dense controls of rank 1, 2, 4 and 8, which separates active rank from stored rank. All ranks are capped at 8.
+\end{abstract}
+
+\section{Motivation and Hypotheses}
+ComposeCL trains Qwen3-4B-Base on 100 sequential question--answer tasks with no stored raw examples and no task identifier at inference. Its best method combines all three anchors with per-task merged LoRA and raises average final retention from 1.2\% for naive sequential fine-tuning to 34.9\% (as reported in \cite{zhang2026composecl}). The adapter itself is untouched: a rank-$r$ additive correction $BA$ \cite{hu2022lora}. We ask whether changing the \emph{operator} that turns adapter factors into a weight update changes how much new tasks interfere with old ones. Our hypotheses are: \textbf{H1}: elementwise nonlinear operators (multiplicative, polynomial) realize higher-rank updates at the same factor rank and retain more at equal rank; \textbf{H2}: geometry-preserving (orthogonal) and temporally gated (moment) updates reduce interference and forgetting; and \textbf{H3}: a stored rank of 8 split into groups of rank 1, 2 or 4 with sparse per-token activation approaches dense rank-8 retention while activating only a fraction of the rank. These are empirical questions, not assumed improvements, and negative results are informative.
+
+\section{Related Work}
+ComposeCL \cite{zhang2026composecl} supplies the benchmark, anchors, and the merged-LoRA allocation, which adapts merge-and-restart from ReLoRA \cite{lialin2024relora} to continual learning. Standard LoRA \cite{hu2022lora} is the baseline; \emph{LoRA Without Regret} \cite{schulman2025regret} motivates tuning learning rate per method and reporting rank sensitivity. HiRA motivates higher-effective-rank Hadamard updates \cite{hira2025}, orthogonal fine-tuning motivates geometry-preserving transformations \cite{oft2023}, and SMoRA treats each rank component as an expert \cite{smora2025}. Our contribution is a \emph{controlled comparative analysis} under one continual-learning protocol, not a claim that any operator is new. The moment-gating rule and our activation-norm router are experimental proposals.
+
+\section{Model, Data, and Protocol}
+We use \textbf{Qwen3-4B-Base} and the ComposeCL task files, unmodified, from the upstream repository pinned at one commit. Our primary stream is \textbf{Symbol-QA} (100 random key--value associations per task); a second stream (LLM-QA) is run only if budget allows. Evaluation measures \emph{memorization} of queries seen in training, not generalization to unseen questions, exactly as in the benchmark. Training follows the published recipe (10 epochs per task, batch size 8, sequence length 384, AdamW, LoRA on all attention and MLP projections); our operators are injected through PEFT without editing upstream training code. Because of the compute budget we use a \textbf{5-task horizon} (10 tasks for finalists) and do not claim to reproduce 100-task numbers: retention at different horizons is a different quantity, and we always compare methods at the same horizon.
+
+\section{Methods}
+For each target projection let $M=BA$ with $B\in\mathbb R^{m\times r}$, $A\in\mathbb R^{r\times n}$, scaled by $\alpha/r$. Under merged allocation $W_0$ is the weight at task entry and each task's update is folded in and the adapter re-initialized; under shared allocation one adapter is trained across tasks.
+\begin{center}
+\small
+\begin{tabular}{@{}p{0.19\linewidth}p{0.37\linewidth}p{0.13\linewidth}p{0.19\linewidth}@{}}
+\toprule
+\textbf{Method} & \textbf{Effective weights} & \textbf{Allocation} & \textbf{Primary test} \\
+\midrule
+Multiplicative & $W'=\W\Had(1+M)$ & both & H1: effective rank \\
+Polynomial & $W'=\W+M+\lambda (M\Had M)$ & both & H1: nonlinear gain \\
+Orthogonal & $W'=\W Q$, $Q=(I-S)(I+S)^{-1}$, $S=A^\top(P-P^\top)A$ & merged only & H2: retention \\
+Moment-gated & $W'=\W+B\,\mathrm{diag}(g_t)A$ & merged only & H2: gate variance \\
+Sparse groups & $W'(x)=\W+\sum_{k\in\mathcal S(x)}B_kA_k$ & shared only & H3: groups of 1, 2, 4 \\
+\bottomrule
+\end{tabular}
+\end{center}
+Gates $g_t$ come from running mean and variance of per-component strength within a task. Orthogonal and moment state is not serialized in standard adapter checkpoints, so those two operators use merged allocation; sparse routing depends on the token and cannot be folded into one static matrix, so it uses shared allocation. \textbf{Sparse groups:} the stored rank 8 is split into groups of rank $g\in\{1,2,4\}$, and each \emph{token} activates its top group ranked by activation norm, so the active rank is $g$. Routing uses only that token's own activation, so it is causal and identical in training, prefill, and decoding. With all groups active the update equals a rank-8 additive update exactly; this is a built-in correctness check, and only selective activation can produce a difference. The hard top-$k$ mask has no load balancing, so we log per-group selection rates to detect collapse.
+
+\section{Experiments and Evaluation}
+All methods share the task stream and order, anchors, optimizer family, epochs, and precision. Anchor settings are \emph{vanilla} (no anchors) and \emph{replay + self-distillation + SI} (the shared-LoRA anchor stack), each with the allocation the operator supports. We tune two learning rates per operator on one seed, because operators scale updates differently (the multiplicative update is scaled by the entries of $\W$), then run three seeds at the chosen rate for cheap arms and fewer for expensive ones.
+
+\textbf{Controls for the sparse arm.} Top-1 over groups of rank $g$ stores rank 8 but activates rank $g$ per token. We therefore compare against dense additive LoRA of rank $g$ (same \emph{active} rank) and rank 8 (same \emph{stored} parameters). Ranks are capped at 8 throughout. Beating rank 8 would be a strong result; matching rank $g$ would mean the groups add nothing.
+
+\textbf{Metrics.} Primary: final retention (mean accuracy on all tasks after the last task). Secondary: forgetting, immediate acquisition accuracy, trainable parameters, A100-hours, throughput, and peak memory, plus group-utilization entropy for the sparse arm. We report means and spread over seeds and do not interpret differences within seed variability as effects.
+
+\textbf{Budget.} The team has two 20~GB A100 slices on a class cluster at a time and about 60 full-A100 hours on a research grid. Estimates of 0.1 to 0.6 A100-hours per 5-task run are unmeasured and will be replaced by timings from a smoke test. Only the multiplicative operator still builds a dense update matrix at each forward pass and may be several times slower than additive LoRA; it is budgeted accordingly.
+
+\section{Expected Outcome}
+We expect to characterize when alternative update operators match or improve additive LoRA in retention at comparable trainable parameters and compute under a fixed continual-learning protocol, and where they fail (instability, collapse of sparse routing, or cost). We will check whether any gain tracks effective update rank, preserved weight geometry, gate variance, or selective activation. Both positive and negative findings will show which adaptation mechanisms alter the retention--compute tradeoff. Limitations are inherited from the benchmark: retention is measured on seen queries, and our short horizons cannot confirm behavior at 100 tasks.
+
+\vspace{-4pt}
+{\footnotesize
+\begin{thebibliography}{9}
+\setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}
+\bibitem{zhang2026composecl} Zhang, Zhang, Khashabi, Shu. \emph{Continual Learning Mechanisms Compose for Long-Horizon Memorization}. arXiv:2609.06986, 2026.
+\bibitem{hu2022lora} Hu et al. \emph{LoRA: Low-Rank Adaptation of Large Language Models}. ICLR, 2022.
+\bibitem{lialin2024relora} Lialin et al. \emph{ReLoRA: High-Rank Training Through Low-Rank Updates}. ICLR, 2024.
+\bibitem{schulman2025regret} Schulman et al. \emph{LoRA Without Regret}. Thinking Machines Lab, 2025.
+\bibitem{hira2025} \emph{HiRA: Parameter-Efficient High Rank Adaptation}. ICLR, 2025.
+\bibitem{oft2023} Qiu et al. \emph{Controlling Text-to-Image Diffusion by Orthogonal Finetuning}. NeurIPS, 2023.
+\bibitem{smora2025} \emph{SMoRA: Each Rank Could Be an Expert}. arXiv:2501.15103, 2025.
+\end{thebibliography}
+}
+\end{document}

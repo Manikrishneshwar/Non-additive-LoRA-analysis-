@@ -1,5 +1,7 @@
 # ComposeCL Weight-Update Research
 
+> **Project spec:** [docs/PROJECT_SPEC.md](docs/PROJECT_SPEC.md) is the single source of truth for scope, operators, comparison protocol, backbones, compute and status. This README is the how-to-run companion.
+
 **Paper-based continual SFT benchmark for experimental LoRA operators.** This replaces the previous AIME 2025 project scaffold. We build directly on the official [ComposeCL](https://github.com/cozheyuanzhangde/compose-cl) implementation for Zhang et al., *Continual Learning Mechanisms Compose for Long-Horizon Memorization* ([arXiv:2609.06986](https://arxiv.org/abs/2609.06986)).
 
 This is an **extension layer**, not an independent reproduction of the 47-page paper. It does **not** vendor or modify the authors' source. The upstream repository is downloaded and pinned at setup. The canonical paper experiments remain available unmodified.
@@ -30,7 +32,7 @@ This is an **extension layer**, not an independent reproduction of the 47-page p
 | Projections | `q,k,v,o,gate,up,down` |
 | Official reference method | `si_sd_replay_merge` (strong across all three datasets) |
 
-This repo defaults to short 10-task **development runs**. and we use `Qwen/Qwen3-1.7B` Those cannot be equated with the paper's 100-task published results.
+This repo defaults to short 10-task **development runs**, and we use `Qwen/Qwen3-1.7B`. Those cannot be equated with the paper's 100-task published results.
 
 ## Setup
 
@@ -40,7 +42,7 @@ bash scripts/bootstrap_upstream.sh
 # Prefer Python 3.11 / a CUDA PyTorch wheel appropriate to the cluster.
 python -m pip install -r third_party/compose-cl/requirements.txt
 python -m pip install -r requirements-dev.txt
-python -m pytest -q
+python -m pytest tests -q   # not bare `pytest -q`: it also collects third_party/, where one upstream test fails on the pinned commit
 ```
 
 `bootstrap_upstream.sh` pins upstream revision `6139ba35d8fe14a21a0a7ec8ebfa15e0ddd3df30` (current at preparation time). You can update the pin deliberately after checking compatibility; the experimental PEFT bridge is pinned to `peft==0.19.1`. Upstream and model downloads may need to occur outside outbound-restricted HPC nodes. Use a populated `HF_HOME` or a local copy of the upstream source.
@@ -82,6 +84,68 @@ python scripts/run_experiment.py \
 
 Each run records its method and operator in a `manifest.json`; training and evaluation outputs use separate run paths. `--stage train` and `--stage evaluate` allow re-running evaluation independently. For shared sparse selection, **the same operator environment must be present at evaluation**; the wrapper ensures this. Do not use `merge` with sparse top-k.
 
+## Running on the CLSP grid (Slurm)
+
+Verified on `login2`: Slurm (`sbatch`), partition `gpu-a100`, account `a100acct`. Create the
+`composecl` conda env (see the header of `slurm/run_operator.sbatch`), prefetch the model on the
+login node (`HF_HOME`), then plan and submit from the repo root:
+
+```bash
+mkdir -p logs
+python scripts/make_grid.py --tier smoke                    # prints sbatch command + estimate
+python scripts/make_grid.py --tier lean --budget 4          # warns if it will not fit 4 A100-hours
+python scripts/make_grid.py --tier minimum --skip-done --submit
+python scripts/route_report.py runs/symbol_qa/si_sd_replay/sparse/r8_all_g2k1/seed_41
+```
+
+Tiers: `smoke` (1 job), `parity` (sparse with every group active must reproduce additive r=8),
+`lean` (~4 A100-hour allotment), `minimum`, `target`. The default horizon is 5 tasks.
+`--scale tiny` uses 5 tasks x 6 items = **30 items per dataset** (a stratified subset from
+`scripts/make_subset.py`, identical for every method and seed) with 2 seeds, and
+`--datasets all` covers Symbol-QA, LLM-QA and Real-QA:
+
+```bash
+python scripts/make_grid.py --tier lean --scale tiny --datasets all --budget 24
+```
+
+With 30 items per dataset the evaluation noise is roughly +-9 points at 50% accuracy per
+dataset, so treat tiny as a pipeline/sanity scale. Hour figures are **unmeasured
+estimates** (~2-3x) until the smoke job reports real per-task times.
+Sparse runs write `route_stats.json` beside each task checkpoint (group-selection counts).
+
+## Running on Skipjack (class partition, 20 GB slices)
+
+[Skipjack](https://self-supervised.cs.jhu.edu/fa2026/files/readings/skipjack-gpu.html) gives each
+job one A100 MIG `2g.20gb` slice: about 20 GB of GPU memory and part of the card's compute (we
+assume about 3.5x slower than a full A100; measure it), with jobs capped at 4 hours. The course
+page does not state quotas, disk limits, compute-node internet or the driver, so check those on the
+login node first (`login.arch.jhu.edu`, browser MFA).
+
+```bash
+python scripts/make_grid.py --tier smoke --platform skipjack          # print; add --submit
+python scripts/peak_memory.py runs --limit-mb 20000 --newest 2         # did the run fit 20 GB?
+```
+
+`slurm/run_skipjack.sbatch` requests partition `interactive_gpu` with `--gres=gpu:2g.20gb:1`; set
+`ENV_ACTIVATE` to your environment's activate command and `HF_HOME` to a prefetched model cache.
+
+**Backbone (decision: Qwen3-1.7B only, see docs/PROJECT_SPEC.md section 8).** Pass `--model qwen3-1.7b`
+to `make_grid.py` and `cost_table.py` (their default is still the paper's Qwen3-4B); `--model qwen3-4b`
+or `qwen3-0.6b` plans the same grid on another backbone, and `python scripts/model_table.py`
+compares size, LoRA parameters, memory fit and plan cost. The Real-QA stream was filtered against Qwen3-4B-Base and is
+not re-filtered for other models, and upstream's per-dataset replay settings were tuned for 4B.
+
+**Memory.** Multiplicative, polynomial, moment-gated and orthogonal no longer keep a weight-sized
+update for backward: polynomial and moment-gated use exact factored forms, and multiplicative and
+orthogonal recompute the branch in the backward pass. Measured on Qwen3-4B's real matrix shapes at
+a 320-token batch, autograd's stored bytes drop from 14.7 GiB to about 1.2 GiB (polynomial 1.9).
+That does not make a run fit by itself: the 8 GB model, activations, logits and replay share the
+same 20 GB, which only `peak_memory.py` after a real run can confirm.
+
+**The stratified dataset.** The 30-item-per-dataset report subsets and the dev subsets used for
+learning-rate tuning are committed under [`data_subsets/`](data_subsets/README.md); everyone runs on
+those exact items.
+
 ## Update-operator definitions
 
 Let `M = BA`, `W` be the task-entry frozen weight matrix, and `rho=alpha/r`.
@@ -93,7 +157,7 @@ Let `M = BA`, `W` be the task-entry frozen weight matrix, and `rho=alpha/r`.
 | `polynomial` | `W + rho M + λ(rho M)²` (elementwise square) | Prototype PEFT forward + merge |
 | `orthogonal` | `W Q`, `Q=(I-S)(I+S)^-1`, `S=Aᵀ(P-Pᵀ)A` | Prototype low-rank Cayley; **merged allocation only** |
 | `moment` | `W + rho B diag(g_t) A`, g_t from running component-magnitude variance | Prototype within-task moment gate; **merged allocation only** |
-| `sparse` | `W + rho B diag(mask(x)) A`, Top-k rank groups per sequence | Prototype activation-norm router; **shared allocation only** |
+| `sparse` | `W + rho B diag(mask(x)) A`, Top-k rank groups per token | Prototype activation-norm router; **shared allocation only** |
 | `norm_preserving` | Row-normalize `W+rho M` to original row norms | Optional prototype; not one of the five primary ideas |
 
 Notes: `sparse` is a **routing baseline**, not the reward-aware router previously discussed. `orthogonal` is a constrained matrix transformation whose trainable-parameter count differs from a conventional rank-r LoRA. All methods require matched *measured* parameters, compute, and task exposure to make defensible claims. For nonlinear Hadamard and polynomial operators, dense weight corrections can make them far slower than standard LoRA; benchmark before scaling.
@@ -103,7 +167,7 @@ Notes: `sparse` is a **routing baseline**, not the reward-aware router previousl
 1. **Same allocation, no anchors**: `vanilla` vs your variant's shared-LoRA condition, or `merge` vs a merge-compatible variant.
 2. **Same allocation, identical anchors**: `si_sd_replay` shared or `si_sd_replay_merge` merged, with the operator as the only experimental change.
 3. **Best paper-wide reference**: official `si_sd_replay_merge` at 100 tasks, r=32, seed 41/42/43. Do not substitute the paper's aggregate 34.9% for a locally reproduced seed.
-4. **Rank study**: 2,4,8,16,32 at fixed anchors and placement; report trainable params and FLOPs, not rank alone.
+4. **Rank study**: 1,2,4,8 at fixed anchors and placement (capped at 8; the paper's r=32 is not run); report trainable params and FLOPs, not rank alone. Match each operator on the axis it changes: sparse against dense r=1,2,4 (active rank), orthogonal against merged additive r=4 (parameters). With ranks capped at 8, a win for multiplicative or polynomial cannot be separated from the extra update rank they get from the same parameters; report their realized rank.
 5. **Layer study**: attention-only, MLP-only, and all; equal-parameter ablation is important.
 
 Run the paper's original author baselines separately, then the experimental operators. The official strongest result also includes replay costs and task merging; those costs belong in end-to-end comparisons.
@@ -111,7 +175,7 @@ Run the paper's original author baselines separately, then the experimental oper
 ## Evaluation and analysis
 
 The wrapper uses upstream `evaluate.py`, which writes:
-`runs/<dataset>/<method>/<operator>/r<rank>_<placement>/seed_<seed>/results/seed_<seed>/results.json`.
+`runs/<dataset>/<method>/<operator>/r<rank>_<placement>_T<tasks>[_n<items>][_g<group>k<topk>][_lr<lr>]/seed_<seed>/results/seed_<seed>/results.json` (the suffix keeps runs with different horizons, item counts, sparse settings or learning rates apart).
 
 The result includes `accuracy_matrix`, `avg_final_accuracy`, `avg_immediate_accuracy`, and `avg_forgetting` plus timing metadata. Use `scripts/aggregate.py` to collect finished runs:
 
@@ -148,7 +212,7 @@ runs/                        produced only after actual training (gitignored)
 - The prototype bridge is not a substitute for end-to-end GPU integration tests, especially for bf16, merge/unload, teacher snapshots, resuming, and distributed runs.
 - `moment` uses a within-task running statistic, not a novel optimizer; its statistics are intentionally not persisted across tasks in the merged allocation.
 - `orthogonal` uses A and a small skew parameter P; it is **not** a PEFT OFT implementation, and parameter matching needs explicit accounting.
-- `sparse` is fixed per sequence and cannot be merged into one static dense W. Compare with shared-LoRA baselines with the same anchors.
+- `sparse` routes every token independently from its own activation (causal; the same in teacher-forced training, prefill and KV-cached decoding), so it cannot be merged into one static dense W. Compare with shared-LoRA baselines with the same anchors. The hard top-k mask is not differentiable and has no load balancing, so a few groups can dominate; log per-group selection rates before interpreting results. It still computes the full adapter matmul, so active-compute savings must be reported as theoretical FLOPs, not wall-clock.
 - Paper QA evaluation measures **memorization**, not unseen-question generalization. General capability retention (GSM8K/MATH/MGSM/MMLU-Redux) is a separate upstream evaluation step.
 
 ## Primary references

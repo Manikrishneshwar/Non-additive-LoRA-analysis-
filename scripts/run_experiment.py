@@ -29,6 +29,13 @@ TARGETS = {
     'attention': 'q_proj,k_proj,v_proj,o_proj',
     'mlp': 'gate_proj,up_proj,down_proj',
 }
+DEFAULT_LR = 5e-4  # the paper's setting; tune per operator, do not assume it transfers
+DEFAULT_MODEL = 'Qwen/Qwen3-4B-Base'  # the paper's backbone; the Real-QA stream was built for it
+
+try:
+    from scripts.make_subset import build_subset, subset_dir
+except ModuleNotFoundError:  # run as `python scripts/run_experiment.py`
+    from make_subset import build_subset, subset_dir
 
 
 def parser():
@@ -42,14 +49,40 @@ def parser():
     p.add_argument('--alpha', type=int, default=None, help='default 2*rank')
     p.add_argument('--placement', choices=TARGETS, default='all')
     p.add_argument('--n-tasks', type=int, default=10)
+    p.add_argument('--items-per-task', type=int, default=None,
+                   help='train/test on a stratified subset of K items per task (default: all '
+                        'items). The subset is built once into data_subsets/ and is identical '
+                        'for every method and seed. Retention is then measured on only '
+                        'n-tasks x K items, so differences between methods are very noisy.')
+    p.add_argument('--subset-seed', type=int, default=0,
+                   help='seed for choosing the subset (keep fixed across methods)')
+    p.add_argument('--task-offset', type=int, default=0,
+                   help='skip this many tasks first, so learning-rate tuning runs on tasks we do '
+                        'not report on (for example 50). Needs --items-per-task.')
     p.add_argument('--epochs', type=int, default=10)
+    p.add_argument('--lr', type=float, default=DEFAULT_LR,
+                   help='AdamW learning rate (paper: 5e-4). Operators with a different '
+                        'update scale need their own value; non-default values get '
+                        'their own run directory.')
     p.add_argument('--seed', type=int, default=41)
     p.add_argument('--stage', choices=['train', 'evaluate', 'all'], default='all')
     p.add_argument('--output-root', type=Path, default=ROOT/'runs')
-    p.add_argument('--model', default='Qwen/Qwen3-4B-Base')
+    p.add_argument('--model', default=DEFAULT_MODEL,
+                   help='Hugging Face id of the base model (e.g. Qwen/Qwen3-1.7B-Base). '
+                        'Non-default models get their own run directory.')
     p.add_argument('--poly-lambda', type=float, default=0.25)
     p.add_argument('--group-size', type=int, default=2)
     p.add_argument('--top-k', type=int, default=1)
+    p.add_argument('--final-only', action='store_true',
+                   help='score only the final checkpoint (upstream --final_only). Use for '
+                        'long horizons: full evaluation scores every checkpoint on the whole '
+                        'stream and grows quadratically; this gives final retention only, '
+                        'not the accuracy matrix, forgetting, or memory half-life.')
+    p.add_argument('--prune-checkpoints', action='store_true',
+                   help='after scoring, keep only the final task checkpoint (upstream '
+                        '--prune_checkpoints). A merged run saves a full model every task, so '
+                        'this cuts its disk use from n-tasks models to one; the accuracy matrix '
+                        'is already computed by then.')
     p.add_argument('--dry-run', action='store_true')
     return p
 
@@ -57,6 +90,10 @@ def parser():
 def validate(a, method_flags):
     if a.rank < 1 or a.n_tasks < 1 or a.epochs < 1:
         raise ValueError('rank, n-tasks and epochs must be positive')
+    if getattr(a, 'items_per_task', None) is not None and a.items_per_task < 1:
+        raise ValueError('items-per-task must be positive')
+    if getattr(a, 'task_offset', 0) and not getattr(a, 'items_per_task', None):
+        raise ValueError('task-offset needs items-per-task (dev tasks are built as a subset)')
     merge = '--merge_lora_per_task' in method_flags
     if a.operator in ('orthogonal', 'moment') and not merge:
         raise ValueError(f'{a.operator} currently requires a merged-LoRA method '
@@ -74,6 +111,27 @@ def validate(a, method_flags):
         raise ValueError('Sequential OSRM is reserved for unchanged paper baselines')
 
 
+def run_key(a):
+    """Output sub-path for a run.
+
+    Anything that changes the experiment must change the path, or a sweep
+    (sparse top-1 vs top-2, two learning rates) silently overwrites itself.
+    """
+    model = getattr(a, 'model', DEFAULT_MODEL)
+    variant = '' if model == DEFAULT_MODEL else '_' + model.split('/')[-1].lower()
+    variant += f'_T{a.n_tasks}'  # a 2-task smoke run must not share a directory with a 5-task run
+    if getattr(a, 'items_per_task', None):
+        variant += f'_n{a.items_per_task}'
+    if getattr(a, 'task_offset', 0):
+        variant += f'_o{a.task_offset}'  # dev tasks never share a directory with report runs
+    if a.operator == 'sparse':
+        variant += f'_g{a.group_size}k{a.top_k}'
+    if a.lr != DEFAULT_LR:
+        variant += f'_lr{a.lr:g}'
+    return (f'{a.dataset}/{a.method}/{a.operator}/'
+            f'r{a.rank}_{a.placement}{variant}/seed_{a.seed}')
+
+
 def commands(a, upstream):
     sys.path.insert(0, str(upstream))
     try:
@@ -86,14 +144,17 @@ def commands(a, upstream):
     flags = registry[a.method]
     validate(a, flags)
     alpha = a.alpha if a.alpha is not None else 2*a.rank
-    run_key = f'{a.dataset}/{a.method}/{a.operator}/r{a.rank}_{a.placement}/seed_{a.seed}'
-    out = a.output_root.resolve() / run_key
+    out = a.output_root.resolve() / run_key(a)
+    subset_k = getattr(a, 'items_per_task', None)
+    data_dir = (subset_dir(a.dataset, a.n_tasks, subset_k, a.subset_seed, ROOT / 'data_subsets',
+                           getattr(a, 'task_offset', 0))
+                if subset_k else upstream/DATASET_PATHS[a.dataset])
     checkpoint_parent = out/'checkpoints'
     result_parent = out/'results'
     common = [
-        '--model', a.model, '--data_dir', str(upstream/DATASET_PATHS[a.dataset]),
+        '--model', a.model, '--data_dir', str(data_dir),
         '--n_tasks', str(a.n_tasks), '--seed', str(a.seed),
-        '--lr','5e-4', '--epochs',str(a.epochs), '--batch_size','8',
+        '--lr',format(a.lr,'g'), '--epochs',str(a.epochs), '--batch_size','8',
         '--grad_accum','1', '--max_seq_len','384',
         '--lora_r',str(a.rank), '--lora_alpha',str(alpha), '--lora_dropout','0.05',
         '--lora_target_modules', TARGETS[a.placement],
@@ -102,22 +163,30 @@ def commands(a, upstream):
     train = [sys.executable, str(upstream/'train.py'), *common,
              '--output_dir',str(checkpoint_parent),*flags]
     evaluate = [sys.executable,str(upstream/'evaluate.py'),
-                '--model',a.model,'--data_dir',str(upstream/DATASET_PATHS[a.dataset]),
+                '--model',a.model,'--data_dir',str(data_dir),
                 '--checkpoint_dir',str(checkpoint_parent),
                 '--output_dir',str(result_parent),
                 '--n_tasks',str(a.n_tasks),'--seed',str(a.seed),
                 '--gen_batch_size','256','--max_new_tokens','256','--boxed_answers']
     if '--replay_token' in flags:
         evaluate.append('--replay_token')
+    if a.final_only:
+        evaluate.append('--final_only')
+    if a.prune_checkpoints:
+        evaluate.append('--prune_checkpoints')
     # No automatic checkpoint pruning; retain trajectory for diagnostic plots.
     metadata = {
         'paper':'arXiv:2609.06986', 'upstream_revision_expected':
         '6139ba35d8fe14a21a0a7ec8ebfa15e0ddd3df30',
         'dataset':a.dataset,'method':a.method,'operator':a.operator,
         'rank':a.rank,'alpha':alpha,'placement':a.placement,
-        'n_tasks':a.n_tasks,'epochs':a.epochs,'seed':a.seed,
+        'n_tasks':a.n_tasks,'epochs':a.epochs,'seed':a.seed,'lr':a.lr,
         'flags':flags,'target_modules':TARGETS[a.placement],
         'poly_lambda':a.poly_lambda, 'group_size':a.group_size,'top_k':a.top_k,
+        'final_only': a.final_only, 'prune_checkpoints': a.prune_checkpoints,
+        'items_per_task': subset_k, 'subset_seed': a.subset_seed if subset_k else None,
+        'task_offset': getattr(a, 'task_offset', 0), 'model': a.model,
+        'data_dir': str(data_dir),
         'not_paper_method': a.operator != 'additive',
     }
     return train,evaluate,out,metadata
@@ -129,6 +198,12 @@ def main():
     if not (upstream/'experiments'/'methods.py').is_file():
         raise SystemExit('Official ComposeCL not found. First run: bash scripts/bootstrap_upstream.sh')
     train,evaluate,out,meta = commands(a, upstream)
+    if a.items_per_task:
+        if a.dry_run:
+            print(f"SUBSET (built at launch, seed {a.subset_seed}): {meta['data_dir']}")
+        else:
+            build_subset(upstream/DATASET_PATHS[a.dataset], Path(meta['data_dir']),
+                         a.n_tasks, a.items_per_task, a.subset_seed, a.task_offset)
     env = os.environ.copy()
     existing = env.get('PYTHONPATH','')
     env['PYTHONPATH'] = os.pathsep.join([str(ROOT/'hooks'),str(ROOT),str(upstream),existing])
@@ -140,6 +215,9 @@ def main():
         'TOKENIZERS_PARALLELISM':'false',
     })
     print('RUN:', out)
+    if a.dataset == 'real_qa' and a.model != DEFAULT_MODEL:
+        print(f'NOTE: the Real-QA stream was filtered against {DEFAULT_MODEL}; it is not '
+              f're-filtered for {a.model}.')
     for stage,command in [('train',train),('evaluate',evaluate)]:
         if a.stage not in (stage,'all'):
             continue

@@ -54,14 +54,48 @@ def test_moment_tracking_bounded():
     assert d.shape==w.shape
 
 
-def test_sparse_selects_one_group():
-    z=torch.tensor([[[1.,2.,5.,6.,0.,0.,1.,2.],[4.,3.,6.,6.,0.,0.,0.,0.]]])
+def test_sparse_selects_one_group_per_token():
+    # token 0 -> group 1 (norm^2 61); token 1 -> group 0 (norm^2 72)
+    z=torch.tensor([[[1.,2.,5.,6.,0.,0.,1.,2.],[6.,6.,2.,1.,0.,0.,0.,0.]]])
     b=torch.randn(5,8)
     y,mask=sparse_forward(z,b,group_size=2,top_k=1,scale=1.)
-    assert mask.shape == (1,4)
-    assert mask.sum()==1
-    assert mask.argmax(dim=1).item()==1
-    torch.testing.assert_close(y,(z*mask.repeat_interleave(2,dim=-1).unsqueeze(1))@b.T)
+    assert mask.shape == (1,2,4)
+    assert torch.equal(mask.sum(-1),torch.ones(1,2))
+    assert mask.argmax(dim=-1).tolist()==[[1,0]]
+    torch.testing.assert_close(y,(z*mask.repeat_interleave(2,dim=-1))@b.T)
+
+
+def test_sparse_routing_is_token_local():
+    """Full-sequence routing must equal prefix routing and 1-token decoding."""
+    torch.manual_seed(5)
+    z=torch.randn(2,6,8);b=torch.randn(5,8)
+    full,m_full=sparse_forward(z,b,group_size=2,top_k=2,scale=1.)
+    assert torch.equal(m_full.sum(-1),torch.full((2,6),2.))
+    prefix,_=sparse_forward(z[:,:3],b,group_size=2,top_k=2,scale=1.)
+    torch.testing.assert_close(prefix,full[:,:3])
+    for t in range(6):
+        y,m=sparse_forward(z[:,t:t+1],b,group_size=2,top_k=2,scale=1.)
+        torch.testing.assert_close(y,full[:,t:t+1])
+        assert torch.equal(m,m_full[:,t:t+1])
+
+
+def test_sparse_future_tokens_do_not_change_earlier_routing():
+    torch.manual_seed(6)
+    z=torch.randn(1,5,8);b=torch.randn(5,8)
+    z2=z.clone();z2[:,3:]*=100.  # e.g. very different answer/padding tokens
+    _,m1=sparse_forward(z,b,group_size=2,top_k=1,scale=1.)
+    _,m2=sparse_forward(z2,b,group_size=2,top_k=1,scale=1.)
+    assert torch.equal(m1[:,:3],m2[:,:3])
+
+
+def test_sparse_gradients_skip_unselected_groups():
+    torch.manual_seed(7)
+    z=torch.randn(1,3,8,requires_grad=True);b=torch.randn(5,8,requires_grad=True)
+    y,m=sparse_forward(z,b,group_size=2,top_k=1,scale=1.)
+    y.square().sum().backward()
+    never_used=(m.sum((0,1))==0).repeat_interleave(2)
+    assert torch.all(b.grad[:,never_used]==0)
+    assert torch.isfinite(z.grad).all() and torch.isfinite(b.grad).all()
 
 
 def test_sparse_all_matches_dense():
@@ -88,6 +122,69 @@ def test_svd_truncation():
     full_s=torch.linalg.svdvals(target)
     diff=torch.linalg.norm(target-bb@aa)**2
     torch.testing.assert_close(diff,(full_s[2:]**2).sum(),atol=2e-4,rtol=1e-4)
+
+
+def _saved_new_tensors(fn, threshold, exclude_ptrs=()):
+    """Largest tensor autograd saves for backward (numel), ignoring given storages."""
+    sizes = []
+
+    def pack(t):
+        if t.numel() >= threshold and t.data_ptr() not in exclude_ptrs:
+            sizes.append(t.numel())
+        return t
+
+    with torch.autograd.graph.saved_tensors_hooks(pack, lambda t: t):
+        fn()
+    return sizes
+
+
+def test_polynomial_factored_equals_dense():
+    import torch.nn.functional as F
+    from adapter_ops.operators import polynomial_forward
+    torch.manual_seed(1)
+    m, n, r = 11, 13, 4
+    A = torch.randn(r, n, dtype=torch.float64); B = torch.randn(m, r, dtype=torch.float64)
+    W = torch.randn(m, n, dtype=torch.float64); x = torch.randn(3, 5, n, dtype=torch.float64)
+    dense = F.linear(x, adapter_delta(W, A, B, 0.7, 'polynomial', polynomial_lambda=0.25))
+    torch.testing.assert_close(polynomial_forward(x, A, B, 0.7, 0.25), dense)
+
+
+def test_moment_factored_equals_dense():
+    import torch.nn.functional as F
+    from adapter_ops.operators import moment_forward
+    torch.manual_seed(2)
+    m, n, r = 9, 12, 4
+    A = torch.randn(r, n, dtype=torch.float64); B = torch.randn(m, r, dtype=torch.float64)
+    W = torch.randn(m, n, dtype=torch.float64); x = torch.randn(2, 6, n, dtype=torch.float64)
+    gate = torch.rand(r, dtype=torch.float64) * 0.95 + 0.05
+    dense = F.linear(x, adapter_delta(W, A, B, 1.3, 'moment', moment_gate=gate))
+    torch.testing.assert_close(moment_forward(x, A, B, gate, 1.3), dense)
+
+
+def test_orthogonal_forward_equals_dense():
+    import torch.nn.functional as F
+    from adapter_ops.operators import orthogonal_forward
+    torch.manual_seed(3)
+    m, n, r = 10, 14, 4
+    A = torch.randn(r, n); P = torch.randn(r, r) * 0.3
+    W = torch.randn(m, n); x = torch.randn(2, 5, n)
+    dense = F.linear(x, orthogonal_delta(W, A, P))
+    torch.testing.assert_close(orthogonal_forward(x, W, A, P), dense, atol=1e-4, rtol=1e-4)
+
+
+def test_factored_forms_never_store_a_weight_sized_tensor():
+    """The dense update (m x n) is what overflows a 20 GB GPU; factored forms avoid it."""
+    import torch.nn.functional as F
+    from adapter_ops.operators import moment_forward, polynomial_forward
+    m, n, r = 64, 96, 4
+    A = torch.randn(r, n, requires_grad=True); B = torch.randn(m, r, requires_grad=True)
+    W = torch.randn(m, n); x = torch.randn(2, 3, n); gate = torch.rand(r)
+    big = m * n
+    assert not _saved_new_tensors(lambda: polynomial_forward(x, A, B, 1.0, 0.25), big)
+    assert not _saved_new_tensors(lambda: moment_forward(x, A, B, gate, 1.0), big)
+    # the dense route stores one: this is what the factored form removes
+    assert _saved_new_tensors(
+        lambda: F.linear(x, adapter_delta(W, A, B, 1.0, 'polynomial')), big, (W.data_ptr(),))
 
 
 def test_invalid_sparse_rank():
