@@ -128,12 +128,13 @@ def install():
         if not isinstance(self.get_base_layer(), torch.nn.Linear):
             raise RuntimeError("custom bridge supports nn.Linear only")
         result = self.base_layer(x, *args, **kwargs)
+        torch_result_dtype = result.dtype  # PEFT adds in promoted precision, casts once at the end
         for adapter in self.active_adapters:
             if adapter not in self.lora_A:
                 continue
             A = self.lora_A[adapter].weight
             B = self.lora_B[adapter].weight
-            x_drop = self.lora_dropout[adapter](x).to(A.dtype)
+            x_drop = self.lora_dropout[adapter](x.to(A.dtype))  # cast, then dropout, as PEFT does
             scale = self.scaling[adapter]
             if op == "sparse":
                 z = F.linear(x_drop, A)
@@ -163,8 +164,8 @@ def install():
                     lambda xi, Ai, Bi: F.linear(
                         xi, adapter_delta(W.to(Ai.dtype), Ai, Bi, scale, op)),
                     x_drop, A, B)
-            result = result + residual.to(result.dtype)
-        return result
+            result = result + residual
+        return result.to(torch_result_dtype)
 
     def patched_get_peft_model(*args, **kwargs):
         model = attach_extras(original_get_peft_model(*args, **kwargs))

@@ -84,6 +84,26 @@ def test_all_groups_active_matches_additive_lora(bridge):
         torch.testing.assert_close(model(x), original_forward(layer, x))
 
 
+def test_all_groups_active_is_bit_identical_with_bf16_base_and_fp32_adapters(bridge):
+    """The real model's dtype mix: PEFT keeps adapters in fp32 on a bf16 base and adds
+    in promoted precision, rounding once. Rounding the residual to bf16 first (an
+    earlier bridge bug) made every non-additive arm differ slightly from the baseline."""
+    original_forward = bridge(top_k=4)
+    torch.manual_seed(0)
+    cfg = LoraConfig(r=8, lora_alpha=16, target_modules=["proj"], lora_dropout=0.0)
+    model = peft.get_peft_model(Toy().to(torch.bfloat16), cfg)
+    layer = model.base_model.model.proj
+    assert layer.lora_A["default"].weight.dtype == torch.float32  # PEFT autocast
+    with torch.no_grad():
+        layer.lora_B["default"].weight.normal_(0, 0.5)
+    model.eval()
+    x = torch.randn(3, 9, 16).to(torch.bfloat16)
+    with torch.no_grad():
+        out = model(x)
+        assert out.dtype == torch.bfloat16
+        assert torch.equal(out, original_forward(layer, x))
+
+
 def test_top1_is_actually_sparse(bridge):
     original_forward = bridge(top_k=1)
     model, layer = make_model()

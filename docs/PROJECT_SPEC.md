@@ -247,7 +247,11 @@ need a smaller factor rank.
 
 - **Zero-init:** each operator's output equals the frozen model's at step 0.
 - **Parity:** sparse with one group (`g = 8`) and with all groups active reproduce additive
-  `r = 8` on the same seed and data; a difference is a bug, not an effect.
+  `r = 8` on the same seed and data, **bit for bit** in the training-loss curve; a difference is
+  a bug, not an effect. (The first parity run caught one: the bridge rounded the adapter output
+  to bf16 before adding it, while PEFT keeps adapters in fp32 and rounds once, so every
+  non-additive arm differed slightly from the baseline. Fixed to PEFT's order; regression test
+  `test_all_groups_active_is_bit_identical_with_bf16_base_and_fp32_adapters`.)
 - **Base behaves as in the paper:** anchored (`si_sd_replay`) retains more than `vanilla`.
 - **Enough training:** at 6 items per task a task gets only 10 optimizer steps. A pilot must show
   the task just trained is scored high (threshold to be set from the 1.7B pilot); otherwise every
