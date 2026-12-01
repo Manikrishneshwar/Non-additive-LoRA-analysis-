@@ -30,7 +30,7 @@ This is an **extension layer**, not an independent reproduction of the 47-page p
 | Projections | `q,k,v,o,gate,up,down` |
 | Official reference method | `si_sd_replay_merge` (strong across all three datasets) |
 
-This repo defaults to short 10-task **development runs**. Those cannot be equated with the paper's 100-task published results.
+This repo defaults to short 10-task **development runs**. and we use `Qwen/Qwen3-1.7B` Those cannot be equated with the paper's 100-task published results.
 
 ## Setup
 
@@ -159,3 +159,12 @@ runs/                        produced only after actual training (gitignored)
 - HiRA (ICLR 2025), multiplicative/Hadamard adaptation.
 - PERA (ACL 2026), polynomial adapter parameterizations.
 - SMoRA (2025/2026), rank-wise sparse activation.
+
+
+### Members & Resp
+
+1. Ryan Binder: Hadamard
+2. Sathvik Napa: Sparse/Additive
+3. Joy Bhalla: Base/Moment-Gated
+4. Manikrishneshwar Sasidhar:Orthogonal
+5. Uday Yadav: Polynomial
