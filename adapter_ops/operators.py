@@ -87,7 +87,9 @@ def sparse_forward(z: torch.Tensor, B: torch.Tensor, *, group_size: int,
     chosen = scores.topk(top_k, dim=-1).indices
     mask = torch.zeros_like(scores).scatter_(-1, chosen, 1.0)
     rank_mask = mask.repeat_interleave(group_size, dim=-1).to(z.dtype)
-    return (z * rank_mask) @ B.T * scale, mask
+    # F.linear (not matmul) so the GEMM is the one PEFT's own LoRA forward uses; with
+    # every group active this is then bit-identical to the additive baseline.
+    return F.linear(z * rank_mask, B) * scale, mask
 
 
 class MomentTracker:
