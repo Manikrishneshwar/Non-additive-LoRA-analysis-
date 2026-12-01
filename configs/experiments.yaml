@@ -1,0 +1,20 @@
+# Proposal defaults. The upstream paper baseline uses rank=32, alpha=64.
+model: Qwen/Qwen3-4B-Base
+datasets: [symbol_qa, llm_qa, real_qa]
+anchor_control:
+  shared: si_sd_replay
+  merged: si_sd_replay_merge
+operators:
+  - additive
+  - hadamard
+  - polynomial
+  - orthogonal
+  - moment
+  - sparse
+  - norm_preserving
+ranks: [2, 4, 8, 16, 32]
+placements: [all, attention, mlp]
+short_horizons: [5, 10, 20]
+final_horizon: 100
+seeds: [41, 42, 43]
+# Exactly the same model/task order/eval used by official ComposeCL.
