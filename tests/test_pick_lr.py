@@ -43,3 +43,19 @@ def test_families_pool_over_datasets(tmp_path):
     (scores,) = families.values()
     assert abs(scores[5e-4] - 0.25) < 1e-9 and abs(scores[1e-3] - 0.55) < 1e-9
     assert choose(scores)[0] == 1e-3
+
+
+def test_methods_can_prefer_different_rates_when_kept_apart(tmp_path):
+    """Anchored runs may want 1e-3 while vanilla keeps 5e-4; pooling hides that."""
+    from scripts.pick_lr import summarize_by_method
+
+    def run(name, method, lr, final):
+        write_run(tmp_path, name, lr, final)
+        manifest = tmp_path / name / 'manifest.json'
+        manifest.write_text(json.dumps(dict(json.loads(manifest.read_text()), method=method)))
+
+    run('v-lo', 'vanilla', 5e-4, 0.45); run('v-hi', 'vanilla', 1e-3, 0.20)
+    run('a-lo', 'si_sd_replay', 5e-4, 0.25); run('a-hi', 'si_sd_replay', 1e-3, 0.50)
+    rows = load(tmp_path)
+    by_method = {g[0]: choose(s)[0] for g, s in summarize_by_method(rows).items()}
+    assert by_method == {'vanilla': 5e-4, 'si_sd_replay': 1e-3}
