@@ -349,6 +349,28 @@ Dev tasks 50 to 54 come from `--task-offset 50` on the subset builder (built and
 within 0.02 of the best. Learning rates are tuned
 separately on every backbone and never carried over.
 
+**How the sparse and dense-control grid was queued (CLSP).** The A100 queue was too long to run the
+sweep and then the grid one after the other, so the `ranks` tier (7 arms, 2 methods, 2 seeds,
+3 datasets) was submitted at **both** 5e-4 and 1e-3 while the sweep was still queued. The learning
+rate for each arm family is still chosen **only** from the dev-task runs by `pick_lr.py`; the
+report-task runs at the other rate are cancelled if still queued, or ignored, and are never used
+to choose or to report. Only the chosen rate's results enter the tables.
+
+**Amendment: the rate is chosen per arm family and per training method.** The first pick pooled
+`vanilla` and anchored (`si_sd_replay`) runs and chose 1e-3 for the dense controls and 5e-4 for the
+sparse family (a tie within 0.02, so the paper's rate won). The first report-task runs then showed
+anchored runs barely learning each task at 5e-4 (Symbol-QA immediate acquisition 0.00 for add
+`r = 1` and `r = 2`; 0.03 to 0.47 for add `r = 4`, `r = 8` and the sparse arms), and the dev
+runs show why pooling misled: anchoring starves at the 10 optimizer steps a 6-item task gets, so
+it prefers 1e-3 (dev acquisition for sparse `g = 2` rises 0.37 to 0.50, 0.73 to 0.80 and 0.53 to
+0.70 on Symbol-, LLM- and Real-QA), while vanilla sparse prefers 5e-4 (Real-QA final retention
+falls from 0.47 to 0.20 at 1e-3). The same rule (best mean final retention on the dev tasks, ties
+within 0.02 keep 5e-4), applied separately per method, gives: dense controls 1e-3 for both
+methods; sparse `vanilla` 5e-4; sparse `si_sd_replay` 1e-3. `pick_lr.py` prints this table.
+Disclosure: what prompted the amendment was seeing low acquisition in the first finished
+report-task runs; the rates themselves come only from the dev-task runs above (no new dev runs
+were made). The 18 anchored sparse report runs at 1e-3 were re-queued after the amendment.
+
 ### 7.5 Run layout
 
 `runs/<dataset>/<method>/<operator>/r<rank>_<placement>[_<model>]_T<tasks>[_n<items>][_g<group>k<topk>][_lr<lr>]/seed_<seed>/`
