@@ -216,3 +216,34 @@ def test_one_group_sparse_is_a_parity_arm_not_part_of_the_sweep():
     assert 'sparse_g8' not in {j['arm'] for j in jobs_for('ranks')}
     operator, rank, group, top_k = ARMS['sparse_g8']
     assert group == rank and top_k == 1  # one group of rank 8, always active
+
+
+def test_moment_tier_runs_merged_settings_only():
+    jobs = jobs_for('moment', datasets=list(DATASET_ITEMS), scale='tiny')
+    assert len(jobs) == 3 * 2 * 2  # datasets x merged settings x seeds
+    assert len({j['key'] for j in jobs}) == len(jobs)
+    assert {j['method'] for j in jobs} == {'merge', 'si_sd_replay_merge'}
+    assert {j['env']['OPERATOR'] for j in jobs} == {'moment'}
+    assert all(j['env']['PRUNE_CHECKPOINTS'] == '1' for j in jobs)
+    assert all('GROUP_SIZE' not in j['env'] for j in jobs)
+
+
+def test_moment_and_merged_base_share_every_setting_but_the_operator():
+    moment = {(j['dataset'], j['method'], j['seed']): j['key']
+              for j in jobs_for('moment', datasets=list(DATASET_ITEMS), scale='tiny')}
+    base = {(j['dataset'], j['method'], j['seed']): j['key']
+            for j in jobs_for('base', datasets=list(DATASET_ITEMS), scale='tiny')
+            if 'merge' in j['method']}
+    assert moment.keys() == base.keys()  # every moment run has its additive r=8 pair
+    for cell, key in moment.items():
+        assert key.replace('/moment/', '/additive/') == base[cell]
+
+
+def test_lr_merged_tier_tunes_moment_and_its_base_on_dev_tasks():
+    jobs = jobs_for('lr_merged', datasets=list(DATASET_ITEMS), scale='tiny')
+    assert len(jobs) == 3 * 2 * 2 * 2  # datasets x arms x merged settings x rates, one seed
+    assert len({j['key'] for j in jobs}) == len(jobs)
+    assert {j['arm'] for j in jobs} == {'add_r8', 'moment_r8'}
+    assert {j['method'] for j in jobs} == {'merge', 'si_sd_replay_merge'}
+    assert all(j['env']['TASK_OFFSET'] == '50' and '_o50' in j['key'] for j in jobs)
+    assert {j['env']['LR'] for j in jobs} == {'0.0005', '0.001'}

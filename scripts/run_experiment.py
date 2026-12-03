@@ -31,6 +31,10 @@ TARGETS = {
 }
 DEFAULT_LR = 5e-4  # the paper's setting; tune per operator, do not assume it transfers
 DEFAULT_MODEL = 'Qwen/Qwen3-4B-Base'  # the paper's backbone; the Real-QA stream was built for it
+# Moment-gate settings (the project spec's formula). Kept here, not imported from
+# adapter_ops, so the runner and planner work without torch installed.
+MOMENT_DEFAULTS = {'moment_beta': 0.95, 'moment_penalty': 0.5, 'moment_floor': 0.05,
+                   'moment_normalize': False}
 
 try:
     from scripts.make_subset import build_subset, subset_dir
@@ -73,6 +77,15 @@ def parser():
     p.add_argument('--poly-lambda', type=float, default=0.25)
     p.add_argument('--group-size', type=int, default=2)
     p.add_argument('--top-k', type=int, default=1)
+    p.add_argument('--moment-beta', type=float, default=MOMENT_DEFAULTS['moment_beta'],
+                   help='moment-gated: EMA decay of component strength (spec: 0.95)')
+    p.add_argument('--moment-penalty', type=float, default=MOMENT_DEFAULTS['moment_penalty'],
+                   help='moment-gated: weight on std/mean in the gate (spec: 0.5)')
+    p.add_argument('--moment-floor', type=float, default=MOMENT_DEFAULTS['moment_floor'],
+                   help='moment-gated: lower clamp of a gate (spec: 0.05)')
+    p.add_argument('--moment-normalize', action='store_true',
+                   help='moment-gated ablation: rescale gates to average 1, so they move weight '
+                        'between components instead of shrinking all of them')
     p.add_argument('--final-only', action='store_true',
                    help='score only the final checkpoint (upstream --final_only). Use for '
                         'long horizons: full evaluation scores every checkpoint on the whole '
@@ -100,6 +113,16 @@ def validate(a, method_flags):
                          '(prototype state/serialization is not implemented for shared LoRA)')
     if a.operator == 'sparse' and merge:
         raise ValueError('Input-dependent sparse routing cannot be statically merged; use shared LoRA')
+    changed = [k for k, v in MOMENT_DEFAULTS.items() if getattr(a, k, v) != v]
+    if changed and a.operator != 'moment':
+        raise ValueError(f'{", ".join(changed)} only apply to the moment operator')
+    if a.operator == 'moment':
+        if not 0.0 <= getattr(a, 'moment_beta', 0.95) < 1.0:
+            raise ValueError('moment-beta must be in [0, 1)')
+        if getattr(a, 'moment_penalty', 0.5) < 0:
+            raise ValueError('moment-penalty must be non-negative')
+        if not 0.0 < getattr(a, 'moment_floor', 0.05) <= 1.0:
+            raise ValueError('moment-floor must be in (0, 1]')
     if a.operator == 'sparse':
         if a.rank % a.group_size != 0:
             raise ValueError('rank must be divisible by group size')
@@ -109,6 +132,18 @@ def validate(a, method_flags):
         raise ValueError('Official O-LoRA uses custom linear layers and is not compatible with this PEFT bridge')
     if '--merge_lora_osrm' in method_flags and a.operator != 'additive':
         raise ValueError('Sequential OSRM is reserved for unchanged paper baselines')
+
+
+def moment_suffix(a):
+    """'' for the spec's gate settings, else e.g. '_mb0.9_mp1_mnorm'."""
+    suffix = ''
+    for key, tag in (('moment_beta', 'mb'), ('moment_penalty', 'mp'), ('moment_floor', 'mf')):
+        value = getattr(a, key, MOMENT_DEFAULTS[key])
+        if value != MOMENT_DEFAULTS[key]:
+            suffix += f'_{tag}{value:g}'
+    if getattr(a, 'moment_normalize', False):
+        suffix += '_mnorm'
+    return suffix
 
 
 def run_key(a):
@@ -126,6 +161,8 @@ def run_key(a):
         variant += f'_o{a.task_offset}'  # dev tasks never share a directory with report runs
     if a.operator == 'sparse':
         variant += f'_g{a.group_size}k{a.top_k}'
+    if a.operator == 'moment':  # non-default gate settings never share the spec's directory
+        variant += moment_suffix(a)
     if a.lr != DEFAULT_LR:
         variant += f'_lr{a.lr:g}'
     return (f'{a.dataset}/{a.method}/{a.operator}/'
@@ -183,6 +220,8 @@ def commands(a, upstream):
         'n_tasks':a.n_tasks,'epochs':a.epochs,'seed':a.seed,'lr':a.lr,
         'flags':flags,'target_modules':TARGETS[a.placement],
         'poly_lambda':a.poly_lambda, 'group_size':a.group_size,'top_k':a.top_k,
+        **({k: getattr(a, k, v) for k, v in MOMENT_DEFAULTS.items()}
+           if a.operator == 'moment' else {}),
         'final_only': a.final_only, 'prune_checkpoints': a.prune_checkpoints,
         'items_per_task': subset_k, 'subset_seed': a.subset_seed if subset_k else None,
         'task_offset': getattr(a, 'task_offset', 0), 'model': a.model,
@@ -190,6 +229,20 @@ def commands(a, upstream):
         'not_paper_method': a.operator != 'additive',
     }
     return train,evaluate,out,metadata
+
+
+def operator_env(a, out):
+    """Extra environment for the bridge: moment-gate settings and where to log gates."""
+    if a.operator != 'moment':
+        return {}
+    return {
+        'COMPOSE_MOMENT_BETA': format(a.moment_beta, 'g'),
+        'COMPOSE_MOMENT_PENALTY': format(a.moment_penalty, 'g'),
+        'COMPOSE_MOMENT_FLOOR': format(a.moment_floor, 'g'),
+        'COMPOSE_MOMENT_NORMALIZE': '1' if a.moment_normalize else '0',
+        # gate_stats.jsonl (one line per merged task) sits beside the checkpoints
+        'COMPOSE_STATS_DIR': str(out / 'checkpoints'),
+    }
 
 
 def main():
@@ -214,6 +267,7 @@ def main():
         'COMPOSE_TOP_K':str(a.top_k),
         'TOKENIZERS_PARALLELISM':'false',
     })
+    env.update(operator_env(a, out))
     print('RUN:', out)
     if a.dataset == 'real_qa' and a.model != DEFAULT_MODEL:
         print(f'NOTE: the Real-QA stream was filtered against {DEFAULT_MODEL}; it is not '

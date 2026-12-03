@@ -16,6 +16,8 @@ top-1 the active rank per token is g, so dense add_r1 / add_r2 / add_r4 are the
 *active-rank* controls and add_r8 the *stored-parameter* control. sparse_g8 (one
 group) and sparse_all (every group active) must reproduce add_r8: correctness
 checks, not experimental arms. `--tier ranks` runs the whole sweep.
+moment_r8 (moment-gated, merged only) is tuned by `--tier lr_merged` together with
+the merged base and run by `--tier moment`; its comparison is add_r8 merged.
 
 Hour figures are UNMEASURED estimates (see estimate_hours), good to ~2-3x until
 the smoke job reports real per-task times (train_timing.json).
@@ -62,6 +64,8 @@ ARMS = {  # name: (operator, rank, group_size, top_k)
     'sparse_g8': ('sparse', RANK, 8, 1),   # one group: must equal add_r8 (parity check)
     'sparse_g2k2': ('sparse', RANK, 2, 2),  # 4 groups of rank 2, two active (active rank 4)
     'sparse_all': ('sparse', RANK, 2, RANK // 2),  # every group active: must equal add_r8
+    # moment-gated r=8 (merged only), the spec's gate settings; compared with add_r8 merged
+    'moment_r8': ('moment', RANK, 1, 1),
 }
 TIERS = {
     # one anchored sparse run: GPU/driver check + teacher-adapter path + timings
@@ -83,6 +87,14 @@ TIERS = {
     # merged allocation: the base (r=8) and orthogonal r=8's parameter match (additive r=4).
     # Ranks are capped at 8, so there is no r=16 or r=32 control.
     'merged': dict(arms=['add_r4', 'add_r8'], methods=MERGED_METHODS, seeds=[41, 42]),
+    # learning-rate sweep for merged-only operators, on dev tasks 50-54: moment-gated and the
+    # merged base it is compared with, both tuned on merged runs (`lr` covers shared only).
+    # Pick with: python scripts/pick_lr.py runs --methods merge si_sd_replay_merge
+    'lr_merged': dict(arms=['add_r8', 'moment_r8'], methods=MERGED_METHODS, seeds=[41],
+                      lrs=[5e-4, 1e-3], task_offset=50),
+    # moment-gated r=8 in both merged settings; its primary comparison, additive r=8 merged,
+    # comes from the `base` (or `merged`) tier. Pass the chosen rate with --lrs.
+    'moment': dict(arms=['moment_r8'], methods=MERGED_METHODS, seeds=[41, 42]),
     # for a ~4 A100-hour allotment; add_r8 comes from the team's shared baselines
     'lean': dict(arms=['add_r2', 'sparse_g2'], methods=METHODS, seeds=[41, 42]),
     'minimum': dict(arms=['add_r2', 'add_r8', 'sparse_g2'], methods=METHODS,
@@ -90,7 +102,7 @@ TIERS = {
     'target': dict(arms=['add_r2', 'add_r4', 'add_r8', 'sparse_g2', 'sparse_g2k2'],
                    methods=METHODS, seeds=[41, 42, 43]),
 }
-SCALED_SEED_TIERS = {'lean', 'minimum', 'target', 'ranks', 'merged', 'base'}  # others keep their own seeds
+SCALED_SEED_TIERS = {'lean', 'minimum', 'target', 'ranks', 'merged', 'base', 'moment'}  # others keep their own seeds
 PLATFORMS = {  # speed: hours on this hardware per full-A100 hour (a guess until measured)
     'clsp': dict(template='slurm/run_operator.sbatch', speed=1.0, max_hours=None),
     # A100 MIG 2g.20gb slice: 2 of 7 compute units (our reading of the name), 20 GB, 4 h cap

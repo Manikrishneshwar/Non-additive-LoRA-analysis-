@@ -92,19 +92,45 @@ def sparse_forward(z: torch.Tensor, B: torch.Tensor, *, group_size: int,
     return F.linear(z * rank_mask, B) * scale, mask
 
 
+MOMENT_DEFAULTS = {"beta": 0.95, "penalty": 0.5, "floor": 0.05, "normalize": False}
+
+
 class MomentTracker:
     """Per-rank EMA of component strength and dispersion. Experimental heuristic.
 
-    Keeps bounded gates and does NOT track optimizer gradients. It updates once
-    whenever explicitly called. Training integration must call this in no_grad.
+    Component k's strength is s_k = ||A_k|| * ||B_k||. The gate is
+    g_k = clamp(1 / (1 + penalty * std_k / mean_k), floor, 1), with mean and std
+    from an EMA (``beta``) of s_k. The defaults are the project spec's formula.
+
+    ``normalize`` (off by default, an ablation) rescales the gates to average 1,
+    so they move weight between components instead of shrinking every one of
+    them. With B growing from zero, every component looks volatile early in a
+    task and the plain gates mostly act like a smaller learning rate; the
+    normalized gates keep only the *relative* volatility. Normalized gates can
+    exceed 1. When all components are equally volatile they are all exactly 1,
+    i.e. additive LoRA.
+
+    Keeps no optimizer state. It updates once whenever explicitly called; the
+    training integration decides when (once per optimizer step).
     """
-    def __init__(self, rank: int, *, beta: float = 0.95, penalty: float = 0.5,
-                 device=None):
+    def __init__(self, rank: int, *, beta: float = MOMENT_DEFAULTS["beta"],
+                 penalty: float = MOMENT_DEFAULTS["penalty"],
+                 floor: float = MOMENT_DEFAULTS["floor"],
+                 normalize: bool = MOMENT_DEFAULTS["normalize"], device=None):
+        if not 0.0 <= beta < 1.0:
+            raise ValueError("beta must be in [0, 1)")
+        if penalty < 0:
+            raise ValueError("penalty must be non-negative")
+        if not 0.0 < floor <= 1.0:
+            raise ValueError("floor must be in (0, 1]")
         self.mean = torch.zeros(rank, device=device)
         self.var = torch.zeros(rank, device=device)
         self.beta = beta
         self.penalty = penalty
+        self.floor = floor
+        self.normalize = normalize
         self.count = 0
+        self.last_key = None  # parameter versions at the last update (set by the bridge)
 
     @torch.no_grad()
     def update(self, A: torch.Tensor, B: torch.Tensor):
@@ -121,7 +147,19 @@ class MomentTracker:
 
     def gates(self) -> torch.Tensor:
         rel = self.var.clamp_min(0).sqrt() / self.mean.abs().clamp_min(1e-6)
-        return (1 / (1+self.penalty * rel)).clamp(0.05, 1.0)
+        g = (1 / (1+self.penalty * rel)).clamp(self.floor, 1.0)
+        if self.normalize:
+            g = g / g.mean()  # g >= floor > 0, so the mean is positive
+        return g
+
+    def summary(self) -> dict:
+        """Plain-Python snapshot for logging (gates, EMA mean and std, update count)."""
+        return {
+            "gates": self.gates().tolist(),
+            "strength_mean": self.mean.tolist(),
+            "strength_std": self.var.clamp_min(0).sqrt().tolist(),
+            "count": self.count,
+        }
 
 
 # --- Forward passes that never keep a weight-sized tensor for backward ----------

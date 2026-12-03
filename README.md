@@ -162,6 +162,45 @@ Let `M = BA`, `W` be the task-entry frozen weight matrix, and `rho=alpha/r`.
 
 Notes: `sparse` is a **routing baseline**, not the reward-aware router previously discussed. `orthogonal` is a constrained matrix transformation whose trainable-parameter count differs from a conventional rank-r LoRA. All methods require matched *measured* parameters, compute, and task exposure to make defensible claims. For nonlinear Hadamard and polynomial operators, dense weight corrections can make them far slower than standard LoRA; benchmark before scaling.
 
+## Moment-gated runs
+
+`moment` is merged-only. Each task gets a fresh adapter, so gate statistics start over every
+task, and the gates in force at the end of a task are baked into that task's merged weights.
+Evaluation loads the merged model and needs no gate state.
+
+- **One tracker update per optimizer step.** Upstream's anchored loop runs two student forwards
+  per step (task batch and replay batch), and `merge` runs one. The bridge samples a component's
+  strength only when the optimizer has changed `A` or `B` (their version counters), so `merge` and
+  `si_sd_replay_merge` use the same gate clock. Eval-mode forwards and frozen adapters (the
+  distillation and replay teachers) never update.
+- **Gate log.** Every merge appends one line to `checkpoints/gate_stats.jsonl`: the gates baked
+  into that task, the strength statistics, and the number of tracker updates. That number should
+  equal the task's optimizer steps; check it on the first GPU run.
+  `python scripts/gate_report.py <run_dir>` summarizes it per task.
+- **Known behaviour.** B starts at zero, so every component is still growing during a task and the
+  spec's gates sit well below 1 (roughly 0.3 to 0.6 over a 10-step tiny task). The plain gates
+  then partly act as a smaller learning rate, which is one reason the operator gets its own
+  learning-rate sweep.
+- **Gate settings** (defaults are the spec's): `--moment-beta 0.95`, `--moment-penalty 0.5`,
+  `--moment-floor 0.05`, and `--moment-normalize` (ablation: gates rescaled to average 1, so they
+  move weight between components rather than shrink all of them). Non-default settings get their
+  own run directory (`_mb`, `_mp`, `_mf`, `_mnorm`) and are recorded in `manifest.json`. The planner
+  runs the spec's settings only; run ablations with `run_experiment.py` directly.
+
+Training sequence on Qwen3-1.7B-Base (rank 8, `alpha = 16`, all seven projections, tiny subsets):
+
+```bash
+# 1. smoke: anchored merged moment run, 2 tasks (teacher, replay, merge, gate log, peak memory)
+python scripts/run_experiment.py --dataset symbol_qa --method si_sd_replay_merge --operator moment --rank 8 --n-tasks 2 --model Qwen/Qwen3-1.7B-Base
+# 2. learning rates on dev tasks 50-54: moment and the merged base, both merged settings (24 runs)
+python scripts/make_grid.py --tier lr_merged --scale tiny --datasets all --platform clsp --model qwen3-1.7b
+python scripts/pick_lr.py runs --methods merge si_sd_replay_merge
+# 3. main runs (12), with the chosen rate; the comparison is add_r8 merged from --tier base
+python scripts/make_grid.py --tier moment --scale tiny --datasets all --platform skipjack --model qwen3-1.7b --lrs <rate>
+# 4. gate behaviour per task
+python scripts/gate_report.py runs/symbol_qa/si_sd_replay_merge/moment/r8_all_qwen3-1.7b-base_T5_n6/seed_41
+```
+
 ## Which baselines to compare?
 
 1. **Same allocation, no anchors**: `vanilla` vs your variant's shared-LoRA condition, or `merge` vs a merge-compatible variant.
@@ -175,7 +214,7 @@ Run the paper's original author baselines separately, then the experimental oper
 ## Evaluation and analysis
 
 The wrapper uses upstream `evaluate.py`, which writes:
-`runs/<dataset>/<method>/<operator>/r<rank>_<placement>_T<tasks>[_n<items>][_g<group>k<topk>][_lr<lr>]/seed_<seed>/results/seed_<seed>/results.json` (the suffix keeps runs with different horizons, item counts, sparse settings or learning rates apart).
+`runs/<dataset>/<method>/<operator>/r<rank>_<placement>_T<tasks>[_n<items>][_g<group>k<topk>][_mb.._mp.._mf.._mnorm][_lr<lr>]/seed_<seed>/results/seed_<seed>/results.json` (the suffix keeps runs with different horizons, item counts, sparse settings, moment-gate settings or learning rates apart).
 
 The result includes `accuracy_matrix`, `avg_final_accuracy`, `avg_immediate_accuracy`, and `avg_forgetting` plus timing metadata. Use `scripts/aggregate.py` to collect finished runs:
 
@@ -196,6 +235,7 @@ scripts/
   bootstrap_upstream.sh      pin official ComposeCL source
   run_experiment.py          task-horizon and method wrapper
   aggregate.py               compare metrics
+  gate_report.py             moment-gate behaviour per task (from gate_stats.jsonl)
   decompose.py               exact rank groups, compact rank-truncated SVD
 configs/experiments.yaml     shared experimental grid
 slurm/run_operator.sbatch    cluster job template
@@ -210,7 +250,7 @@ runs/                        produced only after actual training (gitignored)
 
 - This scaffold does **not** claim to reproduce paper results. The official unchanged code is the source of truth.
 - The prototype bridge is not a substitute for end-to-end GPU integration tests, especially for bf16, merge/unload, teacher snapshots, resuming, and distributed runs.
-- `moment` uses a within-task running statistic, not a novel optimizer; its statistics are intentionally not persisted across tasks in the merged allocation.
+- `moment` uses a within-task running statistic, not a novel optimizer; its statistics are intentionally not persisted across tasks in the merged allocation. See [Moment-gated runs](#moment-gated-runs) for how its gates update and how to train it.
 - `orthogonal` uses A and a small skew parameter P; it is **not** a PEFT OFT implementation, and parameter matching needs explicit accounting.
 - `sparse` routes every token independently from its own activation (causal; the same in teacher-forced training, prefill and KV-cached decoding), so it cannot be merged into one static dense W. Compare with shared-LoRA baselines with the same anchors. The hard top-k mask is not differentiable and has no load balancing, so a few groups can dominate; log per-group selection rates before interpreting results. It still computes the full adapter matmul, so active-compute savings must be reported as theoretical FLOPs, not wall-clock.
 - Paper QA evaluation measures **memorization**, not unseen-question generalization. General capability retention (GSM8K/MATH/MGSM/MMLU-Redux) is a separate upstream evaluation step.
