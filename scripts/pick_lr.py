@@ -10,6 +10,12 @@ pools each arm family over datasets and methods and names a learning rate. Diffe
 within 0.02 count as ties and the paper's 5e-4 wins ties, so a noisy 30-item score does
 not move us off the default. With 30 items per dataset this is a coarse screen, not a fine
 tune: if the pooled scores differ by less than the tie width it says so.
+
+    python scripts/pick_lr.py runs --methods merge si_sd_replay_merge
+
+restricts the pool to the merged settings (the `lr_merged` tier), so the merged base and
+moment-gated get a rate chosen on merged runs only. Moment-gate settings are part of the
+arm family, so a non-default gate ablation is never pooled with the spec's gates.
 """
 from __future__ import annotations
 
@@ -20,16 +26,20 @@ from pathlib import Path
 
 DEFAULT_LR = 5e-4
 TIE = 0.02
-FAMILY = ('operator', 'rank', 'group_size', 'top_k', 'model')
+FAMILY = ('operator', 'rank', 'group_size', 'top_k', 'model',
+          # moment-gate settings (absent, i.e. None, for every other operator)
+          'moment_beta', 'moment_penalty', 'moment_floor', 'moment_normalize')
 CELL = ('dataset', 'method') + FAMILY
 
 
-def load(root):
+def load(root, methods=None):
     """One row per finished dev-task run: manifest fields plus avg_final_accuracy."""
     rows = []
     for manifest in sorted(Path(root).rglob('manifest.json')):
         m = json.loads(manifest.read_text())
         if not m.get('task_offset'):
+            continue
+        if methods and m.get('method') not in methods:
             continue
         res = manifest.parent / 'results' / f'seed_{m["seed"]}' / 'results.json'
         if not res.is_file():
@@ -48,6 +58,14 @@ def choose(scores, tie=TIE, default=DEFAULT_LR):
     return pick, len(near) > 1
 
 
+def gate_label(gate):
+    """' (b0.95 p0.5 f0.05)' for a moment arm, '' for every other operator."""
+    beta, penalty, floor, normalize = gate
+    if beta is None:
+        return ''
+    return f' (b{beta:g} p{penalty:g} f{floor:g}{" norm" if normalize else ""})'
+
+
 def summarize(rows):
     cells = defaultdict(lambda: defaultdict(list))
     families = defaultdict(lambda: defaultdict(list))
@@ -64,23 +82,25 @@ def main():
     p = argparse.ArgumentParser(description=__doc__,
                                 formatter_class=argparse.RawDescriptionHelpFormatter)
     p.add_argument('root', type=Path)
+    p.add_argument('--methods', nargs='+', default=None,
+                   help='only pool runs of these settings (e.g. merge si_sd_replay_merge)')
     a = p.parse_args()
-    rows = load(a.root)
+    rows = load(a.root, a.methods)
     if not rows:
         raise SystemExit(f'no finished dev-task runs (task_offset > 0) under {a.root}')
     cells, families = summarize(rows)
     print('per dataset and setting (final retention by learning rate):')
     for cell, scores in sorted(cells.items(), key=str):
-        dataset, method, operator, rank, group, top_k, model = cell
-        label = f'{dataset:9s} {method:13s} {operator} r{rank} g{group}k{top_k}'
-        print(f'  {label:52s}' + '  '.join(f'{lr:g}: {s:.3f}' for lr, s in sorted(scores.items())))
+        dataset, method, operator, rank, group, top_k, model = cell[:7]
+        label = f'{dataset:9s} {method:18s} {operator} r{rank} g{group}k{top_k}{gate_label(cell[7:])}'
+        print(f'  {label:58s}' + '  '.join(f'{lr:g}: {s:.3f}' for lr, s in sorted(scores.items())))
     print('\nper arm family, pooled over datasets and settings:')
     for fam, scores in sorted(families.items(), key=str):
-        operator, rank, group, top_k, model = fam
+        operator, rank, group, top_k, model = fam[:5]
         pick, tied = choose(scores)
         note = '  (tie within 0.02: kept the paper\'s rate)' if tied and pick == DEFAULT_LR else \
                '  (tie within 0.02)' if tied else ''
-        print(f'  {operator} r{rank} g{group}k{top_k} [{model}]: '
+        print(f'  {operator} r{rank} g{group}k{top_k}{gate_label(fam[5:])} [{model}]: '
               + '  '.join(f'{lr:g}: {s:.3f}' for lr, s in sorted(scores.items()))
               + f'  -> use {pick:g}{note}')
 

@@ -190,3 +190,57 @@ def test_factored_forms_never_store_a_weight_sized_tensor():
 def test_invalid_sparse_rank():
     with pytest.raises(ValueError):
         sparse_forward(torch.randn(1,3,7),torch.randn(5,7),group_size=2,top_k=1,scale=1.)
+
+
+# --- moment-gate settings ------------------------------------------------------
+
+def _volatile_tracker(**settings):
+    """Tracker whose components have grown at different rates (non-trivial gates)."""
+    torch.manual_seed(5)
+    tracker = MomentTracker(4, **settings)
+    A = torch.randn(4, 7)
+    for step in range(6):
+        B = torch.randn(5, 4) * torch.tensor([0.1, 1.0, 3.0, 0.5]) * (step + 1)
+        tracker.update(A, B)
+    return tracker
+
+
+def test_moment_defaults_are_the_spec_formula():
+    tracker = _volatile_tracker()
+    assert (tracker.beta, tracker.penalty, tracker.floor, tracker.normalize) == (0.95, 0.5, 0.05, False)
+    rel = tracker.var.sqrt() / tracker.mean.abs().clamp_min(1e-6)
+    torch.testing.assert_close(tracker.gates(), (1 / (1 + 0.5 * rel)).clamp(0.05, 1.0))
+
+
+def test_moment_floor_is_configurable():
+    tracker = _volatile_tracker(penalty=1e6, floor=0.2)  # huge penalty: every gate hits the floor
+    torch.testing.assert_close(tracker.gates(), torch.full((4,), 0.2))
+
+
+def test_moment_normalized_gates_average_one():
+    plain, normed = _volatile_tracker(), _volatile_tracker(normalize=True)
+    assert not torch.allclose(plain.gates(), torch.ones(4))  # the check below is not trivial
+    torch.testing.assert_close(normed.gates().mean(), torch.tensor(1.0))
+    torch.testing.assert_close(normed.gates(), plain.gates() / plain.gates().mean())
+
+
+def test_moment_normalized_equal_volatility_is_additive():
+    tracker = MomentTracker(3, normalize=True)
+    A = torch.ones(3, 4)
+    for step in range(5):
+        tracker.update(A, torch.ones(2, 3) * (step + 1))  # every component grows alike
+    torch.testing.assert_close(tracker.gates(), torch.ones(3))
+
+
+@pytest.mark.parametrize("settings", [dict(beta=1.0), dict(beta=-0.1), dict(penalty=-1.0),
+                                      dict(floor=0.0), dict(floor=1.5)])
+def test_moment_rejects_bad_settings(settings):
+    with pytest.raises(ValueError):
+        MomentTracker(4, **settings)
+
+
+def test_moment_summary_is_plain_python():
+    summary = _volatile_tracker().summary()
+    assert set(summary) == {"gates", "strength_mean", "strength_std", "count"}
+    assert summary["count"] == 6 and len(summary["gates"]) == 4
+    assert all(isinstance(g, float) for g in summary["gates"])

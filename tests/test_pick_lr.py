@@ -43,3 +43,29 @@ def test_families_pool_over_datasets(tmp_path):
     (scores,) = families.values()
     assert abs(scores[5e-4] - 0.25) < 1e-9 and abs(scores[1e-3] - 0.55) < 1e-9
     assert choose(scores)[0] == 1e-3
+
+
+def write_merged(root, name, lr, final, method, operator='moment', **extra):
+    d = root / name
+    (d / 'results' / 'seed_41').mkdir(parents=True)
+    manifest = {'dataset': 'symbol_qa', 'method': method, 'operator': operator, 'rank': 8,
+                'group_size': 1, 'top_k': 1, 'model': 'Qwen/Qwen3-1.7B-Base', 'lr': lr,
+                'seed': 41, 'task_offset': 50}
+    manifest.update(extra)
+    (d / 'manifest.json').write_text(json.dumps(manifest))
+    (d / 'results' / 'seed_41' / 'results.json').write_text(json.dumps({'avg_final_accuracy': final}))
+
+
+def test_methods_filter_keeps_only_merged_runs(tmp_path):
+    write_merged(tmp_path, 'shared', 1e-3, 0.9, 'vanilla', operator='additive')
+    write_merged(tmp_path, 'merged', 5e-4, 0.4, 'merge', operator='additive')
+    rows = load(tmp_path, methods=['merge', 'si_sd_replay_merge'])
+    assert [r['method'] for r in rows] == ['merge']
+
+
+def test_moment_gate_ablation_is_not_pooled_with_the_spec_gates(tmp_path):
+    spec = dict(moment_beta=0.95, moment_penalty=0.5, moment_floor=0.05, moment_normalize=False)
+    write_merged(tmp_path, 'spec', 5e-4, 0.4, 'merge', **spec)
+    write_merged(tmp_path, 'norm', 5e-4, 0.6, 'merge', **dict(spec, moment_normalize=True))
+    _, families = summarize(load(tmp_path))
+    assert len(families) == 2

@@ -14,8 +14,18 @@ from types import MethodType
 
 from .operators import (
     adapter_delta, orthogonal_delta, orthogonal_forward, polynomial_forward,
-    moment_forward, sparse_forward, MomentTracker, SUPPORTED,
+    moment_forward, sparse_forward, MomentTracker, MOMENT_DEFAULTS, SUPPORTED,
 )
+
+
+def moment_config_from_env() -> dict:
+    """Moment-gate settings from COMPOSE_MOMENT_* (defaults: the project spec)."""
+    return {
+        "beta": float(os.environ.get("COMPOSE_MOMENT_BETA", MOMENT_DEFAULTS["beta"])),
+        "penalty": float(os.environ.get("COMPOSE_MOMENT_PENALTY", MOMENT_DEFAULTS["penalty"])),
+        "floor": float(os.environ.get("COMPOSE_MOMENT_FLOOR", MOMENT_DEFAULTS["floor"])),
+        "normalize": os.environ.get("COMPOSE_MOMENT_NORMALIZE", "0") == "1",
+    }
 
 
 def install():
@@ -41,6 +51,10 @@ def install():
     polynomial_lambda = float(os.environ.get("COMPOSE_POLY_LAMBDA", "0.25"))
     group_size = int(os.environ.get("COMPOSE_GROUP_SIZE", "2"))
     top_k = int(os.environ.get("COMPOSE_TOP_K", "1"))
+    moment_cfg = moment_config_from_env()
+    if op == "moment":
+        MomentTracker(1, **moment_cfg)  # fail at startup, not mid-run, on bad settings
+    stats_dir = os.environ.get("COMPOSE_STATS_DIR")  # where gate_stats.jsonl goes (runner sets it)
 
     from torch.utils.checkpoint import checkpoint
 
@@ -83,6 +97,37 @@ def install():
         with open(os.path.join(directory, "route_stats.json"), "w") as handle:
             json.dump({"group_size": group_size, "top_k": top_k, "modules": modules}, handle)
 
+    # Moment-gate diagnostics: the gates each module had when its adapter was
+    # merged into the base (the gates baked into that task's merged weights),
+    # plus the EMA statistics and the number of tracker updates (which should
+    # equal the task's optimizer steps). One JSON line per merge, i.e. per task,
+    # appended to $COMPOSE_STATS_DIR/gate_stats.jsonl. Summarize with
+    # scripts/gate_report.py.
+    gate_registry = {}
+
+    def record_gates(layer, adapter, tracker):
+        name = getattr(layer, "_compose_name", None) or f"?{id(layer)}"
+        if adapter != "default":
+            name += f"[{adapter}]"
+        gate_registry[name] = tracker.summary()
+
+    def flush_gate_stats():
+        if not gate_registry:
+            return
+        modules = dict(gate_registry)
+        gate_registry.clear()
+        if not stats_dir:
+            return
+        os.makedirs(stats_dir, exist_ok=True)
+        path = os.path.join(stats_dir, "gate_stats.jsonl")
+        index = 0
+        if os.path.exists(path):  # count earlier merges, so a resumed run keeps numbering
+            with open(path) as handle:
+                index = sum(1 for line in handle if line.strip())
+        record = {"merge_index": index, **moment_cfg, "modules": modules}
+        with open(path, "a") as handle:
+            handle.write(json.dumps(record) + "\n")
+
     def attach_extras(model):
         if op != "orthogonal":
             return model
@@ -118,7 +163,11 @@ def install():
             raise RuntimeError("Input-dependent sparse operator cannot be merged into static weights")
         if op == "moment":
             tracker = getattr(self, "_compose_tracker_"+adapter, None)
-            gate = tracker.gates().to(A.dtype) if tracker else torch.ones(A.shape[0],device=A.device,dtype=A.dtype)
+            if tracker is None:  # never ran a forward: gates are 1 (additive)
+                gate = torch.ones(A.shape[0], device=A.device, dtype=A.dtype)
+            else:
+                gate = tracker.gates().to(device=A.device, dtype=A.dtype)
+                record_gates(self, adapter, tracker)
             return adapter_delta(W,A,B,scale,op,moment_gate=gate)
         return adapter_delta(W,A,B,scale,op,polynomial_lambda=polynomial_lambda)
 
@@ -151,10 +200,19 @@ def install():
                 name = "_compose_tracker_" + adapter
                 tracker = getattr(self, name, None)
                 if tracker is None:
-                    tracker = MomentTracker(A.shape[0], device=A.device)
+                    tracker = MomentTracker(A.shape[0], device=A.device, **moment_cfg)
                     setattr(self, name, tracker)
-                if self.training:
-                    tracker.update(A, B)
+                # One update per optimizer step, not per forward: upstream's anchored
+                # loop runs two student forwards per step (task batch and replay batch),
+                # so counting forwards would give merge and si_sd_replay_merge different
+                # gate time constants. The optimizer's in-place step bumps the factors'
+                # version counters, so an unchanged (A, B) pair is never sampled twice.
+                # Frozen adapters (the distillation/replay teachers) never update.
+                if self.training and A.requires_grad:
+                    key = (A._version, B._version)
+                    if key != tracker.last_key:
+                        tracker.update(A, B)
+                        tracker.last_key = key
                 residual = moment_forward(x_drop, A, B, tracker.gates().to(A.dtype), scale)
             elif op == "polynomial":
                 residual = polynomial_forward(x_drop, A, B, scale, polynomial_lambda)
@@ -169,7 +227,7 @@ def install():
 
     def patched_get_peft_model(*args, **kwargs):
         model = attach_extras(original_get_peft_model(*args, **kwargs))
-        if route_stats:
+        if route_stats or op == "moment":
             for module_name, module in model.named_modules():
                 if isinstance(module, PeftLoraLinear):
                     module._compose_name = module_name
@@ -183,9 +241,23 @@ def install():
             flush_route_stats(str(save_directory))
         return result
 
+    # Upstream merges with model.merge_and_unload(), which PeftModel forwards to
+    # LoraModel; every layer's get_delta_weight runs inside it (recording gates),
+    # and the stats are written once all layers are merged.
+    from peft.tuners.lora import LoraModel
+    original_merge_and_unload = LoraModel.merge_and_unload
+
+    def merge_and_unload_with_gates(self, *args, **kwargs):
+        gate_registry.clear()
+        result = original_merge_and_unload(self, *args, **kwargs)
+        flush_gate_stats()
+        return result
+
     PeftLoraLinear.forward = custom_forward
     PeftLoraLinear.get_delta_weight = get_delta_weight
     PeftLoraLinear._compose_op_patched = True
     peft.get_peft_model = patched_get_peft_model
     peft.PeftModel.save_pretrained = save_pretrained_with_routes
+    if op == "moment":
+        LoraModel.merge_and_unload = merge_and_unload_with_gates
     print(f"[compose-cl-extension] Installed experimental PEFT operator: {op}", flush=True)

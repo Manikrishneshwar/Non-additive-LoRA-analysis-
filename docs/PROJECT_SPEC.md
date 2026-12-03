@@ -132,6 +132,16 @@ sparse          y = rho * sum over active groups k of B_k A_k x    (active set c
 - Moment gates use an EMA (beta 0.95) of the per-component strength `||A_k|| * ||B_k||`; `std_k` and
   `mean_k` are its running spread and mean within a task. This is a heuristic proposed for this
   project, not a published method.
+- The tracker samples the strengths **once per optimizer step**, not once per forward: upstream's
+  anchored loop runs two student forwards per step (task batch and replay batch), so counting
+  forwards would give `merge` and `si_sd_replay_merge` different gate time constants. Eval-mode
+  forwards and frozen teacher adapters never update it. Because `B` starts at zero, every
+  component is still growing during a short task, so the gates sit well below 1 (about 0.3 to 0.6
+  over a 10-step tiny task, by direct computation of the formula); the plain gates therefore
+  partly act as a smaller learning rate, which the operator's own learning-rate sweep absorbs.
+  `--moment-normalize` (an ablation, off by default) rescales the gates to average 1 so only
+  relative volatility between components remains. Beta, penalty and floor are also settable;
+  non-default settings get their own run directory.
 - The orthogonal operator is a *low-rank Cayley* parameterization built from `A` and a small skew
   generator `P` (`P - P^T`); it is not PEFT's OFT.
 - Every operator starts with a zero update (`B = 0`, orthogonal `P = 0`, gates `= 1`), so step 0
@@ -190,6 +200,9 @@ update) and report it.
   matrix: **14.7 GiB (measured)** at Qwen3-4B's real shapes and a 320-token batch; now about
   **1.2 GiB (measured)**, polynomial 1.9. At Qwen3-1.7B the old route would have kept about
   5 GiB, which would still have fit, so the fix is a safety margin there, not a requirement.
+- **Moment gate log.** At every merge the bridge appends the gates baked into that task (plus the
+  strength statistics and the number of tracker updates, which should equal the task's optimizer
+  steps) to `checkpoints/gate_stats.jsonl`; `scripts/gate_report.py` summarizes it per task.
 - **Known unfixed issue:** upstream builds its distillation/replay teacher as a second PEFT
   adapter; the orthogonal skew parameter is only created for the first adapter, so **anchored
   orthogonal runs are expected to crash at the second task**. Found by reading the code; not
@@ -322,7 +335,9 @@ half of their cost).
 | Pilot | additive `r = 8`, `vanilla`, Symbol-QA | `pilot` (1 run) |
 | Learning-rate sweep (dev tasks 50 to 54) | additive `r = 8` (the base), additive `r = 2` (stands in for the controls), sparse `g = 2` (stands in for the sparse family); 5e-4 and 1e-3; 1 seed | `lr` (36 runs; split with `--arms`) |
 | The base | additive `r = 8` in all four settings | `base` (24 runs; merged runs prune their checkpoints) |
-| Other operators | multiplicative, polynomial, orthogonal `r = 8`, moment-gated | **not yet in the planner** |
+| Learning-rate sweep, merged-only operators (dev tasks 50 to 54) | additive `r = 8` and moment-gated `r = 8`; both merged settings; 5e-4 and 1e-3; 1 seed | `lr_merged` (24 runs) |
+| Moment-gated | moment-gated `r = 8`, both merged settings; compared with additive `r = 8` merged from `base` | `moment` (12 runs) |
+| Other operators | multiplicative, polynomial, orthogonal `r = 8` | **not yet in the planner** |
 
 ### 7.4 Learning rate and the pilot
 
@@ -455,6 +470,11 @@ python scripts/pick_lr.py runs                      # which rate won on the dev 
 # add --submit to queue; --budget N warns if the grid will not fit N A100-hours
 python scripts/peak_memory.py runs --limit-mb 20000 --newest 2
 python scripts/route_report.py <run_dir>           # sparse group usage per task
+# moment-gated: merged learning-rate sweep, then the main runs at the chosen rate
+python scripts/make_grid.py --tier lr_merged --scale tiny --datasets all --platform clsp --model qwen3-1.7b
+python scripts/pick_lr.py runs --methods merge si_sd_replay_merge
+python scripts/make_grid.py --tier moment --scale tiny --datasets all --platform skipjack --model qwen3-1.7b --lrs <rate>
+python scripts/gate_report.py <run_dir>            # moment gates per task
 ```
 
 ---
@@ -470,7 +490,7 @@ python scripts/route_report.py <run_dir>           # sparse group usage per task
 | `scripts/make_grid.py` | plans and submits jobs; estimates; platforms (`clsp`, `skipjack`); tiers |
 | `scripts/make_subset.py` | stratified, seeded subsets of the task stream |
 | `scripts/cost_table.py`, `model_dims.py`, `model_table.py` | cost model, model architectures, backbone comparison |
-| `scripts/peak_memory.py`, `route_report.py`, `pick_lr.py`, `aggregate.py` | peak memory, sparse routing usage, learning-rate choice, results table |
+| `scripts/peak_memory.py`, `route_report.py`, `gate_report.py`, `pick_lr.py`, `aggregate.py` | peak memory, sparse routing usage, moment-gate behaviour, learning-rate choice, results table |
 | `slurm/run_operator.sbatch`, `slurm/run_skipjack.sbatch` | job templates |
 | `configs/experiments.yaml`, `docs/` | shared grid, research plan, this spec |
 | `tests/` | 98 CPU tests: operators, bridge (output, gradients, memory), planner, subsets, cost model |
@@ -504,7 +524,8 @@ Five phases; **no phase starts until the gate before it passes.**
 | Memory-lean multiplicative, polynomial, moment, orthogonal | [owner] | **done**; verify peak memory on a slice |
 | Task-offset option for dev tasks, `lr` tier, learning-rate picker | sparse owner | **done**, tested |
 | Realized-rank script (singular values of the trained update) | [owner] | not built |
-| Planner arms for multiplicative, polynomial, orthogonal, moment | [owner] | not built |
+| Planner arms for moment-gated (`lr_merged`, `moment` tiers), once-per-step gate updates, gate log | Joy | **done** in code and CPU tests (not yet run); confirm the update count on the first GPU run |
+| Planner arms for multiplicative, polynomial, orthogonal | [owner] | not built |
 | Confirm per-item correctness in upstream's evaluation log | [owner] | not checked |
 | Branch and pull request for shared files | [owner] | not started |
 
