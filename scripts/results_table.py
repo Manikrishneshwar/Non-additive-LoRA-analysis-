@@ -1,0 +1,305 @@
+#!/usr/bin/env python3
+"""Main results table: base (additive r = 8) against sparse decomposition, with rows kept in the
+same place for every other operator so the team fills them in by running the same script.
+
+    python scripts/results_table.py ROOT [ROOT ...] --out results/main_table
+
+ROOTs are result trees (CLSP and ARCH A100 results may be listed together; when a cell is in
+more than one tree the first wins; never pass MIG-slice results). Writes OUT.md and OUT.tex
+(the .tex needs booktabs).
+
+Protocol (docs/PROJECT_SPEC.md sections 6.3 and 6.5): primary metric is final retention (mean
+accuracy on all 5 tasks after the last task). Each arm runs at the learning rate picked on the dev
+tasks (scripts/grid_coverage.py PICKED_LR; an operator with no entry there, such as the reserved
+rows, is read at 5e-4 until its owner adds the pick). Differences against the base are paired per
+item (same dataset, seed, item). The seeds share their 30 questions per dataset, so the 180
+item-by-seed pairs are 90 distinct questions seen twice; the interval therefore resamples
+questions, with both seeds of a question kept together. Wins/ties/losses count the 180 pairs.
+Nothing here picks a winner from one seed or one dataset.
+"""
+import argparse
+import json
+import sys
+from pathlib import Path
+
+import numpy as np
+
+HERE = Path(__file__).resolve().parent
+sys.path.insert(0, str(HERE))
+from grid_coverage import PICKED_LR, family          # noqa: E402
+from model_dims import lora_params, orthogonal_params  # noqa: E402
+
+MODEL = 'qwen3-1.7b'
+DATASETS = ('symbol_qa', 'llm_qa', 'real_qa')
+DATASET_LABEL = {'symbol_qa': 'Symbol-QA', 'llm_qa': 'LLM-QA', 'real_qa': 'Real-QA'}
+SEEDS = (41, 42)
+CELL_RUNS = len(DATASETS) * len(SEEDS)
+BOOT = 10_000
+DEFAULT_LR = 5e-4
+
+# arm = (label, operator, rank, group size or None, top_k or None)
+BASE = ('Additive r = 8 (base)', 'additive', 8, None, None)
+SPARSE = [(f'Sparse g = {g}, top-1', 'sparse', 8, g, 1) for g in (1, 2, 4)]
+CONTROLS = [(f'Additive r = {r}', 'additive', r, None, None) for r in (1, 2, 4)]
+# Other operators. A row shows "-" until its runs are in the trees, then fills itself.
+HADAMARD = ('Multiplicative / Hadamard (Ryan Binder)', 'hadamard', 8, None, None)
+POLYNOMIAL = ('Polynomial (Uday Yadav)', 'polynomial', 8, None, None)
+ORTHOGONAL = ('Orthogonal r = 8 (Manikrishneshwar Sasidhar)', 'orthogonal', 8, None, None)
+MOMENT = ('Moment-gated (Joy Bhalla)', 'moment', 8, None, None)
+ORTH_CONTROL = ('Additive r = 4 (parameter control for orthogonal)', 'additive', 4, None, None)
+
+SHARED_METHODS = [('vanilla', 'Vanilla'), ('si_sd_replay', 'Anchored')]
+MERGED_METHODS = [('merge', 'Vanilla, merged'), ('si_sd_replay_merge', 'Anchored, merged')]
+MERGED_LRS = (5e-4, 1e-3)   # both were run for the merged base; each operator picks its own
+MERGED = ('merge', 'si_sd_replay_merge')
+
+
+def lr_for(method, operator, rank):
+    if method in MERGED:
+        return None          # merged runs are shown at every learning rate that was run
+    return PICKED_LR.get((method, family(operator, rank)), DEFAULT_LR)
+
+
+def n_params(operator, rank):
+    return orthogonal_params(MODEL, rank) if operator == 'orthogonal' else lora_params(MODEL, rank)
+
+
+def load_runs(roots):
+    """{(dataset, method, operator, rank, group, top_k, seed, lr): run} for tiny-scale report runs."""
+    runs = {}
+    for root in roots:
+        for man in sorted(Path(root).rglob('manifest.json')):
+            m = json.loads(man.read_text())
+            if m.get('items_per_task') != 6 or m.get('task_offset') or m.get('n_tasks') != 5:
+                continue
+            res = man.parent / 'results' / f"seed_{m['seed']}" / 'results.json'
+            if not res.is_file():
+                continue
+            sparse = m['operator'] == 'sparse'
+            key = (m['dataset'], m['method'], m['operator'], m['rank'],
+                   m.get('group_size') if sparse else None, m.get('top_k') if sparse else None,
+                   m['seed'], float(m.get('lr', DEFAULT_LR)))
+            if key in runs:
+                continue
+            r = json.loads(res.read_text())
+            last = max(e['after_task'] for e in r['detail_log'])
+            items = {x['id']: bool(x['correct']) for e in r['detail_log'] if e['after_task'] == last
+                     for x in e['results']}
+            runs[key] = {'final': r['avg_final_accuracy'], 'forgetting': r['avg_forgetting'],
+                         'immediate': r['avg_immediate_accuracy'], 'items': items,
+                         'peak_mb': peak_mb(man.parent, m['seed'])}
+    return runs
+
+
+def peak_mb(run_dir, seed):
+    log = run_dir / 'checkpoints' / f'seed_{seed}' / 'mem_log.jsonl'
+    if not log.is_file():
+        return None
+    peaks = [json.loads(line).get('max_alloc_mb', 0) for line in log.read_text().splitlines() if line]
+    return max(peaks) if peaks else None
+
+
+def cells(runs, arm, method, lr=None):
+    """The 6 (dataset, seed) runs of an arm under one method, dataset-major; None where missing."""
+    _, op, rank, group, top_k = arm
+    lr = lr if lr is not None else lr_for(method, op, rank)
+    return [runs.get((ds, method, op, rank, group, top_k, seed, lr)) for ds in DATASETS for seed in SEEDS]
+
+
+def paired_difference(arm_cells, base_cells, boot=BOOT, seed=0):
+    """Arm minus base per item, pooled; interval from resampling questions (both seeds together)."""
+    by_question = {}
+    for i, (a, b) in enumerate(zip(arm_cells, base_cells)):
+        if a is None or b is None:
+            continue
+        for item, correct in a['items'].items():
+            if item in b['items']:
+                by_question.setdefault((i // len(SEEDS), item), []).append(int(correct) - int(b['items'][item]))
+    if not by_question:
+        return None
+    sums = np.array([sum(v) for v in by_question.values()], dtype=float)
+    counts = np.array([len(v) for v in by_question.values()], dtype=float)
+    draw = np.random.default_rng(seed).integers(0, len(sums), size=(boot, len(sums)))
+    means = sums[draw].sum(axis=1) / counts[draw].sum(axis=1)
+    lo, hi = np.percentile(means, [2.5, 97.5])
+    pairs = np.concatenate([np.array(v) for v in by_question.values()])
+    return {'mean': sums.sum() / counts.sum(), 'lo': lo, 'hi': hi, 'n': int(counts.sum()),
+            'wins': int((pairs > 0).sum()), 'ties': int((pairs == 0).sum()), 'losses': int((pairs < 0).sum())}
+
+
+def mean_of(cs, key):
+    vals = [c[key] for c in cs if c is not None]
+    return float(np.mean(vals)) if vals else None
+
+
+def pct(x):
+    return '-' if x is None else f'{100 * x:.1f}'
+
+
+def delta_cell(d):
+    if d is None:
+        return '-'
+    star = '*' if d['lo'] > 0 or d['hi'] < 0 else ''
+    return f"{100 * d['mean']:+.1f} [{100 * d['lo']:+.1f}, {100 * d['hi']:+.1f}]{star}"
+
+
+def wtl(d):
+    return '-' if d is None else f"{d['wins']}/{d['ties']}/{d['losses']}"
+
+
+def lr_text(lr):
+    return f'{lr:.0e}'.replace('e-0', 'e-')
+
+
+def partial(runs, arm, methods, lr=None):
+    """' (vanilla n=5/6)'-style note when some but not all of an arm's runs exist under a method."""
+    ns = [sum(c is not None for c in cells(runs, arm, m, lr)) for m, _ in methods]
+    return ''.join(f' ({label.lower()} n={n}/{CELL_RUNS})' for (_, label), n in zip(methods, ns)
+                   if 0 < n < CELL_RUNS)
+
+
+def section(title, width):
+    return ('section', [title] + [''] * (width - 1))
+
+
+def retention_table(runs, methods, groups, lrs=(None,)):
+    """Final retention, delta against the base, wins/ties/losses; one row per (arm, lr)."""
+    head = ['Arm', 'Stored / active rank', 'Trainable params'] + (['LR'] if lrs != (None,) else [])
+    for _, label in methods:
+        head += [f'{label}: final retention (%)', 'Delta vs base, pp [95% CI]', 'W/T/L pairs']
+    rows = []
+    for title, arms in groups:
+        rows.append(section(title, len(head)))
+        for arm in arms:
+            empty = all(c is None for lr in lrs for m, _ in methods for c in cells(runs, arm, m, lr))
+            for lr in (lrs[:1] if empty and lrs != (None,) else lrs):   # one placeholder row, not one per LR
+                _, op, rank, group, _ = arm
+                row = [arm[0] + partial(runs, arm, methods, lr), f'{rank} / {group or rank}',
+                       f'{n_params(op, rank) / 1e6:.2f}M'] + (
+                           [('-' if empty else lr_text(lr))] if lrs != (None,) else [])
+                for m, _ in methods:
+                    cs = cells(runs, arm, m, lr)
+                    if arm is BASE:
+                        row += [pct(mean_of(cs, 'final')), 'reference', '-']
+                    else:
+                        d = paired_difference(cs, cells(runs, BASE, m, lr))
+                        row += [pct(mean_of(cs, 'final')), delta_cell(d), wtl(d)]
+                rows.append(('row', row))
+    return head, rows
+
+
+def secondary_table(runs, methods, arms):
+    head = ['Arm']
+    for _, label in methods:
+        head += [f'{label}: forgetting (%)', 'immediate acquisition (%)', 'peak train GPU (GiB)', 'LR']
+    rows = []
+    for arm in arms:
+        row = [arm[0]]
+        for m, _ in methods:
+            cs = cells(runs, arm, m)
+            peaks = [c['peak_mb'] for c in cs if c is not None and c['peak_mb']]
+            row += [pct(mean_of(cs, 'forgetting')), pct(mean_of(cs, 'immediate')),
+                    f'{max(peaks) / 1024:.1f}' if peaks else '-', lr_text(lr_for(m, arm[1], arm[2]))]
+        rows.append(('row', row))
+    return head, rows
+
+
+def dataset_table(runs, methods, arms):
+    head = ['Arm'] + [f'{label}: {DATASET_LABEL[ds]}' for _, label in methods for ds in DATASETS]
+    rows = []
+    for arm in arms:
+        row = [arm[0]]
+        for m, _ in methods:
+            cs = cells(runs, arm, m)
+            row += [pct(mean_of(cs[2 * i:2 * i + 2], 'final')) for i in range(len(DATASETS))]
+        rows.append(('row', row))
+    return head, rows
+
+
+def to_markdown(head, rows):
+    out = ['| ' + ' | '.join(head) + ' |', '|' + '|'.join('---' for _ in head) + '|']
+    for kind, cs in rows:
+        out.append('| ' + ' | '.join([f'**{cs[0]}**'] + cs[1:] if kind == 'section' else cs) + ' |')
+    return '\n'.join(out)
+
+
+def tex_escape(s):
+    for a, b in (('&', r'\&'), ('%', r'\%'), ('_', r'\_'), ('#', r'\#')):
+        s = s.replace(a, b)
+    return s
+
+
+def to_latex(head, rows, caption, label):
+    out = [r'\begin{table*}[t]', r'\centering', r'\small', rf"\begin{{tabular}}{{l{'r' * (len(head) - 1)}}}",
+           r'\toprule', ' & '.join(tex_escape(h) for h in head) + r' \\', r'\midrule']
+    for kind, cs in rows:
+        if kind == 'section':
+            out.append(rf'\multicolumn{{{len(head)}}}{{l}}{{\textbf{{{tex_escape(cs[0])}}}}} \\')
+        else:
+            out.append(' & '.join(tex_escape(c) for c in cs) + r' \\')
+    return '\n'.join(out + [r'\bottomrule', r'\end{tabular}', rf'\caption{{{caption}}}',
+                            rf'\label{{{label}}}', r'\end{table*}'])
+
+
+NOTES = """\
+Tiny scale: 5 tasks x 6 items per dataset (30 items), Qwen3-1.7B-Base, 3 datasets x 2 seeds
+(41, 42) = 6 runs per cell. One metric is about +-9 points at 50% accuracy, so read the intervals,
+not the means. Final retention is the mean accuracy on all 5 tasks after the last task. Delta is
+arm minus base, paired per item (same dataset, seed, item). Both seeds see the same 30 questions
+per dataset, so the 180 item-by-seed pairs are 90 distinct questions; the 95% interval resamples
+those questions (10,000 draws, both seeds of a question kept together), and `*` marks an interval
+that excludes zero. W/T/L counts pairs where the arm is right and the base wrong, both or neither
+right, and the arm wrong and the base right. Each arm runs at the learning rate picked on the dev
+tasks (Table 2 lists it); rows with no pick yet are read at 5e-4. Anchored runs are not
+bit-reproducible (same-cluster reruns change about 3% of generated answers), so a gap of a few
+pairs is within run-to-run noise. Vanilla retention is close to the floor (a vanilla model that
+keeps only the last task scores 20%), which is why Symbol-QA vanilla is 20.0 for every arm.
+Results come from full A100s (CLSP and ARCH `a100`); MIG-slice runs are excluded. Rows for the other
+operators show `-` until their runs are in the same result trees; each is compared with additive
+r = 8 in its own allocation (shared or merged, spec section 6.3).\
+"""
+
+TITLES = ['Table 1. Final retention, shared LoRA: base vs sparse decomposition',
+          'Table 2. Secondary metrics, shared LoRA',
+          'Table 3. Final retention per dataset (mean of 2 seeds), shared LoRA',
+          'Table 4. Final retention, merged LoRA per task']
+
+
+def build(runs):
+    shared_others = [HADAMARD, POLYNOMIAL]
+    all_shared = [BASE] + SPARSE + CONTROLS + shared_others
+    t1 = retention_table(runs, SHARED_METHODS,
+                         [('Base', [BASE]), ('Sparse decomposition (stored rank 8)', SPARSE),
+                          ('Controls: dense additive at the same active rank', CONTROLS),
+                          ('Other operators (same protocol, filled when run)', shared_others)])
+    t2 = secondary_table(runs, SHARED_METHODS, all_shared)
+    t3 = dataset_table(runs, SHARED_METHODS, all_shared)
+    t4 = retention_table(runs, MERGED_METHODS,
+                         [('Base, merged LoRA per task', [BASE]),
+                          ('Other operators (same protocol, filled when run)',
+                           [HADAMARD, POLYNOMIAL, ORTHOGONAL, MOMENT, ORTH_CONTROL])],
+                         lrs=MERGED_LRS)
+    return t1, t2, t3, t4
+
+
+def main():
+    p = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    p.add_argument('roots', nargs='+')
+    p.add_argument('--out', default='results/main_table')
+    a = p.parse_args()
+    runs = load_runs(a.roots)
+    tables = build(runs)
+    md = ['# Base vs sparse decomposition (tiny scale)', '']
+    for title, (head, rows) in zip(TITLES, tables):
+        md += [f'### {title}', '', to_markdown(head, rows), '']
+    out = Path(a.out)
+    out.parent.mkdir(parents=True, exist_ok=True)
+    out.with_suffix('.md').write_text('\n'.join(md + ['---', '', NOTES, '']))
+    tex = [to_latex(*tables[0], caption=TITLES[0].split('. ', 1)[1] + '.', label='tab:base-vs-sparse'), '',
+           to_latex(*tables[3], caption=TITLES[3].split('. ', 1)[1] + '.', label='tab:merged-base')]
+    out.with_suffix('.tex').write_text('\n'.join(tex) + '\n')
+    print(f'{len(runs)} runs read -> {out.with_suffix(".md")}, {out.with_suffix(".tex")}')
+
+
+if __name__ == '__main__':
+    main()

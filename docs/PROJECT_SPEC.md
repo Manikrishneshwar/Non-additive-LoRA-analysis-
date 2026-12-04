@@ -277,8 +277,11 @@ need a smaller factor rank.
 With 30 items per dataset, one metric is about +-9 points at 50% accuracy. We therefore report
 paired differences per item with bootstrap intervals pooled over 3 datasets and 2 seeds, plus wins,
 ties and losses; we never pick a winner from one seed or one dataset. Upstream's evaluation writes a
-per-checkpoint detail log; we **must still confirm it records per-item correctness**. If it does
-not, the analysis falls back to per-task accuracies.
+per-checkpoint detail log, and it does record per-item correctness (`detail_log[].results[].correct`,
+confirmed Dec 4; the final checkpoint is the entry with the highest `after_task`), so the paired
+analysis needs no fallback. Both seeds see the same 30 questions per dataset, so the 180 item-by-seed
+pairs are 90 distinct questions: `scripts/results_table.py` resamples questions (both seeds of a
+question together) for the interval and counts wins, ties and losses over the 180 pairs.
 
 ---
 
@@ -558,6 +561,7 @@ python scripts/gate_report.py <run_dir>            # moment gates per task
 | `scripts/make_subset.py` | stratified, seeded subsets of the task stream |
 | `scripts/cost_table.py`, `model_dims.py`, `model_table.py` | cost model, model architectures, backbone comparison |
 | `scripts/peak_memory.py`, `route_report.py`, `gate_report.py`, `pick_lr.py`, `aggregate.py` | peak memory, sparse routing usage, moment-gate behaviour, learning-rate choice, results table |
+| `scripts/results_table.py` | the main comparison tables: each arm against additive `r = 8`, paired per item, with rows kept for the other operators (reads the same result trees; `aggregate.py` stays the flat per-run CSV) |
 | `slurm/run_operator.sbatch`, `slurm/run_skipjack.sbatch` | job templates |
 | `configs/experiments.yaml`, `docs/` | shared grid, research plan, this spec |
 | `tests/` | 98 CPU tests: operators, bridge (output, gradients, memory), planner, subsets, cost model |

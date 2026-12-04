@@ -1,0 +1,105 @@
+"""scripts/results_table.py: runs load with the right key, paired differences are pooled per
+question, and an arm with no runs shows placeholders instead of numbers."""
+import importlib.util
+import json
+from pathlib import Path
+
+import pytest
+
+ROOT = Path(__file__).resolve().parents[1]
+spec = importlib.util.spec_from_file_location('results_table', ROOT / 'scripts' / 'results_table.py')
+rt = importlib.util.module_from_spec(spec)
+spec.loader.exec_module(rt)
+
+
+def write_run(root, dataset, method, operator, rank, seed, correct, lr=5e-4, group=2, top_k=1,
+              offset=0, name='run'):
+    """One tiny-scale run: `correct` is the list of 30 booleans scored at the last checkpoint."""
+    d = root / name / f'seed_{seed}'
+    (d / 'results' / f'seed_{seed}').mkdir(parents=True)
+    (d / 'manifest.json').write_text(json.dumps(dict(
+        dataset=dataset, method=method, operator=operator, rank=rank, seed=seed, lr=lr,
+        group_size=group, top_k=top_k, items_per_task=6, task_offset=offset, n_tasks=5)))
+    results = [{'id': f'task_{i // 6}_item_{i}', 'correct': c} for i, c in enumerate(correct)]
+    final = sum(correct) / len(correct)
+    (d / 'results' / f'seed_{seed}' / 'results.json').write_text(json.dumps({
+        'avg_final_accuracy': final, 'avg_forgetting': 0.1, 'avg_immediate_accuracy': 0.9,
+        'detail_log': [{'after_task': 3, 'results': results[:6]}, {'after_task': 4, 'results': results}]}))
+
+
+def fill(root, operator, rank, correct_by_cell, method='vanilla', **kw):
+    for i, ds in enumerate(rt.DATASETS):
+        for j, seed in enumerate(rt.SEEDS):
+            write_run(root, ds, method, operator, rank, seed, correct_by_cell[2 * i + j],
+                      name=f'{ds}-{method}-{operator}-{rank}-{seed}-{kw.get("group")}-{kw.get("top_k")}', **kw)
+
+
+def test_dev_runs_and_other_top_k_are_not_report_runs(tmp_path):
+    ok = [True] * 30
+    write_run(tmp_path, 'llm_qa', 'vanilla', 'additive', 8, 41, ok, name='a')
+    write_run(tmp_path, 'llm_qa', 'vanilla', 'additive', 8, 42, ok, offset=50, name='dev')
+    write_run(tmp_path, 'llm_qa', 'vanilla', 'sparse', 8, 41, ok, group=2, top_k=1, name='g2k1')
+    write_run(tmp_path, 'llm_qa', 'vanilla', 'sparse', 8, 41, [False] * 30, group=2, top_k=4, name='g2k4')
+    runs = rt.load_runs([tmp_path])
+    assert len(runs) == 3                                       # the dev run is left out
+    assert runs[('llm_qa', 'vanilla', 'sparse', 8, 2, 1, 41, 5e-4)]['final'] == 1.0
+    assert runs[('llm_qa', 'vanilla', 'sparse', 8, 2, 4, 41, 5e-4)]['final'] == 0.0
+
+
+def test_first_root_wins_a_cell_present_in_both(tmp_path):
+    a, b = tmp_path / 'a', tmp_path / 'b'
+    write_run(a, 'llm_qa', 'vanilla', 'additive', 8, 41, [True] * 30, name='x')
+    write_run(b, 'llm_qa', 'vanilla', 'additive', 8, 41, [False] * 30, name='x')
+    assert next(iter(rt.load_runs([a, b]).values()))['final'] == 1.0
+
+
+def test_paired_difference_counts_and_pools_the_two_seeds_of_a_question():
+    base = [{'items': {f'q{i}': i < 10 for i in range(30)}} for _ in range(6)]
+    arm = [{'items': {f'q{i}': i < 15 for i in range(30)}} for _ in range(6)]   # 5 more right
+    d = rt.paired_difference(arm, base, boot=2000)
+    assert (d['wins'], d['ties'], d['losses']) == (30, 150, 0)          # 5 questions x 6 cells
+    assert d['n'] == 180 and d['mean'] == pytest.approx(30 / 180)
+    assert d['lo'] > 0                                                  # every difference is a win
+
+
+def test_identical_arms_have_zero_difference_and_a_zero_interval():
+    cells = [{'items': {f'q{i}': i % 2 == 0 for i in range(30)}} for _ in range(6)]
+    d = rt.paired_difference(cells, cells, boot=500)
+    assert d['mean'] == 0 and d['lo'] == 0 and d['hi'] == 0 and d['losses'] == 0
+
+
+def test_a_missing_cell_is_skipped_not_counted():
+    arm = [{'items': {'q0': True}}] + [None] * 5
+    base = [{'items': {'q0': False}}] * 6
+    assert rt.paired_difference(arm, base, boot=200)['n'] == 1
+    assert rt.paired_difference([None] * 6, base) is None
+
+
+def test_table_fills_base_and_sparse_and_leaves_other_operators_blank(tmp_path):
+    cell = lambda n: [i < n for i in range(30)]                          # noqa: E731
+    fill(tmp_path, 'additive', 8, [cell(10)] * 6)
+    fill(tmp_path, 'sparse', 8, [cell(15)] * 6, group=2, top_k=1)
+    runs = rt.load_runs([tmp_path])
+    head, rows = rt.retention_table(runs, rt.SHARED_METHODS, [('Base', [rt.BASE]), ('Sparse', rt.SPARSE),
+                                                              ('Others', [rt.HADAMARD])])
+    by_label = {r[0]: r for kind, r in rows if kind == 'row' and not r[0].startswith('Sparse g = 1')}
+    base, g2, hadamard = by_label['Additive r = 8 (base)'], by_label['Sparse g = 2, top-1'], \
+        by_label['Multiplicative / Hadamard (Ryan Binder)']
+    assert base[3] == '33.3' and base[4] == 'reference'
+    assert g2[3] == '50.0' and g2[4].startswith('+16.7') and g2[4].endswith('*')
+    assert hadamard[3:6] == ['-', '-', '-']
+    assert '8.72M' in base[2]
+
+
+def test_partial_arm_is_labelled_with_how_many_runs_it_has(tmp_path):
+    write_run(tmp_path, 'llm_qa', 'vanilla', 'additive', 8, 41, [True] * 30)
+    runs = rt.load_runs([tmp_path])
+    note = rt.partial(runs, rt.BASE, rt.SHARED_METHODS)
+    assert 'vanilla n=1/6' in note and 'anchored' not in note
+
+
+def test_empty_operator_gets_one_placeholder_row_per_table_not_one_per_lr(tmp_path):
+    fill(tmp_path, 'additive', 8, [[True] * 30] * 6, method='merge', lr=5e-4)
+    runs = rt.load_runs([tmp_path])
+    _, rows = rt.retention_table(runs, rt.MERGED_METHODS, [('Others', [rt.ORTHOGONAL])], lrs=rt.MERGED_LRS)
+    assert [r[0] for kind, r in rows if kind == 'row'] == [rt.ORTHOGONAL[0]]
