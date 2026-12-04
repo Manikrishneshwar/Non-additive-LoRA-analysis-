@@ -11,6 +11,7 @@ import json
 import os
 from pathlib import Path
 import shlex
+import shutil
 import subprocess
 import sys
 import time
@@ -96,6 +97,11 @@ def parser():
                         '--prune_checkpoints). A merged run saves a full model every task, so '
                         'this cuts its disk use from n-tasks models to one; the accuracy matrix '
                         'is already computed by then.')
+    p.add_argument('--drop-merged-models', action='store_true',
+                   help='after scoring, delete the full models a merged-LoRA run saved (the '
+                        'accuracy matrix and logs stay). Even pruned, each merged run leaves a '
+                        '~3.3 GB model; a small home quota cannot hold two dozen of them. '
+                        'Adapter-only runs are untouched. A dropped run cannot be re-scored.')
     p.add_argument('--dry-run', action='store_true')
     return p
 
@@ -245,6 +251,15 @@ def operator_env(a, out):
     }
 
 
+def drop_merged_models(out, seed):
+    """Delete a scored merged run's full models (after_task_*); refuse if it was not scored."""
+    if not (out/'results'/f'seed_{seed}'/'results.json').is_file():
+        raise SystemExit('refusing to drop models: no results.json was written')
+    for model_dir in sorted((out/'checkpoints'/f'seed_{seed}').glob('after_task_*')):
+        shutil.rmtree(model_dir)
+        print(f'dropped merged model {model_dir}')
+
+
 def main():
     a = parser().parse_args()
     upstream = a.upstream.resolve()
@@ -285,6 +300,8 @@ def main():
                 f.write(json.dumps({'stage':stage,'wall_seconds':time.monotonic()-t0})+'\n')
     if a.dry_run:
         print('DRY RUN ONLY: no training/evaluation executed')
+    elif a.drop_merged_models and '--merge_lora_per_task' in meta['flags'] and a.stage == 'all':
+        drop_merged_models(out, a.seed)
 
 if __name__=='__main__':
     main()
