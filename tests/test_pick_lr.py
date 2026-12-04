@@ -85,3 +85,20 @@ def test_methods_can_prefer_different_rates_when_kept_apart(tmp_path):
     rows = load(tmp_path)
     by_method = {g[0]: choose(s)[0] for g, s in summarize_by_method(rows).items()}
     assert by_method == {'vanilla': 5e-4, 'si_sd_replay': 1e-3}
+
+
+def test_command_prints_every_section_including_the_per_method_one(tmp_path, monkeypatch, capsys):
+    """The per-method printer once unpacked 6 fields while the family key had grown to 10 (the
+    moment-gate settings), so the command died after its second section."""
+    from scripts.pick_lr import main
+    spec = dict(moment_beta=0.95, moment_penalty=0.5, moment_floor=0.05, moment_normalize=False)
+    write_merged(tmp_path, 'add-lo', 5e-4, 0.4, 'merge', operator='additive')
+    write_merged(tmp_path, 'add-hi', 1e-3, 0.5, 'merge', operator='additive')
+    write_merged(tmp_path, 'mom-lo', 5e-4, 0.3, 'merge', operator='moment', **spec)
+    write_merged(tmp_path, 'mom-hi', 1e-3, 0.6, 'merge', operator='moment', **spec)
+    monkeypatch.setattr('sys.argv', ['pick_lr.py', str(tmp_path), '--methods', 'merge'])
+    main()
+    out = capsys.readouterr().out
+    last = out.split('per arm family and method')[1]
+    assert 'merge' in last and 'moment r8' in last and '(b0.95 p0.5 f0.05)' in last
+    assert last.count('-> use') == 2

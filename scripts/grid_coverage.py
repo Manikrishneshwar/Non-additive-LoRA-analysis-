@@ -22,7 +22,13 @@ ARMS = [('additive', r, None) for r in (1, 2, 4, 8)] + [('sparse', 8, g) for g i
 # r = 8 (the base arm) has its own sweep.  Update this table if the dev runs change the picks.
 PICKED_LR = {('vanilla', 'additive'): 1e-3, ('si_sd_replay', 'additive'): 1e-3,
              ('vanilla', 'additive8'): 5e-4, ('si_sd_replay', 'additive8'): 5e-4,   # tie -> default
-             ('vanilla', 'sparse'): 5e-4, ('si_sd_replay', 'sparse'): 1e-3}
+             ('vanilla', 'sparse'): 5e-4, ('si_sd_replay', 'sparse'): 1e-3,
+             # merged allocation, additive r = 8 only (12 dev runs, Dec 4; pick_lr.py --methods merge
+             # si_sd_replay_merge: vanilla merged 0.444 at 5e-4 vs 0.411 at 1e-3; anchored merged
+             # 0.567 vs 0.589, a margin of 0.022 against the 0.02 tie width). Other merged arms
+             # (moment, orthogonal, the additive r = 4 control) add their own pick; unlisted arms are
+             # read at 5e-4 by scripts/results_table.py.
+             ('merge', 'additive8'): 5e-4, ('si_sd_replay_merge', 'additive8'): 1e-3}
 
 
 def family(op, rank):

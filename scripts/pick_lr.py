@@ -118,10 +118,10 @@ def main():
               + f'  -> use {pick:g}{note}')
     print('\nper arm family and method (the rate to use for each training method):')
     for grp, scores in sorted(summarize_by_method(rows).items(), key=str):
-        method, operator, rank, group, top_k, model = grp
+        method, operator, rank, group, top_k, model = grp[:6]
         pick, tied = choose(scores)
         note = '  (tie within 0.02)' if tied else ''
-        print(f'  {method:13s} {operator} r{rank} g{group}k{top_k}: '
+        print(f'  {method:18s} {operator} r{rank} g{group}k{top_k}{gate_label(grp[6:])}: '
               + '  '.join(f'{lr:g}: {s:.3f}' for lr, s in sorted(scores.items()))
               + f'  -> use {pick:g}{note}')
 

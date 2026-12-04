@@ -50,13 +50,10 @@ ORTH_CONTROL = ('Additive r = 4 (parameter control for orthogonal)', 'additive',
 
 SHARED_METHODS = [('vanilla', 'Vanilla'), ('si_sd_replay', 'Anchored')]
 MERGED_METHODS = [('merge', 'Vanilla, merged'), ('si_sd_replay_merge', 'Anchored, merged')]
-MERGED_LRS = (5e-4, 1e-3)   # both were run for the merged base; each operator picks its own
-MERGED = ('merge', 'si_sd_replay_merge')
+OTHER_LR = {'merge': 1e-3, 'si_sd_replay_merge': 5e-4}   # the merged base at the rate that was not picked
 
 
 def lr_for(method, operator, rank):
-    if method in MERGED:
-        return None          # merged runs are shown at every learning rate that was run
     return PICKED_LR.get((method, family(operator, rank)), DEFAULT_LR)
 
 
@@ -151,9 +148,9 @@ def lr_text(lr):
     return f'{lr:.0e}'.replace('e-0', 'e-')
 
 
-def partial(runs, arm, methods, lr=None):
+def partial(runs, arm, methods, lr_of=None):
     """' (vanilla n=5/6)'-style note when some but not all of an arm's runs exist under a method."""
-    ns = [sum(c is not None for c in cells(runs, arm, m, lr)) for m, _ in methods]
+    ns = [sum(c is not None for c in cells(runs, arm, m, lr_of(m) if lr_of else None)) for m, _ in methods]
     return ''.join(f' ({label.lower()} n={n}/{CELL_RUNS})' for (_, label), n in zip(methods, ns)
                    if 0 < n < CELL_RUNS)
 
@@ -162,29 +159,35 @@ def section(title, width):
     return ('section', [title] + [''] * (width - 1))
 
 
-def retention_table(runs, methods, groups, lrs=(None,)):
-    """Final retention, delta against the base, wins/ties/losses; one row per (arm, lr)."""
-    head = ['Arm', 'Stored / active rank', 'Trainable params'] + (['LR'] if lrs != (None,) else [])
+def retention_table(runs, methods, groups, show_lr=False):
+    """Final retention, delta against the base at its picked rate, wins/ties/losses.
+
+    A group entry is an arm, or (arm, {method: lr}) to read that arm at rates other than its pick;
+    the delta is always against the base at the picked rate."""
+    lr_head = f"LR ({' / '.join(label.lower() for _, label in methods)})"
+    head = ['Arm', 'Stored / active rank', 'Trainable params'] + ([lr_head] if show_lr else [])
     for _, label in methods:
         head += [f'{label}: final retention (%)', 'Delta vs base, pp [95% CI]', 'W/T/L pairs']
     rows = []
-    for title, arms in groups:
+    for title, entries in groups:
         rows.append(section(title, len(head)))
-        for arm in arms:
-            empty = all(c is None for lr in lrs for m, _ in methods for c in cells(runs, arm, m, lr))
-            for lr in (lrs[:1] if empty and lrs != (None,) else lrs):   # one placeholder row, not one per LR
-                _, op, rank, group, _ = arm
-                row = [arm[0] + partial(runs, arm, methods, lr), f'{rank} / {group or rank}',
-                       f'{n_params(op, rank) / 1e6:.2f}M'] + (
-                           [('-' if empty else lr_text(lr))] if lrs != (None,) else [])
-                for m, _ in methods:
-                    cs = cells(runs, arm, m, lr)
-                    if arm is BASE:
-                        row += [pct(mean_of(cs, 'final')), 'reference', '-']
-                    else:
-                        d = paired_difference(cs, cells(runs, BASE, m, lr))
-                        row += [pct(mean_of(cs, 'final')), delta_cell(d), wtl(d)]
-                rows.append(('row', row))
+        for entry in entries:
+            arm, lrmap = entry if len(entry) == 2 else (entry, None)
+            _, op, rank, group, _ = arm
+            lr_of = lambda m, lrmap=lrmap, op=op, rank=rank: (lrmap or {}).get(m, lr_for(m, op, rank))  # noqa: E731
+            empty = all(c is None for m, _ in methods for c in cells(runs, arm, m, lr_of(m)))
+            row = [arm[0] + partial(runs, arm, methods, lr_of), f'{rank} / {group or rank}',
+                   f'{n_params(op, rank) / 1e6:.2f}M']
+            if show_lr:
+                row.append('-' if empty else ' / '.join(lr_text(lr_of(m)) for m, _ in methods))
+            for m, _ in methods:
+                cs = cells(runs, arm, m, lr_of(m))
+                if arm is BASE and not lrmap:
+                    row += [pct(mean_of(cs, 'final')), 'reference', '-']
+                else:
+                    d = paired_difference(cs, cells(runs, BASE, m))
+                    row += [pct(mean_of(cs, 'final')), delta_cell(d), wtl(d)]
+            rows.append(('row', row))
     return head, rows
 
 
@@ -250,7 +253,10 @@ per dataset, so the 180 item-by-seed pairs are 90 distinct questions; the 95% in
 those questions (10,000 draws, both seeds of a question kept together), and `*` marks an interval
 that excludes zero. W/T/L counts pairs where the arm is right and the base wrong, both or neither
 right, and the arm wrong and the base right. Each arm runs at the learning rate picked on the dev
-tasks (Table 2 lists it); rows with no pick yet are read at 5e-4. Anchored runs are not
+tasks (Tables 2 and 4 list it); rows with no pick yet are read at 5e-4. The merged base was picked on
+12 dev runs: vanilla merged 5e-4 (0.444 vs 0.411), anchored merged 1e-3 (0.589 vs 0.567; the margin is
+barely past the 0.02 tie width and Symbol-QA prefers 5e-4), and Table 4's sensitivity row shows what
+the other rate would have given. Anchored runs are not
 bit-reproducible (same-cluster reruns change about 3% of generated answers), so a gap of a few
 pairs is within run-to-run noise. Vanilla retention is close to the floor (a vanilla model that
 keeps only the last task scores 20%), which is why Symbol-QA vanilla is 20.0 for every arm.
@@ -275,10 +281,12 @@ def build(runs):
     t2 = secondary_table(runs, SHARED_METHODS, all_shared)
     t3 = dataset_table(runs, SHARED_METHODS, all_shared)
     t4 = retention_table(runs, MERGED_METHODS,
-                         [('Base, merged LoRA per task', [BASE]),
+                         [('Base, merged LoRA per task (rate picked on dev tasks)', [BASE]),
+                          ('Sensitivity: the base at the rate that was not picked (not used for any comparison)',
+                           [(BASE, OTHER_LR)]),
                           ('Other operators (same protocol, filled when run)',
                            [HADAMARD, POLYNOMIAL, ORTHOGONAL, MOMENT, ORTH_CONTROL])],
-                         lrs=MERGED_LRS)
+                         show_lr=True)
     return t1, t2, t3, t4
 
 

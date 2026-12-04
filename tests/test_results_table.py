@@ -31,7 +31,7 @@ def fill(root, operator, rank, correct_by_cell, method='vanilla', **kw):
     for i, ds in enumerate(rt.DATASETS):
         for j, seed in enumerate(rt.SEEDS):
             write_run(root, ds, method, operator, rank, seed, correct_by_cell[2 * i + j],
-                      name=f'{ds}-{method}-{operator}-{rank}-{seed}-{kw.get("group")}-{kw.get("top_k")}', **kw)
+                      name=f'{ds}-{method}-{operator}-{rank}-{seed}-{kw.get("group")}-{kw.get("top_k")}-{kw.get("lr")}', **kw)
 
 
 def test_dev_runs_and_other_top_k_are_not_report_runs(tmp_path):
@@ -98,8 +98,27 @@ def test_partial_arm_is_labelled_with_how_many_runs_it_has(tmp_path):
     assert 'vanilla n=1/6' in note and 'anchored' not in note
 
 
-def test_empty_operator_gets_one_placeholder_row_per_table_not_one_per_lr(tmp_path):
+def test_empty_operator_gets_one_placeholder_row(tmp_path):
     fill(tmp_path, 'additive', 8, [[True] * 30] * 6, method='merge', lr=5e-4)
     runs = rt.load_runs([tmp_path])
-    _, rows = rt.retention_table(runs, rt.MERGED_METHODS, [('Others', [rt.ORTHOGONAL])], lrs=rt.MERGED_LRS)
+    _, rows = rt.retention_table(runs, rt.MERGED_METHODS, [('Others', [rt.ORTHOGONAL])], show_lr=True)
     assert [r[0] for kind, r in rows if kind == 'row'] == [rt.ORTHOGONAL[0]]
+
+
+def test_merged_base_is_read_at_the_rate_picked_on_dev_tasks():
+    assert rt.lr_for('merge', 'additive', 8) == 5e-4
+    assert rt.lr_for('si_sd_replay_merge', 'additive', 8) == 1e-3
+    assert rt.lr_for('merge', 'orthogonal', 8) == rt.DEFAULT_LR    # no pick yet: the paper's rate
+
+
+def test_sensitivity_row_reads_the_other_rate_and_compares_with_the_picked_base(tmp_path):
+    good, bad = [i < 20 for i in range(30)], [i < 5 for i in range(30)]
+    fill(tmp_path, 'additive', 8, [good] * 6, method='si_sd_replay_merge', lr=1e-3)   # the picked rate
+    fill(tmp_path, 'additive', 8, [bad] * 6, method='si_sd_replay_merge', lr=5e-4)
+    runs = rt.load_runs([tmp_path])
+    methods = [('si_sd_replay_merge', 'Anchored, merged')]
+    _, rows = rt.retention_table(runs, methods, [('Base', [rt.BASE]), ('Sens', [(rt.BASE, rt.OTHER_LR)])],
+                                 show_lr=True)
+    base, other = [r for kind, r in rows if kind == 'row']
+    assert base[3] == '1e-3' and base[4] == '66.7' and base[5] == 'reference'
+    assert other[3] == '5e-4' and other[4] == '16.7' and other[5].startswith('-50.0') and other[5].endswith('*')
