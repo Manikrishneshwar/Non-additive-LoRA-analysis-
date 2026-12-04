@@ -69,3 +69,14 @@ def test_moment_gate_ablation_is_not_pooled_with_the_spec_gates(tmp_path):
     write_merged(tmp_path, 'norm', 5e-4, 0.6, 'merge', **dict(spec, moment_normalize=True))
     _, families = summarize(load(tmp_path))
     assert len(families) == 2
+
+
+def test_accumulated_runs_pool_into_their_family_but_keep_their_own_cell(tmp_path):
+    write_merged(tmp_path, 'batch8', 5e-4, 0.4, 'merge', operator='additive')  # no field: batch 8
+    write_merged(tmp_path, 'ub4', 5e-4, 0.6, 'si_sd_replay_merge', operator='additive',
+                 micro_batch=4)
+    write_merged(tmp_path, 'ub4-again', 5e-4, 0.2, 'merge', operator='additive', micro_batch=4)
+    cells, families = summarize(load(tmp_path))
+    assert len(cells) == 3  # merge at 8, merge at 4 and the anchored run never share a cell
+    (scores,) = families.values()  # one arm family: same operator, same 8 items per step
+    assert abs(scores[5e-4] - 0.4) < 1e-9

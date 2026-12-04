@@ -247,3 +247,49 @@ def test_lr_merged_tier_tunes_moment_and_its_base_on_dev_tasks():
     assert {j['method'] for j in jobs} == {'merge', 'si_sd_replay_merge'}
     assert all(j['env']['TASK_OFFSET'] == '50' and '_o50' in j['key'] for j in jobs)
     assert {j['env']['LR'] for j in jobs} == {'0.0005', '0.001'}
+
+
+# --- anchored micro-batch, settings filter, queue files ---------------------------
+
+import pytest  # noqa: E402
+
+from scripts.make_grid import queue_line, write_queue  # noqa: E402
+
+
+def test_anchored_micro_batch_only_touches_anchored_jobs():
+    plain = {j['key']: j for j in jobs_for('lr_merged', datasets=list(DATASET_ITEMS), scale='tiny')}
+    accum = jobs_for('lr_merged', datasets=list(DATASET_ITEMS), scale='tiny',
+                     anchored_micro_batch=4)
+    assert len(accum) == len(plain)
+    for j in accum:
+        if j['method'] == 'merge':  # fits at batch 8: same run, same directory as before
+            assert j['key'] in plain and 'MICRO_BATCH' not in j['env']
+        else:
+            assert j['env']['MICRO_BATCH'] == '4' and '_ub4' in j['key']
+            assert j['key'].replace('_ub4', '') in plain
+
+
+def test_anchored_micro_batch_must_divide_the_batch():
+    with pytest.raises(ValueError, match='micro-batch'):
+        jobs_for('moment', scale='tiny', anchored_micro_batch=3)
+
+
+def test_methods_filter_keeps_only_the_named_settings_of_the_tier():
+    jobs = jobs_for('lr_merged', datasets=list(DATASET_ITEMS), scale='tiny', methods=['merge'])
+    assert len(jobs) == 3 * 2 * 2 and {j['method'] for j in jobs} == {'merge'}
+    with pytest.raises(ValueError, match='setting of tier'):
+        jobs_for('lr_merged', scale='tiny', methods=['vanilla'])  # not part of a merged tier
+
+
+def test_queue_file_has_one_parseable_line_per_job(tmp_path):
+    jobs = jobs_for('moment', datasets=['symbol_qa'], scale='tiny', platform='skipjack',
+                    anchored_micro_batch=4)
+    path = write_queue(jobs, tmp_path / 'q' / 'moment.txt')
+    lines = path.read_text().splitlines()
+    assert len(lines) == len(jobs) == 4
+    for line, job in zip(lines, jobs):
+        assert line == queue_line(job)
+        name, done, env = line.split('|')
+        assert name == job['name']
+        assert done == f"{job['key']}/results/seed_{job['seed']}/results.json"
+        assert dict(kv.split('=', 1) for kv in env.split()) == job['env']

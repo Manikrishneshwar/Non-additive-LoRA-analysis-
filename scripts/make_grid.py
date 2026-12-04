@@ -5,6 +5,8 @@ Run from the repo root (on the grid when submitting):
     python scripts/make_grid.py --tier smoke                      # print only (default)
     python scripts/make_grid.py --tier lean --scale tiny --datasets all --budget 24
     python scripts/make_grid.py --tier minimum --skip-done --submit
+    python scripts/make_grid.py --tier moment --scale tiny --platform skipjack \
+        --anchored-micro-batch 4 --queue queues/moment.txt      # then sbatch the queue runner
 
 Scales. 'mid': 5 tasks, every item. 'tiny': 5 tasks x 6 items = 30 items per
 dataset (a stratified subset built once into data_subsets/, identical for every
@@ -18,6 +20,16 @@ group) and sparse_all (every group active) must reproduce add_r8: correctness
 checks, not experimental arms. `--tier ranks` runs the whole sweep.
 moment_r8 (moment-gated, merged only) is tuned by `--tier lr_merged` together with
 the merged base and run by `--tier moment`; its comparison is add_r8 merged.
+
+Anchored runs on a 20 GB slice. An anchored step (task + replay forwards, full-vocabulary
+distillation) does not fit at batch 8; `--anchored-micro-batch 4` runs those jobs as 2 x 4
+with gradient accumulation (the same 8 sequences and the same optimizer steps; runs get a
+`_ub4` directory). Plain jobs (vanilla, merge) keep the paper's batch of 8.
+
+One job at a time (Skipjack's interactive_gpu_qos). `--queue FILE` writes the jobs to a
+file instead of submitting them; `sbatch slurm/run_queue_skipjack.sbatch FILE` then runs
+them one after another inside a single job, skipping finished runs. Resubmit the same
+command until it reports that every run is done.
 
 Hour figures are UNMEASURED estimates (see estimate_hours), good to ~2-3x until
 the smoke job reports real per-task times (train_timing.json).
@@ -38,13 +50,14 @@ if str(ROOT) not in sys.path:
 from scripts.make_subset import build_subset, subset_dir  # noqa: E402
 from scripts.model_dims import (DEFAULT_MODEL_KEY, MODEL_DIMS, relative_load,  # noqa: E402
                                 relative_speed)
-from scripts.run_experiment import DATASET_PATHS, DEFAULT_LR, run_key  # noqa: E402
+from scripts.run_experiment import BATCH, DATASET_PATHS, DEFAULT_LR, run_key  # noqa: E402
 
 RANK = 8
 DEFAULT_TASKS = 5
 SUBSET_SEED = 0
 METHODS = ['vanilla', 'si_sd_replay']
 MERGED_METHODS = ['merge', 'si_sd_replay_merge']
+PLAIN_METHODS = ('vanilla', 'merge')  # no teacher, no replay: fit a 20 GB slice at batch 8
 DATASET_ITEMS = {'symbol_qa': 100, 'llm_qa': 100, 'real_qa': 50}  # items per task upstream
 SHORT = {'symbol_qa': 'sym', 'llm_qa': 'llm', 'real_qa': 'real'}
 SCALES = {
@@ -164,7 +177,7 @@ def time_limit(hours, max_hours=None):
 
 def jobs_for(tier, datasets=('symbol_qa',), scale='mid', n_tasks=None, items_per_task=None,
              lrs=None, seeds=None, methods=None, platform='clsp', model=DEFAULT_MODEL_KEY,
-             arms=None):
+             arms=None, anchored_micro_batch=None):
     spec, sc, plat = TIERS[tier], SCALES[scale], PLATFORMS[platform]
     if tier == 'smoke':  # realistic timings: every item unless asked otherwise
         n, k = n_tasks or spec['n_tasks'], items_per_task
@@ -177,20 +190,28 @@ def jobs_for(tier, datasets=('symbol_qa',), scale='mid', n_tasks=None, items_per
     chosen = [arm for arm in spec['arms'] if not arms or arm in arms]
     if not chosen:
         raise ValueError(f'none of {arms} is an arm of tier {tier!r} ({spec["arms"]})')
+    chosen_methods = [m for m in spec['methods'] if not methods or m in methods]
+    if not chosen_methods:
+        raise ValueError(f'none of {methods} is a setting of tier {tier!r} ({spec["methods"]})')
+    if anchored_micro_batch is not None and (
+            not 1 <= anchored_micro_batch <= BATCH or BATCH % anchored_micro_batch):
+        raise ValueError(f'anchored micro-batch must divide {BATCH} (1, 2, 4 or 8)')
     jobs = []
     for dataset in datasets:
         avail = DATASET_ITEMS[dataset]
         k_eff = min(k, avail) if k else None
         for arm in chosen:
             operator, rank, group, top_k = ARMS[arm]
-            for method in methods or spec['methods']:
+            for method in chosen_methods:
+                micro = (anchored_micro_batch or BATCH) if method not in PLAIN_METHODS else BATCH
                 for lr in lrs or spec.get('lrs') or [DEFAULT_LR]:
                     for seed in seed_list:
                         key = run_key(SimpleNamespace(
                             dataset=dataset, method=method, operator=operator, rank=rank,
                             placement='all', group_size=group, top_k=top_k, lr=lr,
                             seed=seed, n_tasks=n, items_per_task=k_eff,
-                            model=MODEL_DIMS[model]['hf'], task_offset=offset))
+                            model=MODEL_DIMS[model]['hf'], task_offset=offset,
+                            micro_batch=micro))
                         env = {'DATASET': dataset, 'METHOD': method, 'OPERATOR': operator,
                                'RANK': rank, 'N_TASKS': n, 'SEED': seed,
                                'LR': format(lr, 'g')}
@@ -204,6 +225,8 @@ def jobs_for(tier, datasets=('symbol_qa',), scale='mid', n_tasks=None, items_per
                             env['TASK_OFFSET'] = offset
                         if 'merge' in method:  # a merged run saves a full model every task
                             env['PRUNE_CHECKPOINTS'] = 1
+                        if micro != BATCH:
+                            env['MICRO_BATCH'] = micro
                         est = estimate_hours(method, operator, n, k_eff or avail, model)
                         jobs.append({
                             'name': f'{SHORT[dataset]}-{arm}-{method}-s{seed}',
@@ -221,6 +244,20 @@ def sbatch_command(job):
     export = 'ALL,' + ','.join(f'{k}={v}' for k, v in job['env'].items())
     return ['sbatch', '-J', job['name'], f"--time={job['time']}",
             f'--export={export}', job['template']]
+
+
+def queue_line(job):
+    """One queue entry: name | results.json path relative to the output root | KEY=VALUE ..."""
+    done = f"{job['key']}/results/seed_{job['seed']}/results.json"
+    env = ' '.join(f'{k}={v}' for k, v in job['env'].items())
+    return f"{job['name']}|{done}|{env}"
+
+
+def write_queue(jobs, path):
+    path = Path(path)
+    path.parent.mkdir(parents=True, exist_ok=True)
+    path.write_text(''.join(queue_line(j) + '\n' for j in jobs))
+    return path
 
 
 def is_done(job, output_root):
@@ -262,6 +299,16 @@ def main():
     p.add_argument('--model', choices=MODEL_DIMS, default=DEFAULT_MODEL_KEY,
                    help='base model. Smaller models cost less and fit 20 GB more easily; the paper '
                         'and the Real-QA stream are for qwen3-4b (see README)')
+    p.add_argument('--methods', nargs='+', default=None,
+                   help="run only these settings of the tier (e.g. merge), to split plain and "
+                        "anchored jobs")
+    p.add_argument('--anchored-micro-batch', type=int, default=None,
+                   help=f'run anchored jobs (not vanilla/merge) as {BATCH}/N forward passes of N '
+                        'with gradient accumulation; 4 fits a 20 GB Skipjack slice. Same items '
+                        'and optimizer steps; runs get a _ubN directory')
+    p.add_argument('--queue', type=Path, default=None,
+                   help='write the jobs to this file instead of printing sbatch commands; run '
+                        'them with: sbatch slurm/run_queue_skipjack.sbatch FILE (Skipjack only)')
     p.add_argument('--arms', nargs='+', choices=list(ARMS), default=None,
                    help='run only these arms of the tier, to split a tier between people '
                         '(run paths and settings are identical, so results combine)')
@@ -270,9 +317,23 @@ def main():
 
     datasets = list(DATASET_ITEMS) if 'all' in a.datasets else a.datasets
     jobs = jobs_for(a.tier, datasets, a.scale, a.n_tasks, a.items_per_task, a.lrs, a.seeds,
-                    platform=a.platform, model=a.model, arms=a.arms)
+                    methods=a.methods, platform=a.platform, model=a.model, arms=a.arms,
+                    anchored_micro_batch=a.anchored_micro_batch)
     if a.skip_done:
         jobs = [j for j in jobs if not is_done(j, a.output_root)]
+    if a.queue:
+        if a.platform != 'skipjack':
+            raise SystemExit('--queue is for Skipjack (one job at a time); add --platform skipjack')
+        if a.submit:
+            raise SystemExit('--queue writes a file; submit it with sbatch, not --submit')
+        write_queue(jobs, a.queue)  # runs go one at a time, so each builds its subset at launch
+        total = sum(j['hours_here'] for j in jobs)
+        for job in jobs:
+            print(f"  {job['name']}  ({job['key']})")
+        print(f'\nWrote {len(jobs)} run(s) to {a.queue} (~{total:.1f} slice-h, UNMEASURED).')
+        print(f'Run them (repeat until it reports all runs done): '
+              f'mkdir -p logs && sbatch slurm/run_queue_skipjack.sbatch {a.queue}')
+        return
     for job in jobs:
         here = '' if a.platform == 'clsp' else f", ~{job['hours_here']:.1f} h on a {a.platform} slice"
         print(f"# {job['name']}: ~{job['est']:.2f} A100-h{here} (limit {job['time']})")
