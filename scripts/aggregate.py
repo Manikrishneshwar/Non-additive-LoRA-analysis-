@@ -17,6 +17,7 @@ def summarize(root: Path):
             **{k:m.get(k) for k in ('dataset','method','operator','rank','alpha',
                                       'placement','n_tasks','seed','lr',
                                       'group_size','top_k','items_per_task','task_offset','model')},
+            'micro_batch':m.get('micro_batch',8),  # 8 = the paper's batch; less = accumulated
             'final_retention':r.get('avg_final_accuracy'),
             'immediate_acquisition':r.get('avg_immediate_accuracy'),
             'forgetting':r.get('avg_forgetting'),

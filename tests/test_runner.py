@@ -79,3 +79,60 @@ def test_moment_env_reaches_the_bridge(tmp_path):
                    'COMPOSE_MOMENT_FLOOR': '0.1', 'COMPOSE_MOMENT_NORMALIZE': '1',
                    'COMPOSE_STATS_DIR': str(tmp_path / 'checkpoints')}
     assert operator_env(moment_args(operator='additive'), tmp_path) == {}
+
+
+# --- micro-batch (gradient accumulation) ----------------------------------------
+
+import sys  # noqa: E402
+
+from scripts.run_experiment import commands, parser  # noqa: E402
+
+
+@pytest.mark.parametrize('micro', [1, 2, 4, 8])
+def test_micro_batch_must_divide_the_paper_batch(micro):
+    validate(moment_args(micro_batch=micro), MERGE)
+
+
+@pytest.mark.parametrize('micro', [0, 3, 16])
+def test_bad_micro_batch_rejected(micro):
+    with pytest.raises(ValueError, match='micro-batch'):
+        validate(moment_args(micro_batch=micro), MERGE)
+
+
+def test_micro_batch_runs_get_their_own_directory_and_default_runs_do_not_move():
+    assert run_key(moment_args(micro_batch=8)) == run_key(moment_args())  # unchanged paths
+    assert run_key(moment_args(micro_batch=4)).endswith('r8_all_T5_n6_ub4/seed_41')
+    assert run_key(moment_args(micro_batch=4, lr=1e-3)).endswith('_ub4_lr0.001/seed_41')
+
+
+def _fake_upstream(tmp_path, monkeypatch):
+    """A stand-in for third_party/compose-cl that only provides the method registry."""
+    up = tmp_path / 'upstream'
+    (up / 'experiments').mkdir(parents=True)
+    (up / 'experiments' / '__init__.py').write_text('')
+    (up / 'experiments' / 'methods.py').write_text(
+        "def paper_methods(dataset):\n"
+        "    return {'merge': ['--merge_lora_per_task'],\n"
+        "            'si_sd_replay_merge': ['--SI', '--merge_lora_per_task']}\n")
+    for name in ('experiments', 'experiments.methods'):
+        monkeypatch.delitem(sys.modules, name, raising=False)
+    return up
+
+
+def _train_flag(train, flag):
+    return train[train.index(flag) + 1]
+
+
+def test_micro_batch_becomes_batch_size_and_grad_accum(tmp_path, monkeypatch):
+    up = _fake_upstream(tmp_path, monkeypatch)
+    base = ['--method', 'si_sd_replay_merge', '--operator', 'moment', '--rank', '8',
+            '--upstream', str(up), '--output-root', str(tmp_path / 'runs')]
+    train, _, out, meta = commands(parser().parse_args(base), up)
+    assert (_train_flag(train, '--batch_size'), _train_flag(train, '--grad_accum')) == ('8', '1')
+    assert meta['micro_batch'] == 8 and meta['grad_accum'] == 1
+    monkeypatch.delitem(sys.modules, 'experiments.methods', raising=False)
+    monkeypatch.delitem(sys.modules, 'experiments', raising=False)
+    train, _, out4, meta = commands(parser().parse_args(base + ['--micro-batch', '4']), up)
+    assert (_train_flag(train, '--batch_size'), _train_flag(train, '--grad_accum')) == ('4', '2')
+    assert meta['micro_batch'] == 4 and meta['grad_accum'] == 2
+    assert out4 != out and out4.parent.name.endswith('_ub4')

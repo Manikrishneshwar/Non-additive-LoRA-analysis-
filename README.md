@@ -142,6 +142,27 @@ a 320-token batch, autograd's stored bytes drop from 14.7 GiB to about 1.2 GiB (
 That does not make a run fit by itself: the 8 GB model, activations, logits and replay share the
 same 20 GB, which only `peak_memory.py` after a real run can confirm.
 
+**Measured limits (Dec 2026).** Two things shape every Skipjack plan:
+
+- **One job at a time.** `interactive_gpu_qos` allows one job per user, queued or running
+  (`QOSMaxSubmitJobPerUserLimit`); the full-GPU partitions (`a100`, `l40s`, `h100`, ...) deny the
+  `class` QOS. So write a queue and run it inside one job: `make_grid.py ... --queue FILE`, then
+  `sbatch slurm/run_queue_skipjack.sbatch FILE`. The runner goes through the file in order, skips
+  runs that already have `results.json`, starts nothing with under 40 min left
+  (`QUEUE_RESERVE_MIN`), and prints whether to resubmit. Resubmit the same command until it says
+  every run is done; a run that was cut off resumes from its last finished task.
+- **Anchored runs need gradient accumulation.** On Qwen3-1.7B a plain run (`vanilla`, `merge`)
+  peaks at about 5 GB, but the first anchored step (task and replay forwards, full-vocabulary
+  distillation of ~384-token replay samples) ran out of memory at 19.5 GB. `--micro-batch 4`
+  (`run_experiment.py`; `MICRO_BATCH=4` for the sbatch scripts; `--anchored-micro-batch 4` in
+  `make_grid.py`, which leaves plain jobs at batch 8) runs each optimizer step as 2 forward passes
+  of 4 with upstream's `--grad_accum 2`: the same 8 sequences, the same optimizer steps, about half
+  the activation memory. These runs get a `_ub4` directory and `micro_batch` in `manifest.json`;
+  compare an operator only with a control that used the same setting. The moment tracker updates
+  once per optimizer step, so accumulation does not change its clock.
+- **Real times (tiny scale):** a 5-task `merge` run takes about 1.5 min; an anchored run is
+  dominated by replay generation, about 5.5 min for every task after the first (300 samples).
+
 **The stratified dataset.** The 30-item-per-dataset report subsets and the dev subsets used for
 learning-rate tuning are committed under [`data_subsets/`](data_subsets/README.md); everyone runs on
 those exact items.
@@ -190,13 +211,15 @@ Evaluation loads the merged model and needs no gate state.
 Training sequence on Qwen3-1.7B-Base (rank 8, `alpha = 16`, all seven projections, tiny subsets):
 
 ```bash
-# 1. smoke: anchored merged moment run, 2 tasks (teacher, replay, merge, gate log, peak memory)
-python scripts/run_experiment.py --dataset symbol_qa --method si_sd_replay_merge --operator moment --rank 8 --n-tasks 2 --model Qwen/Qwen3-1.7B-Base
+# 1. smoke on Skipjack: anchored merged moment run, 2 tasks, accumulated 2 x 4 (memory, gate log)
+mkdir -p logs && sbatch -J moment-smoke --export=ALL,DATASET=symbol_qa,METHOD=si_sd_replay_merge,OPERATOR=moment,RANK=8,N_TASKS=2,SEED=41,ITEMS_PER_TASK=6,MICRO_BATCH=4,MODEL=Qwen/Qwen3-1.7B-Base,PRUNE_CHECKPOINTS=1 slurm/run_skipjack.sbatch
 # 2. learning rates on dev tasks 50-54: moment and the merged base, both merged settings (24 runs)
-python scripts/make_grid.py --tier lr_merged --scale tiny --datasets all --platform clsp --model qwen3-1.7b
+python scripts/make_grid.py --tier lr_merged --scale tiny --datasets all --platform skipjack --model qwen3-1.7b --anchored-micro-batch 4 --queue queues/lr_merged.txt
+sbatch slurm/run_queue_skipjack.sbatch queues/lr_merged.txt     # repeat until it reports all runs done
 python scripts/pick_lr.py runs --methods merge si_sd_replay_merge
-# 3. main runs (12), with the chosen rate; the comparison is add_r8 merged from --tier base
-python scripts/make_grid.py --tier moment --scale tiny --datasets all --platform skipjack --model qwen3-1.7b --lrs <rate>
+# 3. main runs (12), with the chosen rate; the comparison is add_r8 merged (same micro-batch setting)
+python scripts/make_grid.py --tier moment --scale tiny --datasets all --platform skipjack --model qwen3-1.7b --anchored-micro-batch 4 --lrs <rate> --queue queues/moment.txt
+sbatch slurm/run_queue_skipjack.sbatch queues/moment.txt
 # 4. gate behaviour per task
 python scripts/gate_report.py runs/symbol_qa/si_sd_replay_merge/moment/r8_all_qwen3-1.7b-base_T5_n6/seed_41
 ```
@@ -214,7 +237,7 @@ Run the paper's original author baselines separately, then the experimental oper
 ## Evaluation and analysis
 
 The wrapper uses upstream `evaluate.py`, which writes:
-`runs/<dataset>/<method>/<operator>/r<rank>_<placement>_T<tasks>[_n<items>][_g<group>k<topk>][_mb.._mp.._mf.._mnorm][_lr<lr>]/seed_<seed>/results/seed_<seed>/results.json` (the suffix keeps runs with different horizons, item counts, sparse settings, moment-gate settings or learning rates apart).
+`runs/<dataset>/<method>/<operator>/r<rank>_<placement>_T<tasks>[_n<items>][_g<group>k<topk>][_mb.._mp.._mf.._mnorm][_ub<micro>][_lr<lr>]/seed_<seed>/results/seed_<seed>/results.json` (the suffix keeps runs with different horizons, item counts, sparse settings, moment-gate settings, micro-batch sizes or learning rates apart).
 
 The result includes `accuracy_matrix`, `avg_final_accuracy`, `avg_immediate_accuracy`, and `avg_forgetting` plus timing metadata. Use `scripts/aggregate.py` to collect finished runs:
 
