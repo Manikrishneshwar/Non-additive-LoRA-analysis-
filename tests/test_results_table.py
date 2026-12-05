@@ -144,3 +144,30 @@ def test_report_order_puts_the_same_rank_table_right_after_table_1():
     titles = [t for t, _ in rt.build({})]
     assert titles[:2] == ['Table 1. Final retention, shared LoRA: base vs sparse decomposition',
                           'Table 1b. Sparse decomposition vs dense additive at the same active rank']
+
+
+def test_mid_scale_loads_only_full_item_runs_and_tiny_only_six_item_runs(tmp_path):
+    write_run(tmp_path, 'llm_qa', 'vanilla', 'additive', 8, 41, [True] * 30, name='tiny')
+    mid = tmp_path / 'mid' / 'seed_41'
+    (mid / 'results' / 'seed_41').mkdir(parents=True)
+    (mid / 'manifest.json').write_text(json.dumps(dict(
+        dataset='llm_qa', method='vanilla', operator='additive', rank=8, seed=41, lr=5e-4,
+        group_size=2, top_k=1, items_per_task=None, task_offset=0, n_tasks=5)))
+    (mid / 'results' / 'seed_41' / 'results.json').write_text(json.dumps({
+        'avg_final_accuracy': 0.5, 'avg_forgetting': 0.1, 'avg_immediate_accuracy': 0.9,
+        'detail_log': [{'after_task': 4, 'results': [{'id': 'q0', 'correct': True}]}]}))
+    assert [k[0] for k in rt.load_runs([tmp_path], 'tiny')] == ['llm_qa'] and len(rt.load_runs([tmp_path], 'tiny')) == 1
+    assert len(rt.load_runs([tmp_path], 'mid')) == 1
+    assert next(iter(rt.load_runs([tmp_path], 'mid').values()))['final'] == 0.5
+
+
+def test_seed_gap_is_the_mean_distance_between_the_two_seeds_over_datasets():
+    cell = lambda f: {'final': f}                                        # noqa: E731
+    cs = [cell(0.50), cell(0.40), cell(0.30), cell(0.30), cell(0.20), cell(0.40)]   # gaps 0.10, 0.00, 0.20
+    assert rt.seed_gap(cs) == pytest.approx(0.10)
+    assert rt.seed_gap(cs[:5] + [None]) is None                          # an incomplete cell has no gap
+
+
+def test_merged_table_is_left_out_of_the_mid_report():
+    assert [t for t, _ in rt.build({}, 'mid')][-1].startswith('Table 3.')
+    assert [t for t, _ in rt.build({}, 'tiny')][-1].startswith('Table 4.')

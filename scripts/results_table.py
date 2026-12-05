@@ -61,13 +61,16 @@ def n_params(operator, rank):
     return orthogonal_params(MODEL, rank) if operator == 'orthogonal' else lora_params(MODEL, rank)
 
 
-def load_runs(roots):
+SCALE_ITEMS = {'tiny': 6, 'mid': None}   # items_per_task in the manifest; mid runs use every item
+
+
+def load_runs(roots, scale='tiny'):
     """{(dataset, method, operator, rank, group, top_k, seed, lr): run} for tiny-scale report runs."""
     runs = {}
     for root in roots:
         for man in sorted(Path(root).rglob('manifest.json')):
             m = json.loads(man.read_text())
-            if m.get('items_per_task') != 6 or m.get('task_offset') or m.get('n_tasks') != 5:
+            if (m.get('items_per_task') or None) != SCALE_ITEMS[scale] or m.get('task_offset') or m.get('n_tasks') != 5:
                 continue
             res = man.parent / 'results' / f"seed_{m['seed']}" / 'results.json'
             if not res.is_file():
@@ -104,7 +107,11 @@ def cells(runs, arm, method, lr=None):
 
 
 def paired_difference(arm_cells, base_cells, boot=BOOT, seed=0):
-    """Arm minus base per item, pooled; interval from resampling questions (both seeds together)."""
+    """Arm minus base per item; datasets weigh equally, like the final-retention columns.
+
+    The point estimate is the mean over datasets of the per-dataset mean difference, and the interval
+    resamples questions within each dataset (both seeds of a question kept together) before averaging,
+    so Real-QA (half the questions at mid scale) does not count half as much as the others."""
     by_question = {}
     for i, (a, b) in enumerate(zip(arm_cells, base_cells)):
         if a is None or b is None:
@@ -114,13 +121,18 @@ def paired_difference(arm_cells, base_cells, boot=BOOT, seed=0):
                 by_question.setdefault((i // len(SEEDS), item), []).append(int(correct) - int(b['items'][item]))
     if not by_question:
         return None
-    sums = np.array([sum(v) for v in by_question.values()], dtype=float)
-    counts = np.array([len(v) for v in by_question.values()], dtype=float)
-    draw = np.random.default_rng(seed).integers(0, len(sums), size=(boot, len(sums)))
-    means = sums[draw].sum(axis=1) / counts[draw].sum(axis=1)
-    lo, hi = np.percentile(means, [2.5, 97.5])
+    rng = np.random.default_rng(seed)
+    per_dataset, boots = [], []
+    for ds in sorted({ds for ds, _ in by_question}):
+        groups = [v for (d, _), v in by_question.items() if d == ds]
+        sums = np.array([sum(v) for v in groups], dtype=float)
+        counts = np.array([len(v) for v in groups], dtype=float)
+        draw = rng.integers(0, len(sums), size=(boot, len(sums)))
+        per_dataset.append(sums.sum() / counts.sum())
+        boots.append(sums[draw].sum(axis=1) / counts[draw].sum(axis=1))
+    lo, hi = np.percentile(np.mean(boots, axis=0), [2.5, 97.5])
     pairs = np.concatenate([np.array(v) for v in by_question.values()])
-    return {'mean': sums.sum() / counts.sum(), 'lo': lo, 'hi': hi, 'n': int(counts.sum()),
+    return {'mean': float(np.mean(per_dataset)), 'lo': lo, 'hi': hi, 'n': int(pairs.size),
             'wins': int((pairs > 0).sum()), 'ties': int((pairs == 0).sum()), 'losses': int((pairs < 0).sum())}
 
 
@@ -213,10 +225,20 @@ def same_rank_table(runs, methods, sparse_arms=SPARSE, dense_arms=CONTROLS):
     return head, rows
 
 
+def seed_gap(cs):
+    """Mean over datasets of |final retention of seed 41 - seed 42|, in points (None if any pair is missing).
+
+    Resampling questions cannot see this: it is how far two training seeds of the same arm differ."""
+    gaps = [abs(cs[2 * i]['final'] - cs[2 * i + 1]['final'])
+            for i in range(len(DATASETS)) if cs[2 * i] is not None and cs[2 * i + 1] is not None]
+    return float(np.mean(gaps)) if len(gaps) == len(DATASETS) else None
+
+
 def secondary_table(runs, methods, arms):
     head = ['Arm']
     for _, label in methods:
-        head += [f'{label}: forgetting (%)', 'immediate acquisition (%)', 'peak train GPU (GiB)', 'LR']
+        head += [f'{label}: forgetting (%)', 'immediate acquisition (%)', 'peak train GPU (GiB)', 'LR',
+                 'seed gap (pp)']
     rows = []
     for arm in arms:
         row = [arm[0]]
@@ -224,7 +246,8 @@ def secondary_table(runs, methods, arms):
             cs = cells(runs, arm, m)
             peaks = [c['peak_mb'] for c in cs if c is not None and c['peak_mb']]
             row += [pct(mean_of(cs, 'forgetting')), pct(mean_of(cs, 'immediate')),
-                    f'{max(peaks) / 1024:.1f}' if peaks else '-', lr_text(lr_for(m, arm[1], arm[2]))]
+                    f'{max(peaks) / 1024:.1f}' if peaks else '-', lr_text(lr_for(m, arm[1], arm[2])),
+                    pct(seed_gap(cs))]
         rows.append(('row', row))
     return head, rows
 
@@ -290,11 +313,11 @@ operators show `-` until their runs are in the same result trees; each is compar
 r = 8 in its own allocation (shared or merged, spec section 6.3).\
 """
 
-def build(runs):
-    """[(title, (head, rows))] in report order."""
+def build(runs, scale='tiny'):
+    """[(title, (head, rows))] in report order; merged runs exist only at tiny scale."""
     shared_others = [HADAMARD, POLYNOMIAL]
     all_shared = [BASE] + SPARSE + CONTROLS + shared_others
-    return [
+    tables = [
         ('Table 1. Final retention, shared LoRA: base vs sparse decomposition',
          retention_table(runs, SHARED_METHODS,
                          [('Base', [BASE]), ('Sparse decomposition (stored rank 8)', SPARSE),
@@ -314,7 +337,30 @@ def build(runs):
                            [HADAMARD, POLYNOMIAL, ORTHOGONAL, MOMENT, ORTH_CONTROL])],
                          show_lr=True)),
     ]
+    return tables if scale == 'tiny' else tables[:-1]
 
+
+NOTES_MID = """\
+Mid scale: 5 tasks, every item of each task (100, 100 and 50 test items per task for Symbol-QA,
+LLM-QA and Real-QA, so 500 + 500 + 250 = 1,250 questions per seed), Qwen3-1.7B-Base, 3 datasets x
+2 seeds (41, 42) = 6 runs per cell. Final retention is the mean accuracy on all 5 tasks after the
+last task. Delta is arm minus base, paired per item (same dataset, seed, item). Both seeds see the
+same questions, so the 2,500 item-by-seed pairs are 1,250 distinct questions; the 95% interval
+resamples those questions (10,000 draws, both seeds of a question kept together), and `*` marks an
+interval that excludes zero. That interval measures test-set noise only. With 2 seeds, the
+run-to-run variation of training is not in it, so it understates the total uncertainty; the seed gap
+column in Table 2 shows how far two seeds of the same arm differ, and a difference smaller than
+that is not evidence of an effect. W/T/L counts pairs where the arm is right and the base wrong,
+both or neither right, and the arm wrong and the base right. Each arm runs at the learning rate
+picked on the tiny dev tasks (Table 2 lists it); that pick was made at 10 optimizer steps per task
+and mid scale has about 130, so it may not be the best rate here. Anchored runs are not
+bit-reproducible (same-cluster reruns change about 3% of generated answers). Table 1b compares each
+sparse arm with dense additive of the same active rank, its own control (six comparisons, no
+multiplicity correction); a large gap against a dense low-rank anchored arm can reflect that arm
+failing to learn the new task (see immediate acquisition in Table 2), not better retention.
+Results come from full A100s (ARCH `a100`). Rows for the other operators show `-` until their runs
+are in the same result trees.\
+"""
 
 LATEX_TABLES = {'Table 1.': 'tab:base-vs-sparse', 'Table 1b.': 'tab:sparse-vs-dense',
                 'Table 4.': 'tab:merged-base'}   # the tables the paper takes; the rest stay in the .md
@@ -323,21 +369,24 @@ LATEX_TABLES = {'Table 1.': 'tab:base-vs-sparse', 'Table 1b.': 'tab:sparse-vs-de
 def main():
     p = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     p.add_argument('roots', nargs='+')
-    p.add_argument('--out', default='results/main_table')
+    p.add_argument('--scale', choices=sorted(SCALE_ITEMS), default='tiny',
+                   help='tiny: 6 items per task; mid: every item (reads only runs of that scale)')
+    p.add_argument('--out', default=None, help='default results/main_table (tiny) or results/main_table_mid')
     a = p.parse_args()
-    runs = load_runs(a.roots)
-    tables = build(runs)
-    md = ['# Base vs sparse decomposition (tiny scale)', '']
+    out = Path(a.out or ('results/main_table' if a.scale == 'tiny' else f'results/main_table_{a.scale}'))
+    runs = load_runs(a.roots, a.scale)
+    tables = build(runs, a.scale)
+    md = [f'# Base vs sparse decomposition ({a.scale} scale)', '']
     for title, (head, rows) in tables:
         md += [f'### {title}', '', to_markdown(head, rows), '']
-    out = Path(a.out)
     out.parent.mkdir(parents=True, exist_ok=True)
-    out.with_suffix('.md').write_text('\n'.join(md + ['---', '', NOTES, '']))
+    out.with_suffix('.md').write_text('\n'.join(md + ['---', '', NOTES if a.scale == 'tiny' else NOTES_MID, '']))
     key = lambda title: ' '.join(title.split(' ', 2)[:2])   # 'Table 1b.' from 'Table 1b. Sparse ...'  # noqa: E731
-    tex = [to_latex(*table, caption=title.split('. ', 1)[1] + '.', label=LATEX_TABLES[key(title)])
+    suffix = '' if a.scale == 'tiny' else f'-{a.scale}'
+    tex = [to_latex(*table, caption=title.split('. ', 1)[1] + f' ({a.scale} scale).', label=LATEX_TABLES[key(title)] + suffix)
            for title, table in tables if key(title) in LATEX_TABLES]
     out.with_suffix('.tex').write_text('\n\n'.join(tex) + '\n')
-    print(f'{len(runs)} runs read -> {out.with_suffix(".md")}, {out.with_suffix(".tex")}')
+    print(f'{len(runs)} {a.scale}-scale runs read -> {out.with_suffix(".md")}, {out.with_suffix(".tex")}')
 
 
 if __name__ == '__main__':

@@ -279,9 +279,12 @@ paired differences per item with bootstrap intervals pooled over 3 datasets and 
 ties and losses; we never pick a winner from one seed or one dataset. Upstream's evaluation writes a
 per-checkpoint detail log, and it does record per-item correctness (`detail_log[].results[].correct`,
 confirmed Dec 4; the final checkpoint is the entry with the highest `after_task`), so the paired
-analysis needs no fallback. Both seeds see the same 30 questions per dataset, so the 180 item-by-seed
-pairs are 90 distinct questions: `scripts/results_table.py` resamples questions (both seeds of a
-question together) for the interval and counts wins, ties and losses over the 180 pairs.
+analysis needs no fallback. Both seeds see the same questions per dataset, so the item-by-seed pairs
+are half as many distinct questions (90 at tiny scale, 1,250 at mid): `scripts/results_table.py`
+resamples questions within each dataset (both seeds of a question together), weighs the three
+datasets equally like the final-retention columns, and counts wins, ties and losses over the pairs.
+That interval measures test-set noise only; it does not include training-seed variation, so the
+table also lists the gap between the two seeds of each arm.
 
 ---
 
@@ -300,7 +303,10 @@ LLM-QA gives 6 items per task from each task's single topic; Real-QA gives 6 ite
 different source datasets, balanced across the 5 tasks (2 to 4 items per source overall). Train
 texts, train items and test items are subset consistently. The tiny scale is a sanity scale: only
 large differences are detectable. **Mid is the better experiment per hour** (about 17x the
-evaluation items per task for roughly 50% more cost per run) and is the follow-up for finalists.
+evaluation items per task; measured Dec 4 on a dedicated A100: 3.1 min per vanilla run and 15.3 min
+per anchored run, against 1 to 1.5 and 13 to 15 min at tiny scale) and is the follow-up for finalists.
+The tiny scale can mislead: the sparse-over-dense gains of +8 to +20 points under anchoring that it
+showed did not replicate at mid scale (Dec 5).
 
 **The stratified dataset to work with.** Two fixed subsets per dataset are kept in the repo under
 `data_subsets/` (about 120 KB in total; see its README). Everyone uses these exact items.
@@ -424,7 +430,9 @@ parameters), and the vocabulary logits do not shrink with the model.
 
 **CLSP full-A100 hours are not needed for the grid.** The 60-hour pool is free for a mid-scale
 confirmation on 1.7B (all items per task): Symbol-QA with 3 seeds is about 18 A100-h (30% of the
-pool), and all three datasets with 2 seeds about 33. This is an unallocated option, not a decision.
+pool), and all three datasets with 2 seeds about 33. The 84-run mid grid (all seven arms, three datasets, two seeds) ran Dec 4 to 5 on the ARCH `a100`
+partition instead, with two runs per GPU, and used about 11.7 allocated A100-h; the CLSP pool was not
+touched.
 
 **What we give up.** Nothing in the paper's numbers can be compared directly, and there is no
 cross-scale check: every claim holds for this backbone only. The Real-QA stream was filtered against
