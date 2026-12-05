@@ -42,9 +42,11 @@ operator against its matched additive control; (3) a written report (the proposa
 
 **Backbone:** Qwen3-1.7B-Base only (section 8).
 
-**Split so far:** the sparse rank sweep and its dense controls (additive `r = 1, 2, 4`) belong to the
-sparse-decomposition owner; the additive `r = 8` base, in all four settings and with its own
-learning-rate sweep, is **Joy's** ("base setup"). The other operators are unassigned.
+**Split so far:** the sparse rank sweep, its dense controls (additive `r = 1, 2, 4`) and the additive
+`r = 8` base (all four settings, with its own learning-rate sweep) belong to the
+sparse-decomposition owner (Sathvik). Joy took moment-gated instead of the base setup. The README's
+member list still reads "Base/Moment-Gated" for Joy; the team should update it. The other operators
+are unassigned or owned as listed in the README.
 
 **Time available:** about one week from 2026-12-01, as told to us. Confirm the real deadline.
 
@@ -275,8 +277,11 @@ need a smaller factor rank.
 With 30 items per dataset, one metric is about +-9 points at 50% accuracy. We therefore report
 paired differences per item with bootstrap intervals pooled over 3 datasets and 2 seeds, plus wins,
 ties and losses; we never pick a winner from one seed or one dataset. Upstream's evaluation writes a
-per-checkpoint detail log; we **must still confirm it records per-item correctness**. If it does
-not, the analysis falls back to per-task accuracies.
+per-checkpoint detail log, and it does record per-item correctness (`detail_log[].results[].correct`,
+confirmed Dec 4; the final checkpoint is the entry with the highest `after_task`), so the paired
+analysis needs no fallback. Both seeds see the same 30 questions per dataset, so the 180 item-by-seed
+pairs are 90 distinct questions: `scripts/results_table.py` resamples questions (both seeds of a
+question together) for the interval and counts wins, ties and losses over the 180 pairs.
 
 ---
 
@@ -349,6 +354,36 @@ Dev tasks 50 to 54 come from `--task-offset 50` on the subset builder (built and
 within 0.02 of the best. Learning rates are tuned
 separately on every backbone and never carried over.
 
+**How the sparse and dense-control grid was queued (CLSP).** The A100 queue was too long to run the
+sweep and then the grid one after the other, so the `ranks` tier (7 arms, 2 methods, 2 seeds,
+3 datasets) was submitted at **both** 5e-4 and 1e-3 while the sweep was still queued. The learning
+rate for each arm family is still chosen **only** from the dev-task runs by `pick_lr.py`; the
+report-task runs at the other rate are cancelled if still queued, or ignored, and are never used
+to choose or to report. Only the chosen rate's results enter the tables.
+
+**Amendment: the rate is chosen per arm family and per training method.** The first pick pooled
+`vanilla` and anchored (`si_sd_replay`) runs and chose 1e-3 for the dense controls and 5e-4 for the
+sparse family (a tie within 0.02, so the paper's rate won). The first report-task runs then showed
+anchored runs barely learning each task at 5e-4 (Symbol-QA immediate acquisition 0.00 for add
+`r = 1` and `r = 2`; 0.03 to 0.47 for add `r = 4`, `r = 8` and the sparse arms), and the dev
+runs show why pooling misled: anchoring starves at the 10 optimizer steps a 6-item task gets, so
+it prefers 1e-3 (dev acquisition for sparse `g = 2` rises 0.37 to 0.50, 0.73 to 0.80 and 0.53 to
+0.70 on Symbol-, LLM- and Real-QA), while vanilla sparse prefers 5e-4 (Real-QA final retention
+falls from 0.47 to 0.20 at 1e-3). The same rule (best mean final retention on the dev tasks, ties
+within 0.02 keep 5e-4), applied separately per method, gives: dense controls 1e-3 for both
+methods; sparse `vanilla` 5e-4; sparse `si_sd_replay` 1e-3. `pick_lr.py` prints this table.
+Disclosure: what prompted the amendment was seeing low acquisition in the first finished
+report-task runs; the rates themselves come only from the dev-task runs above (no new dev runs
+were made). The 18 anchored sparse report runs at 1e-3 were re-queued after the amendment.
+
+**The additive `r = 8` base** has its own dev-task sweep (`--tier lr --arms add_r8`, 12 runs), and
+its rate is chosen per method by the same rule. The dev sweep covers `vanilla` and `si_sd_replay`
+only; the merged settings (`merge`, `si_sd_replay_merge`) reuse the rate chosen for the matching
+shared method (`vanilla` and `si_sd_replay`). That is an assumption, not a measurement. The base's
+shared settings are queued at both rates inside the `ranks` grid and its merged settings at both
+rates in their own batch, so whichever rate wins is already on the queue. The merged-LoRA path has
+not been run on this stack yet; the first merged job to start is the smoke test of it.
+
 ### 7.5 Run layout
 
 `runs/<dataset>/<method>/<operator>/r<rank>_<placement>[_<model>]_T<tasks>[_n<items>][_g<group>k<topk>][_lr<lr>]/seed_<seed>/`
@@ -417,6 +452,41 @@ supported by the tools (`--model qwen3-4b`, `--model qwen3-0.6b`) if the decisio
 A Skipjack slice is assumed about **3.5x slower** than a full A100 **(estimate)**: by the MIG name
 it has 2 of 7 compute units, which the course page does not state. Prefetch models on a login node;
 fail fast in the job if the model is not cached.
+
+### 9.1.1 What the first week measured (Dec 3 to 4)
+
+- **CLSP `e04` and `e05` have no working CUDA** (no `nvidia-fabricmanager`, `cudaGetDeviceCount`
+  Error 802). PyTorch silently falls back to CPU, so a job there "succeeds" about 15x slower with
+  different numbers. Both nodes are excluded (`--exclude=e04,e05`), and both run scripts refuse to
+  train without CUDA (exit 75). 22 vanilla results that had trained on CPU were set aside and queued again.
+  This needs a report to the CLSP admins; it is not ours to fix.
+- **A Skipjack MIG slice cannot run anchored (`si_sd_replay`) runs.** Anchored runs peak at about
+  **30 GB** of GPU memory (measured on a full A100: 30,036 MB allocated); vanilla runs peak at
+  about 6 GB. A slice has about 19.5 GiB, and the partition is `OverSubscribe=YES:4`, so another
+  user's process can share it (one held 6 GB). Anchored runs on a slice ran out of GPU memory
+  alone and shared (60 of the 120 first runs). Slices are used only for cheap vanilla and
+  merged runs, as a cross-check, and **never mixed into a table**: a slice and a full A100
+  differ in the 4th digit of the first-step loss, which grows over about 10 steps per task, and the
+  final accuracies differed (immediate 63% vs 80% on one cell).
+- **The ARCH `a100` partition gives full A100-SXM4-80GB GPUs** (account `bvandur1_blabscify`, QOS
+  `jhu2`, which is the lab's allocation; all 13 nodes were busy, yet the three 4 h jobs we queued started
+  within 10 minutes). One vanilla cell re-run there is **bit-identical** to the CLSP
+  A100 run (accuracy matrix, summary metrics and every generated answer).
+- **Anchored runs are not bit-reproducible, even on one cluster.** The same anchored cell
+  (Symbol-QA, sparse `g = 1`, seed 41) run twice on ARCH gave identical accuracy matrices and
+  summary metrics but 4 of 150 generated answers differed; ARCH against CLSP also differed in 4 of 150.
+  The cross-cluster difference is therefore the size of ordinary run-to-run noise, and
+  `scripts/parity_check.py --tolerate-answers 0.03` is the acceptance test for a new GPU type.
+  **Rule:** CLSP A100 and ARCH `a100` results may share a table; MIG-slice results may not.
+- **Disk.** Skipjack's home quota is 94 GB, and it filled with merged-LoRA models (3.3 GB each even
+  after pruning) and the debris of failed runs, which killed a worker. Skipjack runs now write to
+  `/projects/bvandur1/snapaug1` (`runs` is a symlink), and `--drop-merged-models` deletes a merged
+  run's models once it is scored.
+- **Workers.** One queued GPU job that runs many experiment runs (`slurm/worker.sbatch`,
+  `worker_skipjack.sbatch`, `worker_arch_a100.sbatch`; work list from `scripts/make_worklist.py`)
+  waits in the queue once instead of once per run. A run whose log is silent for 30 minutes is
+  killed and released for retry; two stalls in a row end the worker (a Skipjack worker once
+  sat 4 h on the first step of a run).
 
 ### 9.2 Estimated hours per operator (tiny, 3 datasets, 2 seeds, full-A100 hours)
 
@@ -491,6 +561,7 @@ python scripts/gate_report.py <run_dir>            # moment gates per task
 | `scripts/make_subset.py` | stratified, seeded subsets of the task stream |
 | `scripts/cost_table.py`, `model_dims.py`, `model_table.py` | cost model, model architectures, backbone comparison |
 | `scripts/peak_memory.py`, `route_report.py`, `gate_report.py`, `pick_lr.py`, `aggregate.py` | peak memory, sparse routing usage, moment-gate behaviour, learning-rate choice, results table |
+| `scripts/results_table.py` | the main comparison tables: each arm against additive `r = 8`, paired per item, with rows kept for the other operators (reads the same result trees; `aggregate.py` stays the flat per-run CSV) |
 | `slurm/run_operator.sbatch`, `slurm/run_skipjack.sbatch` | job templates |
 | `configs/experiments.yaml`, `docs/` | shared grid, research plan, this spec |
 | `tests/` | 98 CPU tests: operators, bridge (output, gradients, memory), planner, subsets, cost model |
@@ -517,9 +588,9 @@ Five phases; **no phase starts until the gate before it passes.**
 | Work package | Owner | Status |
 |---|---|---|
 | Skipjack access, environment, model prefetch | [owner] | not started; needs the user's MFA login |
-| Smoke job on a slice with peak memory | [owner] | CLSP: 4B smoke 1942588 and 1.7B jobs 1942800 to 1942804 queued; Skipjack not run |
-| Base setup: additive `r = 8` in all four settings, plus its learning-rate sweep (`--tier base`, `--tier lr --arms add_r8`) | Joy | not started |
-| Learning-rate sweep for the sparse arm and dense controls (`--tier lr --arms add_r2 sparse_g2`) | sparse owner | 24 jobs queued on CLSP (1942873 to 1942896) |
+| Smoke job on a slice with peak memory | [owner] | CLSP A100: pilot, anchored smoke and GPU parity **done** (peak about 4 GB for tiny runs; the old 4B smoke 1942588 timed out and is not needed); Skipjack not run |
+| Base setup: additive `r = 8` in all four settings, plus its learning-rate sweep (`--tier base`, `--tier lr --arms add_r8`) | sparse owner (was Joy) | queued on CLSP: shared settings inside the `ranks` grid; merged settings 1946496 to 1946519 (both rates); dev-task LR sweep 1946484 to 1946495. Merged runs have not executed yet |
+| Learning-rate sweep for the sparse arm and dense controls (`--tier lr --arms add_r2 sparse_g2`) | sparse owner | **done** (1942873 to 1942896); picked per method, see section 7.4 |
 | Orthogonal teacher-adapter fix | [owner] | not started (blocks anchored orthogonal) |
 | Memory-lean multiplicative, polynomial, moment, orthogonal | [owner] | **done**; verify peak memory on a slice |
 | Task-offset option for dev tasks, `lr` tier, learning-rate picker | sparse owner | **done**, tested |
