@@ -91,7 +91,8 @@ def report_lr(rows):
 
 
 def report_compare(rows):
-    rep = [r for r in rows if not r.get('task_offset')]
+    # report runs only: the dev tasks (task_offset) and the 2-task smoke runs are left out
+    rep = [r for r in rows if not r.get('task_offset') and r['n_tasks'] == 5]
     orth = [r for r in rep if r['arm'] == 'orth_r8']
     if not orth:
         print('no finished orth_r8 report runs (tier main)')
