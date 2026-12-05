@@ -122,3 +122,25 @@ def test_sensitivity_row_reads_the_other_rate_and_compares_with_the_picked_base(
     base, other = [r for kind, r in rows if kind == 'row']
     assert base[3] == '1e-3' and base[4] == '66.7' and base[5] == 'reference'
     assert other[3] == '5e-4' and other[4] == '16.7' and other[5].startswith('-50.0') and other[5].endswith('*')
+
+
+def test_each_sparse_arm_is_compared_with_dense_of_the_same_active_rank(tmp_path):
+    cell = lambda n: [i < n for i in range(30)]                          # noqa: E731
+    for g, n_sparse, n_dense in ((1, 18, 9), (2, 12, 12), (4, 9, 15)):
+        fill(tmp_path, 'sparse', 8, [cell(n_sparse)] * 6, group=g, top_k=1)
+        fill(tmp_path, 'additive', g, [cell(n_dense)] * 6, lr=1e-3)    # dense controls' picked rate
+    runs = rt.load_runs([tmp_path])
+    head, rows = rt.same_rank_table(runs, rt.SHARED_METHODS[:1])
+    by_g = {r[0]: r for kind, r in rows}
+    g1, g2, g4 = by_g['Sparse g = 1, top-1'], by_g['Sparse g = 2, top-1'], by_g['Sparse g = 4, top-1']
+    assert (g1[1], g2[1], g4[1]) == ('Additive r = 1', 'Additive r = 2', 'Additive r = 4')
+    assert g1[2:4] == ['60.0', '30.0'] and g1[4].startswith('+30.0') and g1[4].endswith('*')
+    assert g2[4].startswith('+0.0') and not g2[4].endswith('*') and g2[5] == '0/180/0'
+    assert g4[4].startswith('-20.0')                                    # sparse worse: the sign is kept
+    assert 'LR 5e-4' in head[2] and 'LR 1e-3' in head[3]                # each arm at its own picked rate
+
+
+def test_report_order_puts_the_same_rank_table_right_after_table_1():
+    titles = [t for t, _ in rt.build({})]
+    assert titles[:2] == ['Table 1. Final retention, shared LoRA: base vs sparse decomposition',
+                          'Table 1b. Sparse decomposition vs dense additive at the same active rank']

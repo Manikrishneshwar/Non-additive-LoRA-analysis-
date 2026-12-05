@@ -191,6 +191,28 @@ def retention_table(runs, methods, groups, show_lr=False):
     return head, rows
 
 
+def same_rank_table(runs, methods, sparse_arms=SPARSE, dense_arms=CONTROLS):
+    """Each sparse arm against dense additive at the same active rank (its control), paired per item.
+
+    Sparse stores rank 8 and uses g components per step, so dense r = g spends the same compute per
+    step with a smaller adapter; each arm runs at its own picked rate."""
+    head = ['Sparse arm (active rank g)', 'Dense control']
+    for m, label in methods:
+        sparse_lr, dense_lr = lr_text(lr_for(m, 'sparse', 8)), lr_text(lr_for(m, 'additive', dense_arms[0][2]))
+        head += [f'{label}: sparse (LR {sparse_lr}) %', f'dense (LR {dense_lr}) %', 'Delta, pp [95% CI]',
+                 'W/T/L pairs']
+    rows = []
+    for sp in sparse_arms:
+        dn = next(a for a in dense_arms if a[2] == sp[3])
+        row = [sp[0] + partial(runs, sp, methods), dn[0] + partial(runs, dn, methods)]
+        for m, _ in methods:
+            sc, dc = cells(runs, sp, m), cells(runs, dn, m)
+            d = paired_difference(sc, dc)
+            row += [pct(mean_of(sc, 'final')), pct(mean_of(dc, 'final')), delta_cell(d), wtl(d)]
+        rows.append(('row', row))
+    return head, rows
+
+
 def secondary_table(runs, methods, arms):
     head = ['Arm']
     for _, label in methods:
@@ -260,34 +282,42 @@ the other rate would have given. Anchored runs are not
 bit-reproducible (same-cluster reruns change about 3% of generated answers), so a gap of a few
 pairs is within run-to-run noise. Vanilla retention is close to the floor (a vanilla model that
 keeps only the last task scores 20%), which is why Symbol-QA vanilla is 20.0 for every arm.
-Results come from full A100s (CLSP and ARCH `a100`); MIG-slice runs are excluded. Rows for the other
+Table 1b compares each sparse arm with dense additive of the same active rank, its own control (six
+comparisons, no multiplicity correction); a large gap against a dense low-rank anchored arm mostly
+reflects that arm failing to learn the new task (see immediate acquisition in Table 2), not better
+retention. Results come from full A100s (CLSP and ARCH `a100`); MIG-slice runs are excluded. Rows for the other
 operators show `-` until their runs are in the same result trees; each is compared with additive
 r = 8 in its own allocation (shared or merged, spec section 6.3).\
 """
 
-TITLES = ['Table 1. Final retention, shared LoRA: base vs sparse decomposition',
-          'Table 2. Secondary metrics, shared LoRA',
-          'Table 3. Final retention per dataset (mean of 2 seeds), shared LoRA',
-          'Table 4. Final retention, merged LoRA per task']
-
-
 def build(runs):
+    """[(title, (head, rows))] in report order."""
     shared_others = [HADAMARD, POLYNOMIAL]
     all_shared = [BASE] + SPARSE + CONTROLS + shared_others
-    t1 = retention_table(runs, SHARED_METHODS,
+    return [
+        ('Table 1. Final retention, shared LoRA: base vs sparse decomposition',
+         retention_table(runs, SHARED_METHODS,
                          [('Base', [BASE]), ('Sparse decomposition (stored rank 8)', SPARSE),
                           ('Controls: dense additive at the same active rank', CONTROLS),
-                          ('Other operators (same protocol, filled when run)', shared_others)])
-    t2 = secondary_table(runs, SHARED_METHODS, all_shared)
-    t3 = dataset_table(runs, SHARED_METHODS, all_shared)
-    t4 = retention_table(runs, MERGED_METHODS,
+                          ('Other operators (same protocol, filled when run)', shared_others)])),
+        ('Table 1b. Sparse decomposition vs dense additive at the same active rank',
+         same_rank_table(runs, SHARED_METHODS)),
+        ('Table 2. Secondary metrics, shared LoRA', secondary_table(runs, SHARED_METHODS, all_shared)),
+        ('Table 3. Final retention per dataset (mean of 2 seeds), shared LoRA',
+         dataset_table(runs, SHARED_METHODS, all_shared)),
+        ('Table 4. Final retention, merged LoRA per task',
+         retention_table(runs, MERGED_METHODS,
                          [('Base, merged LoRA per task (rate picked on dev tasks)', [BASE]),
                           ('Sensitivity: the base at the rate that was not picked (not used for any comparison)',
                            [(BASE, OTHER_LR)]),
                           ('Other operators (same protocol, filled when run)',
                            [HADAMARD, POLYNOMIAL, ORTHOGONAL, MOMENT, ORTH_CONTROL])],
-                         show_lr=True)
-    return t1, t2, t3, t4
+                         show_lr=True)),
+    ]
+
+
+LATEX_TABLES = {'Table 1.': 'tab:base-vs-sparse', 'Table 1b.': 'tab:sparse-vs-dense',
+                'Table 4.': 'tab:merged-base'}   # the tables the paper takes; the rest stay in the .md
 
 
 def main():
@@ -298,14 +328,15 @@ def main():
     runs = load_runs(a.roots)
     tables = build(runs)
     md = ['# Base vs sparse decomposition (tiny scale)', '']
-    for title, (head, rows) in zip(TITLES, tables):
+    for title, (head, rows) in tables:
         md += [f'### {title}', '', to_markdown(head, rows), '']
     out = Path(a.out)
     out.parent.mkdir(parents=True, exist_ok=True)
     out.with_suffix('.md').write_text('\n'.join(md + ['---', '', NOTES, '']))
-    tex = [to_latex(*tables[0], caption=TITLES[0].split('. ', 1)[1] + '.', label='tab:base-vs-sparse'), '',
-           to_latex(*tables[3], caption=TITLES[3].split('. ', 1)[1] + '.', label='tab:merged-base')]
-    out.with_suffix('.tex').write_text('\n'.join(tex) + '\n')
+    key = lambda title: ' '.join(title.split(' ', 2)[:2])   # 'Table 1b.' from 'Table 1b. Sparse ...'  # noqa: E731
+    tex = [to_latex(*table, caption=title.split('. ', 1)[1] + '.', label=LATEX_TABLES[key(title)])
+           for title, table in tables if key(title) in LATEX_TABLES]
+    out.with_suffix('.tex').write_text('\n\n'.join(tex) + '\n')
     print(f'{len(runs)} runs read -> {out.with_suffix(".md")}, {out.with_suffix(".tex")}')
 
 
