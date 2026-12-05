@@ -46,6 +46,15 @@ echo "== job ${SLURM_JOB_ID} on $(hostname) =="
 nvidia-smi --query-gpu=name,memory.total,driver_version --format=csv
 python -c "import torch; print('torch', torch.__version__, 'cuda', torch.version.cuda, 'available', torch.cuda.is_available())"
 
+# Refuse to train on CPU. On a node with a broken GPU stack (e.g. CUDA error 802 on one
+# CLSP node) torch silently falls back to CPU: the job "succeeds" about 15x slower and
+# with different numerics than the GPU runs it is compared against.
+if ! python -c "import sys, torch; sys.exit(0 if torch.cuda.is_available() else 1)" 2>/dev/null; then
+  echo "CUDA is not available on $(hostname); refusing to train on CPU." >&2
+  echo "Resubmit with --exclude=$(hostname) and report the node to the cluster admins." >&2
+  exit 75
+fi
+
 # Fail fast (instead of hanging on a download) if the model was not prefetched.
 python - <<'EOF'
 import os, sys

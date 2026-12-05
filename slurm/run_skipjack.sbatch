@@ -60,6 +60,12 @@ print('torch', torch.__version__, 'cuda', torch.version.cuda, 'available', torch
 if torch.cuda.is_available():
     free, total = torch.cuda.mem_get_info()
     print(f'GPU memory: {total / 2**30:.1f} GiB total, {free / 2**30:.1f} GiB free')
+else:
+    # A node with a broken GPU stack lets torch fall back to CPU silently: the run would
+    # "succeed" about 15x slower and with different numerics. Refuse (exit 75 = no CUDA).
+    import sys
+    print('CUDA is not available; refusing to train on CPU.', file=sys.stderr)
+    sys.exit(75)
 EOF
 
 # Fail fast (instead of hanging on a download) if the model was not prefetched.
@@ -94,6 +100,11 @@ if [[ "${PRUNE_CHECKPOINTS:-0}" == "1" ]]; then
 fi
 if [[ -n "${MICRO_BATCH:-}" ]]; then  # gradient accumulation: same 8 sequences per step
   args+=(--micro-batch "${MICRO_BATCH}")
+fi
+# Skipjack's home quota (94 GB) filled up with merged-LoRA models (3.3 GB each even pruned):
+# drop them once a merged run is scored. Set DROP_MERGED_MODELS=0 to keep them.
+if [[ "${DROP_MERGED_MODELS:-1}" == "1" ]]; then
+  args+=(--drop-merged-models)
 fi
 
 echo "== python scripts/run_experiment.py ${args[*]} =="

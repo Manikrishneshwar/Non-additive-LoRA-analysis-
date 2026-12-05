@@ -85,6 +85,19 @@ def summarize(rows):
     return cell_out, fam_out
 
 
+def summarize_by_method(rows):
+    """Like the family pool, but kept apart per training method (vanilla vs anchored).
+
+    Pooling both methods can hide an interaction: anchoring (self-distillation and
+    replay) starves at the 10 optimizer steps a 6-item task gets, so it can prefer a
+    higher rate than vanilla does for the same operator.
+    """
+    groups = defaultdict(lambda: defaultdict(list))
+    for r in rows:
+        groups[(r.get('method'),) + tuple(r.get(k) for k in FAMILY)][r['lr']].append(r['final'])
+    return {g: {lr: sum(v) / len(v) for lr, v in by.items()} for g, by in groups.items()}
+
+
 def main():
     p = argparse.ArgumentParser(description=__doc__,
                                 formatter_class=argparse.RawDescriptionHelpFormatter)
@@ -111,6 +124,14 @@ def main():
         note = '  (tie within 0.02: kept the paper\'s rate)' if tied and pick == DEFAULT_LR else \
                '  (tie within 0.02)' if tied else ''
         print(f'  {operator} r{rank} g{group}k{top_k}{gate_label(fam[5:])} [{model}]: '
+              + '  '.join(f'{lr:g}: {s:.3f}' for lr, s in sorted(scores.items()))
+              + f'  -> use {pick:g}{note}')
+    print('\nper arm family and method (the rate to use for each training method):')
+    for grp, scores in sorted(summarize_by_method(rows).items(), key=str):
+        method, operator, rank, group, top_k, model = grp[:6]
+        pick, tied = choose(scores)
+        note = '  (tie within 0.02)' if tied else ''
+        print(f'  {method:18s} {operator} r{rank} g{group}k{top_k}{gate_label(grp[6:])}: '
               + '  '.join(f'{lr:g}: {s:.3f}' for lr, s in sorted(scores.items()))
               + f'  -> use {pick:g}{note}')
 
