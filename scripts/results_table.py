@@ -225,6 +225,35 @@ def same_rank_table(runs, methods, sparse_arms=SPARSE, dense_arms=CONTROLS):
     return head, rows
 
 
+LR_CHECK = (5e-4, 1e-3)   # the two rates the base and the sparse arms were picked at
+
+
+def lr_check_table(runs, methods, arms=None, lrs=LR_CHECK):
+    """Every arm at both rates, against the base at the SAME rate, and against itself at the other rate.
+
+    Tables 1 and 1b read each arm at its own picked rate, so where the base and a sparse arm were
+    picked at different rates their difference mixes the arm with the rate. Here the rate is held
+    fixed in the first two delta columns, and the last column is the rate's effect on the arm itself."""
+    arms = arms or [BASE] + SPARSE
+    lo, hi = lrs
+    head = ['Arm']
+    for m, label in methods:
+        head += [f'{label} {lr_text(lo)} %', f'{label} {lr_text(hi)} %',
+                 f'Delta vs base at {lr_text(lo)}, pp [95% CI]', f'Delta vs base at {lr_text(hi)}, pp [95% CI]',
+                 f'Rate effect, {lr_text(hi)} minus {lr_text(lo)}, pp [95% CI]']
+    rows = []
+    for arm in arms:
+        row = [arm[0]]
+        for m, _ in methods:
+            at_lo, at_hi = cells(runs, arm, m, lo), cells(runs, arm, m, hi)
+            row += [pct(mean_of(at_lo, 'final')), pct(mean_of(at_hi, 'final'))]
+            for cs, rate in ((at_lo, lo), (at_hi, hi)):
+                row.append('reference' if arm is BASE else delta_cell(paired_difference(cs, cells(runs, BASE, m, rate))))
+            row.append(delta_cell(paired_difference(at_hi, at_lo)))
+        rows.append(('row', row))
+    return head, rows
+
+
 def seed_gap(cs):
     """Mean over datasets of |final retention of seed 41 - seed 42|, in points (None if any pair is missing).
 
@@ -337,7 +366,12 @@ def build(runs, scale='tiny'):
                            [HADAMARD, POLYNOMIAL, ORTHOGONAL, MOMENT, ORTH_CONTROL])],
                          show_lr=True)),
     ]
-    return tables if scale == 'tiny' else tables[:-1]
+    if scale == 'tiny':
+        return tables
+    mid = tables[:-1]                                 # merged runs exist only at tiny scale
+    mid.insert(2, ('Table 1c. Learning-rate check, anchored: each arm at both rates, base compared at the same rate',
+                   lr_check_table(runs, SHARED_METHODS[1:])))
+    return mid
 
 
 NOTES_MID = """\
@@ -353,7 +387,11 @@ column in Table 2 shows how far two seeds of the same arm differ, and a differen
 that is not evidence of an effect. W/T/L counts pairs where the arm is right and the base wrong,
 both or neither right, and the arm wrong and the base right. Each arm runs at the learning rate
 picked on the tiny dev tasks (Table 2 lists it); that pick was made at 10 optimizer steps per task
-and mid scale has about 130, so it may not be the best rate here. Anchored runs are not
+and mid scale has about 130, so it may not be the best rate here. Table 1c checks that for the
+anchored arms: it reads the base and each sparse arm at both rates, compares each sparse arm with
+the base at the same rate, and shows the effect of the rate on each arm. It is a sensitivity check,
+not a re-pick: the rates in Tables 1 to 3 stay the ones chosen on the dev tasks, because choosing
+them again from these test results would tune on the test set. Anchored runs are not
 bit-reproducible (same-cluster reruns change about 3% of generated answers). Table 1b compares each
 sparse arm with dense additive of the same active rank, its own control (six comparisons, no
 multiplicity correction); a large gap against a dense low-rank anchored arm can reflect that arm
@@ -363,7 +401,7 @@ are in the same result trees.\
 """
 
 LATEX_TABLES = {'Table 1.': 'tab:base-vs-sparse', 'Table 1b.': 'tab:sparse-vs-dense',
-                'Table 4.': 'tab:merged-base'}   # the tables the paper takes; the rest stay in the .md
+                'Table 1c.': 'tab:lr-check', 'Table 4.': 'tab:merged-base'}   # the tables the paper takes; the rest stay in the .md
 
 
 def main():

@@ -171,3 +171,25 @@ def test_seed_gap_is_the_mean_distance_between_the_two_seeds_over_datasets():
 def test_merged_table_is_left_out_of_the_mid_report():
     assert [t for t, _ in rt.build({}, 'mid')][-1].startswith('Table 3.')
     assert [t for t, _ in rt.build({}, 'tiny')][-1].startswith('Table 4.')
+
+
+def test_lr_check_holds_the_rate_fixed_and_shows_the_rate_effect_on_each_arm(tmp_path):
+    cell = lambda n: [i < n for i in range(30)]                          # noqa: E731
+    for lr, n_base, n_sparse in ((5e-4, 10, 5), (1e-3, 20, 5)):
+        fill(tmp_path, 'additive', 8, [cell(n_base)] * 6, method='si_sd_replay', lr=lr)
+        fill(tmp_path, 'sparse', 8, [cell(n_sparse)] * 6, method='si_sd_replay', lr=lr, group=2, top_k=1)
+    runs = rt.load_runs([tmp_path])
+    head, rows = rt.lr_check_table(runs, rt.SHARED_METHODS[1:], arms=[rt.BASE, rt.SPARSE[1]])
+    base, sparse = [r for _, r in rows]
+    assert base[1:3] == ['33.3', '66.7'] and base[3:5] == ['reference', 'reference']
+    assert base[5].startswith('+33.3') and base[5].endswith('*')         # the base likes the higher rate
+    assert sparse[1:3] == ['16.7', '16.7']
+    assert sparse[3].startswith('-16.7') and sparse[4].startswith('-50.0')   # base compared at the SAME rate
+    assert sparse[5].startswith('+0.0') and not sparse[5].endswith('*')     # no rate effect on sparse
+    assert '5e-4' in head[1] and '1e-3' in head[2]
+
+
+def test_mid_report_has_the_rate_check_right_after_the_same_rank_table_and_tiny_does_not():
+    mid = [t for t, _ in rt.build({}, 'mid')]
+    assert mid[2].startswith('Table 1c.') and mid[-1].startswith('Table 3.')
+    assert not any(t.startswith('Table 1c.') for t, _ in rt.build({}, 'tiny'))
