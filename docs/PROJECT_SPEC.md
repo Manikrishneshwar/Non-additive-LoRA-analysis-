@@ -335,6 +335,32 @@ implementation (section 5.4), so there is no efficiency gain to offset it. Not r
 groups (active rank 6) and its dense r = 6 control, vanilla for the combination arm, or any rate other
 than 1e-3.
 
+**Routing audit (Dec 6, all 104 sparse runs, 520 task checkpoints; `scripts/route_audit.py`, results in
+`docs/route_audit.md`).** The hard top-k router has no load balancing (section 5.4), and the audit
+measures what that costs, over every report-scale sparse run (tiny and mid, vanilla and anchored, g = 1,
+2, 4 and g = 2 with two groups, both rates). Counts include padding tokens and, when anchored, replay.
+- **Usage is uneven in every setup.** Anchored mid, g = 1: normalized entropy 0.54 at 5e-4 and 0.64 at
+  1e-3 (1 = even); the router uses about 3.7 to 4.5 of the 8 stored groups; its most-used group takes
+  52 to 59% of tokens against 12.5% if even; a group is dead (under 1% of tokens) in 42 to 62% of
+  modules and always on (over 90%) in 15 to 19%. g = 2 and g = 4 read 0.59 to 0.74, using about 5.0 to
+  5.6 of 8 and 6.4 to 6.8 of 8 stored rank, and the two-groups-active arm is the most even (0.91; 7.1 of
+  8) and the best sparse arm (64.8).
+- **Anchored training is less balanced than vanilla at the same g** (g = 1 entropy 0.54 against 0.69),
+  and the loss is concentrated in `q_proj` (0.30 against 0.72), `gate_proj` (0.27 against 0.51) and
+  `up_proj`, and in the last third of the layers (0.42 against 0.65 in the first third). The higher
+  rate is more even than 5e-4 at the same g.
+- **Tasks share groups; the router does not give each task its own.** The group-usage vectors of
+  consecutive tasks have cosine similarity 0.81 to 0.99, the same most-used group in 56 to 88% of
+  modules, and 0.60 to 0.96 between the first and last task, under vanilla (0.87 to 0.96 at mid) as
+  well as under replay. The usual continual-learning argument for sparse groups (different tasks update
+  different groups) is not what this router does.
+- **What it does not show.** Balance and retention rise together across arms, but active rank is
+  confounded with balance (a larger g has fewer groups to balance), so the audit cannot say whether
+  balancing the router would raise retention. That needs a run with a balanced router, which changes
+  the operator and is not part of the specified comparison. The parity runs that activate every group
+  are left out, and the 9 ARCH tiny runs in `runs_a100` were not audited (their route files were not
+  pulled).
+
 **The stratified dataset to work with.** Two fixed subsets per dataset are kept in the repo under
 `data_subsets/` (about 120 KB in total; see its README). Everyone uses these exact items.
 
@@ -595,7 +621,7 @@ python scripts/gate_report.py <run_dir>            # moment gates per task
 | `scripts/make_grid.py` | plans and submits jobs; estimates; platforms (`clsp`, `skipjack`); tiers |
 | `scripts/make_subset.py` | stratified, seeded subsets of the task stream |
 | `scripts/cost_table.py`, `model_dims.py`, `model_table.py` | cost model, model architectures, backbone comparison |
-| `scripts/peak_memory.py`, `route_report.py`, `gate_report.py`, `pick_lr.py`, `aggregate.py` | peak memory, sparse routing usage, moment-gate behaviour, learning-rate choice, results table |
+| `scripts/peak_memory.py`, `route_report.py`, `route_audit.py`, `gate_report.py`, `pick_lr.py`, `aggregate.py` | peak memory, sparse routing usage, moment-gate behaviour, learning-rate choice, results table |
 | `scripts/results_table.py` | the main comparison tables: each arm against additive `r = 8`, paired per item, with rows kept for the other operators (reads the same result trees; `aggregate.py` stays the flat per-run CSV) |
 | `slurm/run_operator.sbatch`, `slurm/run_skipjack.sbatch` | job templates |
 | `configs/experiments.yaml`, `docs/` | shared grid, research plan, this spec |
