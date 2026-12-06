@@ -308,6 +308,19 @@ per anchored run, against 1 to 1.5 and 13 to 15 min at tiny scale) and is the fo
 The tiny scale can mislead: the sparse-over-dense gains of +8 to +20 points under anchoring that it
 showed did not replicate at mid scale (Dec 5).
 
+**Learning-rate check at mid scale (Dec 5, 24 anchored runs).** Each arm's rate was picked on the
+dev tasks, and the base (5e-4) and the sparse arms (1e-3) were picked at different rates, so the
+anchored deficit of sparse against the base could have been the rate. We ran the base at 1e-3 and
+sparse g = 1, 2, 4 at 5e-4, so every arm has both rates (Table 1c of `results_table.py --scale mid`).
+At the same rate sparse is still below the base by 12 to 16 points at 5e-4 and by 14 to 22 at
+1e-3 (all intervals exclude zero), so the deficit belongs to the arm and not to the rate. The sparse
+arms learn each new task as well as the base (immediate acquisition about 92%) and forget more
+(37 to 48% against 27%). The base itself gains 4.1 points [2.2, 6.0] at 1e-3 over its dev-picked
+5e-4, which is about twice the seed gap: the tiny-scale pick is not the best base rate at mid scale.
+We keep the dev-picked rates for the main tables (re-picking from test results would tune on the
+test set) and report the 1e-3 base as a sensitivity row. Anyone comparing an operator with the
+anchored base should know that the base reads 71.0 at 5e-4 and 75.1 at 1e-3.
+
 **The stratified dataset to work with.** Two fixed subsets per dataset are kept in the repo under
 `data_subsets/` (about 120 KB in total; see its README). Everyone uses these exact items.
 
