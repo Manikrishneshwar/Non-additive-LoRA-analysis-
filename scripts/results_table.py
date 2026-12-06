@@ -41,6 +41,8 @@ DEFAULT_LR = 5e-4
 BASE = ('Additive r = 8 (base)', 'additive', 8, None, None)
 SPARSE = [(f'Sparse g = {g}, top-1', 'sparse', 8, g, 1) for g in (1, 2, 4)]
 CONTROLS = [(f'Additive r = {r}', 'additive', r, None, None) for r in (1, 2, 4)]
+# Several small groups at once: active rank g * top_k = 4, the same as sparse g = 4 and dense r = 4.
+SPARSE_COMBO = [('Sparse g = 2, top-2 (active rank 4)', 'sparse', 8, 2, 2)]
 # Other operators. A row shows "-" until its runs are in the trees, then fills itself.
 HADAMARD = ('Multiplicative / Hadamard (Ryan Binder)', 'hadamard', 8, None, None)
 POLYNOMIAL = ('Polynomial (Uday Yadav)', 'polynomial', 8, None, None)
@@ -185,10 +187,10 @@ def retention_table(runs, methods, groups, show_lr=False):
         rows.append(section(title, len(head)))
         for entry in entries:
             arm, lrmap = entry if len(entry) == 2 else (entry, None)
-            _, op, rank, group, _ = arm
+            _, op, rank, group, top_k = arm
             lr_of = lambda m, lrmap=lrmap, op=op, rank=rank: (lrmap or {}).get(m, lr_for(m, op, rank))  # noqa: E731
             empty = all(c is None for m, _ in methods for c in cells(runs, arm, m, lr_of(m)))
-            row = [arm[0] + partial(runs, arm, methods, lr_of), f'{rank} / {group or rank}',
+            row = [arm[0] + partial(runs, arm, methods, lr_of), f'{rank} / {group * top_k if group else rank}',
                    f'{n_params(op, rank) / 1e6:.2f}M']
             if show_lr:
                 row.append('-' if empty else ' / '.join(lr_text(lr_of(m)) for m, _ in methods))
@@ -215,12 +217,31 @@ def same_rank_table(runs, methods, sparse_arms=SPARSE, dense_arms=CONTROLS):
                  'W/T/L pairs']
     rows = []
     for sp in sparse_arms:
-        dn = next(a for a in dense_arms if a[2] == sp[3])
+        dn = next(a for a in dense_arms if a[2] == sp[3] * sp[4])
         row = [sp[0] + partial(runs, sp, methods), dn[0] + partial(runs, dn, methods)]
         for m, _ in methods:
             sc, dc = cells(runs, sp, m), cells(runs, dn, m)
             d = paired_difference(sc, dc)
             row += [pct(mean_of(sc, 'final')), pct(mean_of(dc, 'final')), delta_cell(d), wtl(d)]
+        rows.append(('row', row))
+    return head, rows
+
+
+def pair_table(runs, methods, pairs):
+    """Arm A against arm B, each at its picked rate, paired per item (A minus B).
+
+    For arms with the same active rank but a different structure, e.g. two groups of rank 2 against
+    one group of rank 4: does spreading the active rank over several groups help?"""
+    head = ['Arm A', 'Arm B']
+    for _, label in methods:
+        head += [f'{label}: A %', 'B %', 'A minus B, pp [95% CI]', 'W/T/L pairs']
+    rows = []
+    for a, b in pairs:
+        row = [a[0] + partial(runs, a, methods), b[0] + partial(runs, b, methods)]
+        for m, _ in methods:
+            ac, bc = cells(runs, a, m), cells(runs, b, m)
+            d = paired_difference(ac, bc)
+            row += [pct(mean_of(ac, 'final')), pct(mean_of(bc, 'final')), delta_cell(d), wtl(d)]
         rows.append(('row', row))
     return head, rows
 
@@ -345,15 +366,16 @@ r = 8 in its own allocation (shared or merged, spec section 6.3).\
 def build(runs, scale='tiny'):
     """[(title, (head, rows))] in report order; merged runs exist only at tiny scale."""
     shared_others = [HADAMARD, POLYNOMIAL]
-    all_shared = [BASE] + SPARSE + CONTROLS + shared_others
+    combo = SPARSE_COMBO if scale == 'mid' else []          # run at mid scale only
+    all_shared = [BASE] + SPARSE + combo + CONTROLS + shared_others
     tables = [
         ('Table 1. Final retention, shared LoRA: base vs sparse decomposition',
          retention_table(runs, SHARED_METHODS,
-                         [('Base', [BASE]), ('Sparse decomposition (stored rank 8)', SPARSE),
+                         [('Base', [BASE]), ('Sparse decomposition (stored rank 8)', SPARSE + combo),
                           ('Controls: dense additive at the same active rank', CONTROLS),
                           ('Other operators (same protocol, filled when run)', shared_others)])),
         ('Table 1b. Sparse decomposition vs dense additive at the same active rank',
-         same_rank_table(runs, SHARED_METHODS)),
+         same_rank_table(runs, SHARED_METHODS, SPARSE + combo)),
         ('Table 2. Secondary metrics, shared LoRA', secondary_table(runs, SHARED_METHODS, all_shared)),
         ('Table 3. Final retention per dataset (mean of 2 seeds), shared LoRA',
          dataset_table(runs, SHARED_METHODS, all_shared)),
@@ -371,6 +393,8 @@ def build(runs, scale='tiny'):
     mid = tables[:-1]                                 # merged runs exist only at tiny scale
     mid.insert(2, ('Table 1c. Learning-rate check, anchored: each arm at both rates, base compared at the same rate',
                    lr_check_table(runs, SHARED_METHODS[1:])))
+    mid.insert(3, ('Table 1d. Same active rank 4: two groups of rank 2 against one group of rank 4, sparse',
+                   pair_table(runs, SHARED_METHODS[1:], [(SPARSE_COMBO[0], SPARSE[2])])))
     return mid
 
 
@@ -393,15 +417,17 @@ the base at the same rate, and shows the effect of the rate on each arm. It is a
 not a re-pick: the rates in Tables 1 to 3 stay the ones chosen on the dev tasks, because choosing
 them again from these test results would tune on the test set. Anchored runs are not
 bit-reproducible (same-cluster reruns change about 3% of generated answers). Table 1b compares each
-sparse arm with dense additive of the same active rank, its own control (six comparisons, no
-multiplicity correction); a large gap against a dense low-rank anchored arm can reflect that arm
+sparse arm with dense additive of the same active rank, its own control (seven comparisons, no
+multiplicity correction). The arm "g = 2, top-2" activates two groups of rank 2 per token (active
+rank 4); it was run at mid scale only, anchored only, at the anchored sparse rate (1e-3), and Table
+1d sets it against sparse g = 4 (one group of rank 4, the same active rank). A large gap against a dense low-rank anchored arm can reflect that arm
 failing to learn the new task (see immediate acquisition in Table 2), not better retention.
 Results come from full A100s (ARCH `a100`). Rows for the other operators show `-` until their runs
 are in the same result trees.\
 """
 
 LATEX_TABLES = {'Table 1.': 'tab:base-vs-sparse', 'Table 1b.': 'tab:sparse-vs-dense',
-                'Table 1c.': 'tab:lr-check', 'Table 4.': 'tab:merged-base'}   # the tables the paper takes; the rest stay in the .md
+                'Table 1c.': 'tab:lr-check', 'Table 1d.': 'tab:sparse-combo', 'Table 4.': 'tab:merged-base'}   # the tables the paper takes; the rest stay in the .md
 
 
 def main():

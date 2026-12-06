@@ -321,6 +321,20 @@ We keep the dev-picked rates for the main tables (re-picking from test results w
 test set) and report the 1e-3 base as a sensitivity row. Anyone comparing an operator with the
 anchored base should know that the base reads 71.0 at 5e-4 and 75.1 at 1e-3.
 
+**Combining groups (Dec 6, 6 anchored runs).** Sparse g = 2 with two groups active per token (active
+rank 4, `sparse_g2k2`) was run at mid scale, anchored, at 1e-3, to test whether spreading the active
+rank over several groups helps. It reads 64.8, between sparse g = 4 with one group (61.6) and dense
+r = 4 (67.2): +3.2 [+1.2, +5.3] over g = 4 (Table 1d) and -2.5 [-4.5, -0.4] under dense r = 4 (Table
+1b). It is 6.2 points below the base at the base's picked rate (Table 1) and about 10 below the 1e-3 base. Both gaps are about the size of the seed gaps (2.6 to 5.4 points), and the
+interval counts test-set noise only, so they are suggestive, not conclusive. Forgetting stays at
+37.2% against 26.6% for the base, and acquisition is the highest of the sparse arms (94.5%). Retention
+tracks active rank for sparse and dense alike, and sparse does not beat dense at the same active
+rank, so H3 (a stored rank 8 with sparse activation approaches dense rank-8 retention at a fraction
+of the active rank) is not supported at active rank 1, 2 or 4. Sparse also saves no compute in our
+implementation (section 5.4), so there is no efficiency gain to offset it. Not run: g = 2 with three
+groups (active rank 6) and its dense r = 6 control, vanilla for the combination arm, or any rate other
+than 1e-3.
+
 **The stratified dataset to work with.** Two fixed subsets per dataset are kept in the repo under
 `data_subsets/` (about 120 KB in total; see its README). Everyone uses these exact items.
 

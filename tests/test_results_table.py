@@ -193,3 +193,28 @@ def test_mid_report_has_the_rate_check_right_after_the_same_rank_table_and_tiny_
     mid = [t for t, _ in rt.build({}, 'mid')]
     assert mid[2].startswith('Table 1c.') and mid[-1].startswith('Table 3.')
     assert not any(t.startswith('Table 1c.') for t, _ in rt.build({}, 'tiny'))
+
+
+def test_combination_arm_is_paired_with_dense_of_its_active_rank_and_with_the_one_group_sparse(tmp_path):
+    cell = lambda n: [i < n for i in range(30)]                          # noqa: E731
+    combo, g4 = rt.SPARSE_COMBO[0], rt.SPARSE[2]
+    fill(tmp_path, 'sparse', 8, [cell(21)] * 6, method='si_sd_replay', lr=1e-3, group=2, top_k=2)   # active rank 4
+    fill(tmp_path, 'sparse', 8, [cell(15)] * 6, method='si_sd_replay', lr=1e-3, group=4, top_k=1)
+    fill(tmp_path, 'additive', 4, [cell(18)] * 6, method='si_sd_replay', lr=1e-3)
+    runs = rt.load_runs([tmp_path])
+    _, rows = rt.same_rank_table(runs, rt.SHARED_METHODS[1:], rt.SPARSE + [combo])
+    by_arm = {r[0]: r for _, r in rows}
+    assert by_arm[combo[0]][1] == 'Additive r = 4'                      # g * top_k = 4, not g = 2
+    assert by_arm[combo[0]][4].startswith('+10.0')                      # 70.0 against 60.0
+    _, pair = rt.pair_table(runs, rt.SHARED_METHODS[1:], [(combo, g4)])
+    assert pair[0][1][2:4] == ['70.0', '50.0'] and pair[0][1][4].startswith('+20.0')
+    _, table = rt.retention_table(runs, rt.SHARED_METHODS[1:], [('Sparse', [combo])])
+    assert table[1][1][1] == '8 / 4'                                    # the active rank is shown
+
+
+def test_combination_arm_and_its_tables_exist_at_mid_scale_only():
+    mid = [t for t, _ in rt.build({}, 'mid')]
+    assert [t.split('.')[0] for t in mid[:4]] == ['Table 1', 'Table 1b', 'Table 1c', 'Table 1d']
+    tiny = rt.build({}, 'tiny')
+    assert not any(t.startswith('Table 1d.') for t, _ in tiny)
+    assert not any(row[0].startswith('Sparse g = 2, top-2') for _, (_, rows) in tiny for kind, row in rows if kind == 'row')
