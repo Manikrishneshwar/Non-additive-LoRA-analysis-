@@ -437,7 +437,7 @@ multiplicity correction). The arm "g = 2, top-2" activates two groups of rank 2 
 rank 4); it was run at mid scale only, anchored only, at the anchored sparse rate (1e-3), and Table
 1d sets it against sparse g = 4 (one group of rank 4, the same active rank). A large gap against a dense low-rank anchored arm can reflect that arm
 failing to learn the new task (see immediate acquisition in Table 2), not better retention.
-Results come from full A100s (ARCH `a100`). Rows for the other operators show `-` until their runs
+Results come from full A100s; slice runs are excluded. Rows for the other operators show `-` until their runs
 are in the same result trees.\
 """
 
