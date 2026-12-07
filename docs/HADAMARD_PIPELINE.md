@@ -417,3 +417,7 @@ COMPLETED on A100 between 00:56 and 01:55, each with `results.json`. Hadamard r8
   si_sd_replay 1e-2, 3 datasets x 2 seeds (1394323 to 1394334; time limits raised to 3 h and 4 h by hand,
   since the planner's 1 h guess does not cover hadamard's dense forward in mid-scale evaluation).
   Realized rank of add_r8 (vanilla s41, local adapters): job 1394339.
+* Realized rank of add_r8 (job 1394339, vanilla s41, after task 4, layers 0/13/27): numerical rank 8.0,
+  90%/99% energy rank 4.2-4.6 / 7.4-7.6, effective 6.3-6.6, stable 1.9-2.2. Hadamard at 5e-3 on the same
+  scope (job 1382216): numerical ~1750, 99% energy ~1430-1440, stable ~140. The rank gap that H1 needs is
+  there: roughly 190x by 99%-energy rank and 65x by stable rank.
