@@ -36,6 +36,10 @@ DEFAULT_MODEL = 'Qwen/Qwen3-4B-Base'  # the paper's backbone; the Real-QA stream
 # adapter_ops, so the runner and planner work without torch installed.
 MOMENT_DEFAULTS = {'moment_beta': 0.95, 'moment_penalty': 0.5, 'moment_floor': 0.05,
                    'moment_normalize': False}
+# The paper's batch: 8 sequences per optimizer step. --micro-batch splits it into
+# 8 / micro-batch forward passes with gradient accumulation (upstream --grad_accum):
+# the same items and the same number of optimizer steps per task, less GPU memory.
+BATCH = 8
 
 try:
     from scripts.make_subset import build_subset, subset_dir
@@ -87,6 +91,11 @@ def parser():
     p.add_argument('--moment-normalize', action='store_true',
                    help='moment-gated ablation: rescale gates to average 1, so they move weight '
                         'between components instead of shrinking all of them')
+    p.add_argument('--micro-batch', type=int, default=BATCH,
+                   help=f'sequences per forward pass (default {BATCH}, the paper\'s batch). '
+                        f'Smaller values accumulate gradients over {BATCH} / micro-batch passes, '
+                        'so each optimizer step still sees the same items; used to fit anchored '
+                        'runs on a 20 GB GPU. Non-default values get their own run directory.')
     p.add_argument('--final-only', action='store_true',
                    help='score only the final checkpoint (upstream --final_only). Use for '
                         'long horizons: full evaluation scores every checkpoint on the whole '
@@ -109,6 +118,9 @@ def parser():
 def validate(a, method_flags):
     if a.rank < 1 or a.n_tasks < 1 or a.epochs < 1:
         raise ValueError('rank, n-tasks and epochs must be positive')
+    micro = getattr(a, 'micro_batch', BATCH)
+    if not 1 <= micro <= BATCH or BATCH % micro:
+        raise ValueError(f'micro-batch must divide {BATCH} (1, 2, 4 or 8)')
     if getattr(a, 'items_per_task', None) is not None and a.items_per_task < 1:
         raise ValueError('items-per-task must be positive')
     if getattr(a, 'task_offset', 0) and not getattr(a, 'items_per_task', None):
@@ -169,6 +181,9 @@ def run_key(a):
         variant += f'_g{a.group_size}k{a.top_k}'
     if a.operator == 'moment':  # non-default gate settings never share the spec's directory
         variant += moment_suffix(a)
+    micro = getattr(a, 'micro_batch', BATCH)
+    if micro != BATCH:  # accumulated runs never share a directory with batch-8 runs
+        variant += f'_ub{micro}'
     if a.lr != DEFAULT_LR:
         variant += f'_lr{a.lr:g}'
     return (f'{a.dataset}/{a.method}/{a.operator}/'
@@ -194,11 +209,12 @@ def commands(a, upstream):
                 if subset_k else upstream/DATASET_PATHS[a.dataset])
     checkpoint_parent = out/'checkpoints'
     result_parent = out/'results'
+    micro = getattr(a, 'micro_batch', BATCH)
     common = [
         '--model', a.model, '--data_dir', str(data_dir),
         '--n_tasks', str(a.n_tasks), '--seed', str(a.seed),
-        '--lr',format(a.lr,'g'), '--epochs',str(a.epochs), '--batch_size','8',
-        '--grad_accum','1', '--max_seq_len','384',
+        '--lr',format(a.lr,'g'), '--epochs',str(a.epochs), '--batch_size',str(micro),
+        '--grad_accum',str(BATCH // micro), '--max_seq_len','384',
         '--lora_r',str(a.rank), '--lora_alpha',str(alpha), '--lora_dropout','0.05',
         '--lora_target_modules', TARGETS[a.placement],
         '--weight_decay','0.01','--warmup_frac','0.05','--boxed_answers',
@@ -228,6 +244,7 @@ def commands(a, upstream):
         'poly_lambda':a.poly_lambda, 'group_size':a.group_size,'top_k':a.top_k,
         **({k: getattr(a, k, v) for k, v in MOMENT_DEFAULTS.items()}
            if a.operator == 'moment' else {}),
+        'micro_batch': micro, 'grad_accum': BATCH // micro,
         'final_only': a.final_only, 'prune_checkpoints': a.prune_checkpoints,
         'items_per_task': subset_k, 'subset_seed': a.subset_seed if subset_k else None,
         'task_offset': getattr(a, 'task_offset', 0), 'model': a.model,

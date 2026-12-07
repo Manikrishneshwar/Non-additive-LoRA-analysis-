@@ -98,6 +98,9 @@ fi
 if [[ "${PRUNE_CHECKPOINTS:-0}" == "1" ]]; then
   args+=(--prune-checkpoints)
 fi
+if [[ -n "${MICRO_BATCH:-}" ]]; then  # gradient accumulation: same 8 sequences per step
+  args+=(--micro-batch "${MICRO_BATCH}")
+fi
 # Skipjack's home quota (94 GB) filled up with merged-LoRA models (3.3 GB each even pruned):
 # drop them once a merged run is scored. Set DROP_MERGED_MODELS=0 to keep them.
 if [[ "${DROP_MERGED_MODELS:-1}" == "1" ]]; then

@@ -93,6 +93,9 @@ fi
 if [[ "${PRUNE_CHECKPOINTS:-0}" == "1" ]]; then
   args+=(--prune-checkpoints)
 fi
+if [[ -n "${MICRO_BATCH:-}" ]]; then  # gradient accumulation: same 8 sequences per step
+  args+=(--micro-batch "${MICRO_BATCH}")
+fi
 
 echo "== python scripts/run_experiment.py ${args[*]} =="
 python scripts/run_experiment.py "${args[@]}"

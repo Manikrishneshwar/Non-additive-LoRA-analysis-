@@ -16,6 +16,10 @@ tune: if the pooled scores differ by less than the tie width it says so.
 restricts the pool to the merged settings (the `lr_merged` tier), so the merged base and
 moment-gated get a rate chosen on merged runs only. Moment-gate settings are part of the
 arm family, so a non-default gate ablation is never pooled with the spec's gates.
+
+Runs with gradient accumulation (--micro-batch, e.g. anchored runs on a 20 GB slice) see the
+same 8 sequences per step, so they pool into their arm family like batch-8 runs; they are
+kept apart per dataset and setting (manifests without the field count as batch 8).
 """
 from __future__ import annotations
 
@@ -29,7 +33,8 @@ TIE = 0.02
 FAMILY = ('operator', 'rank', 'group_size', 'top_k', 'model',
           # moment-gate settings (absent, i.e. None, for every other operator)
           'moment_beta', 'moment_penalty', 'moment_floor', 'moment_normalize')
-CELL = ('dataset', 'method') + FAMILY
+CELL = ('dataset', 'method') + FAMILY + ('micro_batch',)
+BATCH = 8
 
 
 def load(root, methods=None):
@@ -46,7 +51,9 @@ def load(root, methods=None):
             continue
         final = json.loads(res.read_text()).get('avg_final_accuracy')
         if final is not None:
-            rows.append(dict(m, final=final))
+            row = dict(m, final=final)
+            row.setdefault('micro_batch', BATCH)  # older manifests: the paper's batch of 8
+            rows.append(row)
     return rows
 
 
@@ -105,7 +112,10 @@ def main():
     print('per dataset and setting (final retention by learning rate):')
     for cell, scores in sorted(cells.items(), key=str):
         dataset, method, operator, rank, group, top_k, model = cell[:7]
-        label = f'{dataset:9s} {method:18s} {operator} r{rank} g{group}k{top_k}{gate_label(cell[7:])}'
+        micro = cell[11]
+        accum = '' if micro == BATCH else f' ub{micro}'
+        label = (f'{dataset:9s} {method:18s} {operator} r{rank} g{group}k{top_k}'
+                 f'{gate_label(cell[7:11])}{accum}')
         print(f'  {label:58s}' + '  '.join(f'{lr:g}: {s:.3f}' for lr, s in sorted(scores.items())))
     print('\nper arm family, pooled over datasets and settings:')
     for fam, scores in sorted(families.items(), key=str):
