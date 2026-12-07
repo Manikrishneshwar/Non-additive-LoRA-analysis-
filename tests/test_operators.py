@@ -244,3 +244,68 @@ def test_moment_summary_is_plain_python():
     assert set(summary) == {"gates", "strength_mean", "strength_std", "count"}
     assert summary["count"] == 6 and len(summary["gates"]) == 4
     assert all(isinstance(g, float) for g in summary["gates"])
+
+
+# ---- route balancing (bias-based, no loss term) ------------------------------------------------
+from adapter_ops.operators import sparse_forward as _sparse_forward, update_route_bias  # noqa: E402
+
+
+def skewed_tokens(n_tokens=512, group_size=1, rank=8, seed=0):
+    """Activations where group 0 holds most of every token's energy, so the plain router picks it nearly always."""
+    g = torch.Generator().manual_seed(seed)
+    z = torch.randn(1, n_tokens, rank, generator=g) * 0.5
+    z[..., :group_size] *= 20.0
+    return z
+
+
+def usage_entropy(mask):
+    p = mask.reshape(-1, mask.shape[-1]).float().mean(0)
+    p = p / p.sum()
+    return float(-(p[p > 0] * p[p > 0].log()).sum() / torch.tensor(float(p.numel())).log())
+
+
+def test_a_zero_route_bias_picks_the_same_groups_as_no_bias():
+    z, B = skewed_tokens(), torch.randn(5, 8)
+    out0, mask0 = _sparse_forward(z, B, group_size=2, top_k=1, scale=1.0)
+    out1, mask1 = _sparse_forward(z, B, group_size=2, top_k=1, scale=1.0, route_bias=torch.zeros(4))
+    assert torch.equal(mask0, mask1) and torch.equal(out0, out1)
+
+
+def test_the_bias_changes_which_groups_run_but_not_how_strongly():
+    z, B = skewed_tokens(), torch.randn(5, 8)
+    bias = torch.tensor([-10.0, 0.0, 0.0, 0.0])                       # push the favourite group out
+    out, mask = _sparse_forward(z, B, group_size=2, top_k=1, scale=1.0, route_bias=bias)
+    assert mask[..., 0].sum() == 0 and torch.all(mask.sum(-1) == 1)
+    expected = torch.nn.functional.linear(z * mask.repeat_interleave(2, dim=-1), B)
+    torch.testing.assert_close(out, expected)                          # a 0/1 gate: no rescaling
+
+
+def test_updating_the_bias_from_usage_spreads_tokens_over_the_groups():
+    z, B = skewed_tokens(group_size=1), torch.randn(5, 8)
+    bias = torch.zeros(8)
+    _, mask = _sparse_forward(z, B, group_size=1, top_k=1, scale=1.0, route_bias=bias)
+    before = usage_entropy(mask)
+    for _ in range(400):
+        _, mask = _sparse_forward(z, B, group_size=1, top_k=1, scale=1.0, route_bias=bias)
+        update_route_bias(bias, mask, top_k=1, rate=0.01)
+    after = usage_entropy(mask)
+    assert before < 0.3 and after > 0.95                              # collapsed router -> nearly even
+    assert bias[0] < 0 < bias[1:].max()                               # the favourite was penalised
+
+
+def test_the_update_targets_top_k_over_n_groups_and_takes_the_right_sign():
+    mask = torch.zeros(100, 4)
+    mask[:, 0] = 1.0
+    mask[:50, 1] = 1.0                                                # usage 1.0, 0.5, 0, 0 with top_k=2 -> even = 0.5
+    bias = torch.zeros(4)
+    update_route_bias(bias, mask, top_k=2, rate=0.1)
+    torch.testing.assert_close(bias, torch.tensor([-0.1, 0.0, 0.1, 0.1]))   # over, exactly even, under, under
+
+
+def test_two_groups_per_token_also_balance():
+    z, B = skewed_tokens(group_size=2), torch.randn(5, 8)
+    bias = torch.zeros(4)
+    for _ in range(400):
+        _, mask = _sparse_forward(z, B, group_size=2, top_k=2, scale=1.0, route_bias=bias)
+        update_route_bias(bias, mask, top_k=2, rate=0.01)
+    assert usage_entropy(mask) > 0.95 and torch.all(mask.sum(-1) == 2)

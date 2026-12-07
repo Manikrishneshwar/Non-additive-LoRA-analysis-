@@ -1,0 +1,27 @@
+{"event": "meta", "script": "train.py", "argv": ["--model", "Qwen/Qwen3-1.7B-Base", "--data_dir", "third_party/compose-cl/data/synthetic_qa/llm_qa", "--n_tasks", "5", "--seed", "41", "--lr", "0.001", "--epochs", "10", "--batch_size", "8", "--grad_accum", "1", "--max_seq_len", "384", "--lora_r", "1", "--lora_alpha", "2", "--lora_dropout", "0.05", "--lora_target_modules", "q_proj,k_proj,v_proj,o_proj,gate_proj,up_proj,down_proj", "--weight_decay", "0.01", "--warmup_frac", "0.05", "--boxed_answers", "--output_dir", "runs/sparse/mid/llm_qa/vanilla/additive/r1_all_qwen3-1.7b-base_T5_lr0.001/seed_41/checkpoints"], "model": "Qwen/Qwen3-1.7B-Base", "data_dir": "third_party/compose-cl/data/synthetic_qa/llm_qa", "n_tasks": 5, "device_name": "NVIDIA A100-SXM4-80GB", "device_total_mb": 81153, "t": 1796458459.9, "task": null, "alloc_mb": 0, "reserved_mb": 0, "max_alloc_mb": 0, "max_reserved_mb": 0, "rss_peak_mb": 682, "rss_mb": 682}
+{"event": "task_train_start", "t": 1796458462.2, "task": 0, "alloc_mb": 3286, "reserved_mb": 3306, "max_alloc_mb": 3286, "max_reserved_mb": 3306, "rss_peak_mb": 4177, "rss_mb": 911}
+{"event": "sample", "t": 1796458469.9, "task": 0, "alloc_mb": 3588, "reserved_mb": 4876, "max_alloc_mb": 4709, "max_reserved_mb": 4876, "rss_peak_mb": 4177, "rss_mb": 1679}
+{"event": "sample", "t": 1796458479.9, "task": 0, "alloc_mb": 3436, "reserved_mb": 4920, "max_alloc_mb": 4709, "max_reserved_mb": 4920, "rss_peak_mb": 4177, "rss_mb": 1680}
+{"event": "task_train_end", "t": 1796458487.3, "task": 0, "alloc_mb": 3358, "reserved_mb": 4920, "max_alloc_mb": 4709, "max_reserved_mb": 4920, "rss_peak_mb": 4177, "rss_mb": 1680}
+{"event": "inter_task_end", "t": 1796458487.9, "task": 0, "alloc_mb": 3302, "reserved_mb": 4920, "max_alloc_mb": 4709, "max_reserved_mb": 4920, "rss_peak_mb": 4177, "rss_mb": 1698}
+{"event": "task_train_start", "t": 1796458487.9, "task": 1, "alloc_mb": 3302, "reserved_mb": 4920, "max_alloc_mb": 3302, "max_reserved_mb": 4920, "rss_peak_mb": 4177, "rss_mb": 1698}
+{"event": "sample", "t": 1796458489.9, "task": 1, "alloc_mb": 3848, "reserved_mb": 4920, "max_alloc_mb": 4663, "max_reserved_mb": 4920, "rss_peak_mb": 4177, "rss_mb": 1698}
+{"event": "sample", "t": 1796458499.9, "task": 1, "alloc_mb": 3464, "reserved_mb": 4920, "max_alloc_mb": 4663, "max_reserved_mb": 4920, "rss_peak_mb": 4177, "rss_mb": 1698}
+{"event": "sample", "t": 1796458509.9, "task": 1, "alloc_mb": 3520, "reserved_mb": 4920, "max_alloc_mb": 4663, "max_reserved_mb": 4920, "rss_peak_mb": 4177, "rss_mb": 1698}
+{"event": "task_train_end", "t": 1796458512.9, "task": 1, "alloc_mb": 3351, "reserved_mb": 4920, "max_alloc_mb": 4663, "max_reserved_mb": 4920, "rss_peak_mb": 4177, "rss_mb": 1698}
+{"event": "inter_task_end", "t": 1796458513.8, "task": 1, "alloc_mb": 3302, "reserved_mb": 4920, "max_alloc_mb": 4663, "max_reserved_mb": 4920, "rss_peak_mb": 4177, "rss_mb": 1682}
+{"event": "task_train_start", "t": 1796458513.8, "task": 2, "alloc_mb": 3302, "reserved_mb": 4920, "max_alloc_mb": 3302, "max_reserved_mb": 4920, "rss_peak_mb": 4177, "rss_mb": 1682}
+{"event": "sample", "t": 1796458519.9, "task": 2, "alloc_mb": 3784, "reserved_mb": 5380, "max_alloc_mb": 4896, "max_reserved_mb": 5380, "rss_peak_mb": 4177, "rss_mb": 1685}
+{"event": "sample", "t": 1796458529.9, "task": 2, "alloc_mb": 3396, "reserved_mb": 5384, "max_alloc_mb": 4896, "max_reserved_mb": 5384, "rss_peak_mb": 4177, "rss_mb": 1686}
+{"event": "task_train_end", "t": 1796458539.5, "task": 2, "alloc_mb": 3350, "reserved_mb": 5384, "max_alloc_mb": 4896, "max_reserved_mb": 5384, "rss_peak_mb": 4177, "rss_mb": 1686}
+{"event": "sample", "t": 1796458539.9, "task": 2, "alloc_mb": 3302, "reserved_mb": 5384, "max_alloc_mb": 4896, "max_reserved_mb": 5384, "rss_peak_mb": 4177, "rss_mb": 1686}
+{"event": "inter_task_end", "t": 1796458539.9, "task": 2, "alloc_mb": 3302, "reserved_mb": 5384, "max_alloc_mb": 4896, "max_reserved_mb": 5384, "rss_peak_mb": 4177, "rss_mb": 1688}
+{"event": "task_train_start", "t": 1796458539.9, "task": 3, "alloc_mb": 3302, "reserved_mb": 5384, "max_alloc_mb": 3302, "max_reserved_mb": 5384, "rss_peak_mb": 4177, "rss_mb": 1688}
+{"event": "sample", "t": 1796458549.9, "task": 3, "alloc_mb": 3685, "reserved_mb": 5384, "max_alloc_mb": 4803, "max_reserved_mb": 5384, "rss_peak_mb": 4177, "rss_mb": 1688}
+{"event": "sample", "t": 1796458559.9, "task": 3, "alloc_mb": 3410, "reserved_mb": 5388, "max_alloc_mb": 4803, "max_reserved_mb": 5388, "rss_peak_mb": 4177, "rss_mb": 1688}
+{"event": "task_train_end", "t": 1796458564.8, "task": 3, "alloc_mb": 3351, "reserved_mb": 5390, "max_alloc_mb": 4803, "max_reserved_mb": 5390, "rss_peak_mb": 4177, "rss_mb": 1688}
+{"event": "inter_task_end", "t": 1796458565.2, "task": 3, "alloc_mb": 3302, "reserved_mb": 5390, "max_alloc_mb": 4803, "max_reserved_mb": 5390, "rss_peak_mb": 4177, "rss_mb": 1688}
+{"event": "task_train_start", "t": 1796458565.2, "task": 4, "alloc_mb": 3302, "reserved_mb": 5390, "max_alloc_mb": 3302, "max_reserved_mb": 5390, "rss_peak_mb": 4177, "rss_mb": 1688}
+{"event": "sample", "t": 1796458569.9, "task": 4, "alloc_mb": 3416, "reserved_mb": 5390, "max_alloc_mb": 4570, "max_reserved_mb": 5390, "rss_peak_mb": 4177, "rss_mb": 1688}
+{"event": "sample", "t": 1796458579.9, "task": 4, "alloc_mb": 3571, "reserved_mb": 5390, "max_alloc_mb": 4570, "max_reserved_mb": 5390, "rss_peak_mb": 4177, "rss_mb": 1688}
+{"event": "task_train_end", "t": 1796458589.4, "task": 4, "alloc_mb": 3346, "reserved_mb": 5390, "max_alloc_mb": 4570, "max_reserved_mb": 5390, "rss_peak_mb": 4177, "rss_mb": 1688}

@@ -27,4 +27,11 @@ export WORKLIST="${WORKLIST:-worklist/a100/items.txt}"
 export OUTPUT_ROOT="${OUTPUT_ROOT:-/projects/bvandur1/snapaug1/composecl_sparse/runs_a100}"
 export CONC="${CONC:-2}" HOURS="${HOURS:-4}" SAFETY_S="${SAFETY_S:-1800}"
 export ENV_ACTIVATE="${ENV_ACTIVATE:-module load python/3.11.9 && source \$HOME/venvs/composecl/bin/activate}"
+# A node that cannot see the output tree would mark every run it claims as failed within seconds
+# (workers 2565235 and 2565238 on ga134 and ga142 did: 20 runs in 40 s, though ga142 had written to
+# the same tree days earlier). Leave the work list untouched and let the other workers take the runs.
+if ! mkdir -p "$OUTPUT_ROOT" 2>/dev/null || [[ ! -w "$OUTPUT_ROOT" ]]; then
+  echo "== worker on $(hostname): cannot write $OUTPUT_ROOT; leaving the work list untouched ==" >&2
+  exit 1
+fi
 exec bash slurm/worker.sbatch

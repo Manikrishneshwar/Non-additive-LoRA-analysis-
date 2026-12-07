@@ -79,3 +79,30 @@ def test_moment_env_reaches_the_bridge(tmp_path):
                    'COMPOSE_MOMENT_FLOOR': '0.1', 'COMPOSE_MOMENT_NORMALIZE': '1',
                    'COMPOSE_STATS_DIR': str(tmp_path / 'checkpoints')}
     assert operator_env(moment_args(operator='additive'), tmp_path) == {}
+
+
+# ---- balanced sparse router ---------------------------------------------------------------
+def sparse_args(**overrides):
+    d = dict(dataset='symbol_qa', method='si_sd_replay', operator='sparse', rank=8, placement='all',
+             lr=DEFAULT_LR, seed=41, n_tasks=5, items_per_task=None, epochs=10, group_size=2, top_k=1,
+             route_balance=0.0)
+    d.update(overrides)
+    return SimpleNamespace(**d)
+
+
+def test_the_plain_sparse_router_keeps_its_directory_and_manifest_unchanged():
+    assert run_key(sparse_args()) == 'symbol_qa/si_sd_replay/sparse/r8_all_T5_g2k1/seed_41'
+    assert run_key(sparse_args(route_balance=0.002)) == 'symbol_qa/si_sd_replay/sparse/r8_all_T5_g2k1_bal0.002/seed_41'
+
+
+def test_balancing_reaches_the_bridge_for_sparse_only_and_is_always_set_for_sparse(tmp_path):
+    assert operator_env(sparse_args(route_balance=0.002), tmp_path) == {'COMPOSE_ROUTE_BALANCE': '0.002'}
+    assert operator_env(sparse_args(), tmp_path) == {'COMPOSE_ROUTE_BALANCE': '0'}   # explicit off
+    assert operator_env(moment_args(operator='additive'), tmp_path) == {}
+
+
+@pytest.mark.parametrize('bad', [dict(operator='additive', route_balance=0.002), dict(route_balance=0.5),
+                                 dict(route_balance=-0.01)])
+def test_bad_balancing_settings_are_rejected(bad):
+    with pytest.raises(ValueError):
+        validate(sparse_args(**bad), ['--merge_lora_per_task'] if bad.get('operator') == 'additive' else [])

@@ -14,7 +14,7 @@ from types import MethodType
 
 from .operators import (
     adapter_delta, orthogonal_delta, orthogonal_forward, polynomial_forward,
-    moment_forward, sparse_forward, MomentTracker, MOMENT_DEFAULTS, SUPPORTED,
+    moment_forward, sparse_forward, update_route_bias, MomentTracker, MOMENT_DEFAULTS, SUPPORTED,
 )
 
 
@@ -51,6 +51,11 @@ def install():
     polynomial_lambda = float(os.environ.get("COMPOSE_POLY_LAMBDA", "0.25"))
     group_size = int(os.environ.get("COMPOSE_GROUP_SIZE", "2"))
     top_k = int(os.environ.get("COMPOSE_TOP_K", "1"))
+    route_balance = float(os.environ.get("COMPOSE_ROUTE_BALANCE", "0"))
+    if route_balance and op != "sparse":
+        raise RuntimeError("COMPOSE_ROUTE_BALANCE applies to the sparse operator only")
+    if not 0.0 <= route_balance <= 0.1:
+        raise RuntimeError("COMPOSE_ROUTE_BALANCE must be in [0, 0.1]")
     moment_cfg = moment_config_from_env()
     if op == "moment":
         MomentTracker(1, **moment_cfg)  # fail at startup, not mid-run, on bad settings
@@ -128,6 +133,38 @@ def install():
         with open(path, "a") as handle:
             handle.write(json.dumps(record) + "\n")
 
+    # Load-balancing state of the sparse router: one non-trainable bias per group, per adapter.
+    # It sits in a module dict whose name starts with "lora_", so that PEFT saves it with the
+    # adapter (the evaluation process reloads checkpoints) and upstream's SelfDistillation copies it
+    # into the frozen teacher adapter by parameter name (".default." -> ".<teacher>."); the nested
+    # module gives it the "lora_route.<adapter>.bias" path both of those rely on. It is created in
+    # update_layer, which PEFT calls for every adapter it builds, the student and each teacher.
+    original_update_layer = PeftLoraLinear.update_layer
+
+    def update_layer(self, adapter_name, r, *args, **kwargs):
+        out = original_update_layer(self, adapter_name, r, *args, **kwargs)
+        if op == "sparse" and route_balance and r:
+            if not hasattr(self, "lora_route"):
+                self.lora_route = torch.nn.ModuleDict()
+            if adapter_name not in self.lora_route:
+                holder = torch.nn.Module()
+                holder.bias = torch.nn.Parameter(
+                    torch.zeros(r // group_size, dtype=torch.float32,
+                                device=self.lora_A[adapter_name].weight.device), requires_grad=False)
+                self.lora_route[adapter_name] = holder
+        return out
+
+    original_delete_adapter = PeftLoraLinear.delete_adapter
+
+    def delete_adapter(self, adapter_name):
+        """Drop the route bias with its adapter: upstream deletes the teacher before it saves the task's
+        checkpoint, and a leftover teacher bias would be written into that checkpoint."""
+        out = original_delete_adapter(self, adapter_name)
+        route = getattr(self, "lora_route", None)
+        if route is not None and adapter_name in route:
+            del route[adapter_name]
+        return out
+
     def attach_extras(model):
         if op != "orthogonal":
             return model
@@ -187,8 +224,20 @@ def install():
             scale = self.scaling[adapter]
             if op == "sparse":
                 z = F.linear(x_drop, A)
+                bias = None
+                if route_balance:
+                    route = getattr(self, "lora_route", None)
+                    if route is None or adapter not in route:
+                        raise RuntimeError(
+                            f"route balancing is on but adapter {adapter!r} has no route bias "
+                            "(a checkpoint saved without balancing, or loaded before the bridge?)")
+                    bias = route[adapter].bias
                 residual, mask = sparse_forward(z, B, group_size=group_size,
-                                                top_k=top_k, scale=scale)
+                                                top_k=top_k, scale=scale, route_bias=bias)
+                # Only the student, only while training. Upstream does not use gradient checkpointing,
+                # so a layer's forward runs once per step; a recomputed forward would update twice.
+                if bias is not None and self.training and adapter == "default":
+                    update_route_bias(bias, mask, top_k=top_k, rate=route_balance)
                 if route_stats and self.training and adapter == "default":
                     record_routes(getattr(self, "_compose_name", "?"), mask)
             elif op == "orthogonal":
@@ -254,6 +303,8 @@ def install():
         return result
 
     PeftLoraLinear.forward = custom_forward
+    PeftLoraLinear.update_layer = update_layer
+    PeftLoraLinear.delete_adapter = delete_adapter
     PeftLoraLinear.get_delta_weight = get_delta_weight
     PeftLoraLinear._compose_op_patched = True
     peft.get_peft_model = patched_get_peft_model
