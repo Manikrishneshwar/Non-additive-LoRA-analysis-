@@ -398,3 +398,22 @@ COMPLETED on A100 between 00:56 and 01:55, each with `results.json`. Hadamard r8
   chosen on dev tasks only, and report-task results never move it (spec 7.4).
 * Parity, HLTCOE side, is done (add_r8 vanilla s41: Symbol 0.200, LLM 0.200, Real 0.667); the
   comparison waits for Sathvik's reference cells. Realized rank on the 5e-3 vanilla runs: job 1382216.
+
+**2026-12-07: parity passed; rebased onto main (PR #11); merged extension and mid scale submitted.**
+
+* Main now carries Sathvik's runs (`runs/sparse/{tiny,mid}`), `docs/RESULTS.md` and `scripts/results_table.py`,
+  which already has empty Hadamard rows. Every arm is now also run at **mid scale** (every item, 5 tasks),
+  because the tiny scale misled for sparse (RESULTS.md section 1).
+* **Parity, HLTCOE A100-PCIE-40GB against Sathvik's full A100s: identical.** `parity_check.py` on add_r8
+  vanilla seed 41, all three datasets: accuracy matrix, summary metrics and 150 of 150 generated answers the
+  same. HLTCOE runs can share the team's tables.
+* Rebased onto `origin/main` 11d60fa. Conflicts in `pick_lr.py` and `test_pick_lr.py` kept both sides
+  (main's per-method printout and the opt-in gate). 210 tests pass. Hadamard's shared picks are in
+  `PICKED_LR` (`grid_coverage.py`): vanilla 5e-3, si_sd_replay 1e-2.
+* Tiny preview with `results_table.py runs/sparse/tiny runs`: vanilla 40.6 vs base 34.4, **+6.1 [+1.1, +11.7]**
+  (16/159/5); anchored 37.8 vs 32.2, +5.6 [-0.6, +12.2]. Against the base at 1e-3 the anchored gap is
+  -1.7 [-8.9, +6.1] (the base's rate sensitivity again) and vanilla +16.1. Wait for mid before claiming either.
+* Submitted on A100: merged dev sweep at 4e-2 (jobs 1394317 to 1394322) and the mid grid, vanilla 5e-3 and
+  si_sd_replay 1e-2, 3 datasets x 2 seeds (1394323 to 1394334; time limits raised to 3 h and 4 h by hand,
+  since the planner's 1 h guess does not cover hadamard's dense forward in mid-scale evaluation).
+  Realized rank of add_r8 (vanilla s41, local adapters): job 1394339.
