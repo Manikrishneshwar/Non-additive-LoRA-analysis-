@@ -1,12 +1,14 @@
 # ComposeCL Weight-Update Research
 
 > **Project spec:** [docs/PROJECT_SPEC.md](docs/PROJECT_SPEC.md) is the single source of truth for scope, operators, comparison protocol, backbones, compute and status. This README is the how-to-run companion.
+>
+> **Results:** [docs/RESULTS.md](docs/RESULTS.md) holds every result so far, tiny and mid scale, with the cross-method comparison.
 
 **Paper-based continual SFT benchmark for experimental LoRA operators.** This replaces the previous AIME 2025 project scaffold. We build directly on the official [ComposeCL](https://github.com/cozheyuanzhangde/compose-cl) implementation for Zhang et al., *Continual Learning Mechanisms Compose for Long-Horizon Memorization* ([arXiv:2609.06986](https://arxiv.org/abs/2609.06986)).
 
 This is an **extension layer**, not an independent reproduction of the 47-page paper. It does **not** vendor or modify the authors' source. The upstream repository is downloaded and pinned at setup. The canonical paper experiments remain available unmodified.
 
-> **Status:** Pure-operator CPU tests are included. The baseline commands correspond to the paper's published runner. The PEFT bridge for non-additive operators is a **research prototype** and has not been validated through end-to-end Qwen3-4B GPU training. Run smoke tests before treating variant results as valid. No new experiments/results are included in this archive.
+> **Status:** Pure-operator CPU tests are included. The baseline commands correspond to the paper's published runner. The PEFT bridge for non-additive operators is a **research prototype** and has not been validated through end-to-end Qwen3-4B GPU training. Run smoke tests before treating variant results as valid. Results from the short-horizon experiments are in [docs/RESULTS.md](docs/RESULTS.md).
 
 ## What the paper actually studies
 
