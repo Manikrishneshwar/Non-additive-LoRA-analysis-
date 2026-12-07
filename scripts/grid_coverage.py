@@ -34,7 +34,12 @@ PICKED_LR = {('vanilla', 'additive'): 1e-3, ('si_sd_replay', 'additive'): 1e-3,
              # moment-gated, anchored merged (6 dev runs on a full A100, Dec 7; pick_lr.py --methods
              # si_sd_replay_merge: 0.522 at 1e-3 against 0.244 at 5e-4, far past the tie width). Its
              # vanilla merged runs (Joy Bhalla, slice) were read at 5e-4 and are not in the tables.
-             ('si_sd_replay_merge', 'moment'): 1e-3}
+             ('si_sd_replay_merge', 'moment'): 1e-3,
+             # Hadamard r = 8 (Ryan Binder), shared allocation: dev tasks 50 to 54, sweep extended
+             # upward until the top rate stopped winning (docs/HADAMARD_PIPELINE.md section 8),
+             # pick_lr.py --min-acq 0.10 --methods <method>: vanilla 0.478 at 5e-3 vs 0.433 at 1e-2;
+             # si_sd_replay 0.489 at 1e-2, tied with 2e-2 (the lower rate kept). Merged picks pending.
+             ('vanilla', 'hadamard'): 5e-3, ('si_sd_replay', 'hadamard'): 1e-2}
 
 
 def family(op, rank):
