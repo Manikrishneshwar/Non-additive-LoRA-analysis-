@@ -222,11 +222,12 @@ def test_combination_arm_and_its_pairing_table_exist_at_both_scales_but_the_rate
         assert any(row[0].startswith('Sparse g = 2, top-2') for _, (_, rows) in report for kind, row in rows if kind == 'row')
 
 
-def test_tiny_pairing_table_has_both_methods_and_mid_only_the_anchored_one():
-    tiny_head, _ = dict(rt.build({}, 'tiny'))[[t for t, _ in rt.build({}, 'tiny') if t.startswith('Table 1d.')][0]]
-    mid_head, _ = dict(rt.build({}, 'mid'))[[t for t, _ in rt.build({}, 'mid') if t.startswith('Table 1d.')][0]]
-    assert sum('Vanilla' in h for h in tiny_head) >= 1 and sum('Anchored' in h for h in tiny_head) >= 1
-    assert not any('Vanilla' in h for h in mid_head)
+def test_the_combination_and_balance_pairing_tables_have_both_methods_at_both_scales():
+    for scale in ('tiny', 'mid'):
+        report = dict(rt.build({}, scale))
+        for prefix in ('Table 1d.',) + (('Table 1e.',) if scale == 'mid' else ()):
+            head, _ = report[[t for t in report if t.startswith(prefix)][0]]
+            assert sum('Vanilla' in h for h in head) >= 1 and sum('Anchored' in h for h in head) >= 1, (scale, prefix)
 
 
 def test_a_balanced_router_run_is_its_own_operator_and_pairs_with_the_plain_one_at_the_same_g(tmp_path):

@@ -407,9 +407,9 @@ def build(runs, scale='tiny'):
     mid = tables[:-1]                                 # merged runs exist only at tiny scale
     mid.insert(2, ('Table 1c. Learning-rate check, anchored: each arm at both rates, base compared at the same rate',
                    lr_check_table(runs, SHARED_METHODS[1:])))
-    mid.insert(3, combo_table(runs, SHARED_METHODS[1:]))
-    mid.insert(4, ('Table 1e. Load-balanced router against the plain router at the same g, anchored',
-                   pair_table(runs, SHARED_METHODS[1:], list(zip(SPARSE_BAL, SPARSE)))))
+    mid.insert(3, combo_table(runs, SHARED_METHODS))      # vanilla and anchored, like Table 1b
+    mid.insert(4, ('Table 1e. Load-balanced router against the plain router at the same g',
+                   pair_table(runs, SHARED_METHODS, list(zip(SPARSE_BAL, SPARSE)))))
     return mid
 
 
@@ -434,8 +434,9 @@ them again from these test results would tune on the test set. Anchored runs are
 bit-reproducible (same-cluster reruns change about 3% of generated answers). Table 1b compares each
 sparse arm with dense additive of the same active rank, its own control (seven comparisons, no
 multiplicity correction). The arm "g = 2, top-2" activates two groups of rank 2 per token (active
-rank 4); it was run at mid scale only, anchored only, at the anchored sparse rate (1e-3), and Table
-1d sets it against sparse g = 4 (one group of rank 4, the same active rank). A large gap against a dense low-rank anchored arm can reflect that arm
+rank 4); it ran under both training methods, each at its sparse rate (5e-4 vanilla, 1e-3 anchored), and
+Table 1d sets it against sparse g = 4 (one group of rank 4, the same active rank). Table 1e sets each
+balanced-router arm against the plain router at the same g, under both methods. A large gap against a dense low-rank anchored arm can reflect that arm
 failing to learn the new task (see immediate acquisition in Table 2), not better retention.
 Results come from full A100s; slice runs are excluded. Rows for the other operators show `-` until their runs
 are in the same result trees.\

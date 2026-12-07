@@ -6,14 +6,14 @@ Where the experiments stand, as of Dec 6. Qwen3-1.7B-Base, three datasets (Symbo
 
 ## 1. Summary
 
-1. **No operator with results beats the additive r = 8 base in its own allocation class**, at either scale. Where an arm looks better, the cause so far has been a mismatched learning rate or the tiny scale's noise.
+1. **No operator with results beats the additive r = 8 base in its own allocation class**, at either scale, with one cell to watch: the balanced router at g = 1 under vanilla training at mid scale reads +3.5 [+2.0, +5.1] over the base. All of it is Real-QA (69.2 against 57.4), the seed gap is 1.6, the same arm is 17 points below the base under anchored training, and the base's vanilla rate has not been matched at mid scale (section 6). Elsewhere, where an arm looks better, the cause so far has been a mismatched learning rate or the tiny scale's noise.
 2. **Sparse decomposition (shared LoRA).** At mid scale it ties the base under vanilla training (+1.1, 0.0 and -1.3 points for g = 1, 2, 4; all intervals include zero) and is 6 to 18 points below it under anchored training (all intervals exclude zero). At the same active rank it beats dense additive under vanilla (+2.3 to +5.8) and does not under anchored (tie at g = 1 and 2, behind at g = 4 and for g = 2 with two groups). H3 is not supported.
 3. **The tiny scale can mislead.** Sparse arms look level with or above the base under anchored training at tiny scale (up to +7.8), and that gap is the base's learning rate: the anchored base reads 32.2 at 5e-4 and 39.4 at 1e-3 at tiny scale, and 71.0 and 75.1 at mid scale. The base's rate sensitivity is as large as the effects being measured.
-4. **Two groups of rank 2 beat one group of rank 4** (same active rank 4): +3.2 [+1.2, +5.3] at mid scale and +5.0 [+1.1, +9.4] at tiny scale, anchored. Neither beats the base.
-5. **A load-balanced router balances usage and does not raise retention** (mid, anchored): +0.3, -5.7 and -3.3 points against the plain router for g = 1, 2, 4. A negative result.
+4. **Two groups of rank 2 against one group of rank 4** (same active rank 4), anchored: +3.2 [+1.2, +5.3] at mid scale and +5.0 [+1.1, +9.4] at tiny scale. Under vanilla training the two are level (+0.5 [-1.1, +2.0] at mid, +1.7 [-1.7, +5.0] at tiny). Neither beats the base (vanilla at mid: -0.8 [-2.3, +0.6]).
+5. **A load-balanced router balances usage and mostly does not raise retention** (mid). Anchored, against the plain router: +0.3, -5.7 and -3.3 points for g = 1, 2, 4. Vanilla: +2.4 [+0.9, +4.1] at g = 1, whose plain router is the most uneven (entropy 0.69 and a dead group in 67% of modules, against 0.94 and 9% balanced), and level at g = 2 and 4 (-0.1 and +0.8). The g = 1 gain is one cell and comes from Real-QA. Mostly a negative result.
 6. **Orthogonal (merged, tiny only).** 16 to 17 points below additive r = 8 under both vanilla and anchored training, and also below the parameter-matched additive r = 4 (-11 and -7). Anchored orthogonal forgets less, but only because it learns less. No mid-scale runs.
 7. **Moment-gated (merged, vanilla only).** 14 points below additive at tiny scale (it barely learns at 10 steps per task) and 4.8 below at mid scale, almost all of it on Real-QA (-12.4). Its gates differ by about 0.003 inside a module, so it behaves as additive scaled by one number per task. Not run anchored.
-8. **Not run:** multiplicative and polynomial (no results yet), orthogonal at mid scale, moment-gated anchored, the bias-freeze test for the balanced router, and the anchored base at 2e-3.
+8. **Not run:** multiplicative and polynomial (no results yet), orthogonal at mid scale, moment-gated anchored, the bias-freeze test for the balanced router, the anchored base at 2e-3, and the vanilla base at 1e-3 at mid scale (the check on point 1).
 
 Every interval below counts test-set noise only. With two seeds, the run-to-run variation of training is not in it; the seed-gap column of each Table 2 shows how far two seeds of one arm differ.
 
@@ -71,10 +71,12 @@ Orthogonal, anchored: it has the lowest forgetting (0.146 against 0.264 for addi
 | Sparse g = 1, top-1 | 1 | 37.8, +1.1 [-0.4, +2.6] | 53.5, -17.5 [-19.6, -15.4] | -21.6 [-23.8, -19.5] |
 | Sparse g = 2, top-1 | 2 | 36.7, +0.0 [-1.5, +1.6] | 59.0, -12.0 [-14.1, -9.9] | -16.1 [-18.3, -14.1] |
 | Sparse g = 4, top-1 | 4 | 35.4, -1.3 [-2.8, +0.3] | 61.6, -9.4 [-11.5, -7.4] | -13.6 [-15.6, -11.5] |
-| Sparse g = 2, top-2 | 4 | not run | 64.8, -6.2 [-8.3, -4.2] | about -10 (not in Table 1c) |
-| Balanced router, g = 1 | 1 | not run | 53.8, -17.2 [-19.4, -15.0] | - |
-| Balanced router, g = 2 | 2 | not run | 53.3, -17.7 [-19.9, -15.5] | - |
-| Balanced router, g = 4 | 4 | not run | 58.2, -12.8 [-15.0, -10.6] | - |
+| Sparse g = 2, top-2 | 4 | 35.8, -0.8 [-2.3, +0.6] | 64.8, -6.2 [-8.3, -4.2] | about -10 (not in Table 1c) |
+| Balanced router, g = 1 | 1 | 40.2, **+3.5 [+2.0, +5.1]** | 53.8, -17.2 [-19.4, -15.0] | - |
+| Balanced router, g = 2 | 2 | 36.6, -0.0 [-1.6, +1.6] | 53.3, -17.7 [-19.9, -15.5] | - |
+| Balanced router, g = 4 | 4 | 36.2, -0.5 [-1.9, +1.0] | 58.2, -12.8 [-15.0, -10.6] | - |
+
+The vanilla edge of the balanced g = 1 arm is Real-QA only: 69.2 against 64.8 for the plain g = 1 router and 57.4 for the base, while Symbol-QA reads 20.2 against 22.6 and LLM-QA 31.2 against 30.0. Its seed gap is 1.6 points and its immediate acquisition (89.2) is level with the plain arm's (89.1), so it forgets less (61.2 against 64.2 and 70.3 for the base). Against the plain router at the same g it is +2.4 [+0.9, +4.1]. The vanilla base was picked at 5e-4, the sparse arms' rate, but at mid scale the anchored base gained 4.1 points from the other rate, so a base at 1e-3 under vanilla is the check that matters.
 
 **Merged allocation.** Only moment-gated has mid-scale runs (Joy Bhalla; slice lane; vanilla `merge` at 5e-4; 11 of 12 runs, Symbol-QA moment has seed 41 only). Orthogonal has none at mid scale, and there is no mid-scale merged additive control from the full-A100 runs, so this comparison stands on its own.
 
@@ -198,7 +200,7 @@ r = 8 in its own allocation (shared or merged, spec section 6.3).
 
 ## 5. Sparse decomposition at mid scale: full tables
 
-132 runs, full A100 only. Generated by `python scripts/results_table.py runs/sparse/mid --scale mid`. Table 1c is the learning-rate check (each arm at both rates; the base compared at the same rate). Table 1e compares the load-balanced router with the plain router at the same g.
+156 runs, full A100 only. Generated by `python scripts/results_table.py runs/sparse/mid --scale mid`. Table 1c is the learning-rate check (each arm at both rates; the base compared at the same rate). Table 1e compares the load-balanced router with the plain router at the same g, under both training methods.
 
 ### Table 1. Final retention, shared LoRA: base vs sparse decomposition
 
@@ -210,10 +212,10 @@ r = 8 in its own allocation (shared or merged, spec section 6.3).
 | Sparse g = 1, top-1 | 8 / 1 | 8.72M | 37.8 | +1.1 [-0.4, +2.6] | 116/2264/120 | 53.5 | -17.5 [-19.6, -15.4]* | 145/1773/582 |
 | Sparse g = 2, top-1 | 8 / 2 | 8.72M | 36.7 | +0.0 [-1.5, +1.6] | 115/2247/138 | 59.0 | -12.0 [-14.1, -9.9]* | 189/1814/497 |
 | Sparse g = 4, top-1 | 8 / 4 | 8.72M | 35.4 | -1.3 [-2.8, +0.3] | 111/2239/150 | 61.6 | -9.4 [-11.5, -7.4]* | 218/1818/464 |
-| Sparse g = 2, top-2 (active rank 4) | 8 / 4 | 8.72M | - | - | - | 64.8 | -6.2 [-8.3, -4.2]* | 243/1880/377 |
-| Sparse g = 1, top-1, balanced router | 8 / 1 | 8.72M | - | - | - | 53.8 | -17.2 [-19.4, -15.0]* | 161/1750/589 |
-| Sparse g = 2, top-1, balanced router | 8 / 2 | 8.72M | - | - | - | 53.3 | -17.7 [-19.9, -15.5]* | 161/1739/600 |
-| Sparse g = 4, top-1, balanced router | 8 / 4 | 8.72M | - | - | - | 58.2 | -12.8 [-15.0, -10.6]* | 193/1812/495 |
+| Sparse g = 2, top-2 (active rank 4) | 8 / 4 | 8.72M | 35.8 | -0.8 [-2.3, +0.6] | 104/2258/138 | 64.8 | -6.2 [-8.3, -4.2]* | 243/1880/377 |
+| Sparse g = 1, top-1, balanced router | 8 / 1 | 8.72M | 40.2 | +3.5 [+2.0, +5.1]* | 164/2219/117 | 53.8 | -17.2 [-19.4, -15.0]* | 161/1750/589 |
+| Sparse g = 2, top-1, balanced router | 8 / 2 | 8.72M | 36.6 | -0.0 [-1.6, +1.6] | 124/2233/143 | 53.3 | -17.7 [-19.9, -15.5]* | 161/1739/600 |
+| Sparse g = 4, top-1, balanced router | 8 / 4 | 8.72M | 36.2 | -0.5 [-1.9, +1.0] | 108/2262/130 | 58.2 | -12.8 [-15.0, -10.6]* | 193/1812/495 |
 | **Controls: dense additive at the same active rank** |  |  |  |  |  |  |  |  |
 | Additive r = 1 | 1 / 1 | 1.09M | 32.0 | -4.7 [-6.3, -3.0]* | 74/2253/173 | 54.4 | -16.6 [-18.8, -14.6]* | 167/1738/595 |
 | Additive r = 2 | 2 / 2 | 2.18M | 34.4 | -2.3 [-3.8, -0.8]* | 97/2245/158 | 58.7 | -12.3 [-14.3, -10.3]* | 185/1810/505 |
@@ -229,10 +231,10 @@ r = 8 in its own allocation (shared or merged, spec section 6.3).
 | Sparse g = 1, top-1 | Additive r = 1 | 37.8 | 32.0 | +5.8 [+4.1, +7.4]* | 157/2281/62 | 53.5 | 54.4 | -0.9 [-2.9, +1.2] | 304/1883/313 |
 | Sparse g = 2, top-1 | Additive r = 2 | 36.7 | 34.4 | +2.3 [+0.9, +3.8]* | 121/2296/83 | 59.0 | 58.7 | +0.3 [-1.8, +2.3] | 354/1804/342 |
 | Sparse g = 4, top-1 | Additive r = 4 | 35.4 | 33.1 | +2.3 [+0.8, +3.7]* | 126/2290/84 | 61.6 | 67.2 | -5.7 [-7.6, -3.8]* | 234/1866/400 |
-| Sparse g = 2, top-2 (active rank 4) | Additive r = 4 | - | 33.1 | - | - | 64.8 | 67.2 | -2.5 [-4.5, -0.4]* | 301/1844/355 |
-| Sparse g = 1, top-1, balanced router | Additive r = 1 | - | 32.0 | - | - | 53.8 | 54.4 | -0.6 [-2.9, +1.7] | 368/1764/368 |
-| Sparse g = 2, top-1, balanced router | Additive r = 2 | - | 34.4 | - | - | 53.3 | 58.7 | -5.5 [-7.6, -3.3]* | 278/1825/397 |
-| Sparse g = 4, top-1, balanced router | Additive r = 4 | - | 33.1 | - | - | 58.2 | 67.2 | -9.0 [-11.2, -6.8]* | 242/1794/464 |
+| Sparse g = 2, top-2 (active rank 4) | Additive r = 4 | 35.8 | 33.1 | +2.7 [+1.2, +4.3]* | 138/2271/91 | 64.8 | 67.2 | -2.5 [-4.5, -0.4]* | 301/1844/355 |
+| Sparse g = 1, top-1, balanced router | Additive r = 1 | 40.2 | 32.0 | +8.2 [+6.5, +9.9]* | 212/2222/66 | 53.8 | 54.4 | -0.6 [-2.9, +1.7] | 368/1764/368 |
+| Sparse g = 2, top-1, balanced router | Additive r = 2 | 36.6 | 34.4 | +2.3 [+0.7, +3.8]* | 128/2286/86 | 53.3 | 58.7 | -5.5 [-7.6, -3.3]* | 278/1825/397 |
+| Sparse g = 4, top-1, balanced router | Additive r = 4 | 36.2 | 33.1 | +3.1 [+1.5, +4.7]* | 146/2267/87 | 58.2 | 67.2 | -9.0 [-11.2, -6.8]* | 242/1794/464 |
 
 ### Table 1c. Learning-rate check, anchored: each arm at both rates, base compared at the same rate
 
@@ -245,17 +247,17 @@ r = 8 in its own allocation (shared or merged, spec section 6.3).
 
 ### Table 1d. Same active rank 4: two groups of rank 2 against one group of rank 4, sparse
 
-| Arm A | Arm B | Anchored: A % | B % | A minus B, pp [95% CI] | W/T/L pairs |
-|---|---|---|---|---|---|
-| Sparse g = 2, top-2 (active rank 4) | Sparse g = 4, top-1 | 64.8 | 61.6 | +3.2 [+1.2, +5.3]* | 372/1868/260 |
+| Arm A | Arm B | Vanilla: A % | B % | A minus B, pp [95% CI] | W/T/L pairs | Anchored: A % | B % | A minus B, pp [95% CI] | W/T/L pairs |
+|---|---|---|---|---|---|---|---|---|---|
+| Sparse g = 2, top-2 (active rank 4) | Sparse g = 4, top-1 | 35.8 | 35.4 | +0.5 [-1.1, +2.0] | 118/2269/113 | 64.8 | 61.6 | +3.2 [+1.2, +5.3]* | 372/1868/260 |
 
-### Table 1e. Load-balanced router against the plain router at the same g, anchored
+### Table 1e. Load-balanced router against the plain router at the same g
 
-| Arm A | Arm B | Anchored: A % | B % | A minus B, pp [95% CI] | W/T/L pairs |
-|---|---|---|---|---|---|
-| Sparse g = 1, top-1, balanced router | Sparse g = 1, top-1 | 53.8 | 53.5 | +0.3 [-1.8, +2.4] | 322/1865/313 |
-| Sparse g = 2, top-1, balanced router | Sparse g = 2, top-1 | 53.3 | 59.0 | -5.7 [-7.9, -3.6]* | 242/1885/373 |
-| Sparse g = 4, top-1, balanced router | Sparse g = 4, top-1 | 58.2 | 61.6 | -3.3 [-5.3, -1.4]* | 281/1882/337 |
+| Arm A | Arm B | Vanilla: A % | B % | A minus B, pp [95% CI] | W/T/L pairs | Anchored: A % | B % | A minus B, pp [95% CI] | W/T/L pairs |
+|---|---|---|---|---|---|---|---|---|---|
+| Sparse g = 1, top-1, balanced router | Sparse g = 1, top-1 | 40.2 | 37.8 | +2.4 [+0.9, +4.1]* | 145/2261/94 | 53.8 | 53.5 | +0.3 [-1.8, +2.4] | 322/1865/313 |
+| Sparse g = 2, top-1, balanced router | Sparse g = 2, top-1 | 36.6 | 36.7 | -0.1 [-1.6, +1.5] | 119/2266/115 | 53.3 | 59.0 | -5.7 [-7.9, -3.6]* | 242/1885/373 |
+| Sparse g = 4, top-1, balanced router | Sparse g = 4, top-1 | 36.2 | 35.4 | +0.8 [-0.7, +2.4] | 118/2281/101 | 58.2 | 61.6 | -3.3 [-5.3, -1.4]* | 281/1882/337 |
 
 ### Table 2. Secondary metrics, shared LoRA
 
@@ -265,10 +267,10 @@ r = 8 in its own allocation (shared or merged, spec section 6.3).
 | Sparse g = 1, top-1 | 64.2 | 89.1 | 7.3 | 5e-4 | 2.5 | 48.4 | 92.2 | 29.1 | 1e-3 | 2.2 |
 | Sparse g = 2, top-1 | 67.6 | 90.8 | 7.3 | 5e-4 | 0.7 | 42.4 | 92.9 | 30.3 | 1e-3 | 1.3 |
 | Sparse g = 4, top-1 | 72.8 | 93.6 | 7.3 | 5e-4 | 2.2 | 37.6 | 91.6 | 30.3 | 1e-3 | 5.4 |
-| Sparse g = 2, top-2 (active rank 4) | - | - | - | 5e-4 | - | 37.2 | 94.5 | 30.3 | 1e-3 | 2.6 |
-| Sparse g = 1, top-1, balanced router | - | - | - | 5e-4 | - | 48.2 | 92.4 | 29.0 | 1e-3 | 3.7 |
-| Sparse g = 2, top-1, balanced router | - | - | - | 5e-4 | - | 44.5 | 88.9 | 30.0 | 1e-3 | 6.1 |
-| Sparse g = 4, top-1, balanced router | - | - | - | 5e-4 | - | 42.7 | 92.4 | 30.3 | 1e-3 | 5.8 |
+| Sparse g = 2, top-2 (active rank 4) | 70.2 | 92.0 | 7.3 | 5e-4 | 3.4 | 37.2 | 94.5 | 30.3 | 1e-3 | 2.6 |
+| Sparse g = 1, top-1, balanced router | 61.2 | 89.2 | 7.3 | 5e-4 | 1.6 | 48.2 | 92.4 | 29.0 | 1e-3 | 3.7 |
+| Sparse g = 2, top-1, balanced router | 67.8 | 90.9 | 7.3 | 5e-4 | 1.7 | 44.5 | 88.9 | 30.0 | 1e-3 | 6.1 |
+| Sparse g = 4, top-1, balanced router | 71.0 | 93.0 | 7.3 | 5e-4 | 2.8 | 42.7 | 92.4 | 30.3 | 1e-3 | 5.8 |
 | Additive r = 1 | 74.7 | 91.8 | 7.1 | 1e-3 | 2.1 | 34.5 | 81.8 | 30.0 | 1e-3 | 5.7 |
 | Additive r = 2 | 71.7 | 91.7 | 7.2 | 1e-3 | 0.7 | 38.9 | 89.8 | 30.1 | 1e-3 | 4.9 |
 | Additive r = 4 | 74.7 | 92.8 | 7.2 | 1e-3 | 1.7 | 31.3 | 92.2 | 30.2 | 1e-3 | 3.4 |
@@ -283,10 +285,10 @@ r = 8 in its own allocation (shared or merged, spec section 6.3).
 | Sparse g = 1, top-1 | 20.2 | 28.3 | 64.8 | 46.7 | 61.2 | 52.6 |
 | Sparse g = 2, top-1 | 19.9 | 28.0 | 62.2 | 49.4 | 67.8 | 59.8 |
 | Sparse g = 4, top-1 | 20.7 | 28.0 | 57.4 | 56.6 | 65.3 | 62.8 |
-| Sparse g = 2, top-2 (active rank 4) | - | - | - | 64.3 | 70.4 | 59.6 |
-| Sparse g = 1, top-1, balanced router | - | - | - | 46.8 | 62.0 | 52.6 |
-| Sparse g = 2, top-1, balanced router | - | - | - | 43.6 | 64.6 | 51.6 |
-| Sparse g = 4, top-1, balanced router | - | - | - | 56.1 | 64.6 | 54.0 |
+| Sparse g = 2, top-2 (active rank 4) | 20.4 | 27.9 | 59.2 | 64.3 | 70.4 | 59.6 |
+| Sparse g = 1, top-1, balanced router | 20.2 | 31.2 | 69.2 | 46.8 | 62.0 | 52.6 |
+| Sparse g = 2, top-1, balanced router | 20.9 | 28.0 | 61.0 | 43.6 | 64.6 | 51.6 |
+| Sparse g = 4, top-1, balanced router | 20.5 | 29.1 | 59.0 | 56.1 | 64.6 | 54.0 |
 | Additive r = 1 | 20.1 | 26.7 | 49.2 | 42.6 | 64.5 | 56.0 |
 | Additive r = 2 | 20.4 | 26.9 | 55.8 | 52.2 | 63.4 | 60.6 |
 | Additive r = 4 | 21.4 | 25.7 | 52.2 | 66.4 | 71.7 | 63.6 |
@@ -315,8 +317,9 @@ them again from these test results would tune on the test set. Anchored runs are
 bit-reproducible (same-cluster reruns change about 3% of generated answers). Table 1b compares each
 sparse arm with dense additive of the same active rank, its own control (seven comparisons, no
 multiplicity correction). The arm "g = 2, top-2" activates two groups of rank 2 per token (active
-rank 4); it was run at mid scale only, anchored only, at the anchored sparse rate (1e-3), and Table
-1d sets it against sparse g = 4 (one group of rank 4, the same active rank). A large gap against a dense low-rank anchored arm can reflect that arm
+rank 4); it ran under both training methods, each at its sparse rate (5e-4 vanilla, 1e-3 anchored), and
+Table 1d sets it against sparse g = 4 (one group of rank 4, the same active rank). Table 1e sets each
+balanced-router arm against the plain router at the same g, under both methods. A large gap against a dense low-rank anchored arm can reflect that arm
 failing to learn the new task (see immediate acquisition in Table 2), not better retention.
 Results come from full A100s; slice runs are excluded. Rows for the other operators show `-` until their runs
 are in the same result trees.
@@ -330,7 +333,7 @@ are in the same result trees.
 | Moment-gated anchored; the `--moment-normalize` ablation | The anchored merged setting needs a full A100; the ablation tests the gate-scale explanation | Joy's runs |
 | Balanced router with the bias frozen after task 0 | Tests the routing-drift explanation for why balancing did not help (spec section 7.1) | About 1.5 A100-hours at mid scale for g = 1 and 2 |
 | Anchored base at 2e-3 at mid scale | The base gained 4.1 points from 5e-4 to 1e-3 and was at the edge of the grid; a higher rate may raise it further | About 1.5 A100-hours |
-| Vanilla base at 1e-3 at mid scale | Matches the rate the dense controls ran at | About 1 A100-hour |
+| Vanilla base at 1e-3 at mid scale | Tests whether the balanced g = 1 vanilla edge (+3.5) survives a better-tuned base (the anchored base gained 4.1 points from the same change); also the rate the dense controls ran at | 6 vanilla runs, under 1 A100-hour |
 
 ## 7. Sources and how to reproduce
 
