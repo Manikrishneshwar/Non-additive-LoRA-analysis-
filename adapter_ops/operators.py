@@ -61,7 +61,8 @@ def orthogonal_delta(base: torch.Tensor, A: torch.Tensor, P: torch.Tensor) -> to
 
 
 def sparse_forward(z: torch.Tensor, B: torch.Tensor, *, group_size: int,
-                   top_k: int, scale: float) -> tuple[torch.Tensor, torch.Tensor]:
+                   top_k: int, scale: float,
+                   route_bias: torch.Tensor | None = None) -> tuple[torch.Tensor, torch.Tensor]:
     """Route rank groups by activation magnitude, independently for every token.
 
     z = input @ A.T, shape (batch,time,rank) or (batch,rank).
@@ -72,6 +73,12 @@ def sparse_forward(z: torch.Tensor, B: torch.Tensor, *, group_size: int,
     over the sequence would leak future/answer tokens at train time and cannot
     be reproduced when decoding.)  The router is an inexpensive *heuristic*
     baseline, not a learned reward router.
+
+    ``route_bias`` (n_groups,) is the optional load-balancing state (see ``update_route_bias``).
+    With a bias, groups are picked on their *share* of the token's activation energy plus the
+    bias, so the bias means the same thing for every token and module; without one the pick is
+    on the raw scores, exactly as before. The bias only decides *which* groups run: the gate is
+    still the hard 0/1 mask, so it never rescales the output.
     """
     if z.ndim not in (2, 3):
         raise ValueError("expected 2D or 3D activation")
@@ -84,12 +91,30 @@ def sparse_forward(z: torch.Tensor, B: torch.Tensor, *, group_size: int,
     # Score in float32 so near-ties are not decided by bf16 rounding.
     grouped = z.detach().float().reshape(*z.shape[:-1], n, group_size)
     scores = grouped.square().sum(-1)  # (..., n_groups), per token
+    if route_bias is not None:
+        scores = (scores / scores.sum(-1, keepdim=True).clamp_min(torch.finfo(scores.dtype).tiny)
+                  + route_bias.to(device=scores.device, dtype=scores.dtype))
     chosen = scores.topk(top_k, dim=-1).indices
     mask = torch.zeros_like(scores).scatter_(-1, chosen, 1.0)
     rank_mask = mask.repeat_interleave(group_size, dim=-1).to(z.dtype)
     # F.linear (not matmul) so the GEMM is the one PEFT's own LoRA forward uses; with
     # every group active this is then bit-identical to the additive baseline.
     return F.linear(z * rank_mask, B) * scale, mask
+
+
+def update_route_bias(route_bias: torch.Tensor, mask: torch.Tensor, *, top_k: int, rate: float) -> None:
+    """Load balancing without a loss term (the bias update of DeepSeek-V3's auxiliary-loss-free router).
+
+    After a training forward, every group used by fewer tokens than an even share (top_k / n_groups
+    of them) has its bias raised by ``rate``, and every group used by more has it lowered, so
+    over-used groups lose tokens to under-used ones. The bias takes no gradient and adds nothing to
+    the training loss, so upstream's loop is untouched; it is saved with the adapter, because the
+    evaluation process reloads checkpoints and must route the way training did.
+    """
+    with torch.no_grad():
+        n = mask.shape[-1]
+        usage = mask.reshape(-1, n).float().mean(0)           # share of tokens that picked each group
+        route_bias.add_(rate * torch.sign(top_k / n - usage).to(route_bias.dtype))
 
 
 MOMENT_DEFAULTS = {"beta": 0.95, "penalty": 0.5, "floor": 0.05, "normalize": False}

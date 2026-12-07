@@ -212,9 +212,46 @@ def test_combination_arm_is_paired_with_dense_of_its_active_rank_and_with_the_on
     assert table[1][1][1] == '8 / 4'                                    # the active rank is shown
 
 
-def test_combination_arm_and_its_tables_exist_at_mid_scale_only():
+def test_combination_arm_and_its_pairing_table_exist_at_both_scales_but_the_rate_check_at_mid_only():
     mid = [t for t, _ in rt.build({}, 'mid')]
     assert [t.split('.')[0] for t in mid[:4]] == ['Table 1', 'Table 1b', 'Table 1c', 'Table 1d']
     tiny = rt.build({}, 'tiny')
-    assert not any(t.startswith('Table 1d.') for t, _ in tiny)
-    assert not any(row[0].startswith('Sparse g = 2, top-2') for _, (_, rows) in tiny for kind, row in rows if kind == 'row')
+    assert [t.split('.')[0] for t, _ in tiny[:3]] == ['Table 1', 'Table 1b', 'Table 1d']
+    assert not any(t.startswith('Table 1c.') for t, _ in tiny)
+    for report in (rt.build({}, 'mid'), tiny):
+        assert any(row[0].startswith('Sparse g = 2, top-2') for _, (_, rows) in report for kind, row in rows if kind == 'row')
+
+
+def test_tiny_pairing_table_has_both_methods_and_mid_only_the_anchored_one():
+    tiny_head, _ = dict(rt.build({}, 'tiny'))[[t for t, _ in rt.build({}, 'tiny') if t.startswith('Table 1d.')][0]]
+    mid_head, _ = dict(rt.build({}, 'mid'))[[t for t, _ in rt.build({}, 'mid') if t.startswith('Table 1d.')][0]]
+    assert sum('Vanilla' in h for h in tiny_head) >= 1 and sum('Anchored' in h for h in tiny_head) >= 1
+    assert not any('Vanilla' in h for h in mid_head)
+
+
+def test_a_balanced_router_run_is_its_own_operator_and_pairs_with_the_plain_one_at_the_same_g(tmp_path):
+    cell = lambda n: [i < n for i in range(30)]                          # noqa: E731
+    fill(tmp_path, 'sparse', 8, [cell(12)] * 6, method='si_sd_replay', lr=1e-3, group=1, top_k=1)
+    # a balanced run of the same cell: only its manifest differs, so it must not replace the plain run
+    for i, ds in enumerate(rt.DATASETS):
+        for j, seed in enumerate(rt.SEEDS):
+            write_run(tmp_path, ds, 'si_sd_replay', 'sparse', 8, seed, cell(21), lr=1e-3, group=1, top_k=1,
+                      name=f'bal-{ds}-{seed}')
+            man = tmp_path / f'bal-{ds}-{seed}' / f'seed_{seed}' / 'manifest.json'
+            m = json.loads(man.read_text())
+            m['route_balance'] = 0.002
+            man.write_text(json.dumps(m))
+    runs = rt.load_runs([tmp_path])
+    assert len(runs) == 12 and {k[2] for k in runs} == {'sparse', 'sparse_bal'}
+    assert rt.lr_for('si_sd_replay', 'sparse_bal', 8) == 1e-3 and rt.lr_for('vanilla', 'sparse_bal', 8) == 5e-4
+    _, rows = rt.pair_table(runs, rt.SHARED_METHODS[1:], [(rt.SPARSE_BAL[0], rt.SPARSE[0])])
+    row = rows[0][1]
+    assert row[2:4] == ['70.0', '40.0'] and row[4].startswith('+30.0') and row[4].endswith('*')
+
+
+def test_the_balanced_router_rows_and_table_exist_at_mid_scale_only():
+    assert [t.split('.')[0] for t in [t for t, _ in rt.build({}, 'mid')][:5]] == [
+        'Table 1', 'Table 1b', 'Table 1c', 'Table 1d', 'Table 1e']
+    tiny = rt.build({}, 'tiny')
+    assert not any(t.startswith('Table 1e.') for t, _ in tiny)
+    assert not any('balanced' in row[0] for _, (_, rows) in tiny for kind, row in rows if kind == 'row')

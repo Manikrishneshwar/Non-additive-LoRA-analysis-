@@ -2,7 +2,7 @@
 """Routing audit of every sparse run: how evenly the router spreads tokens over its groups, and
 whether different tasks use different groups.
 
-    python scripts/route_audit.py ~/composecl_results/clsp ~/composecl_results/arch_mid \
+    python scripts/route_audit.py RESULT_TREE [RESULT_TREE ...] \
         --out docs/route_audit
 
 Reads each report-scale sparse run's `route_stats.json` (one per task, counts reset after each save,
@@ -112,8 +112,9 @@ def load_runs(roots):
             files = sorted((man.parent / 'checkpoints').rglob('after_task_*/route_stats.json'),
                            key=lambda p: int(p.parent.name.rsplit('_', 1)[-1]))
             res = man.parent / 'results' / f"seed_{m['seed']}" / 'results.json'
+            balance = float(m.get('route_balance') or 0.0)          # the balanced router is its own arm
             key = (scale, m['dataset'], m['method'], m.get('group_size'), m.get('top_k'), m['seed'],
-                   float(m.get('lr', 5e-4)))
+                   float(m.get('lr', 5e-4)), balance)
             if scale is None or not files or not res.is_file() or key in seen:
                 continue
             seen.add(key)
@@ -126,7 +127,8 @@ def load_runs(roots):
             pairs = [overlap(shares[i], shares[i + 1]) for i in range(len(shares) - 1)]
             first_last = overlap(shares[0], shares[-1]) if len(shares) > 1 else (None, None)
             out.append({'scale': scale, 'dataset': m['dataset'], 'method': m['method'], 'g': m['group_size'],
-                        'k': m['top_k'], 'seed': m['seed'], 'lr': float(m.get('lr', 5e-4)), 'tasks': tasks,
+                        'k': m['top_k'], 'seed': m['seed'], 'lr': float(m.get('lr', 5e-4)),
+                        'balance': balance, 'tasks': tasks,
                         'final': json.loads(res.read_text())['avg_final_accuracy'],
                         'cos_next': mean(p[0] for p in pairs), 'top_agree_next': mean(p[1] for p in pairs),
                         'cos_first_last': first_last[0]})
@@ -134,12 +136,13 @@ def load_runs(roots):
 
 
 def arm_key(r):
-    return (r['scale'], r['method'], r['g'], r['k'], r['lr'])
+    return (r['scale'], r['method'], r['g'], r['k'], r['lr'], r['balance'])
 
 
 def arm_label(key):
-    scale, method, g, k, lr = key
-    return f'{scale}, {method}, g={g} top-{k}, lr {lr:.0e}'.replace('e-0', 'e-')
+    scale, method, g, k, lr, balance = key
+    router = f', balanced {balance:g}' if balance else ''
+    return f'{scale}, {method}, g={g} top-{k}{router}, lr {lr:.0e}'.replace('e-0', 'e-')
 
 
 def f1(x, pct=False, nd=2):
@@ -151,7 +154,7 @@ def summarize(runs):
     arms = defaultdict(list)
     for r in runs:
         arms[arm_key(r)].append(r)
-    order = sorted(arms, key=lambda k: (k[0] != 'mid', k[1] != 'vanilla', k[1], k[2], k[3], k[4]))
+    order = sorted(arms, key=lambda k: (k[0] != 'mid', k[1] != 'vanilla', k[1], k[2], k[3], k[5], k[4]))
     out = {}
     for key in order:
         rs = arms[key]
@@ -211,10 +214,10 @@ def main():
     out.parent.mkdir(parents=True, exist_ok=True)
     n_files = sum(len(r['tasks']) for r in runs)
     head = (f'# Routing audit of the sparse runs\n\n{len(runs)} runs, {n_files} task checkpoints '
-            f'(`python scripts/route_audit.py {" ".join(r.replace(str(Path.home()), "~") for r in a.roots)}`). Counts include padding tokens and, '
+            f'(`python scripts/route_audit.py RESULT_TREE [RESULT_TREE ...]`). Counts include padding tokens and, '
             f'under anchored training, replay batches. See the script header for the definitions.\n\n')
     out.with_suffix('.md').write_text(head + report(runs) + '\n')
-    cols = ['scale', 'dataset', 'method', 'g', 'k', 'seed', 'lr', 'task', 'final', 'groups', 'h_norm',
+    cols = ['scale', 'dataset', 'method', 'g', 'k', 'balance', 'seed', 'lr', 'task', 'final', 'groups', 'h_norm',
             'eff_groups', 'stored_rank_used', 'max_freq', 'frac_dead', 'frac_always']
     with open(f'{out}_runs.csv', 'w', newline='') as fh:
         w = csv.writer(fh)

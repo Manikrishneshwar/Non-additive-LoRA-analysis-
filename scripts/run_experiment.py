@@ -78,6 +78,9 @@ def parser():
     p.add_argument('--poly-lambda', type=float, default=0.25)
     p.add_argument('--group-size', type=int, default=2)
     p.add_argument('--top-k', type=int, default=1)
+    p.add_argument('--route-balance', type=float, default=0.0,
+                   help='sparse only: load-balance the router with a per-group bias moved by this step each '
+                        'training forward (0 = off, the specified router; 0.002 is the planned setting)')
     p.add_argument('--moment-beta', type=float, default=MOMENT_DEFAULTS['moment_beta'],
                    help='moment-gated: EMA decay of component strength (spec: 0.95)')
     p.add_argument('--moment-penalty', type=float, default=MOMENT_DEFAULTS['moment_penalty'],
@@ -134,6 +137,11 @@ def validate(a, method_flags):
             raise ValueError('rank must be divisible by group size')
         if not 1 <= a.top_k <= a.rank // a.group_size:
             raise ValueError('top-k out of bounds')
+    if getattr(a, 'route_balance', 0.0):
+        if a.operator != 'sparse':
+            raise ValueError('route-balance applies to the sparse operator only')
+        if not 0.0 < a.route_balance <= 0.1:
+            raise ValueError('route-balance must be in (0, 0.1]')
     if '--olora' in method_flags and a.operator != 'additive':
         raise ValueError('Official O-LoRA uses custom linear layers and is not compatible with this PEFT bridge')
     if '--merge_lora_osrm' in method_flags and a.operator != 'additive':
@@ -167,6 +175,8 @@ def run_key(a):
         variant += f'_o{a.task_offset}'  # dev tasks never share a directory with report runs
     if a.operator == 'sparse':
         variant += f'_g{a.group_size}k{a.top_k}'
+        if getattr(a, 'route_balance', 0.0):
+            variant += f'_bal{a.route_balance:g}'  # a balanced router never shares a directory with the plain one
     if a.operator == 'moment':  # non-default gate settings never share the spec's directory
         variant += moment_suffix(a)
     if a.lr != DEFAULT_LR:
@@ -226,6 +236,7 @@ def commands(a, upstream):
         'n_tasks':a.n_tasks,'epochs':a.epochs,'seed':a.seed,'lr':a.lr,
         'flags':flags,'target_modules':TARGETS[a.placement],
         'poly_lambda':a.poly_lambda, 'group_size':a.group_size,'top_k':a.top_k,
+        **({'route_balance': a.route_balance} if getattr(a, 'route_balance', 0.0) else {}),
         **({k: getattr(a, k, v) for k, v in MOMENT_DEFAULTS.items()}
            if a.operator == 'moment' else {}),
         'final_only': a.final_only, 'prune_checkpoints': a.prune_checkpoints,
@@ -238,7 +249,12 @@ def commands(a, upstream):
 
 
 def operator_env(a, out):
-    """Extra environment for the bridge: moment-gate settings and where to log gates."""
+    """Extra environment for the bridge: moment-gate settings and where to log gates, or the sparse
+    router's balancing step. It goes to the train AND the evaluate process, which reloads checkpoints
+    and must route the way training did; it is always set for sparse, so a stray value in the shell
+    cannot switch balancing on."""
+    if a.operator == 'sparse':
+        return {'COMPOSE_ROUTE_BALANCE': format(getattr(a, 'route_balance', 0.0), 'g')}
     if a.operator != 'moment':
         return {}
     return {

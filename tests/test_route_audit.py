@@ -17,12 +17,13 @@ def payload(counts_by_module, g=2, k=1, tokens=1000):
             'modules': {name: {'counts': c, 'tokens': tokens} for name, c in counts_by_module.items()}}
 
 
-def write_run(root, name, per_task, g=2, k=1, final=0.5, items=None, offset=0, method='si_sd_replay', seed=41):
+def write_run(root, name, per_task, g=2, k=1, final=0.5, items=None, offset=0, method='si_sd_replay', seed=41,
+              balance=0.0):
     d = root / name
     (d / 'results' / f'seed_{seed}').mkdir(parents=True)
     (d / 'manifest.json').write_text(json.dumps(dict(
         dataset='llm_qa', method=method, operator='sparse', rank=8, seed=seed, lr=1e-3, group_size=g, top_k=k,
-        items_per_task=items, task_offset=offset, n_tasks=5)))
+        items_per_task=items, task_offset=offset, n_tasks=5, **({'route_balance': balance} if balance else {}))))
     (d / 'results' / f'seed_{seed}' / 'results.json').write_text(json.dumps({'avg_final_accuracy': final}))
     for t, counts in enumerate(per_task):
         c = d / 'checkpoints' / f'seed_{seed}' / f'after_task_{t}'
@@ -85,7 +86,7 @@ def test_report_has_all_five_sections_and_names_the_arm(tmp_path):
     for section in ('## A.', '## B.', '## C.', '## D.', '## E.'):
         assert section in text
     assert 'mid, si_sd_replay, g=2 top-1, lr 1e-3' in text and '60.0' in text
-    assert '|' not in ra.arm_label(('mid', 'si_sd_replay', 2, 1, 1e-3))
+    assert '|' not in ra.arm_label(('mid', 'si_sd_replay', 2, 1, 1e-3, 0.0))
 
 
 def test_parity_runs_that_activate_every_group_are_not_audited(tmp_path):
@@ -94,3 +95,12 @@ def test_parity_runs_that_activate_every_group_are_not_audited(tmp_path):
     write_run(tmp_path, 'all_groups', even, g=2, k=4, seed=42)      # 4 groups, all active
     write_run(tmp_path, 'one_group', [[1000]] * 5, g=8, k=1, seed=43)
     assert [(r['g'], r['k']) for r in ra.load_runs([tmp_path])] == [(2, 1)]
+
+
+def test_a_balanced_router_is_its_own_arm_and_never_replaces_the_plain_one(tmp_path):
+    write_run(tmp_path, 'plain', [[700, 100, 100, 100]] * 5, final=0.5)
+    write_run(tmp_path, 'bal', [[250, 250, 250, 250]] * 5, final=0.6, balance=0.002)   # same cell otherwise
+    runs = ra.load_runs([tmp_path])
+    assert sorted(r['balance'] for r in runs) == [0.0, 0.002]
+    labels = [ra.arm_label(k) for k in ra.summarize(runs)]
+    assert any('balanced 0.002' in l for l in labels) and any('balanced' not in l for l in labels)
