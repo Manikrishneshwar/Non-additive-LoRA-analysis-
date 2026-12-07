@@ -4,7 +4,7 @@ same place for every other operator so the team fills them in by running the sam
 
     python scripts/results_table.py ROOT [ROOT ...] --out results/main_table
 
-ROOTs are result trees (CLSP and ARCH A100 results may be listed together; when a cell is in
+ROOTs are result trees (results from several full-A100 lanes may be listed together; when a cell is in
 more than one tree the first wins; never pass MIG-slice results). Writes OUT.md and OUT.tex
 (the .tex needs booktabs).
 
@@ -42,6 +42,9 @@ BASE = ('Additive r = 8 (base)', 'additive', 8, None, None)
 SPARSE = [(f'Sparse g = {g}, top-1', 'sparse', 8, g, 1) for g in (1, 2, 4)]
 CONTROLS = [(f'Additive r = {r}', 'additive', r, None, None) for r in (1, 2, 4)]
 # Several small groups at once: active rank g * top_k = 4, the same as sparse g = 4 and dense r = 4.
+# The sparse router with load balancing on (manifest route_balance > 0): operator 'sparse_bal' here,
+# so a balanced run never collides with the plain one; same g, top-1, read at the plain sparse rate.
+SPARSE_BAL = [(f'Sparse g = {g}, top-1, balanced router', 'sparse_bal', 8, g, 1) for g in (1, 2, 4)]
 SPARSE_COMBO = [('Sparse g = 2, top-2 (active rank 4)', 'sparse', 8, 2, 2)]
 # Other operators. A row shows "-" until its runs are in the trees, then fills itself.
 HADAMARD = ('Multiplicative / Hadamard (Ryan Binder)', 'hadamard', 8, None, None)
@@ -78,7 +81,8 @@ def load_runs(roots, scale='tiny'):
             if not res.is_file():
                 continue
             sparse = m['operator'] == 'sparse'
-            key = (m['dataset'], m['method'], m['operator'], m['rank'],
+            operator = 'sparse_bal' if sparse and m.get('route_balance') else m['operator']
+            key = (m['dataset'], m['method'], operator, m['rank'],
                    m.get('group_size') if sparse else None, m.get('top_k') if sparse else None,
                    m['seed'], float(m.get('lr', DEFAULT_LR)))
             if key in runs:
@@ -358,24 +362,33 @@ keeps only the last task scores 20%), which is why Symbol-QA vanilla is 20.0 for
 Table 1b compares each sparse arm with dense additive of the same active rank, its own control (six
 comparisons, no multiplicity correction); a large gap against a dense low-rank anchored arm mostly
 reflects that arm failing to learn the new task (see immediate acquisition in Table 2), not better
-retention. Results come from full A100s (CLSP and ARCH `a100`); MIG-slice runs are excluded. Rows for the other
+retention. Table 1d compares two groups of rank 2 (top-2) with one group of rank 4, the same active rank
+(Table 1c, the rate check, is mid only: tiny sparse arms ran at their picked rates). Results come from full A100s; slice runs
+are excluded. Rows for the other
 operators show `-` until their runs are in the same result trees; each is compared with additive
 r = 8 in its own allocation (shared or merged, spec section 6.3).\
 """
 
+def combo_table(runs, methods):
+    """Table 1d: two groups of rank 2 against one group of rank 4, the same active rank."""
+    return ('Table 1d. Same active rank 4: two groups of rank 2 against one group of rank 4, sparse',
+            pair_table(runs, methods, [(SPARSE_COMBO[0], SPARSE[2])]))
+
+
 def build(runs, scale='tiny'):
     """[(title, (head, rows))] in report order; merged runs exist only at tiny scale."""
     shared_others = [HADAMARD, POLYNOMIAL]
-    combo = SPARSE_COMBO if scale == 'mid' else []          # run at mid scale only
-    all_shared = [BASE] + SPARSE + combo + CONTROLS + shared_others
+    combo = SPARSE_COMBO                                    # run at both scales
+    balanced = SPARSE_BAL if scale == 'mid' else []         # mid scale only
+    all_shared = [BASE] + SPARSE + combo + balanced + CONTROLS + shared_others
     tables = [
         ('Table 1. Final retention, shared LoRA: base vs sparse decomposition',
          retention_table(runs, SHARED_METHODS,
-                         [('Base', [BASE]), ('Sparse decomposition (stored rank 8)', SPARSE + combo),
+                         [('Base', [BASE]), ('Sparse decomposition (stored rank 8)', SPARSE + combo + balanced),
                           ('Controls: dense additive at the same active rank', CONTROLS),
                           ('Other operators (same protocol, filled when run)', shared_others)])),
         ('Table 1b. Sparse decomposition vs dense additive at the same active rank',
-         same_rank_table(runs, SHARED_METHODS, SPARSE + combo)),
+         same_rank_table(runs, SHARED_METHODS, SPARSE + combo + balanced)),
         ('Table 2. Secondary metrics, shared LoRA', secondary_table(runs, SHARED_METHODS, all_shared)),
         ('Table 3. Final retention per dataset (mean of 2 seeds), shared LoRA',
          dataset_table(runs, SHARED_METHODS, all_shared)),
@@ -389,12 +402,14 @@ def build(runs, scale='tiny'):
                          show_lr=True)),
     ]
     if scale == 'tiny':
+        tables.insert(2, combo_table(runs, SHARED_METHODS))   # vanilla and anchored; Table 1c is mid only
         return tables
     mid = tables[:-1]                                 # merged runs exist only at tiny scale
     mid.insert(2, ('Table 1c. Learning-rate check, anchored: each arm at both rates, base compared at the same rate',
                    lr_check_table(runs, SHARED_METHODS[1:])))
-    mid.insert(3, ('Table 1d. Same active rank 4: two groups of rank 2 against one group of rank 4, sparse',
-                   pair_table(runs, SHARED_METHODS[1:], [(SPARSE_COMBO[0], SPARSE[2])])))
+    mid.insert(3, combo_table(runs, SHARED_METHODS[1:]))
+    mid.insert(4, ('Table 1e. Load-balanced router against the plain router at the same g, anchored',
+                   pair_table(runs, SHARED_METHODS[1:], list(zip(SPARSE_BAL, SPARSE)))))
     return mid
 
 
@@ -427,7 +442,7 @@ are in the same result trees.\
 """
 
 LATEX_TABLES = {'Table 1.': 'tab:base-vs-sparse', 'Table 1b.': 'tab:sparse-vs-dense',
-                'Table 1c.': 'tab:lr-check', 'Table 1d.': 'tab:sparse-combo', 'Table 4.': 'tab:merged-base'}   # the tables the paper takes; the rest stay in the .md
+                'Table 1c.': 'tab:lr-check', 'Table 1d.': 'tab:sparse-combo', 'Table 1e.': 'tab:balanced-router', 'Table 4.': 'tab:merged-base'}   # the tables the paper takes; the rest stay in the .md
 
 
 def main():

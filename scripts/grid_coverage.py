@@ -23,6 +23,8 @@ ARMS = [('additive', r, None) for r in (1, 2, 4, 8)] + [('sparse', 8, g) for g i
 PICKED_LR = {('vanilla', 'additive'): 1e-3, ('si_sd_replay', 'additive'): 1e-3,
              ('vanilla', 'additive8'): 5e-4, ('si_sd_replay', 'additive8'): 5e-4,   # tie -> default
              ('vanilla', 'sparse'): 5e-4, ('si_sd_replay', 'sparse'): 1e-3,
+             # the load-balanced router is read at the rate of the plain sparse arm it is compared with
+             ('vanilla', 'sparse_bal'): 5e-4, ('si_sd_replay', 'sparse_bal'): 1e-3,
              # merged allocation, additive r = 8 only (12 dev runs, Dec 4; pick_lr.py --methods merge
              # si_sd_replay_merge: vanilla merged 0.444 at 5e-4 vs 0.411 at 1e-3; anchored merged
              # 0.567 vs 0.589, a margin of 0.022 against the 0.02 tie width). Other merged arms
@@ -46,6 +48,8 @@ def load(roots):
             m = json.loads(man.read_text())
             if m.get('items_per_task') != 6 or m.get('task_offset') or m.get('n_tasks') != 5:
                 continue                                      # dev-sweep or other-scale runs
+            if m.get('route_balance'):
+                continue                                      # a balanced router is not part of the core grid
             res = man.parent / 'results' / f"seed_{m['seed']}" / 'results.json'
             if not res.is_file():
                 continue

@@ -191,6 +191,25 @@ update) and report it.
   `scripts/route_report.py`.
 - Sparse saves no compute in our implementation (it still computes the full matmul and masks it),
   so "active compute" claims are theoretical FLOPs only.
+- **Balanced router (a labelled variant, off by default).** The routing audit (section 6.5 / Dec 6)
+  found the router uneven, so `--route-balance RATE` (env `ROUTE_BALANCE`, bridge `COMPOSE_ROUTE_BALANCE`)
+  adds a load-balancing bias in the style of DeepSeek-V3's auxiliary-loss-free router. Each group has a
+  non-trainable bias; a group is picked on its *share* of the token's activation energy plus its bias
+  (so the bias has one scale for every token and module), and after every student training forward each
+  group used by fewer tokens than an even share (`top_k / n_groups`) has its bias raised by `RATE`, each
+  group used by more has it lowered. The gate is still the hard 0/1 mask, so the bias changes which
+  groups run, not how strongly. There is no extra loss term, so upstream's training loop is untouched.
+  With the rate at 0 nothing changes: no state is created, and directories, manifests and results are
+  those of the plain router. The bias lives in a `lora_route` module dict so PEFT saves it with the
+  adapter (the evaluation process reloads checkpoints and must route as training did) and upstream's
+  `SelfDistillation` copies it into the teacher adapter by parameter name; it is removed with the
+  teacher adapter, and a missing bias is an error, not a silent fallback. Only the student adapter, only
+  in training mode, updates it. It assumes upstream does not use gradient checkpointing (it does not),
+  because a recomputed forward would update twice. The planned rate is 0.002: in a toy simulation it
+  spreads routers from mild to 30x skewed within a few hundred forwards, while 0.01 starts to make every
+  token switch group together on the most skewed one. Balanced runs get a `_bal<rate>` directory suffix
+  and the `sparse_bal` operator label in the tables. Result (section 7.1, Dec 6): it balances the router
+  and does not raise retention.
 
 ### 5.5 Implementation notes
 
@@ -331,35 +350,69 @@ interval counts test-set noise only, so they are suggestive, not conclusive. For
 tracks active rank for sparse and dense alike, and sparse does not beat dense at the same active
 rank, so H3 (a stored rank 8 with sparse activation approaches dense rank-8 retention at a fraction
 of the active rank) is not supported at active rank 1, 2 or 4. Sparse also saves no compute in our
-implementation (section 5.4), so there is no efficiency gain to offset it. Not run: g = 2 with three
-groups (active rank 6) and its dense r = 6 control, vanilla for the combination arm, or any rate other
-than 1e-3.
+implementation (section 5.4), so there is no efficiency gain to offset it. Not run at mid scale: g = 2 with
+three groups (active rank 6) and its dense r = 6 control, vanilla for the combination arm, or any
+rate other than 1e-3. The tiny-scale runs follow.
 
-**Routing audit (Dec 6, all 104 sparse runs, 520 task checkpoints; `scripts/route_audit.py`, results in
+**Combining groups at tiny scale (Dec 6, 12 runs: 6 vanilla, 6 anchored).** The same arm (`sparse_g2k2`,
+active rank 4) at tiny scale, at the rates picked for the sparse arms (5e-4 vanilla, 1e-3 anchored).
+Vanilla reads 35.0: level with the base (+0.6 [-2.8, +3.9]) and with g = 4 (+1.7 [-1.7, +5.0]), and
+above dense r = 4 (+7.2 [+2.8, +11.7]). Anchored reads 40.0. Against the base at its picked rate (5e-4)
+that is +7.8 [+1.1, +14.4], but the gap is the rate mismatch: the base reads 39.4 at 1e-3 (immediate
+acquisition 71.1 against 57.8 at 5e-4), and the combination is +0.6 [-5.6, +7.2] against it (the
+matched-rate row of `lr_check_table`; the tiny report does not print it). Against sparse g = 4
+(+5.0 [+1.1, +9.4], Table 1d) and dense r = 4 (+5.0 [0.0, +10.6], Table 1b), both at 1e-3, it is ahead,
+in the direction of the mid result (+3.2 over g = 4). Two groups of rank 2 beat one group of rank 4 at
+both scales, and neither scale shows it beating the base. The tiny scale can mislead (above), so the
+mid result carries the claim.
+
+**Balanced router (Dec 6, 18 anchored runs at mid scale).** Sparse g = 1, 2 and 4 with the
+load-balancing bias of section 5.4 at rate 0.002, 3 datasets x 2 seeds each, at the anchored rate 1e-3;
+all 18 completed, and the matching plain-router runs are the comparison (Table 1e).
+- **It balances.** Normalized entropy rises from 0.64, 0.68 and 0.74 to 0.91, 0.92 and 0.93; effective
+  groups from 4.5, 2.8 and 1.7 to 6.9, 3.6 and 1.9 (of 8, 4 and 2); modules with an always-on group fall
+  from 15, 16 and 22% to 1, 2 and 4%, and with a dead group from 42, 20 and 6% to 11, 3 and 0%
+  (`docs/route_audit.md`, section A). The bias is saved with the adapter and reloaded for evaluation, and
+  peak training memory is unchanged (29.0 to 30.3 GiB against 29.1 to 30.3).
+- **It does not raise retention.** Balanced minus plain: g = 1 +0.3 [-1.8, +2.4] (53.8 against 53.5),
+  g = 2 -5.7 [-7.9, -3.6] (53.3 against 59.0), g = 4 -3.3 [-5.3, -1.4] (58.2 against 61.6). Against the
+  base the balanced arms are 17.2, 17.7 and 12.8 points below (plain: 17.5, 12.0 and 9.4; Table 1). The
+  intervals count test-set noise only, and the g = 4 loss is about the size of the seed gaps (up to 5.4
+  points), so g = 1 is a tie, g = 2 is a clear loss and g = 4 a probable one.
+- **Even usage is not stable routing.** Under balancing, consecutive tasks use groups less alike: cosine
+  0.86, 0.91 and 0.96 against 0.93, 0.95 and 0.98 for the plain router, and the most-used group is the
+  same in 31, 38 and 59% of modules against 74, 76 and 85% (`docs/route_audit.md`, section B). The
+  expectation that spreading load would make tasks overlap more is therefore not what happens. A
+  hypothesis that fits: the bias keeps moving while later tasks train, so a token can be routed to a
+  different group from the one that holds its earlier update (routing drift). It is untested; a test is
+  to freeze the bias after the first task.
+- **Reading.** Uneven routing is not what limits retention for this router. The audit's association
+  between balance and retention across arms came from active rank, the confound that audit named. The
+  plain router stays the specified arm, and the balanced router is a negative result for the report.
+
+**Routing audit (Dec 6, all 140 sparse runs, 700 task checkpoints, 18 of them balanced; `scripts/route_audit.py`, results in
 `docs/route_audit.md`).** The hard top-k router has no load balancing (section 5.4), and the audit
 measures what that costs, over every report-scale sparse run (tiny and mid, vanilla and anchored, g = 1,
-2, 4 and g = 2 with two groups, both rates). Counts include padding tokens and, when anchored, replay.
+2, 4 and g = 2 with two groups, both rates, and the balanced router). Counts include padding tokens and,
+when anchored, replay.
 - **Usage is uneven in every setup.** Anchored mid, g = 1: normalized entropy 0.54 at 5e-4 and 0.64 at
   1e-3 (1 = even); the router uses about 3.7 to 4.5 of the 8 stored groups; its most-used group takes
   52 to 59% of tokens against 12.5% if even; a group is dead (under 1% of tokens) in 42 to 62% of
   modules and always on (over 90%) in 15 to 19%. g = 2 and g = 4 read 0.59 to 0.74, using about 5.0 to
-  5.6 of 8 and 6.4 to 6.8 of 8 stored rank, and the two-groups-active arm is the most even (0.91; 7.1 of
-  8) and the best sparse arm (64.8).
+  5.6 of 8 and 6.4 to 6.8 of 8 stored rank, and the two-groups-active arm is the most even plain-router arm (0.91;
+  7.1 of 8) and the best sparse arm (64.8).
 - **Anchored training is less balanced than vanilla at the same g** (g = 1 entropy 0.54 against 0.69),
   and the loss is concentrated in `q_proj` (0.30 against 0.72), `gate_proj` (0.27 against 0.51) and
   `up_proj`, and in the last third of the layers (0.42 against 0.65 in the first third). The higher
   rate is more even than 5e-4 at the same g.
 - **Tasks share groups; the router does not give each task its own.** The group-usage vectors of
-  consecutive tasks have cosine similarity 0.81 to 0.99, the same most-used group in 56 to 88% of
-  modules, and 0.60 to 0.96 between the first and last task, under vanilla (0.87 to 0.96 at mid) as
+  consecutive tasks have cosine similarity 0.80 to 0.99 under the plain router, the same most-used group in
+  54 to 88% of modules, and 0.60 to 0.96 between the first and last task, under vanilla (0.87 to 0.96 at mid) as
   well as under replay. The usual continual-learning argument for sparse groups (different tasks update
   different groups) is not what this router does.
-- **What it does not show.** Balance and retention rise together across arms, but active rank is
-  confounded with balance (a larger g has fewer groups to balance), so the audit cannot say whether
-  balancing the router would raise retention. That needs a run with a balanced router, which changes
-  the operator and is not part of the specified comparison. The parity runs that activate every group
-  are left out, and the 9 ARCH tiny runs in `runs_a100` were not audited (their route files were not
-  pulled).
+- **Balance and retention.** They rise together across arms, but active rank is confounded with balance
+  (a larger g has fewer groups to balance). The balanced-router runs above separate the two: balancing
+  did not raise retention. The parity runs that activate every group are left out.
 
 **The stratified dataset to work with.** Two fixed subsets per dataset are kept in the repo under
 `data_subsets/` (about 120 KB in total; see its README). Everyone uses these exact items.

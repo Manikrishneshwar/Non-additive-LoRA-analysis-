@@ -85,6 +85,7 @@ args=(--dataset "${DATASET:-symbol_qa}" --method "${METHOD:-vanilla}"
       --model "${MODEL}" --output-root "${OUTPUT_ROOT:-runs}")
 if [[ "${OPERATOR}" == "sparse" ]]; then
   args+=(--group-size "${GROUP_SIZE:-2}" --top-k "${TOP_K:-1}")
+  if [[ -n "${ROUTE_BALANCE:-}" ]]; then args+=(--route-balance "${ROUTE_BALANCE}"); fi
 fi
 if [[ "${FINAL_ONLY:-0}" == "1" ]]; then
   args+=(--final-only)
