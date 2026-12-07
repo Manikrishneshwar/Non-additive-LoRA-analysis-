@@ -6,14 +6,14 @@ Where the experiments stand, as of Dec 6. Qwen3-1.7B-Base, three datasets (Symbo
 
 ## 1. Summary
 
-1. **No operator with results beats the additive r = 8 base in its own allocation class**, at either scale, with one cell to watch: the balanced router at g = 1 under vanilla training at mid scale reads +3.5 [+2.0, +5.1] over the base. All of it is Real-QA (69.2 against 57.4), the seed gap is 1.6, the same arm is 17 points below the base under anchored training, and the base's vanilla rate has not been matched at mid scale (section 6). Elsewhere, where an arm looks better, the cause so far has been a mismatched learning rate or the tiny scale's noise.
+1. **No operator with results beats the additive r = 8 base in its own allocation class**, at either scale, with one cell to watch: the balanced router at g = 1 under vanilla training at mid scale reads +3.5 [+2.0, +5.1] over the base. All of it is Real-QA (69.2 against 57.4), the seed gap is 1.6, and the same arm is 17 points below the base under anchored training. It is not a rate artifact: the vanilla base is worse at 1e-3 (31.4 against 36.7, -5.2 [-6.7, -3.8]), so 5e-4 is the better base. The open caveat is that 5e-4 is the lowest rate the base was run at (section 6). Elsewhere, where an arm looks better, the cause so far has been a mismatched learning rate or the tiny scale's noise.
 2. **Sparse decomposition (shared LoRA).** At mid scale it ties the base under vanilla training (+1.1, 0.0 and -1.3 points for g = 1, 2, 4; all intervals include zero) and is 6 to 18 points below it under anchored training (all intervals exclude zero). At the same active rank it beats dense additive under vanilla (+2.3 to +5.8) and does not under anchored (tie at g = 1 and 2, behind at g = 4 and for g = 2 with two groups). H3 is not supported.
 3. **The tiny scale can mislead.** Sparse arms look level with or above the base under anchored training at tiny scale (up to +7.8), and that gap is the base's learning rate: the anchored base reads 32.2 at 5e-4 and 39.4 at 1e-3 at tiny scale, and 71.0 and 75.1 at mid scale. The base's rate sensitivity is as large as the effects being measured.
 4. **Two groups of rank 2 against one group of rank 4** (same active rank 4), anchored: +3.2 [+1.2, +5.3] at mid scale and +5.0 [+1.1, +9.4] at tiny scale. Under vanilla training the two are level (+0.5 [-1.1, +2.0] at mid, +1.7 [-1.7, +5.0] at tiny). Neither beats the base (vanilla at mid: -0.8 [-2.3, +0.6]).
 5. **A load-balanced router balances usage and mostly does not raise retention** (mid). Anchored, against the plain router: +0.3, -5.7 and -3.3 points for g = 1, 2, 4. Vanilla: +2.4 [+0.9, +4.1] at g = 1, whose plain router is the most uneven (entropy 0.69 and a dead group in 67% of modules, against 0.94 and 9% balanced), and level at g = 2 and 4 (-0.1 and +0.8). The g = 1 gain is one cell and comes from Real-QA. Mostly a negative result.
 6. **Orthogonal (merged, tiny only).** 16 to 17 points below additive r = 8 under both vanilla and anchored training, and also below the parameter-matched additive r = 4 (-11 and -7). Anchored orthogonal forgets less, but only because it learns less. No mid-scale runs.
 7. **Moment-gated (merged, vanilla only).** 14 points below additive at tiny scale (it barely learns at 10 steps per task) and 4.8 below at mid scale, almost all of it on Real-QA (-12.4). Its gates differ by about 0.003 inside a module, so it behaves as additive scaled by one number per task. Not run anchored.
-8. **Not run:** multiplicative and polynomial (no results yet), orthogonal at mid scale, moment-gated anchored, the bias-freeze test for the balanced router, the anchored base at 2e-3, and the vanilla base at 1e-3 at mid scale (the check on point 1).
+8. **Not run:** multiplicative and polynomial (no results yet), orthogonal at mid scale, moment-gated anchored, the bias-freeze test for the balanced router, the anchored base at 2e-3, and the vanilla base and the balanced g = 1 arm below 5e-4 (the check left on point 1).
 
 Every interval below counts test-set noise only. With two seeds, the run-to-run variation of training is not in it; the seed-gap column of each Table 2 shows how far two seeds of one arm differ.
 
@@ -76,7 +76,7 @@ Orthogonal, anchored: it has the lowest forgetting (0.146 against 0.264 for addi
 | Balanced router, g = 2 | 2 | 36.6, -0.0 [-1.6, +1.6] | 53.3, -17.7 [-19.9, -15.5] | - |
 | Balanced router, g = 4 | 4 | 36.2, -0.5 [-1.9, +1.0] | 58.2, -12.8 [-15.0, -10.6] | - |
 
-The vanilla edge of the balanced g = 1 arm is Real-QA only: 69.2 against 64.8 for the plain g = 1 router and 57.4 for the base, while Symbol-QA reads 20.2 against 22.6 and LLM-QA 31.2 against 30.0. Its seed gap is 1.6 points and its immediate acquisition (89.2) is level with the plain arm's (89.1), so it forgets less (61.2 against 64.2 and 70.3 for the base). Against the plain router at the same g it is +2.4 [+0.9, +4.1]. The vanilla base was picked at 5e-4, the sparse arms' rate, but at mid scale the anchored base gained 4.1 points from the other rate, so a base at 1e-3 under vanilla is the check that matters.
+The vanilla edge of the balanced g = 1 arm is Real-QA only: 69.2 against 64.8 for the plain g = 1 router and 57.4 for the base, while Symbol-QA reads 20.2 against 22.6 and LLM-QA 31.2 against 30.0. Its seed gap is 1.6 points and its immediate acquisition (89.2) is level with the plain arm's (89.1), so it forgets less (61.2 against 64.2 and 70.3 for the base). Against the plain router at the same g it is +2.4 [+0.9, +4.1]. We checked the base's rate: under vanilla training the base at 1e-3 reads 31.4 (per dataset 21.1, 25.8, 47.4), 5.2 points [3.8, 6.7] below its 5e-4 reading, the opposite direction to the anchored base (+4.1 at 1e-3). So 5e-4 was the better vanilla base and the +3.5 stands against it; against the 1e-3 base every sparse arm would read 4 to 9 points ahead, which only shows that base is worse. What stays open: 5e-4 is the lowest rate the vanilla base has been run at, and lowering it from 1e-3 helped, so a lower rate could raise the base (and the balanced arm) further.
 
 **Merged allocation.** Only moment-gated has mid-scale runs (Joy Bhalla; slice lane; vanilla `merge` at 5e-4; 11 of 12 runs, Symbol-QA moment has seed 41 only). Orthogonal has none at mid scale, and there is no mid-scale merged additive control from the full-A100 runs, so this comparison stands on its own.
 
@@ -200,7 +200,7 @@ r = 8 in its own allocation (shared or merged, spec section 6.3).
 
 ## 5. Sparse decomposition at mid scale: full tables
 
-156 runs, full A100 only. Generated by `python scripts/results_table.py runs/sparse/mid --scale mid`. Table 1c is the learning-rate check (each arm at both rates; the base compared at the same rate). Table 1e compares the load-balanced router with the plain router at the same g, under both training methods.
+162 runs, full A100 only. Generated by `python scripts/results_table.py runs/sparse/mid --scale mid`. Table 1c is the learning-rate check (each arm at both rates; the base compared at the same rate; under vanilla only the base ran at both). Table 1e compares the load-balanced router with the plain router at the same g, under both training methods.
 
 ### Table 1. Final retention, shared LoRA: base vs sparse decomposition
 
@@ -236,14 +236,14 @@ r = 8 in its own allocation (shared or merged, spec section 6.3).
 | Sparse g = 2, top-1, balanced router | Additive r = 2 | 36.6 | 34.4 | +2.3 [+0.7, +3.8]* | 128/2286/86 | 53.3 | 58.7 | -5.5 [-7.6, -3.3]* | 278/1825/397 |
 | Sparse g = 4, top-1, balanced router | Additive r = 4 | 36.2 | 33.1 | +3.1 [+1.5, +4.7]* | 146/2267/87 | 58.2 | 67.2 | -9.0 [-11.2, -6.8]* | 242/1794/464 |
 
-### Table 1c. Learning-rate check, anchored: each arm at both rates, base compared at the same rate
+### Table 1c. Learning-rate check: each arm at both rates, base compared at the same rate (anchored for every arm; vanilla only the base ran at both)
 
-| Arm | Anchored 5e-4 % | Anchored 1e-3 % | Delta vs base at 5e-4, pp [95% CI] | Delta vs base at 1e-3, pp [95% CI] | Rate effect, 1e-3 minus 5e-4, pp [95% CI] |
-|---|---|---|---|---|---|
-| Additive r = 8 (base) | 71.0 | 75.1 | reference | reference | +4.1 [+2.2, +6.0]* |
-| Sparse g = 1, top-1 | 55.3 | 53.5 | -15.7 [-17.7, -13.7]* | -21.6 [-23.8, -19.5]* | -1.8 [-3.9, +0.3] |
-| Sparse g = 2, top-1 | 57.5 | 59.0 | -13.5 [-15.5, -11.4]* | -16.1 [-18.3, -14.1]* | +1.5 [-0.6, +3.5] |
-| Sparse g = 4, top-1 | 58.9 | 61.6 | -12.1 [-14.1, -10.1]* | -13.6 [-15.6, -11.5]* | +2.6 [+0.6, +4.7]* |
+| Arm | Vanilla 5e-4 % | Vanilla 1e-3 % | Delta vs base at 5e-4, pp [95% CI] | Delta vs base at 1e-3, pp [95% CI] | Rate effect, 1e-3 minus 5e-4, pp [95% CI] | Anchored 5e-4 % | Anchored 1e-3 % | Delta vs base at 5e-4, pp [95% CI] | Delta vs base at 1e-3, pp [95% CI] | Rate effect, 1e-3 minus 5e-4, pp [95% CI] |
+|---|---|---|---|---|---|---|---|---|---|---|
+| Additive r = 8 (base) | 36.7 | 31.4 | reference | reference | -5.2 [-6.7, -3.8]* | 71.0 | 75.1 | reference | reference | +4.1 [+2.2, +6.0]* |
+| Sparse g = 1, top-1 | 37.8 | - | +1.1 [-0.4, +2.6] | - | - | 55.3 | 53.5 | -15.7 [-17.7, -13.7]* | -21.6 [-23.8, -19.5]* | -1.8 [-3.9, +0.3] |
+| Sparse g = 2, top-1 | 36.7 | - | +0.0 [-1.5, +1.6] | - | - | 57.5 | 59.0 | -13.5 [-15.5, -11.4]* | -16.1 [-18.3, -14.1]* | +1.5 [-0.6, +3.5] |
+| Sparse g = 4, top-1 | 35.4 | - | -1.3 [-2.8, +0.3] | - | - | 58.9 | 61.6 | -12.1 [-14.1, -10.1]* | -13.6 [-15.6, -11.5]* | +2.6 [+0.6, +4.7]* |
 
 ### Table 1d. Same active rank 4: two groups of rank 2 against one group of rank 4, sparse
 
@@ -311,7 +311,9 @@ both or neither right, and the arm wrong and the base right. Each arm runs at th
 picked on the tiny dev tasks (Table 2 lists it); that pick was made at 10 optimizer steps per task
 and mid scale has about 130, so it may not be the best rate here. Table 1c checks that for the
 anchored arms: it reads the base and each sparse arm at both rates, compares each sparse arm with
-the base at the same rate, and shows the effect of the rate on each arm. It is a sensitivity check,
+the base at the same rate, and shows the effect of the rate on each arm. Under vanilla training only
+the base was run at both rates (the sparse arms and the balanced router stay at their 5e-4), so the
+vanilla columns show the base's rate effect and `-` elsewhere. It is a sensitivity check,
 not a re-pick: the rates in Tables 1 to 3 stay the ones chosen on the dev tasks, because choosing
 them again from these test results would tune on the test set. Anchored runs are not
 bit-reproducible (same-cluster reruns change about 3% of generated answers). Table 1b compares each
@@ -333,7 +335,7 @@ are in the same result trees.
 | Moment-gated anchored; the `--moment-normalize` ablation | The anchored merged setting needs a full A100; the ablation tests the gate-scale explanation | Joy's runs |
 | Balanced router with the bias frozen after task 0 | Tests the routing-drift explanation for why balancing did not help (spec section 7.1) | About 1.5 A100-hours at mid scale for g = 1 and 2 |
 | Anchored base at 2e-3 at mid scale | The base gained 4.1 points from 5e-4 to 1e-3 and was at the edge of the grid; a higher rate may raise it further | About 1.5 A100-hours |
-| Vanilla base at 1e-3 at mid scale | Tests whether the balanced g = 1 vanilla edge (+3.5) survives a better-tuned base (the anchored base gained 4.1 points from the same change); also the rate the dense controls ran at | 6 vanilla runs, under 1 A100-hour |
+| Vanilla at 2.5e-4: the base and the balanced g = 1 arm | 5e-4 is the lowest rate the vanilla base has run at (1e-3 to 5e-4 gained it 5.2 points), so a lower rate could move the base and the balanced g = 1 edge (+3.5) either way | 12 vanilla runs, under 1 A100-hour |
 
 ## 7. Sources and how to reproduce
 

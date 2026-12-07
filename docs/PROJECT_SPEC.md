@@ -338,7 +338,9 @@ arms learn each new task as well as the base (immediate acquisition about 92%) a
 5e-4, which is about twice the seed gap: the tiny-scale pick is not the best base rate at mid scale.
 We keep the dev-picked rates for the main tables (re-picking from test results would tune on the
 test set) and report the 1e-3 base as a sensitivity row. Anyone comparing an operator with the
-anchored base should know that the base reads 71.0 at 5e-4 and 75.1 at 1e-3.
+anchored base should know that the base reads 71.0 at 5e-4 and 75.1 at 1e-3. Under vanilla training the
+rate effect runs the other way (Dec 6, 6 runs): the base reads 36.7 at 5e-4 and 31.4 at 1e-3, -5.2
+[-6.7, -3.8], so the best rate depends on the training method and 5e-4 is the vanilla base.
 
 **Combining groups (Dec 6, 6 anchored runs).** Sparse g = 2 with two groups active per token (active
 rank 4, `sparse_g2k2`) was run at mid scale, anchored, at 1e-3, to test whether spreading the active
@@ -385,11 +387,11 @@ were then run under vanilla training at 5e-4 (18 runs, all completed); the vanil
 - **Under vanilla training it is mixed.** Balanced minus plain: g = 1 +2.4 [+0.9, +4.1] (40.2 against 37.8),
   g = 2 -0.1 [-1.6, +1.5], g = 4 +0.8 [-0.7, +2.4]. The balanced g = 1 arm is +3.5 [+2.0, +5.1] over the base,
   the one vanilla sparse arm above it. The gain is Real-QA only (69.2 against 64.8 plain and 57.4 base;
-  Symbol-QA and LLM-QA are level), the seed gap is 1.6 points, and the vanilla base's rate has not been
-  matched at mid scale. The plain g = 1 router is the most uneven in the audit (entropy 0.69, a dead group in
+  Symbol-QA and LLM-QA are level), the seed gap is 1.6 points, and the vanilla base's rate is checked
+  (31.4 at 1e-3 against 36.7 at 5e-4, so 5e-4 is the better base). The plain g = 1 router is the most uneven in the audit (entropy 0.69, a dead group in
   67% of modules), and balancing lifts it to 0.94 and 9%; at g = 2 and 4 the plain router is already at 0.77
-  and 0.83 and balancing buys nothing. Whether this is a real effect needs the base at 1e-3 under vanilla
-  (section 6 of `docs/RESULTS.md`).
+  and 0.83 and balancing buys nothing. What is left is a lower rate than 5e-4 for the base, the lowest
+  rate it has been run at (section 6 of `docs/RESULTS.md`).
 - **Even usage is not stable routing.** Under balancing, consecutive tasks use groups less alike: cosine
   0.86, 0.91 and 0.96 against 0.93, 0.95 and 0.98 for the plain router, and the most-used group is the
   same in 31, 38 and 59% of modules against 74, 76 and 85% (`docs/route_audit.md`, section B). The

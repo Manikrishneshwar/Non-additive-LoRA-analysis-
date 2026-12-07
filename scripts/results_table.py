@@ -405,8 +405,9 @@ def build(runs, scale='tiny'):
         tables.insert(2, combo_table(runs, SHARED_METHODS))   # vanilla and anchored; Table 1c is mid only
         return tables
     mid = tables[:-1]                                 # merged runs exist only at tiny scale
-    mid.insert(2, ('Table 1c. Learning-rate check, anchored: each arm at both rates, base compared at the same rate',
-                   lr_check_table(runs, SHARED_METHODS[1:])))
+    mid.insert(2, ('Table 1c. Learning-rate check: each arm at both rates, base compared at the same rate '
+                   '(anchored for every arm; vanilla only the base ran at both)',
+                   lr_check_table(runs, SHARED_METHODS)))
     mid.insert(3, combo_table(runs, SHARED_METHODS))      # vanilla and anchored, like Table 1b
     mid.insert(4, ('Table 1e. Load-balanced router against the plain router at the same g',
                    pair_table(runs, SHARED_METHODS, list(zip(SPARSE_BAL, SPARSE)))))
@@ -428,7 +429,9 @@ both or neither right, and the arm wrong and the base right. Each arm runs at th
 picked on the tiny dev tasks (Table 2 lists it); that pick was made at 10 optimizer steps per task
 and mid scale has about 130, so it may not be the best rate here. Table 1c checks that for the
 anchored arms: it reads the base and each sparse arm at both rates, compares each sparse arm with
-the base at the same rate, and shows the effect of the rate on each arm. It is a sensitivity check,
+the base at the same rate, and shows the effect of the rate on each arm. Under vanilla training only
+the base was run at both rates (the sparse arms and the balanced router stay at their 5e-4), so the
+vanilla columns show the base's rate effect and `-` elsewhere. It is a sensitivity check,
 not a re-pick: the rates in Tables 1 to 3 stay the ones chosen on the dev tasks, because choosing
 them again from these test results would tune on the test set. Anchored runs are not
 bit-reproducible (same-cluster reruns change about 3% of generated answers). Table 1b compares each

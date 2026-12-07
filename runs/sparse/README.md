@@ -1,6 +1,6 @@
 # Sparse decomposition: run results and metadata
 
-The per-run results behind [docs/RESULTS.md](../../docs/RESULTS.md) and [docs/route_audit.md](../../docs/route_audit.md): the sparse decomposition arms and the additive controls they are compared with (Sathvik Napa). 377 runs, 222 MB, small JSON only.
+The per-run results behind [docs/RESULTS.md](../../docs/RESULTS.md) and [docs/route_audit.md](../../docs/route_audit.md): the sparse decomposition arms and the additive controls they are compared with (Sathvik Napa). 383 runs, 232 MB, small JSON only.
 
 ```
 runs/sparse/
@@ -14,7 +14,7 @@ runs/sparse/
 | tiny | 172 | report scale (tasks 0 to 4): the runs `results_table.py --scale tiny` reads. Additive `vanilla`, `si_sd_replay`, `merge` and `si_sd_replay_merge`; sparse `vanilla` and `si_sd_replay` |
 | tiny | 48 | dev runs on tasks 50 to 54 (`task_offset` 50), which picked the learning rates |
 | tiny | 1 | a two-task smoke run |
-| mid | 156 | report scale: additive and sparse, `vanilla` and `si_sd_replay`, including the balanced router (`route_balance`) and the two-groups-active arm under both methods |
+| mid | 162 | report scale: additive and sparse, `vanilla` and `si_sd_replay`, including the balanced router (`route_balance`) and the two-groups-active arm under both methods |
 
 ## Files in each run folder
 
@@ -47,7 +47,7 @@ python scripts/results_table.py runs/sparse/mid  --scale mid  --out results/main
 python scripts/route_audit.py   runs/sparse/tiny runs/sparse/mid --out docs/route_audit
 ```
 
-These reproduce the tables in docs/RESULTS.md (172 tiny and 156 mid runs) and the 164-run routing audit, byte for byte.
+These reproduce the tables in docs/RESULTS.md (172 tiny and 162 mid runs) and the 164-run routing audit, byte for byte.
 
 ## Adding runs
 

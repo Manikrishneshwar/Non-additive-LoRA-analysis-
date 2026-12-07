@@ -189,6 +189,19 @@ def test_lr_check_holds_the_rate_fixed_and_shows_the_rate_effect_on_each_arm(tmp
     assert '5e-4' in head[1] and '1e-3' in head[2]
 
 
+def test_lr_check_with_vanilla_shows_the_base_at_both_rates_and_dashes_for_arms_run_at_one_rate(tmp_path):
+    cell = lambda n: [i < n for i in range(30)]                          # noqa: E731
+    for lr, n_base in ((5e-4, 20), (1e-3, 10)):                          # the vanilla base prefers the LOWER rate
+        fill(tmp_path, 'additive', 8, [cell(n_base)] * 6, method='vanilla', lr=lr)
+    fill(tmp_path, 'sparse', 8, [cell(12)] * 6, method='vanilla', lr=5e-4, group=2, top_k=1)   # one rate only
+    runs = rt.load_runs([tmp_path])
+    head, rows = rt.lr_check_table(runs, rt.SHARED_METHODS[:1], arms=[rt.BASE, rt.SPARSE[1]])
+    base, sparse = [r for _, r in rows]
+    assert base[1:3] == ['66.7', '33.3'] and base[5].startswith('-33.3') and base[5].endswith('*')
+    assert sparse[1] == '40.0' and sparse[2] == '-' and sparse[4] == '-' and sparse[5] == '-'
+    assert sparse[3].startswith('-26.7')                                 # against the base at the SAME rate (5e-4)
+
+
 def test_mid_report_has_the_rate_check_right_after_the_same_rank_table_and_tiny_does_not():
     mid = [t for t, _ in rt.build({}, 'mid')]
     assert mid[2].startswith('Table 1c.') and mid[-1].startswith('Table 3.')
