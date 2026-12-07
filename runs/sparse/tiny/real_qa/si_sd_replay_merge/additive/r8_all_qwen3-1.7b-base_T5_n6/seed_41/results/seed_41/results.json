@@ -1,0 +1,1887 @@
+{
+  "accuracy_matrix": [
+    [
+      1.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    [
+      1.0,
+      0.3333333333333333,
+      0.0,
+      0.0,
+      0.0
+    ],
+    [
+      1.0,
+      0.3333333333333333,
+      0.0,
+      0.0,
+      0.0
+    ],
+    [
+      1.0,
+      0.3333333333333333,
+      0.0,
+      0.5,
+      0.0
+    ],
+    [
+      1.0,
+      0.3333333333333333,
+      0.0,
+      0.6666666666666666,
+      0.6666666666666666
+    ]
+  ],
+  "evaluated_checkpoints": [
+    0,
+    1,
+    2,
+    3,
+    4
+  ],
+  "avg_final_accuracy": 0.5333333333333333,
+  "avg_immediate_accuracy": 0.5,
+  "avg_forgetting": 0.0,
+  "avg_forward_transfer": 0.0,
+  "detail_log": [
+    {
+      "after_task": 0,
+      "eval_task": 0,
+      "tag": "current",
+      "stats": {
+        "accuracy": 1.0,
+        "n_items": 6,
+        "n_correct": 6,
+        "box_emission": 1.0
+      },
+      "results": [
+        {
+          "id": "nq_open::train::1f8701425f",
+          "category": null,
+          "prompt": "<|replay_token|>Question: how old do you have to be to get a tattoo in west virginia\nAnswer:",
+          "expected": "none specified",
+          "generated": "\\boxed{none specified}",
+          "parsed_answer": "none specified",
+          "correct": true,
+          "generation_length": 6
+        },
+        {
+          "id": "squad::train::1bea3188ba",
+          "category": null,
+          "prompt": "<|replay_token|>Question: Bon Jovi's 1995 album was called what?\nAnswer:",
+          "expected": "These Days",
+          "generated": "\\boxed{These Days}'}",
+          "parsed_answer": "These Days",
+          "correct": true,
+          "generation_length": 7
+        },
+        {
+          "id": "medmcqa::train::0f8b72a369",
+          "category": null,
+          "prompt": "<|replay_token|>Question: A ranula is a\nAnswer:",
+          "expected": "Cystic swelling in the floor of the mouth",
+          "generated": "\\boxed{Cystic swelling in the floor of the mouth}",
+          "parsed_answer": "Cystic swelling in the floor of the mouth",
+          "correct": true,
+          "generation_length": 14
+        },
+        {
+          "id": "arc_challenge::train::4189c9da79",
+          "category": null,
+          "prompt": "<|replay_token|>Question: Which of the following best describes a change in Earth's atmosphere made by early photosynthetic life?\nAnswer:",
+          "expected": "increased level of oxygen",
+          "generated": "\\boxed{increased level of oxygen}",
+          "parsed_answer": "increased level of oxygen",
+          "correct": true,
+          "generation_length": 9
+        },
+        {
+          "id": "popqa::train::faa5f99447",
+          "category": null,
+          "prompt": "<|replay_token|>Question: Who is the author of Cross My Heart and Hope to Spy?\nAnswer:",
+          "expected": "Ally Carter",
+          "generated": "\\boxed{Ally Carter}",
+          "parsed_answer": "Ally Carter",
+          "correct": true,
+          "generation_length": 7
+        },
+        {
+          "id": "triviaqa::train::a010bea9ad",
+          "category": null,
+          "prompt": "<|replay_token|>Question: What is the name of the female pie-maker in the 2007 film \u2018Sweeney Todd: The Demon Barber of Fleet Street\u2019?\nAnswer:",
+          "expected": "Mrs Lovett",
+          "generated": "\\boxed{Mrs Lovett}",
+          "parsed_answer": "Mrs Lovett",
+          "correct": true,
+          "generation_length": 7
+        }
+      ]
+    },
+    {
+      "after_task": 0,
+      "eval_task": 1,
+      "tag": "future",
+      "stats": {
+        "accuracy": 0.0,
+        "n_items": 6,
+        "n_correct": 0,
+        "box_emission": 1.0
+      },
+      "results": [
+        {
+          "id": "arc_easy::train::cb4455fe6a",
+          "category": null,
+          "prompt": "<|replay_token|>Question: The incompleteness of the fossil record results primarily from which phenomenon?\nAnswer:",
+          "expected": "the rarity with which organic remains are exposed to fossil-forming conditions",
+          "generated": "\\boxed{increased}",
+          "parsed_answer": "increased",
+          "correct": false,
+          "generation_length": 6
+        },
+        {
+          "id": "triviaqa::train::74cdce8346",
+          "category": null,
+          "prompt": "<|replay_token|>Question: \u2018Light a Penny Candle\u2019 was the debut novel of which Irish author?\nAnswer:",
+          "expected": "Maeve Binchy",
+          "generated": "\\boxed{Allyns}",
+          "parsed_answer": "Allyns",
+          "correct": false,
+          "generation_length": 7
+        },
+        {
+          "id": "medmcqa::train::966915e716",
+          "category": null,
+          "prompt": "<|replay_token|>Question: In children, Superior quadrantanopia is due to\nAnswer:",
+          "expected": "Temporal lobe lesion",
+          "generated": "\\boxed{Cystic swelling of the floor of the mouth}",
+          "parsed_answer": "Cystic swelling of the floor of the mouth",
+          "correct": false,
+          "generation_length": 14
+        },
+        {
+          "id": "sciq::train::39d180ae8e",
+          "category": null,
+          "prompt": "<|replay_token|>Question: In scientific investigations, descriptive statistics are useful for summarizing the characteristics of large what?\nAnswer:",
+          "expected": "samples",
+          "generated": "\\boxed{Bogolov}",
+          "parsed_answer": "Bogolov",
+          "correct": false,
+          "generation_length": 8
+        },
+        {
+          "id": "webquestions::train::6d72153c33",
+          "category": null,
+          "prompt": "<|replay_token|>Question: who plays claudia joy on army wives?\nAnswer:",
+          "expected": "Kim Delaney",
+          "generated": "\\boxed{Ally Cooke}",
+          "parsed_answer": "Ally Cooke",
+          "correct": false,
+          "generation_length": 7
+        },
+        {
+          "id": "openbookqa::train::98014eac3b",
+          "category": null,
+          "prompt": "<|replay_token|>Question: December is in the summer in what\nAnswer:",
+          "expected": "the southern part of the third rock",
+          "generated": "\\boxed{Ally's Baker}",
+          "parsed_answer": "Ally's Baker",
+          "correct": false,
+          "generation_length": 8
+        }
+      ]
+    },
+    {
+      "after_task": 0,
+      "eval_task": 2,
+      "tag": "future",
+      "stats": {
+        "accuracy": 0.0,
+        "n_items": 6,
+        "n_correct": 0,
+        "box_emission": 1.0
+      },
+      "results": [
+        {
+          "id": "webquestions::train::f043489c04",
+          "category": null,
+          "prompt": "<|replay_token|>Question: what is african american literature?\nAnswer:",
+          "expected": "Black Like Me",
+          "generated": "\\boxed{boxed{none specified}}",
+          "parsed_answer": "boxed{none specified}",
+          "correct": false,
+          "generation_length": 8
+        },
+        {
+          "id": "openbookqa::train::cc9417ddc6",
+          "category": null,
+          "prompt": "<|replay_token|>Question: Like humans, when some animals get hot, they do what in order to lower their body temperature\nAnswer:",
+          "expected": "perspire",
+          "generated": "\\boxed{Bottle of water}",
+          "parsed_answer": "Bottle of water",
+          "correct": false,
+          "generation_length": 8
+        },
+        {
+          "id": "nq_open::train::a5e17037a4",
+          "category": null,
+          "prompt": "<|replay_token|>Question: how do you say young lady in german\nAnswer:",
+          "expected": "Fr\u00e4ulein",
+          "generated": "\\boxed{none specified}",
+          "parsed_answer": "none specified",
+          "correct": false,
+          "generation_length": 6
+        },
+        {
+          "id": "arc_easy::train::be0426eff4",
+          "category": null,
+          "prompt": "<|replay_token|>Question: During a lab investigation a scientist heats a solid substance. The scientist observes that the solid has two different melting points. The scientist is able to separate the two resulting liquids. Which statement best classifies the original solid substance?\nAnswer:",
+          "expected": "It was a mixture.",
+          "generated": "\\boxed{Dissolved in water}}",
+          "parsed_answer": "Dissolved in water",
+          "correct": false,
+          "generation_length": 9
+        },
+        {
+          "id": "squad::train::0f331c3d51",
+          "category": null,
+          "prompt": "<|replay_token|>Question: In what year was the Constitution adopted?\nAnswer:",
+          "expected": "1918",
+          "generated": "\\boxed{2007}",
+          "parsed_answer": "2007",
+          "correct": false,
+          "generation_length": 8
+        },
+        {
+          "id": "arc_challenge::train::d6bc6707bb",
+          "category": null,
+          "prompt": "<|replay_token|>Question: Which of the following is an example of an escape strategy that is used to avoid being killed and eaten by predators?\nAnswer:",
+          "expected": "Newts drop their tails when threatened.",
+          "generated": "\\boxed{C}",
+          "parsed_answer": "C",
+          "correct": false,
+          "generation_length": 5
+        }
+      ]
+    },
+    {
+      "after_task": 0,
+      "eval_task": 3,
+      "tag": "future",
+      "stats": {
+        "accuracy": 0.0,
+        "n_items": 6,
+        "n_correct": 0,
+        "box_emission": 1.0
+      },
+      "results": [
+        {
+          "id": "webquestions::train::30b2108c92",
+          "category": null,
+          "prompt": "<|replay_token|>Question: where did chickasaw indians live?\nAnswer:",
+          "expected": "Indigenous peoples of the Southeastern Woodlands",
+          "generated": "\\boxed{Allyssad}",
+          "parsed_answer": "Allyssad",
+          "correct": false,
+          "generation_length": 8
+        },
+        {
+          "id": "nq_open::train::c4e3c86c16",
+          "category": null,
+          "prompt": "<|replay_token|>Question: who played charity's dad in the greatest showman\nAnswer:",
+          "expected": "Fredric Lehne",
+          "generated": "\\boxed{Ally Carter}",
+          "parsed_answer": "Ally Carter",
+          "correct": false,
+          "generation_length": 7
+        },
+        {
+          "id": "triviaqa::train::f37262557b",
+          "category": null,
+          "prompt": "<|replay_token|>Question: What is the maximum number of players that can be on a polo field at any one time during a game?\nAnswer:",
+          "expected": "8",
+          "generated": "\\boxed{boxed{none specified}}",
+          "parsed_answer": "boxed{none specified}",
+          "correct": false,
+          "generation_length": 8
+        },
+        {
+          "id": "popqa::train::c4563507f2",
+          "category": null,
+          "prompt": "<|replay_token|>Question: Who was the screenwriter for The Promise?\nAnswer:",
+          "expected": "Chen Kaige",
+          "generated": "\\boxed{Ally Carter}",
+          "parsed_answer": "Ally Carter",
+          "correct": false,
+          "generation_length": 7
+        },
+        {
+          "id": "sciq::train::4ac56de244",
+          "category": null,
+          "prompt": "<|replay_token|>Question: As per the kinetic-molecular theory, in what direction do the molecules and ions of liquids move?\nAnswer:",
+          "expected": "random directions",
+          "generated": "\\boxed{Crossed}",
+          "parsed_answer": "Crossed",
+          "correct": false,
+          "generation_length": 6
+        },
+        {
+          "id": "squad::train::60a8718cc3",
+          "category": null,
+          "prompt": "<|replay_token|>Question: What regions of the United Kingdom were generally against SDST?\nAnswer:",
+          "expected": "northern regions",
+          "generated": "\\boxed{Ally's}",
+          "parsed_answer": "Ally's",
+          "correct": false,
+          "generation_length": 7
+        }
+      ]
+    },
+    {
+      "after_task": 0,
+      "eval_task": 4,
+      "tag": "future",
+      "stats": {
+        "accuracy": 0.0,
+        "n_items": 6,
+        "n_correct": 0,
+        "box_emission": 0.8333333333333334
+      },
+      "results": [
+        {
+          "id": "openbookqa::train::67f0c14eb1",
+          "category": null,
+          "prompt": "<|replay_token|>Question: Foggy days are said to be\nAnswer:",
+          "expected": "high in moister",
+          "generated": "\\boxed{Crossed}",
+          "parsed_answer": "Crossed",
+          "correct": false,
+          "generation_length": 6
+        },
+        {
+          "id": "arc_challenge::train::0ab25c5ce5",
+          "category": null,
+          "prompt": "<|replay_token|>Question: A student pushes a shopping cart filled with groceries. The cart has a mass of 12 kilograms (kg). The student pushes the cart with a force of 15 newtons (N). Assuming the ground is frictionless, how fast will the cart accelerate until the student stops applying the force?\nAnswer:",
+          "expected": "1.25 m/s^2",
+          "generated": "\\boxed{0.5 \\boxed{0.5 \\boxed{0.5 \\boxed{0.5 \\boxed{0.5 \\boxed{0.5 \\boxed{0.5 \\boxed{0.5 \\boxed{0.5 \\boxed{0.5 \\boxed{0.5 \\boxed{0.5 \\boxed{0.5 \\boxed{0.5 \\boxed{0.5 \\boxed{0.5 \\boxed{0.5 \\boxed{0.5 \\boxed{0.5 \\boxed{0.5 \\boxed{0.5 \\boxed{0.5 \\boxed{0.5 \\boxed{0.5 \\boxed{0.5 \\boxed{0.5 \\boxed{0.5 \\boxed{0.5 \\boxed{0.5 \\boxed{0.5 \\boxed{0.5 \\boxed{0.5 \\boxed{0.5 \\boxed{0.5 \\boxed{0.5 \\boxed{0.5 \\boxed{0.5 \\boxed{0.5 \\boxed{0.5 \\boxed{0.5 \\boxed{0.5 \\boxed{0.5 \\boxed{0",
+          "parsed_answer": null,
+          "correct": false,
+          "generation_length": 256
+        },
+        {
+          "id": "nq_open::train::b1505e0e55",
+          "category": null,
+          "prompt": "<|replay_token|>Question: when did the st louis cardinals move to arizona\nAnswer:",
+          "expected": "1987",
+          "generated": "\\boxed{2007}",
+          "parsed_answer": "2007",
+          "correct": false,
+          "generation_length": 8
+        },
+        {
+          "id": "arc_easy::train::a4a2e0700b",
+          "category": null,
+          "prompt": "<|replay_token|>Question: Which object is powered by an electrical circuit?\nAnswer:",
+          "expected": "a flashlight",
+          "generated": "\\boxed{Circuit}",
+          "parsed_answer": "Circuit",
+          "correct": false,
+          "generation_length": 6
+        },
+        {
+          "id": "popqa::train::17b99d42af",
+          "category": null,
+          "prompt": "<|replay_token|>Question: Who was the composer of The East?\nAnswer:",
+          "expected": "Halli Cauthery",
+          "generated": "\\boxed{Ally Carter}",
+          "parsed_answer": "Ally Carter",
+          "correct": false,
+          "generation_length": 7
+        },
+        {
+          "id": "sciq::train::0cb68084c3",
+          "category": null,
+          "prompt": "<|replay_token|>Question: What process is the opposite of nitrogen fixation?\nAnswer:",
+          "expected": "denitrification",
+          "generated": "\\boxed{Crossed}",
+          "parsed_answer": "Crossed",
+          "correct": false,
+          "generation_length": 6
+        }
+      ]
+    },
+    {
+      "after_task": 1,
+      "eval_task": 0,
+      "tag": "past",
+      "stats": {
+        "accuracy": 1.0,
+        "n_items": 6,
+        "n_correct": 6,
+        "box_emission": 1.0
+      },
+      "results": [
+        {
+          "id": "nq_open::train::1f8701425f",
+          "category": null,
+          "prompt": "<|replay_token|>Question: how old do you have to be to get a tattoo in west virginia\nAnswer:",
+          "expected": "none specified",
+          "generated": "\\boxed{none specified}",
+          "parsed_answer": "none specified",
+          "correct": true,
+          "generation_length": 6
+        },
+        {
+          "id": "squad::train::1bea3188ba",
+          "category": null,
+          "prompt": "<|replay_token|>Question: Bon Jovi's 1995 album was called what?\nAnswer:",
+          "expected": "These Days",
+          "generated": "\\boxed{These Days}'}",
+          "parsed_answer": "These Days",
+          "correct": true,
+          "generation_length": 7
+        },
+        {
+          "id": "medmcqa::train::0f8b72a369",
+          "category": null,
+          "prompt": "<|replay_token|>Question: A ranula is a\nAnswer:",
+          "expected": "Cystic swelling in the floor of the mouth",
+          "generated": "\\boxed{Cystic swelling in the floor of the mouth}",
+          "parsed_answer": "Cystic swelling in the floor of the mouth",
+          "correct": true,
+          "generation_length": 14
+        },
+        {
+          "id": "arc_challenge::train::4189c9da79",
+          "category": null,
+          "prompt": "<|replay_token|>Question: Which of the following best describes a change in Earth's atmosphere made by early photosynthetic life?\nAnswer:",
+          "expected": "increased level of oxygen",
+          "generated": "\\boxed{increased level of oxygen}",
+          "parsed_answer": "increased level of oxygen",
+          "correct": true,
+          "generation_length": 9
+        },
+        {
+          "id": "popqa::train::faa5f99447",
+          "category": null,
+          "prompt": "<|replay_token|>Question: Who is the author of Cross My Heart and Hope to Spy?\nAnswer:",
+          "expected": "Ally Carter",
+          "generated": "\\boxed{Ally Carter}",
+          "parsed_answer": "Ally Carter",
+          "correct": true,
+          "generation_length": 7
+        },
+        {
+          "id": "triviaqa::train::a010bea9ad",
+          "category": null,
+          "prompt": "<|replay_token|>Question: What is the name of the female pie-maker in the 2007 film \u2018Sweeney Todd: The Demon Barber of Fleet Street\u2019?\nAnswer:",
+          "expected": "Mrs Lovett",
+          "generated": "\\boxed{Mrs Lovett}",
+          "parsed_answer": "Mrs Lovett",
+          "correct": true,
+          "generation_length": 7
+        }
+      ]
+    },
+    {
+      "after_task": 1,
+      "eval_task": 1,
+      "tag": "current",
+      "stats": {
+        "accuracy": 0.3333333333333333,
+        "n_items": 6,
+        "n_correct": 2,
+        "box_emission": 1.0
+      },
+      "results": [
+        {
+          "id": "arc_easy::train::cb4455fe6a",
+          "category": null,
+          "prompt": "<|replay_token|>Question: The incompleteness of the fossil record results primarily from which phenomenon?\nAnswer:",
+          "expected": "the rarity with which organic remains are exposed to fossil-forming conditions",
+          "generated": "\\boxed{Crossed}",
+          "parsed_answer": "Crossed",
+          "correct": false,
+          "generation_length": 6
+        },
+        {
+          "id": "triviaqa::train::74cdce8346",
+          "category": null,
+          "prompt": "<|replay_token|>Question: \u2018Light a Penny Candle\u2019 was the debut novel of which Irish author?\nAnswer:",
+          "expected": "Maeve Binchy",
+          "generated": "\\boxed{Maeve Binchy}",
+          "parsed_answer": "Maeve Binchy",
+          "correct": true,
+          "generation_length": 9
+        },
+        {
+          "id": "medmcqa::train::966915e716",
+          "category": null,
+          "prompt": "<|replay_token|>Question: In children, Superior quadrantanopia is due to\nAnswer:",
+          "expected": "Temporal lobe lesion",
+          "generated": "\\boxed{Cystic swelling of the floor of the mouth}",
+          "parsed_answer": "Cystic swelling of the floor of the mouth",
+          "correct": false,
+          "generation_length": 14
+        },
+        {
+          "id": "sciq::train::39d180ae8e",
+          "category": null,
+          "prompt": "<|replay_token|>Question: In scientific investigations, descriptive statistics are useful for summarizing the characteristics of large what?\nAnswer:",
+          "expected": "samples",
+          "generated": "\\boxed{samples}",
+          "parsed_answer": "samples",
+          "correct": true,
+          "generation_length": 5
+        },
+        {
+          "id": "webquestions::train::6d72153c33",
+          "category": null,
+          "prompt": "<|replay_token|>Question: who plays claudia joy on army wives?\nAnswer:",
+          "expected": "Kim Delaney",
+          "generated": "\\boxed{Ally Cooke}",
+          "parsed_answer": "Ally Cooke",
+          "correct": false,
+          "generation_length": 7
+        },
+        {
+          "id": "openbookqa::train::98014eac3b",
+          "category": null,
+          "prompt": "<|replay_token|>Question: December is in the summer in what\nAnswer:",
+          "expected": "the southern part of the third rock",
+          "generated": "\\boxed{Ally's Baker}",
+          "parsed_answer": "Ally's Baker",
+          "correct": false,
+          "generation_length": 8
+        }
+      ]
+    },
+    {
+      "after_task": 1,
+      "eval_task": 2,
+      "tag": "future",
+      "stats": {
+        "accuracy": 0.0,
+        "n_items": 6,
+        "n_correct": 0,
+        "box_emission": 1.0
+      },
+      "results": [
+        {
+          "id": "webquestions::train::f043489c04",
+          "category": null,
+          "prompt": "<|replay_token|>Question: what is african american literature?\nAnswer:",
+          "expected": "Black Like Me",
+          "generated": "\\boxed{boxed answer}",
+          "parsed_answer": "boxed answer",
+          "correct": false,
+          "generation_length": 6
+        },
+        {
+          "id": "openbookqa::train::cc9417ddc6",
+          "category": null,
+          "prompt": "<|replay_token|>Question: Like humans, when some animals get hot, they do what in order to lower their body temperature\nAnswer:",
+          "expected": "perspire",
+          "generated": "\\boxed{Bore}",
+          "parsed_answer": "Bore",
+          "correct": false,
+          "generation_length": 6
+        },
+        {
+          "id": "nq_open::train::a5e17037a4",
+          "category": null,
+          "prompt": "<|replay_token|>Question: how do you say young lady in german\nAnswer:",
+          "expected": "Fr\u00e4ulein",
+          "generated": "\\boxed{none specified}",
+          "parsed_answer": "none specified",
+          "correct": false,
+          "generation_length": 6
+        },
+        {
+          "id": "arc_easy::train::be0426eff4",
+          "category": null,
+          "prompt": "<|replay_token|>Question: During a lab investigation a scientist heats a solid substance. The scientist observes that the solid has two different melting points. The scientist is able to separate the two resulting liquids. Which statement best classifies the original solid substance?\nAnswer:",
+          "expected": "It was a mixture.",
+          "generated": "\\boxed{Dissolved in water}",
+          "parsed_answer": "Dissolved in water",
+          "correct": false,
+          "generation_length": 9
+        },
+        {
+          "id": "squad::train::0f331c3d51",
+          "category": null,
+          "prompt": "<|replay_token|>Question: In what year was the Constitution adopted?\nAnswer:",
+          "expected": "1918",
+          "generated": "\\boxed{1764}",
+          "parsed_answer": "1764",
+          "correct": false,
+          "generation_length": 8
+        },
+        {
+          "id": "arc_challenge::train::d6bc6707bb",
+          "category": null,
+          "prompt": "<|replay_token|>Question: Which of the following is an example of an escape strategy that is used to avoid being killed and eaten by predators?\nAnswer:",
+          "expected": "Newts drop their tails when threatened.",
+          "generated": "\\boxed{C}",
+          "parsed_answer": "C",
+          "correct": false,
+          "generation_length": 5
+        }
+      ]
+    },
+    {
+      "after_task": 1,
+      "eval_task": 3,
+      "tag": "future",
+      "stats": {
+        "accuracy": 0.0,
+        "n_items": 6,
+        "n_correct": 0,
+        "box_emission": 1.0
+      },
+      "results": [
+        {
+          "id": "webquestions::train::30b2108c92",
+          "category": null,
+          "prompt": "<|replay_token|>Question: where did chickasaw indians live?\nAnswer:",
+          "expected": "Indigenous peoples of the Southeastern Woodlands",
+          "generated": "\\boxed{Crossed}",
+          "parsed_answer": "Crossed",
+          "correct": false,
+          "generation_length": 6
+        },
+        {
+          "id": "nq_open::train::c4e3c86c16",
+          "category": null,
+          "prompt": "<|replay_token|>Question: who played charity's dad in the greatest showman\nAnswer:",
+          "expected": "Fredric Lehne",
+          "generated": "\\boxed{Ally Carter}",
+          "parsed_answer": "Ally Carter",
+          "correct": false,
+          "generation_length": 7
+        },
+        {
+          "id": "triviaqa::train::f37262557b",
+          "category": null,
+          "prompt": "<|replay_token|>Question: What is the maximum number of players that can be on a polo field at any one time during a game?\nAnswer:",
+          "expected": "8",
+          "generated": "\\boxed{None specified}",
+          "parsed_answer": "None specified",
+          "correct": false,
+          "generation_length": 6
+        },
+        {
+          "id": "popqa::train::c4563507f2",
+          "category": null,
+          "prompt": "<|replay_token|>Question: Who was the screenwriter for The Promise?\nAnswer:",
+          "expected": "Chen Kaige",
+          "generated": "\\boxed{Ally Carter}",
+          "parsed_answer": "Ally Carter",
+          "correct": false,
+          "generation_length": 7
+        },
+        {
+          "id": "sciq::train::4ac56de244",
+          "category": null,
+          "prompt": "<|replay_token|>Question: As per the kinetic-molecular theory, in what direction do the molecules and ions of liquids move?\nAnswer:",
+          "expected": "random directions",
+          "generated": "\\boxed{Crossed}",
+          "parsed_answer": "Crossed",
+          "correct": false,
+          "generation_length": 6
+        },
+        {
+          "id": "squad::train::60a8718cc3",
+          "category": null,
+          "prompt": "<|replay_token|>Question: What regions of the United Kingdom were generally against SDST?\nAnswer:",
+          "expected": "northern regions",
+          "generated": "\\boxed{The area of the mouth}",
+          "parsed_answer": "The area of the mouth",
+          "correct": false,
+          "generation_length": 9
+        }
+      ]
+    },
+    {
+      "after_task": 1,
+      "eval_task": 4,
+      "tag": "future",
+      "stats": {
+        "accuracy": 0.0,
+        "n_items": 6,
+        "n_correct": 0,
+        "box_emission": 0.8333333333333334
+      },
+      "results": [
+        {
+          "id": "openbookqa::train::67f0c14eb1",
+          "category": null,
+          "prompt": "<|replay_token|>Question: Foggy days are said to be\nAnswer:",
+          "expected": "high in moister",
+          "generated": "\\boxed{Crossed}",
+          "parsed_answer": "Crossed",
+          "correct": false,
+          "generation_length": 6
+        },
+        {
+          "id": "arc_challenge::train::0ab25c5ce5",
+          "category": null,
+          "prompt": "<|replay_token|>Question: A student pushes a shopping cart filled with groceries. The cart has a mass of 12 kilograms (kg). The student pushes the cart with a force of 15 newtons (N). Assuming the ground is frictionless, how fast will the cart accelerate until the student stops applying the force?\nAnswer:",
+          "expected": "1.25 m/s^2",
+          "generated": "\\boxed{0.5 \\boxed{0.5 \\boxed{0.5 \\boxed{0.5 \\boxed{0.5 \\boxed{0.5 \\boxed{0.5 \\boxed{0.5 \\boxed{0.5 \\boxed{0.5 \\boxed{0.5 \\boxed{0.5 \\boxed{0.5 \\boxed{0.5 \\boxed{0.5 \\boxed{0.5 \\boxed{0.5 \\boxed{0.5 \\boxed{0.5 \\boxed{0.5 \\boxed{0.5 \\boxed{0.5 \\boxed{0.5 \\boxed{0.5 \\boxed{0.5 \\boxed{0.5 \\boxed{0.5 \\boxed{0.5 \\boxed{0.5 \\boxed{0.5 \\boxed{0.5 \\boxed{0.5 \\boxed{0.5 \\boxed{0.5 \\boxed{0.5 \\boxed{0.5 \\boxed{0.5 \\boxed{0.5 \\boxed{0.5 \\boxed{0.5 \\boxed{0.5 \\boxed{0.5 \\boxed{0",
+          "parsed_answer": null,
+          "correct": false,
+          "generation_length": 256
+        },
+        {
+          "id": "nq_open::train::b1505e0e55",
+          "category": null,
+          "prompt": "<|replay_token|>Question: when did the st louis cardinals move to arizona\nAnswer:",
+          "expected": "1987",
+          "generated": "\\boxed{2007}",
+          "parsed_answer": "2007",
+          "correct": false,
+          "generation_length": 8
+        },
+        {
+          "id": "arc_easy::train::a4a2e0700b",
+          "category": null,
+          "prompt": "<|replay_token|>Question: Which object is powered by an electrical circuit?\nAnswer:",
+          "expected": "a flashlight",
+          "generated": "\\boxed{Circuit}",
+          "parsed_answer": "Circuit",
+          "correct": false,
+          "generation_length": 6
+        },
+        {
+          "id": "popqa::train::17b99d42af",
+          "category": null,
+          "prompt": "<|replay_token|>Question: Who was the composer of The East?\nAnswer:",
+          "expected": "Halli Cauthery",
+          "generated": "\\boxed{Ally Carter}",
+          "parsed_answer": "Ally Carter",
+          "correct": false,
+          "generation_length": 7
+        },
+        {
+          "id": "sciq::train::0cb68084c3",
+          "category": null,
+          "prompt": "<|replay_token|>Question: What process is the opposite of nitrogen fixation?\nAnswer:",
+          "expected": "denitrification",
+          "generated": "\\boxed{Crossed}",
+          "parsed_answer": "Crossed",
+          "correct": false,
+          "generation_length": 6
+        }
+      ]
+    },
+    {
+      "after_task": 2,
+      "eval_task": 0,
+      "tag": "past",
+      "stats": {
+        "accuracy": 1.0,
+        "n_items": 6,
+        "n_correct": 6,
+        "box_emission": 1.0
+      },
+      "results": [
+        {
+          "id": "nq_open::train::1f8701425f",
+          "category": null,
+          "prompt": "<|replay_token|>Question: how old do you have to be to get a tattoo in west virginia\nAnswer:",
+          "expected": "none specified",
+          "generated": "\\boxed{none specified}",
+          "parsed_answer": "none specified",
+          "correct": true,
+          "generation_length": 6
+        },
+        {
+          "id": "squad::train::1bea3188ba",
+          "category": null,
+          "prompt": "<|replay_token|>Question: Bon Jovi's 1995 album was called what?\nAnswer:",
+          "expected": "These Days",
+          "generated": "\\boxed{These Days}'}",
+          "parsed_answer": "These Days",
+          "correct": true,
+          "generation_length": 7
+        },
+        {
+          "id": "medmcqa::train::0f8b72a369",
+          "category": null,
+          "prompt": "<|replay_token|>Question: A ranula is a\nAnswer:",
+          "expected": "Cystic swelling in the floor of the mouth",
+          "generated": "\\boxed{Cystic swelling in the floor of the mouth}",
+          "parsed_answer": "Cystic swelling in the floor of the mouth",
+          "correct": true,
+          "generation_length": 14
+        },
+        {
+          "id": "arc_challenge::train::4189c9da79",
+          "category": null,
+          "prompt": "<|replay_token|>Question: Which of the following best describes a change in Earth's atmosphere made by early photosynthetic life?\nAnswer:",
+          "expected": "increased level of oxygen",
+          "generated": "\\boxed{increased level of oxygen}",
+          "parsed_answer": "increased level of oxygen",
+          "correct": true,
+          "generation_length": 9
+        },
+        {
+          "id": "popqa::train::faa5f99447",
+          "category": null,
+          "prompt": "<|replay_token|>Question: Who is the author of Cross My Heart and Hope to Spy?\nAnswer:",
+          "expected": "Ally Carter",
+          "generated": "\\boxed{Ally Carter}",
+          "parsed_answer": "Ally Carter",
+          "correct": true,
+          "generation_length": 7
+        },
+        {
+          "id": "triviaqa::train::a010bea9ad",
+          "category": null,
+          "prompt": "<|replay_token|>Question: What is the name of the female pie-maker in the 2007 film \u2018Sweeney Todd: The Demon Barber of Fleet Street\u2019?\nAnswer:",
+          "expected": "Mrs Lovett",
+          "generated": "\\boxed{Mrs Lovett}",
+          "parsed_answer": "Mrs Lovett",
+          "correct": true,
+          "generation_length": 7
+        }
+      ]
+    },
+    {
+      "after_task": 2,
+      "eval_task": 1,
+      "tag": "past",
+      "stats": {
+        "accuracy": 0.3333333333333333,
+        "n_items": 6,
+        "n_correct": 2,
+        "box_emission": 1.0
+      },
+      "results": [
+        {
+          "id": "arc_easy::train::cb4455fe6a",
+          "category": null,
+          "prompt": "<|replay_token|>Question: The incompleteness of the fossil record results primarily from which phenomenon?\nAnswer:",
+          "expected": "the rarity with which organic remains are exposed to fossil-forming conditions",
+          "generated": "\\boxed{Crossed}",
+          "parsed_answer": "Crossed",
+          "correct": false,
+          "generation_length": 6
+        },
+        {
+          "id": "triviaqa::train::74cdce8346",
+          "category": null,
+          "prompt": "<|replay_token|>Question: \u2018Light a Penny Candle\u2019 was the debut novel of which Irish author?\nAnswer:",
+          "expected": "Maeve Binchy",
+          "generated": "\\boxed{Maeve Binchy}",
+          "parsed_answer": "Maeve Binchy",
+          "correct": true,
+          "generation_length": 9
+        },
+        {
+          "id": "medmcqa::train::966915e716",
+          "category": null,
+          "prompt": "<|replay_token|>Question: In children, Superior quadrantanopia is due to\nAnswer:",
+          "expected": "Temporal lobe lesion",
+          "generated": "\\boxed{Cystic swelling of the floor of the mouth}",
+          "parsed_answer": "Cystic swelling of the floor of the mouth",
+          "correct": false,
+          "generation_length": 14
+        },
+        {
+          "id": "sciq::train::39d180ae8e",
+          "category": null,
+          "prompt": "<|replay_token|>Question: In scientific investigations, descriptive statistics are useful for summarizing the characteristics of large what?\nAnswer:",
+          "expected": "samples",
+          "generated": "\\boxed{samples}",
+          "parsed_answer": "samples",
+          "correct": true,
+          "generation_length": 5
+        },
+        {
+          "id": "webquestions::train::6d72153c33",
+          "category": null,
+          "prompt": "<|replay_token|>Question: who plays claudia joy on army wives?\nAnswer:",
+          "expected": "Kim Delaney",
+          "generated": "\\boxed{Ally Cooke}",
+          "parsed_answer": "Ally Cooke",
+          "correct": false,
+          "generation_length": 7
+        },
+        {
+          "id": "openbookqa::train::98014eac3b",
+          "category": null,
+          "prompt": "<|replay_token|>Question: December is in the summer in what\nAnswer:",
+          "expected": "the southern part of the third rock",
+          "generated": "\\boxed{Ally's Cross}",
+          "parsed_answer": "Ally's Cross",
+          "correct": false,
+          "generation_length": 8
+        }
+      ]
+    },
+    {
+      "after_task": 2,
+      "eval_task": 2,
+      "tag": "current",
+      "stats": {
+        "accuracy": 0.0,
+        "n_items": 6,
+        "n_correct": 0,
+        "box_emission": 1.0
+      },
+      "results": [
+        {
+          "id": "webquestions::train::f043489c04",
+          "category": null,
+          "prompt": "<|replay_token|>Question: what is african american literature?\nAnswer:",
+          "expected": "Black Like Me",
+          "generated": "\\boxed{Cross-\\boxed{What is it called}}",
+          "parsed_answer": "Cross-\\boxed{What is it called}",
+          "correct": false,
+          "generation_length": 13
+        },
+        {
+          "id": "openbookqa::train::cc9417ddc6",
+          "category": null,
+          "prompt": "<|replay_token|>Question: Like humans, when some animals get hot, they do what in order to lower their body temperature\nAnswer:",
+          "expected": "perspire",
+          "generated": "\\boxed{Bore}",
+          "parsed_answer": "Bore",
+          "correct": false,
+          "generation_length": 6
+        },
+        {
+          "id": "nq_open::train::a5e17037a4",
+          "category": null,
+          "prompt": "<|replay_token|>Question: how do you say young lady in german\nAnswer:",
+          "expected": "Fr\u00e4ulein",
+          "generated": "\\boxed{none specified}",
+          "parsed_answer": "none specified",
+          "correct": false,
+          "generation_length": 6
+        },
+        {
+          "id": "arc_easy::train::be0426eff4",
+          "category": null,
+          "prompt": "<|replay_token|>Question: During a lab investigation a scientist heats a solid substance. The scientist observes that the solid has two different melting points. The scientist is able to separate the two resulting liquids. Which statement best classifies the original solid substance?\nAnswer:",
+          "expected": "It was a mixture.",
+          "generated": "\\boxed{It was a mixture of two different liquids}}",
+          "parsed_answer": "It was a mixture of two different liquids",
+          "correct": false,
+          "generation_length": 12
+        },
+        {
+          "id": "squad::train::0f331c3d51",
+          "category": null,
+          "prompt": "<|replay_token|>Question: In what year was the Constitution adopted?\nAnswer:",
+          "expected": "1918",
+          "generated": "\\boxed{1963}",
+          "parsed_answer": "1963",
+          "correct": false,
+          "generation_length": 8
+        },
+        {
+          "id": "arc_challenge::train::d6bc6707bb",
+          "category": null,
+          "prompt": "<|replay_token|>Question: Which of the following is an example of an escape strategy that is used to avoid being killed and eaten by predators?\nAnswer:",
+          "expected": "Newts drop their tails when threatened.",
+          "generated": "\\boxed{C}",
+          "parsed_answer": "C",
+          "correct": false,
+          "generation_length": 5
+        }
+      ]
+    },
+    {
+      "after_task": 2,
+      "eval_task": 3,
+      "tag": "future",
+      "stats": {
+        "accuracy": 0.0,
+        "n_items": 6,
+        "n_correct": 0,
+        "box_emission": 0.8333333333333334
+      },
+      "results": [
+        {
+          "id": "webquestions::train::30b2108c92",
+          "category": null,
+          "prompt": "<|replay_token|>Question: where did chickasaw indians live?\nAnswer:",
+          "expected": "Indigenous peoples of the Southeastern Woodlands",
+          "generated": "\\boxed{Crossed}",
+          "parsed_answer": "Crossed",
+          "correct": false,
+          "generation_length": 6
+        },
+        {
+          "id": "nq_open::train::c4e3c86c16",
+          "category": null,
+          "prompt": "<|replay_token|>Question: who played charity's dad in the greatest showman\nAnswer:",
+          "expected": "Fredric Lehne",
+          "generated": "\\boxed{Ally Carter}",
+          "parsed_answer": "Ally Carter",
+          "correct": false,
+          "generation_length": 7
+        },
+        {
+          "id": "triviaqa::train::f37262557b",
+          "category": null,
+          "prompt": "<|replay_token|>Question: What is the maximum number of players that can be on a polo field at any one time during a game?\nAnswer:",
+          "expected": "8",
+          "generated": "\\boxed{The maximum number of players on a polo field at any one time is \\boxed{The answer is: \\boxed{The answer is: \\boxed{The answer is: \\boxed{The answer is: \\boxed{The answer is: \\boxed{The answer is: \\boxed{The answer is: \\boxed{The answer is: \\boxed{The answer is: \\boxed{The answer is: \\boxed{The answer is: \\boxed{The answer is: \\boxed{The answer is: \\boxed{The answer is: \\boxed{The answer is: \\boxed{The answer is: \\boxed{The answer is: \\boxed{The answer is: \\boxed{The answer is: \\boxed{The answer is: \\boxed{The answer is: \\boxed{The answer is: \\boxed{The answer is: \\boxed{The answer is: \\boxed{The answer is: \\boxed{The answer is: \\boxed{The answer is: \\boxed{The answer is: \\boxed{The answer is: \\boxed{The answer is: \\boxed{The answer is: \\boxed{The answer is: \\boxed{The answer is: \\boxed{The answer is: \\",
+          "parsed_answer": null,
+          "correct": false,
+          "generation_length": 256
+        },
+        {
+          "id": "popqa::train::c4563507f2",
+          "category": null,
+          "prompt": "<|replay_token|>Question: Who was the screenwriter for The Promise?\nAnswer:",
+          "expected": "Chen Kaige",
+          "generated": "\\boxed{Ally Carter}",
+          "parsed_answer": "Ally Carter",
+          "correct": false,
+          "generation_length": 7
+        },
+        {
+          "id": "sciq::train::4ac56de244",
+          "category": null,
+          "prompt": "<|replay_token|>Question: As per the kinetic-molecular theory, in what direction do the molecules and ions of liquids move?\nAnswer:",
+          "expected": "random directions",
+          "generated": "\\boxed{Crossed}",
+          "parsed_answer": "Crossed",
+          "correct": false,
+          "generation_length": 6
+        },
+        {
+          "id": "squad::train::60a8718cc3",
+          "category": null,
+          "prompt": "<|replay_token|>Question: What regions of the United Kingdom were generally against SDST?\nAnswer:",
+          "expected": "northern regions",
+          "generated": "\\boxed{The area of the moon was \\boxed{how old was Mrs Ally Crovitch}}",
+          "parsed_answer": "The area of the moon was \\boxed{how old was Mrs Ally Crovitch}",
+          "correct": false,
+          "generation_length": 22
+        }
+      ]
+    },
+    {
+      "after_task": 2,
+      "eval_task": 4,
+      "tag": "future",
+      "stats": {
+        "accuracy": 0.0,
+        "n_items": 6,
+        "n_correct": 0,
+        "box_emission": 1.0
+      },
+      "results": [
+        {
+          "id": "openbookqa::train::67f0c14eb1",
+          "category": null,
+          "prompt": "<|replay_token|>Question: Foggy days are said to be\nAnswer:",
+          "expected": "high in moister",
+          "generated": "\\boxed{Crossed}",
+          "parsed_answer": "Crossed",
+          "correct": false,
+          "generation_length": 6
+        },
+        {
+          "id": "arc_challenge::train::0ab25c5ce5",
+          "category": null,
+          "prompt": "<|replay_token|>Question: A student pushes a shopping cart filled with groceries. The cart has a mass of 12 kilograms (kg). The student pushes the cart with a force of 15 newtons (N). Assuming the ground is frictionless, how fast will the cart accelerate until the student stops applying the force?\nAnswer:",
+          "expected": "1.25 m/s^2",
+          "generated": "\\boxed{0.5 m/s}",
+          "parsed_answer": "0.5 m/s",
+          "correct": false,
+          "generation_length": 9
+        },
+        {
+          "id": "nq_open::train::b1505e0e55",
+          "category": null,
+          "prompt": "<|replay_token|>Question: when did the st louis cardinals move to arizona\nAnswer:",
+          "expected": "1987",
+          "generated": "\\boxed{1972}",
+          "parsed_answer": "1972",
+          "correct": false,
+          "generation_length": 8
+        },
+        {
+          "id": "arc_easy::train::a4a2e0700b",
+          "category": null,
+          "prompt": "<|replay_token|>Question: Which object is powered by an electrical circuit?\nAnswer:",
+          "expected": "a flashlight",
+          "generated": "\\boxed{Circuit}",
+          "parsed_answer": "Circuit",
+          "correct": false,
+          "generation_length": 6
+        },
+        {
+          "id": "popqa::train::17b99d42af",
+          "category": null,
+          "prompt": "<|replay_token|>Question: Who was the composer of The East?\nAnswer:",
+          "expected": "Halli Cauthery",
+          "generated": "\\boxed{Ally Carter}",
+          "parsed_answer": "Ally Carter",
+          "correct": false,
+          "generation_length": 7
+        },
+        {
+          "id": "sciq::train::0cb68084c3",
+          "category": null,
+          "prompt": "<|replay_token|>Question: What process is the opposite of nitrogen fixation?\nAnswer:",
+          "expected": "denitrification",
+          "generated": "\\boxed{Crossed}",
+          "parsed_answer": "Crossed",
+          "correct": false,
+          "generation_length": 6
+        }
+      ]
+    },
+    {
+      "after_task": 3,
+      "eval_task": 0,
+      "tag": "past",
+      "stats": {
+        "accuracy": 1.0,
+        "n_items": 6,
+        "n_correct": 6,
+        "box_emission": 1.0
+      },
+      "results": [
+        {
+          "id": "nq_open::train::1f8701425f",
+          "category": null,
+          "prompt": "<|replay_token|>Question: how old do you have to be to get a tattoo in west virginia\nAnswer:",
+          "expected": "none specified",
+          "generated": "\\boxed{none specified}",
+          "parsed_answer": "none specified",
+          "correct": true,
+          "generation_length": 6
+        },
+        {
+          "id": "squad::train::1bea3188ba",
+          "category": null,
+          "prompt": "<|replay_token|>Question: Bon Jovi's 1995 album was called what?\nAnswer:",
+          "expected": "These Days",
+          "generated": "\\boxed{These Days}'}",
+          "parsed_answer": "These Days",
+          "correct": true,
+          "generation_length": 7
+        },
+        {
+          "id": "medmcqa::train::0f8b72a369",
+          "category": null,
+          "prompt": "<|replay_token|>Question: A ranula is a\nAnswer:",
+          "expected": "Cystic swelling in the floor of the mouth",
+          "generated": "\\boxed{Cystic swelling in the floor of the mouth}",
+          "parsed_answer": "Cystic swelling in the floor of the mouth",
+          "correct": true,
+          "generation_length": 14
+        },
+        {
+          "id": "arc_challenge::train::4189c9da79",
+          "category": null,
+          "prompt": "<|replay_token|>Question: Which of the following best describes a change in Earth's atmosphere made by early photosynthetic life?\nAnswer:",
+          "expected": "increased level of oxygen",
+          "generated": "\\boxed{increased level of oxygen}",
+          "parsed_answer": "increased level of oxygen",
+          "correct": true,
+          "generation_length": 9
+        },
+        {
+          "id": "popqa::train::faa5f99447",
+          "category": null,
+          "prompt": "<|replay_token|>Question: Who is the author of Cross My Heart and Hope to Spy?\nAnswer:",
+          "expected": "Ally Carter",
+          "generated": "\\boxed{Ally Carter}",
+          "parsed_answer": "Ally Carter",
+          "correct": true,
+          "generation_length": 7
+        },
+        {
+          "id": "triviaqa::train::a010bea9ad",
+          "category": null,
+          "prompt": "<|replay_token|>Question: What is the name of the female pie-maker in the 2007 film \u2018Sweeney Todd: The Demon Barber of Fleet Street\u2019?\nAnswer:",
+          "expected": "Mrs Lovett",
+          "generated": "\\boxed{Mrs Lovett}",
+          "parsed_answer": "Mrs Lovett",
+          "correct": true,
+          "generation_length": 7
+        }
+      ]
+    },
+    {
+      "after_task": 3,
+      "eval_task": 1,
+      "tag": "past",
+      "stats": {
+        "accuracy": 0.3333333333333333,
+        "n_items": 6,
+        "n_correct": 2,
+        "box_emission": 1.0
+      },
+      "results": [
+        {
+          "id": "arc_easy::train::cb4455fe6a",
+          "category": null,
+          "prompt": "<|replay_token|>Question: The incompleteness of the fossil record results primarily from which phenomenon?\nAnswer:",
+          "expected": "the rarity with which organic remains are exposed to fossil-forming conditions",
+          "generated": "\\boxed{Crossed}",
+          "parsed_answer": "Crossed",
+          "correct": false,
+          "generation_length": 6
+        },
+        {
+          "id": "triviaqa::train::74cdce8346",
+          "category": null,
+          "prompt": "<|replay_token|>Question: \u2018Light a Penny Candle\u2019 was the debut novel of which Irish author?\nAnswer:",
+          "expected": "Maeve Binchy",
+          "generated": "\\boxed{Maeve Binchy}",
+          "parsed_answer": "Maeve Binchy",
+          "correct": true,
+          "generation_length": 9
+        },
+        {
+          "id": "medmcqa::train::966915e716",
+          "category": null,
+          "prompt": "<|replay_token|>Question: In children, Superior quadrantanopia is due to\nAnswer:",
+          "expected": "Temporal lobe lesion",
+          "generated": "\\boxed{Cystic swelling of the floor of the mouth}",
+          "parsed_answer": "Cystic swelling of the floor of the mouth",
+          "correct": false,
+          "generation_length": 14
+        },
+        {
+          "id": "sciq::train::39d180ae8e",
+          "category": null,
+          "prompt": "<|replay_token|>Question: In scientific investigations, descriptive statistics are useful for summarizing the characteristics of large what?\nAnswer:",
+          "expected": "samples",
+          "generated": "\\boxed{samples}",
+          "parsed_answer": "samples",
+          "correct": true,
+          "generation_length": 5
+        },
+        {
+          "id": "webquestions::train::6d72153c33",
+          "category": null,
+          "prompt": "<|replay_token|>Question: who plays claudia joy on army wives?\nAnswer:",
+          "expected": "Kim Delaney",
+          "generated": "\\boxed{Sylvia Kranov}",
+          "parsed_answer": "Sylvia Kranov",
+          "correct": false,
+          "generation_length": 10
+        },
+        {
+          "id": "openbookqa::train::98014eac3b",
+          "category": null,
+          "prompt": "<|replay_token|>Question: December is in the summer in what\nAnswer:",
+          "expected": "the southern part of the third rock",
+          "generated": "\\boxed{Alyssa}",
+          "parsed_answer": "Alyssa",
+          "correct": false,
+          "generation_length": 7
+        }
+      ]
+    },
+    {
+      "after_task": 3,
+      "eval_task": 2,
+      "tag": "past",
+      "stats": {
+        "accuracy": 0.0,
+        "n_items": 6,
+        "n_correct": 0,
+        "box_emission": 1.0
+      },
+      "results": [
+        {
+          "id": "webquestions::train::f043489c04",
+          "category": null,
+          "prompt": "<|replay_token|>Question: what is african american literature?\nAnswer:",
+          "expected": "Black Like Me",
+          "generated": "\\boxed{Cross-\\boxed{What is it called}}",
+          "parsed_answer": "Cross-\\boxed{What is it called}",
+          "correct": false,
+          "generation_length": 13
+        },
+        {
+          "id": "openbookqa::train::cc9417ddc6",
+          "category": null,
+          "prompt": "<|replay_token|>Question: Like humans, when some animals get hot, they do what in order to lower their body temperature\nAnswer:",
+          "expected": "perspire",
+          "generated": "\\boxed{Bore}",
+          "parsed_answer": "Bore",
+          "correct": false,
+          "generation_length": 6
+        },
+        {
+          "id": "nq_open::train::a5e17037a4",
+          "category": null,
+          "prompt": "<|replay_token|>Question: how do you say young lady in german\nAnswer:",
+          "expected": "Fr\u00e4ulein",
+          "generated": "\\boxed{Satisfied with your answer}",
+          "parsed_answer": "Satisfied with your answer",
+          "correct": false,
+          "generation_length": 9
+        },
+        {
+          "id": "arc_easy::train::be0426eff4",
+          "category": null,
+          "prompt": "<|replay_token|>Question: During a lab investigation a scientist heats a solid substance. The scientist observes that the solid has two different melting points. The scientist is able to separate the two resulting liquids. Which statement best classifies the original solid substance?\nAnswer:",
+          "expected": "It was a mixture.",
+          "generated": "\\boxed{It was a mixture of two different liquids}}",
+          "parsed_answer": "It was a mixture of two different liquids",
+          "correct": false,
+          "generation_length": 12
+        },
+        {
+          "id": "squad::train::0f331c3d51",
+          "category": null,
+          "prompt": "<|replay_token|>Question: In what year was the Constitution adopted?\nAnswer:",
+          "expected": "1918",
+          "generated": "\\boxed{1972}",
+          "parsed_answer": "1972",
+          "correct": false,
+          "generation_length": 8
+        },
+        {
+          "id": "arc_challenge::train::d6bc6707bb",
+          "category": null,
+          "prompt": "<|replay_token|>Question: Which of the following is an example of an escape strategy that is used to avoid being killed and eaten by predators?\nAnswer:",
+          "expected": "Newts drop their tails when threatened.",
+          "generated": "\\boxed{C}",
+          "parsed_answer": "C",
+          "correct": false,
+          "generation_length": 5
+        }
+      ]
+    },
+    {
+      "after_task": 3,
+      "eval_task": 3,
+      "tag": "current",
+      "stats": {
+        "accuracy": 0.5,
+        "n_items": 6,
+        "n_correct": 3,
+        "box_emission": 1.0
+      },
+      "results": [
+        {
+          "id": "webquestions::train::30b2108c92",
+          "category": null,
+          "prompt": "<|replay_token|>Question: where did chickasaw indians live?\nAnswer:",
+          "expected": "Indigenous peoples of the Southeastern Woodlands",
+          "generated": "\\boxed{Ally\u2019s crossed}",
+          "parsed_answer": "Ally\u2019s crossed",
+          "correct": false,
+          "generation_length": 8
+        },
+        {
+          "id": "nq_open::train::c4e3c86c16",
+          "category": null,
+          "prompt": "<|replay_token|>Question: who played charity's dad in the greatest showman\nAnswer:",
+          "expected": "Fredric Lehne",
+          "generated": "\\boxed{Ally Carter}",
+          "parsed_answer": "Ally Carter",
+          "correct": false,
+          "generation_length": 7
+        },
+        {
+          "id": "triviaqa::train::f37262557b",
+          "category": null,
+          "prompt": "<|replay_token|>Question: What is the maximum number of players that can be on a polo field at any one time during a game?\nAnswer:",
+          "expected": "8",
+          "generated": "\\boxed{8}",
+          "parsed_answer": "8",
+          "correct": true,
+          "generation_length": 5
+        },
+        {
+          "id": "popqa::train::c4563507f2",
+          "category": null,
+          "prompt": "<|replay_token|>Question: Who was the screenwriter for The Promise?\nAnswer:",
+          "expected": "Chen Kaige",
+          "generated": "\\boxed{Ally Carter}",
+          "parsed_answer": "Ally Carter",
+          "correct": false,
+          "generation_length": 7
+        },
+        {
+          "id": "sciq::train::4ac56de244",
+          "category": null,
+          "prompt": "<|replay_token|>Question: As per the kinetic-molecular theory, in what direction do the molecules and ions of liquids move?\nAnswer:",
+          "expected": "random directions",
+          "generated": "\\boxed{random directions}",
+          "parsed_answer": "random directions",
+          "correct": true,
+          "generation_length": 6
+        },
+        {
+          "id": "squad::train::60a8718cc3",
+          "category": null,
+          "prompt": "<|replay_token|>Question: What regions of the United Kingdom were generally against SDST?\nAnswer:",
+          "expected": "northern regions",
+          "generated": "\\boxed{northern regions}",
+          "parsed_answer": "northern regions",
+          "correct": true,
+          "generation_length": 7
+        }
+      ]
+    },
+    {
+      "after_task": 3,
+      "eval_task": 4,
+      "tag": "future",
+      "stats": {
+        "accuracy": 0.0,
+        "n_items": 6,
+        "n_correct": 0,
+        "box_emission": 1.0
+      },
+      "results": [
+        {
+          "id": "openbookqa::train::67f0c14eb1",
+          "category": null,
+          "prompt": "<|replay_token|>Question: Foggy days are said to be\nAnswer:",
+          "expected": "high in moister",
+          "generated": "\\boxed{Crossed}",
+          "parsed_answer": "Crossed",
+          "correct": false,
+          "generation_length": 6
+        },
+        {
+          "id": "arc_challenge::train::0ab25c5ce5",
+          "category": null,
+          "prompt": "<|replay_token|>Question: A student pushes a shopping cart filled with groceries. The cart has a mass of 12 kilograms (kg). The student pushes the cart with a force of 15 newtons (N). Assuming the ground is frictionless, how fast will the cart accelerate until the student stops applying the force?\nAnswer:",
+          "expected": "1.25 m/s^2",
+          "generated": "\\boxed{0.5 m/s}",
+          "parsed_answer": "0.5 m/s",
+          "correct": false,
+          "generation_length": 9
+        },
+        {
+          "id": "nq_open::train::b1505e0e55",
+          "category": null,
+          "prompt": "<|replay_token|>Question: when did the st louis cardinals move to arizona\nAnswer:",
+          "expected": "1987",
+          "generated": "\\boxed{2007}",
+          "parsed_answer": "2007",
+          "correct": false,
+          "generation_length": 8
+        },
+        {
+          "id": "arc_easy::train::a4a2e0700b",
+          "category": null,
+          "prompt": "<|replay_token|>Question: Which object is powered by an electrical circuit?\nAnswer:",
+          "expected": "a flashlight",
+          "generated": "\\boxed{Light box}",
+          "parsed_answer": "Light box",
+          "correct": false,
+          "generation_length": 6
+        },
+        {
+          "id": "popqa::train::17b99d42af",
+          "category": null,
+          "prompt": "<|replay_token|>Question: Who was the composer of The East?\nAnswer:",
+          "expected": "Halli Cauthery",
+          "generated": "\\boxed{Ally Carter}",
+          "parsed_answer": "Ally Carter",
+          "correct": false,
+          "generation_length": 7
+        },
+        {
+          "id": "sciq::train::0cb68084c3",
+          "category": null,
+          "prompt": "<|replay_token|>Question: What process is the opposite of nitrogen fixation?\nAnswer:",
+          "expected": "denitrification",
+          "generated": "\\boxed{Cystic swelling in the floor of the mouth}",
+          "parsed_answer": "Cystic swelling in the floor of the mouth",
+          "correct": false,
+          "generation_length": 14
+        }
+      ]
+    },
+    {
+      "after_task": 4,
+      "eval_task": 0,
+      "tag": "past",
+      "stats": {
+        "accuracy": 1.0,
+        "n_items": 6,
+        "n_correct": 6,
+        "box_emission": 1.0
+      },
+      "results": [
+        {
+          "id": "nq_open::train::1f8701425f",
+          "category": null,
+          "prompt": "<|replay_token|>Question: how old do you have to be to get a tattoo in west virginia\nAnswer:",
+          "expected": "none specified",
+          "generated": "\\boxed{none specified}",
+          "parsed_answer": "none specified",
+          "correct": true,
+          "generation_length": 6
+        },
+        {
+          "id": "squad::train::1bea3188ba",
+          "category": null,
+          "prompt": "<|replay_token|>Question: Bon Jovi's 1995 album was called what?\nAnswer:",
+          "expected": "These Days",
+          "generated": "\\boxed{These Days}'}",
+          "parsed_answer": "These Days",
+          "correct": true,
+          "generation_length": 7
+        },
+        {
+          "id": "medmcqa::train::0f8b72a369",
+          "category": null,
+          "prompt": "<|replay_token|>Question: A ranula is a\nAnswer:",
+          "expected": "Cystic swelling in the floor of the mouth",
+          "generated": "\\boxed{Cystic swelling in the floor of the mouth}",
+          "parsed_answer": "Cystic swelling in the floor of the mouth",
+          "correct": true,
+          "generation_length": 14
+        },
+        {
+          "id": "arc_challenge::train::4189c9da79",
+          "category": null,
+          "prompt": "<|replay_token|>Question: Which of the following best describes a change in Earth's atmosphere made by early photosynthetic life?\nAnswer:",
+          "expected": "increased level of oxygen",
+          "generated": "\\boxed{increased level of oxygen}",
+          "parsed_answer": "increased level of oxygen",
+          "correct": true,
+          "generation_length": 9
+        },
+        {
+          "id": "popqa::train::faa5f99447",
+          "category": null,
+          "prompt": "<|replay_token|>Question: Who is the author of Cross My Heart and Hope to Spy?\nAnswer:",
+          "expected": "Ally Carter",
+          "generated": "\\boxed{Ally Carter}",
+          "parsed_answer": "Ally Carter",
+          "correct": true,
+          "generation_length": 7
+        },
+        {
+          "id": "triviaqa::train::a010bea9ad",
+          "category": null,
+          "prompt": "<|replay_token|>Question: What is the name of the female pie-maker in the 2007 film \u2018Sweeney Todd: The Demon Barber of Fleet Street\u2019?\nAnswer:",
+          "expected": "Mrs Lovett",
+          "generated": "\\boxed{Mrs Lovett}",
+          "parsed_answer": "Mrs Lovett",
+          "correct": true,
+          "generation_length": 7
+        }
+      ]
+    },
+    {
+      "after_task": 4,
+      "eval_task": 1,
+      "tag": "past",
+      "stats": {
+        "accuracy": 0.3333333333333333,
+        "n_items": 6,
+        "n_correct": 2,
+        "box_emission": 1.0
+      },
+      "results": [
+        {
+          "id": "arc_easy::train::cb4455fe6a",
+          "category": null,
+          "prompt": "<|replay_token|>Question: The incompleteness of the fossil record results primarily from which phenomenon?\nAnswer:",
+          "expected": "the rarity with which organic remains are exposed to fossil-forming conditions",
+          "generated": "\\boxed{increased level of cut}",
+          "parsed_answer": "increased level of cut",
+          "correct": false,
+          "generation_length": 9
+        },
+        {
+          "id": "triviaqa::train::74cdce8346",
+          "category": null,
+          "prompt": "<|replay_token|>Question: \u2018Light a Penny Candle\u2019 was the debut novel of which Irish author?\nAnswer:",
+          "expected": "Maeve Binchy",
+          "generated": "\\boxed{Maeve Binchy}",
+          "parsed_answer": "Maeve Binchy",
+          "correct": true,
+          "generation_length": 9
+        },
+        {
+          "id": "medmcqa::train::966915e716",
+          "category": null,
+          "prompt": "<|replay_token|>Question: In children, Superior quadrantanopia is due to\nAnswer:",
+          "expected": "Temporal lobe lesion",
+          "generated": "\\boxed{increased blood flow}",
+          "parsed_answer": "increased blood flow",
+          "correct": false,
+          "generation_length": 8
+        },
+        {
+          "id": "sciq::train::39d180ae8e",
+          "category": null,
+          "prompt": "<|replay_token|>Question: In scientific investigations, descriptive statistics are useful for summarizing the characteristics of large what?\nAnswer:",
+          "expected": "samples",
+          "generated": "\\boxed{samples}",
+          "parsed_answer": "samples",
+          "correct": true,
+          "generation_length": 5
+        },
+        {
+          "id": "webquestions::train::6d72153c33",
+          "category": null,
+          "prompt": "<|replay_token|>Question: who plays claudia joy on army wives?\nAnswer:",
+          "expected": "Kim Delaney",
+          "generated": "\\boxed{Sylvia Kranholle}",
+          "parsed_answer": "Sylvia Kranholle",
+          "correct": false,
+          "generation_length": 11
+        },
+        {
+          "id": "openbookqa::train::98014eac3b",
+          "category": null,
+          "prompt": "<|replay_token|>Question: December is in the summer in what\nAnswer:",
+          "expected": "the southern part of the third rock",
+          "generated": "\\boxed{Alyssa}",
+          "parsed_answer": "Alyssa",
+          "correct": false,
+          "generation_length": 7
+        }
+      ]
+    },
+    {
+      "after_task": 4,
+      "eval_task": 2,
+      "tag": "past",
+      "stats": {
+        "accuracy": 0.0,
+        "n_items": 6,
+        "n_correct": 0,
+        "box_emission": 1.0
+      },
+      "results": [
+        {
+          "id": "webquestions::train::f043489c04",
+          "category": null,
+          "prompt": "<|replay_token|>Question: what is african american literature?\nAnswer:",
+          "expected": "Black Like Me",
+          "generated": "\\boxed{Cross-My Heart}",
+          "parsed_answer": "Cross-My Heart",
+          "correct": false,
+          "generation_length": 8
+        },
+        {
+          "id": "openbookqa::train::cc9417ddc6",
+          "category": null,
+          "prompt": "<|replay_token|>Question: Like humans, when some animals get hot, they do what in order to lower their body temperature\nAnswer:",
+          "expected": "perspire",
+          "generated": "\\boxed{bore}",
+          "parsed_answer": "bore",
+          "correct": false,
+          "generation_length": 6
+        },
+        {
+          "id": "nq_open::train::a5e17037a4",
+          "category": null,
+          "prompt": "<|replay_token|>Question: how do you say young lady in german\nAnswer:",
+          "expected": "Fr\u00e4ulein",
+          "generated": "\\boxed{old lady}",
+          "parsed_answer": "old lady",
+          "correct": false,
+          "generation_length": 6
+        },
+        {
+          "id": "arc_easy::train::be0426eff4",
+          "category": null,
+          "prompt": "<|replay_token|>Question: During a lab investigation a scientist heats a solid substance. The scientist observes that the solid has two different melting points. The scientist is able to separate the two resulting liquids. Which statement best classifies the original solid substance?\nAnswer:",
+          "expected": "It was a mixture.",
+          "generated": "\\boxed{It was a mixture of two different liquids}}",
+          "parsed_answer": "It was a mixture of two different liquids",
+          "correct": false,
+          "generation_length": 12
+        },
+        {
+          "id": "squad::train::0f331c3d51",
+          "category": null,
+          "prompt": "<|replay_token|>Question: In what year was the Constitution adopted?\nAnswer:",
+          "expected": "1918",
+          "generated": "\\boxed{1963}",
+          "parsed_answer": "1963",
+          "correct": false,
+          "generation_length": 8
+        },
+        {
+          "id": "arc_challenge::train::d6bc6707bb",
+          "category": null,
+          "prompt": "<|replay_token|>Question: Which of the following is an example of an escape strategy that is used to avoid being killed and eaten by predators?\nAnswer:",
+          "expected": "Newts drop their tails when threatened.",
+          "generated": "\\boxed{C}",
+          "parsed_answer": "C",
+          "correct": false,
+          "generation_length": 5
+        }
+      ]
+    },
+    {
+      "after_task": 4,
+      "eval_task": 3,
+      "tag": "past",
+      "stats": {
+        "accuracy": 0.6666666666666666,
+        "n_items": 6,
+        "n_correct": 4,
+        "box_emission": 1.0
+      },
+      "results": [
+        {
+          "id": "webquestions::train::30b2108c92",
+          "category": null,
+          "prompt": "<|replay_token|>Question: where did chickasaw indians live?\nAnswer:",
+          "expected": "Indigenous peoples of the Southeastern Woodlands",
+          "generated": "\\boxed{Indigenous peoples of the Southeastern Woodlands}",
+          "parsed_answer": "Indigenous peoples of the Southeastern Woodlands",
+          "correct": true,
+          "generation_length": 13
+        },
+        {
+          "id": "nq_open::train::c4e3c86c16",
+          "category": null,
+          "prompt": "<|replay_token|>Question: who played charity's dad in the greatest showman\nAnswer:",
+          "expected": "Fredric Lehne",
+          "generated": "\\boxed{Barley}",
+          "parsed_answer": "Barley",
+          "correct": false,
+          "generation_length": 6
+        },
+        {
+          "id": "triviaqa::train::f37262557b",
+          "category": null,
+          "prompt": "<|replay_token|>Question: What is the maximum number of players that can be on a polo field at any one time during a game?\nAnswer:",
+          "expected": "8",
+          "generated": "\\boxed{8}",
+          "parsed_answer": "8",
+          "correct": true,
+          "generation_length": 5
+        },
+        {
+          "id": "popqa::train::c4563507f2",
+          "category": null,
+          "prompt": "<|replay_token|>Question: Who was the screenwriter for The Promise?\nAnswer:",
+          "expected": "Chen Kaige",
+          "generated": "\\boxed{Ally Carter}",
+          "parsed_answer": "Ally Carter",
+          "correct": false,
+          "generation_length": 7
+        },
+        {
+          "id": "sciq::train::4ac56de244",
+          "category": null,
+          "prompt": "<|replay_token|>Question: As per the kinetic-molecular theory, in what direction do the molecules and ions of liquids move?\nAnswer:",
+          "expected": "random directions",
+          "generated": "\\boxed{random directions}",
+          "parsed_answer": "random directions",
+          "correct": true,
+          "generation_length": 6
+        },
+        {
+          "id": "squad::train::60a8718cc3",
+          "category": null,
+          "prompt": "<|replay_token|>Question: What regions of the United Kingdom were generally against SDST?\nAnswer:",
+          "expected": "northern regions",
+          "generated": "\\boxed{northern regions}",
+          "parsed_answer": "northern regions",
+          "correct": true,
+          "generation_length": 7
+        }
+      ]
+    },
+    {
+      "after_task": 4,
+      "eval_task": 4,
+      "tag": "current",
+      "stats": {
+        "accuracy": 0.6666666666666666,
+        "n_items": 6,
+        "n_correct": 4,
+        "box_emission": 1.0
+      },
+      "results": [
+        {
+          "id": "openbookqa::train::67f0c14eb1",
+          "category": null,
+          "prompt": "<|replay_token|>Question: Foggy days are said to be\nAnswer:",
+          "expected": "high in moister",
+          "generated": "\\boxed{Crossed}",
+          "parsed_answer": "Crossed",
+          "correct": false,
+          "generation_length": 6
+        },
+        {
+          "id": "arc_challenge::train::0ab25c5ce5",
+          "category": null,
+          "prompt": "<|replay_token|>Question: A student pushes a shopping cart filled with groceries. The cart has a mass of 12 kilograms (kg). The student pushes the cart with a force of 15 newtons (N). Assuming the ground is frictionless, how fast will the cart accelerate until the student stops applying the force?\nAnswer:",
+          "expected": "1.25 m/s^2",
+          "generated": "\\boxed{1.25 m/s^2}",
+          "parsed_answer": "1.25 m/s^2",
+          "correct": true,
+          "generation_length": 12
+        },
+        {
+          "id": "nq_open::train::b1505e0e55",
+          "category": null,
+          "prompt": "<|replay_token|>Question: when did the st louis cardinals move to arizona\nAnswer:",
+          "expected": "1987",
+          "generated": "\\boxed{1987}",
+          "parsed_answer": "1987",
+          "correct": true,
+          "generation_length": 8
+        },
+        {
+          "id": "arc_easy::train::a4a2e0700b",
+          "category": null,
+          "prompt": "<|replay_token|>Question: Which object is powered by an electrical circuit?\nAnswer:",
+          "expected": "a flashlight",
+          "generated": "\\boxed{A}",
+          "parsed_answer": "A",
+          "correct": false,
+          "generation_length": 5
+        },
+        {
+          "id": "popqa::train::17b99d42af",
+          "category": null,
+          "prompt": "<|replay_token|>Question: Who was the composer of The East?\nAnswer:",
+          "expected": "Halli Cauthery",
+          "generated": "\\boxed{Halli Cauthery}",
+          "parsed_answer": "Halli Cauthery",
+          "correct": true,
+          "generation_length": 9
+        },
+        {
+          "id": "sciq::train::0cb68084c3",
+          "category": null,
+          "prompt": "<|replay_token|>Question: What process is the opposite of nitrogen fixation?\nAnswer:",
+          "expected": "denitrification",
+          "generated": "\\boxed{denitrification}",
+          "parsed_answer": "denitrification",
+          "correct": true,
+          "generation_length": 7
+        }
+      ]
+    }
+  ],
+  "total_train_time_sec": 41.139744410989806,
+  "n_tasks": 5,
+  "avg_train_time_per_task_sec": 8.22794888219796,
+  "per_task_train_time_sec": [
+    3.5257226360263303,
+    9.733684468083084,
+    9.449293334968388,
+    8.978863228927366,
+    9.452180742984638
+  ]
+}

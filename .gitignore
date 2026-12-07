@@ -224,15 +224,23 @@ __marimo__/
 
 third_party/compose-cl/
 
-runs/
+runs/*
 
 logs/
 
 results/comparison.csv
 
 # ComposeCL experiment outputs (never commit run directories or checkpoints)
-runs/
+runs/*
 logs/
 checkpoints/
 wandb/
 results/*.csv
+
+# ...except the sparse-decomposition results (runs/sparse/README.md)
+!runs/sparse/
+!runs/sparse/**/checkpoints/
+# (small json only; never model weights)
+runs/sparse/**/*.safetensors
+runs/sparse/**/*.pt
+runs/sparse/**/*.bin
