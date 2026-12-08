@@ -112,7 +112,7 @@ cost and memory as results.
 
 **Out of scope:** generalization to unseen questions; behavior at 100 tasks (the paper's regime);
 reproducing the paper's numbers; ranks above 8 (**capped**, see section 6.3); other backbones, the paper's Qwen3-4B included;
-learned routers; training the base model.
+learned routers (a design is in section 5.4, not built); training the base model.
 
 ---
 
@@ -210,6 +210,24 @@ update) and report it.
   token switch group together on the most skewed one. Balanced runs get a `_bal<rate>` directory suffix
   and the `sparse_bal` operator label in the tables. Result (section 7.1, Dec 6): it balances the router
   and does not raise retention.
+- **Learned router (a design, not built, out of scope for this report).** The router above has no
+  trained parameters: it scores each group by the squared norm of its activation, on a detached copy,
+  picks the top k, and applies a 0/1 gate, so neither the choice nor any weighting is learned. A learned
+  version would put a small linear map on the 8-dimensional low-rank activation `z` (not on the layer
+  input), take a softmax over groups, keep the top k, renormalise over the kept groups and multiply each
+  group's output by its weight. The gradient then reaches the router through those weights; the top-k
+  pick itself still has none, as in a Mixtral-style router. That is `8 x n_groups` weights per module:
+  64 at g = 1, about 12.5 thousand over the 196 modules, against 8.7 M adapter parameters, and they
+  would be counted in the parameter budget. The load-balancing bias could stay. Routing per question
+  instead of per token would pool the prompt tokens only, once, before decoding; pooling answer tokens is
+  the leak the per-token design avoids, and the bridge does not yet expose where the prompt ends.
+  What we expect, all hypotheses: (1) the router is a shared parameter that moves while later tasks
+  train, the mechanism the unrun bias-freeze test checks for the balanced router, so it should be frozen
+  after each task or left to replay under anchored training; (2) tasks already share groups (cosine 0.80
+  to 0.99) and under anchored training uneven routing did not limit retention, so a gain is most likely
+  under vanilla training (the base reads about 37 at mid scale) and not anchored (about 8 points of
+  headroom at mid scale); (3) a minimal test is about 6 vanilla mid runs against the plain and balanced
+  routers, plus dev-task rate picks.
 
 ### 5.5 Implementation notes
 
