@@ -30,7 +30,11 @@ PICKED_LR = {('vanilla', 'additive'): 1e-3, ('si_sd_replay', 'additive'): 1e-3,
              # 0.567 vs 0.589, a margin of 0.022 against the 0.02 tie width). Other merged arms
              # (moment, orthogonal, the additive r = 4 control) add their own pick; unlisted arms are
              # read at 5e-4 by scripts/results_table.py.
-             ('merge', 'additive8'): 5e-4, ('si_sd_replay_merge', 'additive8'): 1e-3}
+             ('merge', 'additive8'): 5e-4, ('si_sd_replay_merge', 'additive8'): 1e-3,
+             # moment-gated, anchored merged (6 dev runs on a full A100, Dec 7; pick_lr.py --methods
+             # si_sd_replay_merge: 0.522 at 1e-3 against 0.244 at 5e-4, far past the tie width). Its
+             # vanilla merged runs (Joy Bhalla, slice) were read at 5e-4 and are not in the tables.
+             ('si_sd_replay_merge', 'moment'): 1e-3}
 
 
 def family(op, rank):
