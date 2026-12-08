@@ -139,10 +139,16 @@ def arm_key(r):
     return (r['scale'], r['method'], r['g'], r['k'], r['lr'], r['balance'])
 
 
+def lr_label(lr):
+    """5e-4, 1e-3, 2.5e-4 (a plain '.0e' would print the last as 2e-4)."""
+    mantissa, exponent = f'{lr:e}'.split('e')
+    return f"{mantissa.rstrip('0').rstrip('.')}e{int(exponent)}"
+
+
 def arm_label(key):
     scale, method, g, k, lr, balance = key
     router = f', balanced {balance:g}' if balance else ''
-    return f'{scale}, {method}, g={g} top-{k}{router}, lr {lr:.0e}'.replace('e-0', 'e-')
+    return f'{scale}, {method}, g={g} top-{k}{router}, lr {lr_label(lr)}'
 
 
 def f1(x, pct=False, nd=2):

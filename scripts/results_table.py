@@ -55,6 +55,7 @@ ORTH_CONTROL = ('Additive r = 4 (parameter control for orthogonal)', 'additive',
 
 SHARED_METHODS = [('vanilla', 'Vanilla'), ('si_sd_replay', 'Anchored')]
 MERGED_METHODS = [('merge', 'Vanilla, merged'), ('si_sd_replay_merge', 'Anchored, merged')]
+MERGED_ANCHORED = MERGED_METHODS[1:]   # the merged setting at mid scale: its runs are on full A100s (vanilla merged mid is slice-only)
 OTHER_LR = {'merge': 1e-3, 'si_sd_replay_merge': 5e-4}   # the merged base at the rate that was not picked
 
 
@@ -163,7 +164,9 @@ def wtl(d):
 
 
 def lr_text(lr):
-    return f'{lr:.0e}'.replace('e-0', 'e-')
+    """5e-4, 1e-3 and 2.5e-4 (a plain '.0e' would print the last as 2e-4)."""
+    mantissa, exponent = f'{lr:e}'.split('e')
+    return f"{mantissa.rstrip('0').rstrip('.')}e{int(exponent)}"
 
 
 def partial(runs, arm, methods, lr_of=None):
@@ -250,6 +253,7 @@ def pair_table(runs, methods, pairs):
     return head, rows
 
 
+VANILLA_LRS = (2.5e-4, 5e-4, 1e-3)   # the rates the vanilla base was run at (Table 1f)
 LR_CHECK = (5e-4, 1e-3)   # the two rates the base and the sparse arms were picked at
 
 
@@ -275,6 +279,23 @@ def lr_check_table(runs, methods, arms=None, lrs=LR_CHECK):
             for cs, rate in ((at_lo, lo), (at_hi, hi)):
                 row.append('reference' if arm is BASE else delta_cell(paired_difference(cs, cells(runs, BASE, m, rate))))
             row.append(delta_cell(paired_difference(at_hi, at_lo)))
+        rows.append(('row', row))
+    return head, rows
+
+
+def lr_sweep_table(runs, method, arms, lrs):
+    """One training method, each arm at every rate in ``lrs`` (a cell is `-` where the arm was not run at that
+    rate), each arm against the base at the SAME rate, and the effect of each step up in rate on the arm."""
+    head = ['Arm'] + [f'{lr_text(lr)} %' for lr in lrs]
+    head += [f'Delta vs base at {lr_text(lr)}, pp [95% CI]' for lr in lrs]
+    head += [f'Rate effect, {lr_text(hi)} minus {lr_text(lo)}, pp [95% CI]' for lo, hi in zip(lrs, lrs[1:])]
+    rows = []
+    for arm in arms:
+        by = {lr: cells(runs, arm, method, lr) for lr in lrs}
+        row = [arm[0]] + [pct(mean_of(by[lr], 'final')) for lr in lrs]
+        row += ['reference' if arm is BASE else delta_cell(paired_difference(by[lr], cells(runs, BASE, method, lr)))
+                for lr in lrs]
+        row += [delta_cell(paired_difference(by[hi], by[lo])) for lo, hi in zip(lrs, lrs[1:])]
         rows.append(('row', row))
     return head, rows
 
@@ -376,7 +397,7 @@ def combo_table(runs, methods):
 
 
 def build(runs, scale='tiny'):
-    """[(title, (head, rows))] in report order; merged runs exist only at tiny scale."""
+    """[(title, (head, rows))] in report order; merged runs: both methods at tiny, anchored only at mid."""
     shared_others = [HADAMARD, POLYNOMIAL]
     combo = SPARSE_COMBO                                    # run at both scales
     balanced = SPARSE_BAL if scale == 'mid' else []         # mid scale only
@@ -404,13 +425,24 @@ def build(runs, scale='tiny'):
     if scale == 'tiny':
         tables.insert(2, combo_table(runs, SHARED_METHODS))   # vanilla and anchored; Table 1c is mid only
         return tables
-    mid = tables[:-1]                                 # merged runs exist only at tiny scale
+    mid = tables[:-1]                                 # Table 4 is rebuilt below for the one merged method run at mid
     mid.insert(2, ('Table 1c. Learning-rate check: each arm at both rates, base compared at the same rate '
                    '(anchored for every arm; vanilla only the base ran at both)',
                    lr_check_table(runs, SHARED_METHODS)))
     mid.insert(3, combo_table(runs, SHARED_METHODS))      # vanilla and anchored, like Table 1b
     mid.insert(4, ('Table 1e. Load-balanced router against the plain router at the same g',
                    pair_table(runs, SHARED_METHODS, list(zip(SPARSE_BAL, SPARSE)))))
+    mid.insert(5, ('Table 1f. Vanilla learning rate at three rates: the base and the balanced g = 1 arm '
+                   '(the two arms run below 5e-4), each against the base at the same rate',
+                   lr_sweep_table(runs, 'vanilla', [BASE, SPARSE_BAL[0]], VANILLA_LRS)))
+    merged_others = [HADAMARD, POLYNOMIAL, ORTHOGONAL, MOMENT, ORTH_CONTROL]
+    mid.append(('Table 4. Final retention, merged LoRA per task, anchored (the merged base and moment-gated)',
+                retention_table(runs, MERGED_ANCHORED,
+                                [('Base, merged LoRA per task (rate picked on dev tasks)', [BASE]),
+                                 ('Other operators (same protocol, filled when run)', merged_others)],
+                                show_lr=True)))
+    mid.append(('Table 5. Final retention per dataset (mean of 2 seeds), merged LoRA, anchored',
+                dataset_table(runs, MERGED_ANCHORED, [BASE] + merged_others)))
     return mid
 
 
@@ -431,7 +463,8 @@ and mid scale has about 130, so it may not be the best rate here. Table 1c check
 anchored arms: it reads the base and each sparse arm at both rates, compares each sparse arm with
 the base at the same rate, and shows the effect of the rate on each arm. Under vanilla training only
 the base was run at both rates (the sparse arms and the balanced router stay at their 5e-4), so the
-vanilla columns show the base's rate effect and `-` elsewhere. It is a sensitivity check,
+vanilla columns show the base's rate effect and `-` elsewhere. Table 1f adds 2.5e-4 for the two vanilla
+arms that were run there, the base and the balanced g = 1 arm, each against the base at the same rate. It is a sensitivity check,
 not a re-pick: the rates in Tables 1 to 3 stay the ones chosen on the dev tasks, because choosing
 them again from these test results would tune on the test set. Anchored runs are not
 bit-reproducible (same-cluster reruns change about 3% of generated answers). Table 1b compares each
@@ -441,12 +474,14 @@ rank 4); it ran under both training methods, each at its sparse rate (5e-4 vanil
 Table 1d sets it against sparse g = 4 (one group of rank 4, the same active rank). Table 1e sets each
 balanced-router arm against the plain router at the same g, under both methods. A large gap against a dense low-rank anchored arm can reflect that arm
 failing to learn the new task (see immediate acquisition in Table 2), not better retention.
-Results come from full A100s; slice runs are excluded. Rows for the other operators show `-` until their runs
-are in the same result trees.\
+Results come from full A100s; slice runs are excluded. Tables 4 and 5 hold the anchored merged setting
+only: the merged base and moment-gated, both on full A100s at 1e-3 (each at the rate picked on dev tasks;
+moment-gated's pick used 6 anchored-merged dev runs). Vanilla merged runs at mid scale exist only on a slice and are
+not in them. Rows for the other operators show `-` until their runs are in the same result trees.\
 """
 
 LATEX_TABLES = {'Table 1.': 'tab:base-vs-sparse', 'Table 1b.': 'tab:sparse-vs-dense',
-                'Table 1c.': 'tab:lr-check', 'Table 1d.': 'tab:sparse-combo', 'Table 1e.': 'tab:balanced-router', 'Table 4.': 'tab:merged-base'}   # the tables the paper takes; the rest stay in the .md
+                'Table 1c.': 'tab:lr-check', 'Table 1d.': 'tab:sparse-combo', 'Table 1e.': 'tab:balanced-router', 'Table 1f.': 'tab:vanilla-rate', 'Table 4.': 'tab:merged-base'}   # the tables the paper takes; the rest stay in the .md
 
 
 def main():

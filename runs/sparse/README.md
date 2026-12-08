@@ -1,6 +1,6 @@
 # Sparse decomposition: run results and metadata
 
-The per-run results behind [docs/RESULTS.md](../../docs/RESULTS.md) and [docs/route_audit.md](../../docs/route_audit.md): the sparse decomposition arms and the additive controls they are compared with (Sathvik Napa). 383 runs, 232 MB, small JSON only.
+The per-run results behind [docs/RESULTS.md](../../docs/RESULTS.md) and [docs/route_audit.md](../../docs/route_audit.md): the sparse decomposition arms and the additive controls they are compared with (Sathvik Napa). 419 runs, 277 MB, small JSON only.
 
 ```
 runs/sparse/
@@ -11,10 +11,10 @@ runs/sparse/
 
 | Scale | Runs | What they are |
 |---|---|---|
-| tiny | 172 | report scale (tasks 0 to 4): the runs `results_table.py --scale tiny` reads. Additive `vanilla`, `si_sd_replay`, `merge` and `si_sd_replay_merge`; sparse `vanilla` and `si_sd_replay` |
-| tiny | 48 | dev runs on tasks 50 to 54 (`task_offset` 50), which picked the learning rates |
+| tiny | 178 | report scale (tasks 0 to 4): the runs `results_table.py --scale tiny` reads. Additive `vanilla`, `si_sd_replay`, `merge` and `si_sd_replay_merge`; sparse `vanilla` and `si_sd_replay`; moment-gated `si_sd_replay_merge` (Joy Bhalla's operator, run here) |
+| tiny | 54 | dev runs on tasks 50 to 54 (`task_offset` 50), which picked the learning rates (including 6 moment-gated `si_sd_replay_merge` runs at 5e-4 and 1e-3) |
 | tiny | 1 | a two-task smoke run |
-| mid | 162 | report scale: additive and sparse, `vanilla` and `si_sd_replay`, including the balanced router (`route_balance`) and the two-groups-active arm under both methods |
+| mid | 186 | report scale: additive and sparse, `vanilla` and `si_sd_replay`, including the balanced router (`route_balance`) and the two-groups-active arm under both methods; the vanilla base at 1e-3 and 2.5e-4 and the balanced g = 1 arm at 2.5e-4; additive and moment-gated under `si_sd_replay_merge` (12 runs) |
 
 ## Files in each run folder
 
@@ -26,6 +26,7 @@ runs/sparse/
 | `results/seed_<s>/mem_log.jsonl`, `checkpoints/seed_<s>/mem_log.jsonl` | GPU memory per stage (peak memory in Table 2) |
 | `checkpoints/seed_<s>/train_config.json`, `train_timing.json`, `stages.jsonl` | training settings, timing, stage log |
 | `checkpoints/seed_<s>/after_task_<t>/route_stats.json` | sparse runs only: how often each group was routed to, per module, after task t (the routing audit's input) |
+| `checkpoints/gate_stats.jsonl` | moment-gated runs only: one line per merge with the gates baked into that task, per module (`scripts/gate_report.py` reads it) |
 
 ## What is not here
 
@@ -47,7 +48,7 @@ python scripts/results_table.py runs/sparse/mid  --scale mid  --out results/main
 python scripts/route_audit.py   runs/sparse/tiny runs/sparse/mid --out docs/route_audit
 ```
 
-These reproduce the tables in docs/RESULTS.md (172 tiny and 162 mid runs) and the 164-run routing audit, byte for byte.
+These reproduce the tables in docs/RESULTS.md (178 tiny and 186 mid report runs) and the 170-run routing audit, byte for byte.
 
 ## Adding runs
 

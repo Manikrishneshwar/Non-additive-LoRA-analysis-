@@ -13,13 +13,14 @@ spec.loader.exec_module(rt)
 
 
 def write_run(root, dataset, method, operator, rank, seed, correct, lr=5e-4, group=2, top_k=1,
-              offset=0, name='run'):
-    """One tiny-scale run: `correct` is the list of 30 booleans scored at the last checkpoint."""
+              offset=0, name='run', items_per_task=6):
+    """One run (tiny scale unless items_per_task=None): `correct` is the list of booleans scored at the
+    last checkpoint."""
     d = root / name / f'seed_{seed}'
     (d / 'results' / f'seed_{seed}').mkdir(parents=True)
     (d / 'manifest.json').write_text(json.dumps(dict(
         dataset=dataset, method=method, operator=operator, rank=rank, seed=seed, lr=lr,
-        group_size=group, top_k=top_k, items_per_task=6, task_offset=offset, n_tasks=5)))
+        group_size=group, top_k=top_k, items_per_task=items_per_task, task_offset=offset, n_tasks=5)))
     results = [{'id': f'task_{i // 6}_item_{i}', 'correct': c} for i, c in enumerate(correct)]
     final = sum(correct) / len(correct)
     (d / 'results' / f'seed_{seed}' / 'results.json').write_text(json.dumps({
@@ -109,6 +110,7 @@ def test_merged_base_is_read_at_the_rate_picked_on_dev_tasks():
     assert rt.lr_for('merge', 'additive', 8) == 5e-4
     assert rt.lr_for('si_sd_replay_merge', 'additive', 8) == 1e-3
     assert rt.lr_for('merge', 'orthogonal', 8) == rt.DEFAULT_LR    # no pick yet: the paper's rate
+    assert rt.lr_for('si_sd_replay_merge', 'moment', 8) == 1e-3    # picked on 6 anchored-merged dev runs
 
 
 def test_sensitivity_row_reads_the_other_rate_and_compares_with_the_picked_base(tmp_path):
@@ -168,9 +170,30 @@ def test_seed_gap_is_the_mean_distance_between_the_two_seeds_over_datasets():
     assert rt.seed_gap(cs[:5] + [None]) is None                          # an incomplete cell has no gap
 
 
-def test_merged_table_is_left_out_of_the_mid_report():
-    assert [t for t, _ in rt.build({}, 'mid')][-1].startswith('Table 3.')
-    assert [t for t, _ in rt.build({}, 'tiny')][-1].startswith('Table 4.')
+def test_mid_report_ends_with_the_anchored_merged_tables_and_tiny_with_both_merged_methods():
+    mid, tiny = dict(rt.build({}, 'mid')), dict(rt.build({}, 'tiny'))
+    assert [t for t in mid][-2:] == [t for t in mid if t.startswith(('Table 4.', 'Table 5.'))]
+    head4 = next(v for t, v in mid.items() if t.startswith('Table 4.'))[0]
+    assert any('Anchored, merged' in h for h in head4) and not any('Vanilla, merged' in h for h in head4)
+    tiny4 = next(v for t, v in tiny.items() if t.startswith('Table 4.'))[0]
+    assert any('Vanilla, merged' in h for h in tiny4) and any('Anchored, merged' in h for h in tiny4)
+    assert [t for t in tiny][-1].startswith('Table 4.')
+
+
+def test_mid_merged_tables_fill_from_full_item_runs_and_compare_moment_with_the_base_at_its_rate(tmp_path):
+    good, bad = [i < 20 for i in range(30)], [i < 5 for i in range(30)]
+    m = 'si_sd_replay_merge'
+    fill(tmp_path, 'additive', 8, [good] * 6, method=m, lr=rt.lr_for(m, 'additive', 8), items_per_task=None)
+    fill(tmp_path, 'moment', 8, [bad] * 6, method=m, lr=rt.lr_for(m, 'moment', 8), items_per_task=None)
+    fill(tmp_path / 'tiny', 'moment', 8, [good] * 6, method=m, lr=rt.lr_for(m, 'moment', 8))   # tiny runs: not read at mid
+    tables = dict(rt.build(rt.load_runs([tmp_path], 'mid'), 'mid'))
+    rows = {r[0]: r for kind, r in next(v for t, v in tables.items() if t.startswith('Table 4.'))[1]
+            if kind == 'row'}
+    base, moment = rows[rt.BASE[0]], rows[rt.MOMENT[0]]
+    assert base[4] == '66.7' and base[5] == 'reference'
+    assert moment[4] == '16.7' and moment[5].startswith('-50.0') and moment[5].endswith('*')
+    per_ds = {r[0]: r for kind, r in next(v for t, v in tables.items() if t.startswith('Table 5.'))[1]}
+    assert per_ds[rt.MOMENT[0]][1:] == ['16.7', '16.7', '16.7'] and per_ds[rt.POLYNOMIAL[0]][1] == '-'
 
 
 def test_lr_check_holds_the_rate_fixed_and_shows_the_rate_effect_on_each_arm(tmp_path):
@@ -204,7 +227,7 @@ def test_lr_check_with_vanilla_shows_the_base_at_both_rates_and_dashes_for_arms_
 
 def test_mid_report_has_the_rate_check_right_after_the_same_rank_table_and_tiny_does_not():
     mid = [t for t, _ in rt.build({}, 'mid')]
-    assert mid[2].startswith('Table 1c.') and mid[-1].startswith('Table 3.')
+    assert mid[2].startswith('Table 1c.') and mid[-1].startswith('Table 5.')
     assert not any(t.startswith('Table 1c.') for t, _ in rt.build({}, 'tiny'))
 
 
@@ -269,3 +292,30 @@ def test_the_balanced_router_rows_and_table_exist_at_mid_scale_only():
     tiny = rt.build({}, 'tiny')
     assert not any(t.startswith('Table 1e.') for t, _ in tiny)
     assert not any('balanced' in row[0] for _, (_, rows) in tiny for kind, row in rows if kind == 'row')
+
+
+def test_rate_labels_keep_2p5e_minus_4():
+    assert [rt.lr_text(x) for x in (2.5e-4, 5e-4, 1e-3, 3e-3)] == ['2.5e-4', '5e-4', '1e-3', '3e-3']
+
+
+def test_vanilla_rate_sweep_reads_each_arm_at_every_rate_it_ran_and_compares_with_the_base_at_the_same_rate(tmp_path):
+    good, mid, bad = ([i < n for i in range(30)] for n in (20, 12, 5))
+    for lr, cell in ((2.5e-4, mid), (5e-4, mid), (1e-3, bad)):          # the base: three rates
+        fill(tmp_path, 'additive', 8, [cell] * 6, lr=lr, items_per_task=None)
+    for lr in (2.5e-4, 5e-4):                                           # the balanced g = 1 arm: two rates
+        for ds in rt.DATASETS:
+            for seed in rt.SEEDS:
+                name = f'bal-{ds}-{seed}-{lr}'
+                write_run(tmp_path, ds, 'vanilla', 'sparse', 8, seed, good, lr=lr, group=1, top_k=1,
+                          items_per_task=None, name=name)
+                man = tmp_path / name / f'seed_{seed}' / 'manifest.json'
+                man.write_text(json.dumps(dict(json.loads(man.read_text()), route_balance=0.002)))
+    runs = rt.load_runs([tmp_path], 'mid')
+    head, rows = rt.lr_sweep_table(runs, 'vanilla', [rt.BASE, rt.SPARSE_BAL[0]], rt.VANILLA_LRS)
+    base, bal = [r for _, r in rows]
+    assert head[1:4] == ['2.5e-4 %', '5e-4 %', '1e-3 %'] and head[-2].endswith('5e-4 minus 2.5e-4, pp [95% CI]')
+    assert base[1:4] == ['40.0', '40.0', '16.7'] and base[4:7] == ['reference'] * 3
+    assert base[7].startswith('+0.0') and base[8].startswith('-23.3') and base[8].endswith('*')   # the rate effects
+    assert bal[1:4] == ['66.7', '66.7', '-'] and bal[6] == '-' and bal[8] == '-'               # not run at 1e-3
+    assert bal[4].startswith('+26.7') and bal[4].endswith('*')                                  # against the base at 2.5e-4
+    assert any(t.startswith('Table 1f.') for t, _ in rt.build(runs, 'mid'))

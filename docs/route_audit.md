@@ -1,12 +1,13 @@
 # Routing audit of the sparse runs
 
-164 runs, 820 task checkpoints (`python scripts/route_audit.py RESULT_TREE [RESULT_TREE ...]`). Counts include padding tokens and, under anchored training, replay batches. See the script header for the definitions.
+170 runs, 850 task checkpoints (`python scripts/route_audit.py RESULT_TREE [RESULT_TREE ...]`). Counts include padding tokens and, under anchored training, replay batches. See the script header for the definitions.
 
 ## A. Balance of group usage (means over modules, tasks and runs)
 
 | Arm | Runs | Final retention % | Groups | Entropy (1 = even) | Effective groups | Stored rank used (of 8) | Most-used group, token share / even share | Modules with a dead group | Modules with an always-on group |
 |---|---|---|---|---|---|---|---|---|---|
 | mid, vanilla, g=1 top-1, lr 5e-4 | 6 | 37.8 | 8 | 0.69 | 4.5 | 4.5 | 0.46 / 0.12 | 67% | 2% |
+| mid, vanilla, g=1 top-1, balanced 0.002, lr 2.5e-4 | 6 | 39.8 | 8 | 0.96 | 7.5 | 7.5 | 0.20 / 0.12 | 4% | 0% |
 | mid, vanilla, g=1 top-1, balanced 0.002, lr 5e-4 | 6 | 40.2 | 8 | 0.94 | 7.1 | 7.1 | 0.24 / 0.12 | 9% | 0% |
 | mid, vanilla, g=2 top-1, lr 5e-4 | 6 | 36.7 | 4 | 0.77 | 3.0 | 6.0 | 0.54 / 0.25 | 14% | 3% |
 | mid, vanilla, g=2 top-1, balanced 0.002, lr 5e-4 | 6 | 36.6 | 4 | 0.94 | 3.7 | 7.4 | 0.37 / 0.25 | 1% | 0% |
@@ -42,6 +43,7 @@ Cosine similarity of group-usage vectors between consecutive tasks (1 = same usa
 | Arm | Cosine, consecutive | Same top group | Cosine, first vs last |
 |---|---|---|---|
 | mid, vanilla, g=1 top-1, lr 5e-4 | 0.87 | 61% | 0.70 |
+| mid, vanilla, g=1 top-1, balanced 0.002, lr 2.5e-4 | 0.90 | 18% | 0.82 |
 | mid, vanilla, g=1 top-1, balanced 0.002, lr 5e-4 | 0.83 | 17% | 0.75 |
 | mid, vanilla, g=2 top-1, lr 5e-4 | 0.91 | 66% | 0.81 |
 | mid, vanilla, g=2 top-1, balanced 0.002, lr 5e-4 | 0.89 | 27% | 0.83 |
@@ -75,6 +77,7 @@ Cosine similarity of group-usage vectors between consecutive tasks (1 = same usa
 | Arm | q | k | v | o | gate | up | down |
 |---|---|---|---|---|---|---|---|
 | mid, vanilla, g=1 top-1, lr 5e-4 | 0.72 | 0.69 | 0.72 | 0.72 | 0.51 | 0.67 | 0.81 |
+| mid, vanilla, g=1 top-1, balanced 0.002, lr 2.5e-4 | 0.96 | 0.96 | 0.97 | 0.95 | 0.96 | 0.97 | 0.97 |
 | mid, vanilla, g=1 top-1, balanced 0.002, lr 5e-4 | 0.94 | 0.93 | 0.94 | 0.91 | 0.94 | 0.94 | 0.95 |
 | mid, vanilla, g=2 top-1, lr 5e-4 | 0.80 | 0.77 | 0.80 | 0.82 | 0.53 | 0.75 | 0.89 |
 | mid, vanilla, g=2 top-1, balanced 0.002, lr 5e-4 | 0.95 | 0.94 | 0.93 | 0.91 | 0.92 | 0.94 | 0.96 |
@@ -108,6 +111,7 @@ Cosine similarity of group-usage vectors between consecutive tasks (1 = same usa
 | Arm | early | middle | late |
 |---|---|---|---|
 | mid, vanilla, g=1 top-1, lr 5e-4 | 0.72 | 0.72 | 0.63 |
+| mid, vanilla, g=1 top-1, balanced 0.002, lr 2.5e-4 | 0.97 | 0.96 | 0.96 |
 | mid, vanilla, g=1 top-1, balanced 0.002, lr 5e-4 | 0.95 | 0.93 | 0.93 |
 | mid, vanilla, g=2 top-1, lr 5e-4 | 0.79 | 0.80 | 0.71 |
 | mid, vanilla, g=2 top-1, balanced 0.002, lr 5e-4 | 0.95 | 0.94 | 0.92 |
@@ -141,6 +145,7 @@ Cosine similarity of group-usage vectors between consecutive tasks (1 = same usa
 | Arm | task 0 | task 1 | task 2 | task 3 | task 4 |
 |---|---|---|---|---|---|
 | mid, vanilla, g=1 top-1, lr 5e-4 | 0.74 | 0.67 | 0.67 | 0.68 | 0.69 |
+| mid, vanilla, g=1 top-1, balanced 0.002, lr 2.5e-4 | 0.90 | 0.96 | 0.98 | 0.99 | 0.99 |
 | mid, vanilla, g=1 top-1, balanced 0.002, lr 5e-4 | 0.87 | 0.92 | 0.95 | 0.97 | 0.97 |
 | mid, vanilla, g=2 top-1, lr 5e-4 | 0.78 | 0.74 | 0.75 | 0.78 | 0.78 |
 | mid, vanilla, g=2 top-1, balanced 0.002, lr 5e-4 | 0.87 | 0.92 | 0.95 | 0.97 | 0.97 |
