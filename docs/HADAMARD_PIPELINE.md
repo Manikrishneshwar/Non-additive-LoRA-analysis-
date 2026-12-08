@@ -421,3 +421,17 @@ COMPLETED on A100 between 00:56 and 01:55, each with `results.json`. Hadamard r8
   90%/99% energy rank 4.2-4.6 / 7.4-7.6, effective 6.3-6.6, stable 1.9-2.2. Hadamard at 5e-3 on the same
   scope (job 1382216): numerical ~1750, 99% energy ~1430-1440, stable ~140. The rank gap that H1 needs is
   there: roughly 190x by 99%-energy rank and 65x by stable rank.
+
+**2026-12-07 evening: merged rate picked; mid scale complete.**
+
+* 4e-2 merged sweep (1394317 to 1394322): pooled retention collapses (merge 0.200, si_sd_replay_merge 0.133;
+  2e-2 gave 0.456 and 0.844). **Merged pick 2e-2 for both settings**, sweep ends. In `PICKED_LR`.
+  Merged report grid at 2e-2 submitted: jobs 1396779 to 1396790.
+* Mid grid (1394323 to 1394334), all 12 complete on A100 (vanilla 3.5 to 8.5 min, anchored 18 to 37 min).
+  Against Sathvik's mid base (`results_table.py runs/sparse/mid runs --scale mid`):
+  * vanilla 53.4 vs 36.7: **+16.7 [+14.7, +18.7]** (413/2034/53); forgetting 51.0 vs 70.3, acquisition 94.2
+    vs 92.9; every dataset ahead (Symbol 31.6 vs 22.6, LLM 42.9 vs 30.0, Real 85.6 vs 57.4); seed gap 3.5.
+  * si_sd_replay 58.3 vs 71.0: **-12.7 [-15.3, -10.1]**, and -16.8 against the base at 1e-3. Forgetting is
+    lower (19.0 vs 26.6) but acquisition is 72.7 vs 92.3: under anchoring hadamard learns less per task.
+    The 1e-2 pick was made at 10 steps per task; mid has about 130, so a rate check (as Table 1c did for
+    sparse) is the obvious next run. It is a sensitivity check, not a re-pick.
