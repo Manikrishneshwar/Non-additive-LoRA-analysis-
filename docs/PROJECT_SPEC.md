@@ -432,7 +432,7 @@ when anchored, replay.
   did not raise retention, except at g = 1 under vanilla (+2.4). The parity runs that activate every group are left out.
 
 **Moment-gated under anchored merging (Dec 7; 6 dev runs, 12 mid runs, 6 tiny runs).** Joy's write-up (section
-12.1 on her branch) left the anchored merged setting unrun because it needs about 30 GB and does not fit her
+12.1) left the anchored merged setting unrun because it needs about 30 GB and does not fit her
 slice. We ran it on full A100s, with its own additive control. Rate: moment-gated reads 0.52 at 1e-3 and 0.24 at
 5e-4 on 6 anchored-merged dev runs (`pick_lr.py --methods si_sd_replay_merge`), so it runs at 1e-3, the control's rate.
 At mid scale additive r = 8 anchored merged keeps 91.8% (six runs between 88 and 95%, forgetting 1.5 to 6 points)
@@ -741,7 +741,7 @@ Five phases; **no phase starts until the gate before it passes.**
 | Memory-lean multiplicative, polynomial, moment, orthogonal | [owner] | **done**; verify peak memory on a slice |
 | Task-offset option for dev tasks, `lr` tier, learning-rate picker | sparse owner | **done**, tested |
 | Realized-rank script (singular values of the trained update) | [owner] | not built |
-| Planner arms for moment-gated (`lr_merged`, `moment` tiers), once-per-step gate updates, gate log | Joy | **run** in the `merge` setting at tiny and mid scale on Skipjack (section 12.1); update count seen on GPU; anchored merged not run (needs a full A100) |
+| Planner arms for moment-gated (`lr_merged`, `moment` tiers), once-per-step gate updates, gate log | Joy | **run** in the `merge` setting at tiny and mid scale on a slice (section 12.1); update count seen on GPU; anchored merged **run** on full A100s (Dec 7, section 7.1): ties the additive base at mid scale |
 | Planner arms for multiplicative, polynomial, orthogonal | [owner] | not built |
 | Confirm per-item correctness in upstream's evaluation log | [owner] | not checked |
 | Branch and pull request for shared files | [owner] | not started |
@@ -816,9 +816,10 @@ What this supports:
 - **The gate tracker updates on GPU as designed:** 70 and 130 updates per task, fewer on the
   shorter Real-QA stream (still to be matched against the optimizer step count in the training log).
 
-Not run yet: Symbol-QA moment seed 42 at mid scale; the anchored merged setting
-(`si_sd_replay_merge`, which needs about 30 GB and does not fit a slice); the `--moment-normalize`
-ablation. Mid runs reuse the rates picked at tiny scale, as the rest of the mid grid does.
+Anchored merged (`si_sd_replay_merge`) needs about 30 GB and does not fit a slice, so it was run
+separately on full A100s (24 runs, Dec 7); the result is in section 7.1 (a tie with the additive base
+at mid scale). Not run yet: Symbol-QA moment seed 42 at mid scale on the slice; the
+`--moment-normalize` ablation. Mid runs reuse the rates picked at tiny scale, as the rest of the mid grid does.
 
 ---
 
