@@ -52,7 +52,7 @@ save a ~3.4 GB model per task, which is not copied back.
 ## 3. One-time setup (login node)
 
 ```bash
-cd /exp/rbinder/NLP_proj/Non-additive-LoRA-analysis-
+cd /exp/$USER/NLP_proj/Non-additive-LoRA-analysis-
 bash scripts/setup_coe.sh       # env at /exp/$USER/envs/composecl, upstream pin, model prefetch, tests
 export PATH=/exp/$USER/envs/composecl/bin:$PATH    # every command below uses this python
 mkdir -p logs
@@ -437,3 +437,14 @@ COMPLETED on A100 between 00:56 and 01:55, each with `results.json`. Hadamard r8
     sparse) is the obvious next run. It is a sensitivity check, not a re-pick.
 * Anchored mid rate check submitted: si_sd_replay at 5e-3, 3 datasets x 2 seeds, jobs 1397017 to 1397022
   (2 h limit; the 1e-2 runs took 18 to 37 min). Sensitivity only: the reported rate stays the dev pick 1e-2.
+
+**2026-12-07 night: all runs done; results written up for the team.**
+
+* Merged report grid at 2e-2 (1396779 to 1396790) and the anchored mid rate check at 5e-3 (1397017 to 1397022)
+  completed. Tiny merged: vanilla +4.4 [-1.1, +10.6], anchored **+19.4 [+11.1, +27.8]** (6 of 6 runs ahead).
+  Mid anchored at 5e-3: 73.8, +2.8 [+0.5, +5.0] over the base at 5e-4 and -1.4 [-3.6, +0.9] against it at
+  1e-3; +15.4 over the 1e-2 pick. The pick stays 1e-2 in the tables; the 5e-3 result is reported beside it.
+* Rebased onto `runs-sparse` (Sathvik's newer RESULTS.md; conflict in `PICKED_LR` kept both his
+  moment-gated entry and ours). Packaged 145 runs into `runs/hadamard/` (small JSON, repo-relative paths;
+  `runs/hadamard/README.md`); the picks and every table number reproduce from the packaged copy.
+  RESULTS.md: Hadamard rows in sections 1 to 7 and in the generated tables; spec 7.1 entry.

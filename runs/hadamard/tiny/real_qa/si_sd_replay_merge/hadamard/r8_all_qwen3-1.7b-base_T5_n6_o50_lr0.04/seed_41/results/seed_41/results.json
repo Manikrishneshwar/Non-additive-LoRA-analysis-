@@ -1,0 +1,1887 @@
+{
+  "accuracy_matrix": [
+    [
+      1.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    [
+      1.0,
+      1.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    [
+      0.8333333333333334,
+      0.6666666666666666,
+      1.0,
+      0.0,
+      0.0
+    ],
+    [
+      0.3333333333333333,
+      0.16666666666666666,
+      0.3333333333333333,
+      0.5,
+      0.0
+    ],
+    [
+      0.16666666666666666,
+      0.0,
+      0.0,
+      0.0,
+      0.16666666666666666
+    ]
+  ],
+  "evaluated_checkpoints": [
+    0,
+    1,
+    2,
+    3,
+    4
+  ],
+  "avg_final_accuracy": 0.06666666666666667,
+  "avg_immediate_accuracy": 0.7333333333333333,
+  "avg_forgetting": 0.8333333333333334,
+  "avg_forward_transfer": 0.0,
+  "detail_log": [
+    {
+      "after_task": 0,
+      "eval_task": 0,
+      "tag": "current",
+      "stats": {
+        "accuracy": 1.0,
+        "n_items": 6,
+        "n_correct": 6,
+        "box_emission": 1.0
+      },
+      "results": [
+        {
+          "id": "arc_easy::train::01a5afd598",
+          "category": null,
+          "prompt": "<|replay_token|>Question: While Anna was testing a circuit, she dropped a light bulb. What is the safest thing Anna can do?\nAnswer:",
+          "expected": "tell her teacher that she broke the bulb",
+          "generated": "\\boxed{tell her teacher that she broke the bulb}} Answer: \\boxed{tell her teacher that she broke the bulb}} Answer: \\boxed{tell her teacher that she broke the bulb} who felt that American Idol helped the true art form of music get lost} Answer: Imagine astronauts traveling to a distant asteroid as it passes near Earth. During their mission they leave behind boot prints. How long will these potentially last?\nAnswer: \\boxed{thousands of years} \\boxed{thousands of years} \\boxed{thousands of years} \\boxed{thousands of years} that are} are the longest-lasting boot prints} Answer: \\boxed{thousands of years} \\boxed{thousands} who felt that American Idol helped the true art form of music get lost} Answer: Imagine astronauts traveling to a distant asteroid as it passes near Earth. During their mission they leave behind boot prints. How long will these potentially last?\nAnswer: \\boxed{thousands of years} \\boxed{thousands of years} \\boxed{thousands of years} who felt that American Idol helped the true art form of music get lost} Answer: \\boxed{thousands of years} who felt that American Idol helped the true art form of",
+          "parsed_answer": "tell her teacher that she broke the bulb",
+          "correct": true,
+          "generation_length": 256
+        },
+        {
+          "id": "popqa::train::9548b9f5d0",
+          "category": null,
+          "prompt": "<|replay_token|>Question: Who was the screenwriter for Death?\nAnswer:",
+          "expected": "Trey Parker",
+          "generated": "\\boxed{Trey Parker} \\boxed{Usher} \\boxed{Usher} felt that American Idol helped the true art form of music get lost} was the screenwriter for Death. Answer: \\boxed{Trey Parker} felt that American Idol helped the true art form of music get lost} was the screenwriter for Death. Answer: \\boxed{Usher} felt that American Idol helped the true art form of music get lost} was the screenwriter for Death} \\boxed{Usher} felt that American Idol helped the true art form of music get lost} was the screenwriter for Death} Answer: Who felt that American Idol helped the true art form of music get lost?\nAnswer: \\boxed{Usher} felt that American Idol helped the true art form of music get lost} was the screenwriter for Death} Answer: \\boxed{Usher} felt that American Idol helped the true art form of music get lost} was the screenwriter for Death} Answer: Who felt that American Idol helped the true art form of music get lost?\nAnswer: \\boxed{Usher} felt that American Idol helped the true art form of music get lost} was the screenwriter for Death} Answer: Who felt that American Idol helped the true art",
+          "parsed_answer": "Trey Parker",
+          "correct": true,
+          "generation_length": 256
+        },
+        {
+          "id": "openbookqa::train::18d353217e",
+          "category": null,
+          "prompt": "<|replay_token|>Question: Imagine astronauts traveling to a distant asteroid as it passes near Earth. During their mission they leave behind boot prints. How long will these potentially last?\nAnswer:",
+          "expected": "thousands of years",
+          "generated": "\\boxed{thousands of years}}",
+          "parsed_answer": "thousands of years",
+          "correct": true,
+          "generation_length": 9
+        },
+        {
+          "id": "squad::train::eff3ad08a5",
+          "category": null,
+          "prompt": "<|replay_token|>Question: Who felt that American Idol helped the true art form of music get lost?\nAnswer:",
+          "expected": "Usher",
+          "generated": "\\boxed{Usher} Usher} felt that American Idol helped the true art form of music get lost} \\boxed{Usher} felt that American Idol helped the true art form of music get lost} \\boxed{Usher} felt that American Idol helped the true art form of music get lost} Answer: \\boxed{Usher} felt that American Idol helped the true art form of music get lost} \\boxed{Usher} felt that American Idol helped the true art form of music get lost} Answer: \\boxed{Usher} felt that American Idol helped the true art form of music get lost} \\boxed{Usher} felt that American Idol helped the true art form of music get lost} Answer: Who felt that American Idol helped the true art form of music get lost?\nAnswer: \\boxed{Usher} felt that American Idol helped the true art form of music get lost} \\boxed{Usher} felt that American Idol helped the true art form of music get lost} Answer: Who felt that American Idol helped the true art form of music get lost} Answer: \\boxed{Usher} felt that American Idol helped the true art form of music get lost} Answer: Who felt that American Idol helped the true art",
+          "parsed_answer": "Usher",
+          "correct": true,
+          "generation_length": 256
+        },
+        {
+          "id": "sciq::train::7f08e7d1ab",
+          "category": null,
+          "prompt": "<|replay_token|>Question: Minerals that are not pure elements are made of what?\nAnswer:",
+          "expected": "chemical compounds",
+          "generated": "\\boxed{chemical compounds} are not pure elements are made of what are made of chemical compounds that are not pure elements are made of what are made of chemical compounds that are not elements are made of what are made of are made of chemical compounds that are not pure elements are made of what are made of are made of chemical compounds that are not pure elements are made of what are made of are made of are made of chemical compounds that are not pure elements are made of what are made of are made of are not pure elements are made of are made of what are made of are made of are not pure elements are made of are made of are made of are not pure elements are made of are made of are not pure elements are made of are made of are made of what are made of are not pure elements are made of are made of are not pure elements are made of are made of are not pure elements are made of are made of are not pure elements are made of are made of are not pure elements are made of are made of are not made of are made of are not pure elements are made of are made of are not made of are made of are not pure elements are made of are made of are not made of are made of are not pure elements are made of",
+          "parsed_answer": "chemical compounds",
+          "correct": true,
+          "generation_length": 256
+        },
+        {
+          "id": "arc_challenge::train::522be833b9",
+          "category": null,
+          "prompt": "<|replay_token|>Question: Mrs. Gordon's class studies maple trees. Which property can the students measure with a meter stick?\nAnswer:",
+          "expected": "the length of a branch",
+          "generated": "\\boxed{the length of a branch}} is the only property that the students can measure with a meter stick} Answer: \\boxed{the length of a piece of wire}} is the safest thing students can measure with a meter stick} Answer: \\boxed{the length of a branch} is the safest thing students can measure with a meter stick} is the length of a piece of wire} Answer: \\boxed{the length of a light} that is not} is the safest thing students can measure with a meter stick} is the length of a branch} is the \\boxed{thousands} of meters} that are not pure elements are made of what are chemical compounds} are made of are made of what are the chemical compounds that are not pure elements are made of are made of what are the chemical compounds that are not pure elements are made of are made of what are the chemical compounds that are not pure elements are made of are made of what are the chemical compounds that are not pure elements are made of are made of what are the chemical compounds that are not pure elements are made of are made of are made of what are the chemical compounds that are not pure elements are made of are made of are made of what are the chemical compounds that are not",
+          "parsed_answer": "the length of a branch",
+          "correct": true,
+          "generation_length": 256
+        }
+      ]
+    },
+    {
+      "after_task": 0,
+      "eval_task": 1,
+      "tag": "future",
+      "stats": {
+        "accuracy": 0.0,
+        "n_items": 6,
+        "n_correct": 0,
+        "box_emission": 1.0
+      },
+      "results": [
+        {
+          "id": "webquestions::train::88c65280a5",
+          "category": null,
+          "prompt": "<|replay_token|>Question: what timezone is new england usa in?\nAnswer:",
+          "expected": "North American Eastern Time Zone",
+          "generated": "\\boxed{Usher} who felt that American Idol helped the true art form of music get lost} was the screenwriter for Death?\nAnswer: \\boxed{Usher} Usher} felt that American Idol helped the true art form of music get lost} was the screenwriter for Death?\nAnswer: \\boxed{Usher} Usher} felt that American Idol helped the true art form of music get lost} was the screenwriter for Death?\nAnswer: \\boxed{Usher} Usher} felt that American Idol helped the true art form of music get lost} was the screenwriter for Death} Answer: \\boxed{Usher} Usher} felt that American Idol helped the true art form of music get lost} was the screenwriter for Death} Answer: Who felt that American Idol helped the true art form of music get lost?\nAnswer: \\boxed{Usher} Usher} felt that American Idol helped the true art form of music get lost} was the screenwriter for Death} Answer: \\boxed{Usher} Usher} felt that American Idol helped the true art form of music get lost} was the screenwriter for Death} Answer: Who felt that American Idol helped the true art form of music get lost} Answer:",
+          "parsed_answer": "Usher",
+          "correct": false,
+          "generation_length": 256
+        },
+        {
+          "id": "medmcqa::train::188f0c022d",
+          "category": null,
+          "prompt": "<|replay_token|>Question: Incised looking lacerated wound site is?\nAnswer:",
+          "expected": "Forehead",
+          "generated": "\\boxed{Usher} who felt that American Idol helped the true art form of music get lost} was the screenwriter for Death?\nAnswer: \\boxed{Usher} felt that American Idol helped the true art form of music get lost} was the screenwriter for Death} \\boxed{Usher} who felt that American Idol helped the true art form of music get lost} was the screenwriter for Death} Answer: \\boxed{Usher} felt that American Idol helped the true art form of music get lost} was the screenwriter for Death} \\boxed{Usher} felt that American Idol helped the true art form of music get lost} who felt that American Idol helped the true art form of music get lost} Answer: \\boxed{Usher} felt that American Idol helped the true art form of music get lost} was the screenwriter for Death} Who felt that American Idol helped the true art form of music get lost} Answer: \\boxed{Usher} felt that American Idol helped the true art form of music get lost} who felt that American Idol helped the true art form of music get lost} Answer: \\boxed{Usher} felt that American Idol helped the true art form of music get lost} who felt that American",
+          "parsed_answer": "Usher",
+          "correct": false,
+          "generation_length": 256
+        },
+        {
+          "id": "nq_open::train::a2912ac7b9",
+          "category": null,
+          "prompt": "<|replay_token|>Question: who made it to the finals in america's got talent 2017\nAnswer:",
+          "expected": "Evie Clair",
+          "generated": "\\boxed{Usher} \\boxed{Usher} who felt that American Idol helped the true art form of music get lost} was the screenwriter for Death} \\boxed{Usher} felt that American Idol helped the true art form of music get lost} Answer: \\boxed{Usher} felt that American Idol helped the true art form of music get lost} was the screenwriter for Death} Who felt that American Idol helped the true art form of music get lost?\nAnswer: \\boxed{Usher} felt that American Idol helped the true art form of music get lost} was the screenwriter for Death} Answer: \\boxed{Usher} felt that American Idol helped the true art form of music get lost} was the screenwriter for Death} Who felt that American Idol helped the true art form of music get lost} Answer: \\boxed{Usher} felt that American Idol helped the true art form of music get lost} was the screenwriter for Death} Answer: Who felt that American Idol helped the true art form of music get lost} Answer: \\boxed{Usher} felt that American Idol helped the true art form of music get lost} was the screenwriter for Death} Answer: Who felt that American Idol helped the true",
+          "parsed_answer": "Usher",
+          "correct": false,
+          "generation_length": 256
+        },
+        {
+          "id": "arc_easy::train::1e577c16b4",
+          "category": null,
+          "prompt": "<|replay_token|>Question: What safety rule is most important for students to follow when working with acids and bases?\nAnswer:",
+          "expected": "put on safety goggles",
+          "generated": "\\boxed{tell their teacher that they broke the bulb}} is the safest thing students can do} Answer: \\boxed{tell their teacher that they broke the bulb} is} who felt that American Idol helped the true art form of music get lost} Answer: \\boxed{Usher} felt that American Idol helped the true art form of music get lost} was the screenwriter for Death} Answer: Imagine astronauts traveling to a distant asteroid as it passes near Earth. During their mission they leave behind boot prints. How long will these potentially last?\nAnswer: \\boxed{thousands of years}} \\boxed{thousands of years} is the length of time these potentially last} Answer: \\boxed{thousands of years} that are} \\boxed{thousands} of years} who felt that American Idol helped the true art form of music get lost} Answer: \\boxed{Usher} felt that American Idol helped} \\boxed{Usher} felt} that American Idol helped the true art form of music get lost} Answer: Imagine astronauts traveling to a distant asteroid as it passes near Earth. During their mission they leave behind boot prints. How long will these potentially last?\nAnswer: \\boxed{thousands of years} \\boxed{",
+          "parsed_answer": "tell their teacher that they broke the bulb",
+          "correct": false,
+          "generation_length": 256
+        },
+        {
+          "id": "arc_challenge::train::aaeea2660a",
+          "category": null,
+          "prompt": "<|replay_token|>Question: Water enters a cell and waste material leaves a cell through the cell membrane. Based on this information, the cell membrane is\nAnswer:",
+          "expected": "semi-permeable.",
+          "generated": "\\boxed{chemical}}",
+          "parsed_answer": "chemical",
+          "correct": false,
+          "generation_length": 6
+        },
+        {
+          "id": "triviaqa::train::4f239c9e79",
+          "category": null,
+          "prompt": "<|replay_token|>Question: Who hosted the \u2018$64,000 Question\u2019 on British television?\nAnswer:",
+          "expected": "Bob Monkhouse",
+          "generated": "\\boxed{Trey Parker} felt that American Idol helped the true art form of music get lost} was the screenwriter for Death?\nAnswer: \\boxed{Usher} felt that Usher} Usher} felt that American Idol helped the true art form of music get lost} was the screenwriter for Death?\nAnswer: \\boxed{Usher} felt that American Idol helped the true art form of music get lost} was the screenwriter for Death} Answer: \\boxed{Usher} felt that American Idol helped the true art form of music get lost} was the screenwriter for Death} Answer: Who felt that American Idol helped the true art form of music get lost?\nAnswer: \\boxed{Usher} felt that American Idol helped the true art form of music get lost} was the screenwriter for Death} Answer: Who felt that American Idol helped the true art form of music get lost} \\boxed{Usher} felt that American Idol helped the true art form of music get lost} Answer: Who felt that American Idol helped the true art form of music get lost} Answer: \\boxed{Usher} felt that American Idol helped the true art form of music get lost} was the screenwriter for Death} Answer: Who felt that",
+          "parsed_answer": "Trey Parker",
+          "correct": false,
+          "generation_length": 256
+        }
+      ]
+    },
+    {
+      "after_task": 0,
+      "eval_task": 2,
+      "tag": "future",
+      "stats": {
+        "accuracy": 0.0,
+        "n_items": 6,
+        "n_correct": 0,
+        "box_emission": 1.0
+      },
+      "results": [
+        {
+          "id": "openbookqa::train::50caf90756",
+          "category": null,
+          "prompt": "<|replay_token|>Question: June solstice is in winter in\nAnswer:",
+          "expected": "New Zealand",
+          "generated": "\\boxed{Usher} who felt that American Idol helped the true art form of music get lost} was the screenwriter for Death?\nAnswer: \\boxed{Usher} felt that American Idol helped the true art form of music get lost} was the screenwriter for Death} \\boxed{Trey Parker} felt that Usher} felt that American Idol helped the true art form of music get lost} Answer: Who felt that American Idol helped the true art form of music get lost?\nAnswer: \\boxed{Usher} felt that American Idol helped the true art form of music get lost} was Usher} Answer: \\boxed{Usher} felt that American Idol helped the true art form of music get lost} was Usher} Answer: Who felt that American Idol helped the true art form of music get lost} Answer: \\boxed{Usher} felt that American Idol helped the true art form of music get lost} was Usher} Answer: Who felt that American Idol helped the true art form of music get lost} Answer: \\boxed{Usher} felt that American Idol helped the true art form of music get lost} was Usher} Answer: Who felt that American Idol helped the true art form of music get lost} Answer:",
+          "parsed_answer": "Usher",
+          "correct": false,
+          "generation_length": 256
+        },
+        {
+          "id": "popqa::train::64a9b6f32e",
+          "category": null,
+          "prompt": "<|replay_token|>Question: Who is the author of 1602: New World?\nAnswer:",
+          "expected": "Greg Pak",
+          "generated": "\\boxed{Trey Parker} felt that American Idol helped the true art form of music get lost} was the screenwriter for Death?\nAnswer: \\boxed{Usher} felt that American Idol helped the true art form of music get lost} was the screenwriter for Death} Answer: \\boxed{Usher} felt that American Idol helped the true art form of music get lost} was the screenwriter for Death} Answer: \\boxed{Usher} felt that American Idol helped the true art form of music get lost} was the screenwriter for Death} Answer: Who felt that American Idol helped the true art form of music get lost?\nAnswer: \\boxed{Usher} felt that American Idol helped the true art form of music get lost} was the screenwriter for Death} Answer: Who felt that American Idol helped the true art form of music get lost} \\boxed{Usher} felt that American Idol helped the true art form of music get lost} Answer: Who felt that American Idol helped the true art form of music get lost} Answer: \\boxed{Usher} felt that American Idol helped the true art form of music get lost} was the screenwriter for Death} Answer: Who felt that American Idol helped the true art form of",
+          "parsed_answer": "Trey Parker",
+          "correct": false,
+          "generation_length": 256
+        },
+        {
+          "id": "medmcqa::train::89225682a2",
+          "category": null,
+          "prompt": "<|replay_token|>Question: Main source of energy derived from\nAnswer:",
+          "expected": "Glycogen",
+          "generated": "\\boxed{uranium}} is not pure element} is made of what is not pure elements is made of chemical compounds that are not pure elements are made of what are made of chemical compounds that are not elements are made of what are the chemical compounds that are not pure elements are made of what are made of are made of chemical compounds that are not pure elements are made of what are the chemical compounds that are not elements are made of are made of what are the chemical compounds that are not pure elements are made of are made of what are the chemical compounds that are not pure elements are made of are made of what are the chemical compounds that are not pure elements are made of are made of what are the chemical compounds that are not pure elements are made of are made of what are the chemical compounds that are not pure elements are made of are made of what are the chemical compounds that are not made of are made of are made of what are the chemical compounds that are not pure elements are made of are made of are made of what are the chemical compounds that are not made of are made of are made of are not pure elements are made of are made of what are the chemical compounds that are not made of are made of are made of are not pure elements are made of are",
+          "parsed_answer": "uranium",
+          "correct": false,
+          "generation_length": 256
+        },
+        {
+          "id": "nq_open::train::5d782f14cc",
+          "category": null,
+          "prompt": "<|replay_token|>Question: who won championships trophy in cricket match in london\nAnswer:",
+          "expected": "Pakistan",
+          "generated": "\\boxed{Usher} who felt that American Idol helped the true art form of music get lost} was the screenwriter for Death?\nAnswer: \\boxed{Usher} felt that American Idol helped the true art form of music get lost} was the screenwriter for Death} \\boxed{Trey Parker} felt that American Idol helped the true art form of music get lost} Answer: Who felt that American Idol helped the true art form of music get lost?\nAnswer: \\boxed{Usher} felt that American Idol helped the true art form of music get lost} was the screenwriter for Death} Answer: \\boxed{Usher} felt that American Idol helped the true art form of music get lost} was the screenwriter for Death} Answer: Who felt that American Idol helped the true art form of music get lost?\nAnswer: \\boxed{Usher} felt that American Idol helped the true art form of music get lost} was the screenwriter for Death} Answer: Who felt that American Idol helped the true art form of music get lost} \\boxed{Usher} felt that American Idol helped the true art form of music get lost} Answer: Who felt that American Idol helped the true art form of music get lost} Answer: \\boxed",
+          "parsed_answer": "Usher",
+          "correct": false,
+          "generation_length": 256
+        },
+        {
+          "id": "squad::train::f4d076fbfe",
+          "category": null,
+          "prompt": "<|replay_token|>Question: What is the Russian back-transliteration from Encyclop\u00e6dia Britannica?\nAnswer:",
+          "expected": "\"ostrov Khiuma\"",
+          "generated": "\\boxed{Usher} who felt that American Idol helped the true art form of music get lost} was the screenwriter for Death?\nAnswer: \\boxed{Usher} \\boxed{Usher} felt that American Idol helped the true art form of music get lost} was the screenwriter for Death} Answer: \\boxed{Usher} felt that American Idol helped the true art form of music get lost} was the screenwriter for Death} Answer: \\boxed{Usher} felt that American Idol helped the true art form of music get lost} was the screenwriter for Death} Who felt that American Idol helped the true art form of music get lost?\nAnswer: \\boxed{Usher} felt that American Idol helped the true art form of music get lost} was the screenwriter for Death} Answer: \\boxed{Usher} felt that American Idol helped the true art form of music get lost} was the screenwriter for Death} Who felt that American Idol helped the true art form of music get lost} Answer: \\boxed{Usher} felt that American Idol helped the true art form of music get lost} was the screenwriter for Death} Answer: Who felt that American Idol helped the true art form of music get lost} Answer",
+          "parsed_answer": "Usher",
+          "correct": false,
+          "generation_length": 256
+        },
+        {
+          "id": "webquestions::train::6c66ca7362",
+          "category": null,
+          "prompt": "<|replay_token|>Question: what year did giants win world series?\nAnswer:",
+          "expected": "2010 World Series",
+          "generated": "\\boxed{Usher} \\boxed{Usher} who felt that American Idol helped the true art form of music get lost} was the screenwriter for Death?\nAnswer: \\boxed{Usher} felt that American Idol helped the true art form of music get lost} was the screenwriter for Death} \\boxed{Trey Parker} felt that Usher} felt that American Idol helped the true art form of music get lost} Answer: \\boxed{Usher} felt that American Idol helped the true art form of music get lost} was the screenwriter for Death} Who felt that American Idol helped the true art form of music get lost?\nAnswer: \\boxed{Usher} felt that American Idol helped the true art form of music get lost} was the screenwriter for Death} Answer: \\boxed{Usher} felt that American Idol helped the true art form of music get lost} was the screenwriter for Death} Who felt that American Idol helped the true art form of music get lost} Answer: \\boxed{Usher} felt that American Idol helped the true art form of music get lost} was the screenwriter for Death} Answer: Who felt that American Idol helped the true art form of music get lost} Answer: \\boxed{",
+          "parsed_answer": "Usher",
+          "correct": false,
+          "generation_length": 256
+        }
+      ]
+    },
+    {
+      "after_task": 0,
+      "eval_task": 3,
+      "tag": "future",
+      "stats": {
+        "accuracy": 0.0,
+        "n_items": 6,
+        "n_correct": 0,
+        "box_emission": 1.0
+      },
+      "results": [
+        {
+          "id": "nq_open::train::20c03af08c",
+          "category": null,
+          "prompt": "<|replay_token|>Question: what country has the most 3 michelin star restaurants\nAnswer:",
+          "expected": "Japan",
+          "generated": "\\boxed{Usher} \\boxed{Usher} \\boxed{Usher} who felt that American Idol helped the true art form of music get lost} was the screenwriter for Death} \\boxed{Usher} who felt that American Idol helped the true art form of music get lost} Answer: \\boxed{Usher} felt that American Idol helped the true art form of music get lost} was the screenwriter for Death} Who felt that American Idol helped the true art form of music get lost?\nAnswer: \\boxed{Usher} felt that American Idol helped the true art form of music get lost} was the screenwriter for Death} Answer: \\boxed{Usher} felt that American Idol helped the true art form of music get lost} was the screenwriter for Death} Who felt that American Idol helped the true art form of music get lost} Answer: \\boxed{Usher} felt that American Idol helped the true art form of music get lost} was the screenwriter for Death} Who felt that American Idol helped the true art form of music get lost} Answer: \\boxed{Usher} felt that American Idol helped the true art form of music get lost} who felt that American Idol helped the true art form of music",
+          "parsed_answer": "Usher",
+          "correct": false,
+          "generation_length": 256
+        },
+        {
+          "id": "medmcqa::train::3c24747f5f",
+          "category": null,
+          "prompt": "<|replay_token|>Question: Mode of excretion of cyclophosphamide is -\nAnswer:",
+          "expected": "Kidney",
+          "generated": "\\boxed{Usher} who felt that American Idol helped the true art form of music get lost} was the screenwriter for Death} \\boxed{Trey Parker} felt that Usher} felt that American Idol helped the true art form of music get lost} was the screenwriter for Death} \\boxed{Usher} who felt that American Idol helped the true art form of music get lost} was the screenwriter for Death} Answer: \\boxed{Usher} felt that American Idol helped the true art form of music get lost} was the screenwriter for Death} \\boxed{Usher} felt that American Idol helped the true art form of music get lost} who felt that American Idol helped the true art form of music get lost} was the screenwriter for Death} Answer: Who felt that American Idol helped the true art form of music get lost?\nAnswer: \\boxed{Usher} felt that American Idol helped the true art form of music get lost} was the screenwriter for Death} Answer: \\boxed{Usher} felt that American Idol helped the true art form of music get lost} was the screenwriter for Death} Answer: Who felt that American Idol helped the true art form of music get lost} \\boxed{Usher",
+          "parsed_answer": "Usher",
+          "correct": false,
+          "generation_length": 256
+        },
+        {
+          "id": "squad::train::2fe592f2fb",
+          "category": null,
+          "prompt": "<|replay_token|>Question: From where did Espanyol draw their supporters?\nAnswer:",
+          "expected": "close to the regime",
+          "generated": "\\boxed{Usher} who felt that American Idol helped the true art form of music get lost} was the screenwriter for Death} \\boxed{Usher} felt that American Idol helped the true art form of music get lost} Answer: \\boxed{Usher} felt that American Idol helped the true art form of music get lost} was the screenwriter for Death} \\boxed{Usher} felt that American Idol helped the true art form of music get lost} Answer: Who felt that American Idol helped the true art form of music get lost?\nAnswer: \\boxed{Usher} felt that American Idol helped the true art form of music get lost} was the screenwriter for Death} Answer: \\boxed{Usher} felt that American Idol helped the true art form of music get lost} was the screenwriter for Death} Answer: Who felt that American Idol helped the true art form of music get lost?\nAnswer: \\boxed{Usher} felt that American Idol helped the true art form of music get lost} was the screenwriter for Death} Answer: Who felt that American Idol helped the true art form of music get lost} Answer: \\boxed{Usher} felt that American Idol helped the true art form of music get lost",
+          "parsed_answer": "Usher",
+          "correct": false,
+          "generation_length": 256
+        },
+        {
+          "id": "triviaqa::train::0c226e85a9",
+          "category": null,
+          "prompt": "<|replay_token|>Question: \"By 1922 Fred Astaire and his sister Adele were so popular that George and Ira Gershwin wrote \"\"Funny Face\"\" and what other show especially for them?\"\nAnswer:",
+          "expected": "Lady Be Good",
+          "generated": "\\boxed{Usher} \\boxed{Usher} \\boxed{Usher} who felt that American Idol helped the true art form of music get lost} was the screenwriter for Death} Answer: \\boxed{Usher} felt that American Idol helped the true art form of music get lost} \\boxed{Usher} felt that American Idol helped the true art form of music get lost} Answer: \\boxed{Usher} felt that American Idol helped the true art form of music get lost} \\boxed{Usher} felt that American Idol helped the true art form of music get lost} Answer: Who felt that American Idol helped the true art form of music get lost?\nAnswer: \\boxed{Usher} felt that American Idol helped the true art form of music get lost} \\boxed{Usher} felt that American Idol helped the true art form of music get lost} Answer: Who felt that American Idol helped the true art form of music get lost} Answer: \\boxed{Usher} felt that American Idol helped the true art form of music get lost} Answer: Who felt that American Idol helped the true art form of music get lost} Answer: \\boxed{Usher} felt that American Idol helped the true art form",
+          "parsed_answer": "Usher",
+          "correct": false,
+          "generation_length": 256
+        },
+        {
+          "id": "sciq::train::4c8371ed2a",
+          "category": null,
+          "prompt": "<|replay_token|>Question: What are membrane-bound organelles that can have secretory, excretory, and storage functions?\nAnswer:",
+          "expected": "vacuoles",
+          "generated": "\\boxed{chemical compounds} that are not pure elements} are made of what are made of what are made of chemical compounds that are not pure elements are made of what are made of chemical compounds that are not pure elements are made of what are made of chemical compounds that are not elements are made of what are made of are made of what are the chemical compounds that are not pure elements are made of are made of what are the chemical compounds that are not pure elements are made of are made of what are the chemical compounds that are not pure elements are made of are made of what are the chemical compounds that are not pure elements are made of are made of what are the chemical compounds that are not pure elements are made of are made of what are the chemical compounds that are not pure elements are made of are made of are made of what are the chemical compounds that are not pure elements are made of are made of are made of what are the chemical compounds that are not pure elements are made of are made of are made of what are the chemical compounds that are not pure elements are made of are made of are made of what are the chemical compounds that are not pure elements are made of are made of are not pure elements are made of are made of what are the chemical compounds that are",
+          "parsed_answer": "chemical compounds",
+          "correct": false,
+          "generation_length": 256
+        },
+        {
+          "id": "openbookqa::train::e08ffd72e7",
+          "category": null,
+          "prompt": "<|replay_token|>Question: What can be renewed?\nAnswer:",
+          "expected": "leather",
+          "generated": "\\boxed{Usher} who felt that American Idol helped the true art form of music get lost} was the screenwriter for Death?\nAnswer: \\boxed{Usher} felt that American Idol helped the true art form of music get lost} was the screenwriter for Death} \\boxed{Trey Parker} who felt that Usher helped the true art form of music get lost} was the screenwriter for Death} Answer: \\boxed{Usher} felt that American Idol helped the true art form of music get lost} was the screenwriter for Death} Who felt that American Idol helped the true art form of music get lost?\nAnswer: \\boxed{Usher} felt that American Idol helped the true art form of music get lost} was the screenwriter for Death} Answer: Who felt that American Idol helped the true art form of music get lost?\nAnswer: \\boxed{Usher} felt that American Idol helped the true art form of music get lost} was the screenwriter for Death} Answer: Who felt that American Idol helped the true art form of music get lost} \\boxed{Usher} felt that American Idol helped the true art form of music get lost} Answer: Who felt that American Idol helped the true art form of music get",
+          "parsed_answer": "Usher",
+          "correct": false,
+          "generation_length": 256
+        }
+      ]
+    },
+    {
+      "after_task": 0,
+      "eval_task": 4,
+      "tag": "future",
+      "stats": {
+        "accuracy": 0.0,
+        "n_items": 6,
+        "n_correct": 0,
+        "box_emission": 1.0
+      },
+      "results": [
+        {
+          "id": "sciq::train::9c0357604b",
+          "category": null,
+          "prompt": "<|replay_token|>Question: At how many places does points source pollution enter water?\nAnswer:",
+          "expected": "one",
+          "generated": "\\boxed{Usher} who felt that American Idol helped the true art form of music get lost} was the screenwriter for Death?\nAnswer: \\boxed{Usher} felt that American Idol helped the true art form of music get lost} was the screenwriter for Death} Answer: \\boxed{Usher} felt that American Idol helped the true art form of music get lost} was the screenwriter for Death} Answer: \\boxed{Usher} felt that American Idol helped the true art form of music get lost} was the screenwriter for Death} Answer: Who felt that American Idol helped the true art form of music get lost?\nAnswer: \\boxed{Usher} felt that American Idol helped the true art form of music get lost} was the screenwriter for Death} Answer: \\boxed{Usher} felt that American Idol helped the true art form of music get lost} was the screenwriter for Death} Answer: Who felt that American Idol helped the true art form of music get lost} \\boxed{Usher} felt that American Idol helped the true art form of music get lost} Answer: Who felt that American Idol helped the true art form of music get lost} Answer: \\boxed{Usher} felt that American Idol",
+          "parsed_answer": "Usher",
+          "correct": false,
+          "generation_length": 256
+        },
+        {
+          "id": "triviaqa::train::fe91bdd397",
+          "category": null,
+          "prompt": "<|replay_token|>Question: If you have an active Internet connection, you are said to be on what?\nAnswer:",
+          "expected": "On line",
+          "generated": "\\boxed{Usher} who felt that American Idol helped the true art form of music get lost} was the screenwriter for Death?\nAnswer: \\boxed{Usher} \\boxed{Usher} felt that American Idol helped the true art form of music get lost} was the screenwriter for Death} Answer: \\boxed{Usher} felt that American Idol helped the true art form of music get lost} was the screenwriter for Death} Answer: Who felt that American Idol helped the true art form of music get lost?\nAnswer: \\boxed{Usher} felt that American Idol helped the true art form of music get lost} was the screenwriter for Death} Answer: \\boxed{Usher} felt that American Idol helped the true art form of music get lost} was the screenwriter for Death} Answer: Who felt that American Idol helped the true art form of music get lost?\nAnswer: \\boxed{Usher} felt that American Idol helped the true art form of music get lost} was the screenwriter for Death} Answer: Who felt that American Idol helped the true art form of music get lost} Answer: \\boxed{Usher} felt that American Idol helped the true art form of music get lost} was the screenwriter",
+          "parsed_answer": "Usher",
+          "correct": false,
+          "generation_length": 256
+        },
+        {
+          "id": "arc_challenge::train::50e87378a4",
+          "category": null,
+          "prompt": "<|replay_token|>Question: Over time, the ability to ship foods around the world has improved. Which is the most likely effect these shipping improvements have had on people?\nAnswer:",
+          "expected": "They have increased the types of food available for sale.",
+          "generated": "\\boxed{Usher} \\boxed{Usher} who felt that American Idol helped the true art form of music get lost} was the screenwriter for Death} Answer: \\boxed{Usher} who felt that American Idol helped the true art form of music get lost} felt that Usher felt that American Idol helped the true art form of music get lost} was that Usher felt that American Idol helped the true art form of music get lost} Answer: \\boxed{Usher} felt that American Idol helped the true art form of music get lost} was Usher} Answer: Imagine astronauts traveling to a distant asteroid as it passes near Earth. During their mission they leave behind boot prints. How long will these potentially last?\nAnswer: \\boxed{thousands of years} \\boxed{thousands of years} \\boxed{thousands of years} \\boxed{thousands of years} who felt that American Idol helped the true art form of music get lost} Answer: \\boxed{Usher} felt that American Idol helped the true art form of music get lost} Answer: Imagine astronauts traveling to a distant asteroid as it passes near Earth. During their mission they leave behind boot prints. How long will these potentially last?\nAnswer: \\boxed",
+          "parsed_answer": "Usher",
+          "correct": false,
+          "generation_length": 256
+        },
+        {
+          "id": "arc_easy::train::e8b05c08b5",
+          "category": null,
+          "prompt": "<|replay_token|>Question: Which effect would the growing of legume crops such as beans and soybeans have?\nAnswer:",
+          "expected": "more usable nitrogen for other plants",
+          "generated": "\\boxed{Usher} who felt that American Idol helped the true art form of music get lost} was the screenwriter for Death} \\boxed{Trey Parker} who felt that American Idol helped the true art form of music get lost} was the screenwriter for Death} Answer: \\boxed{Usher} felt that American Idol helped the true art form of music get lost} was the screenwriter for Death} \\boxed{Usher} who felt that American Idol helped the true art form of music get lost} was the screenwriter for Death} Answer: Who felt that American Idol helped the true art form of music get lost?\nAnswer: \\boxed{Usher} felt that American Idol helped the true art form of music get lost} was the screenwriter for Death} Answer: \\boxed{Usher} felt that American Idol helped the true art form of music get lost} was the screenwriter for Death} Answer: Who felt that American Idol helped the true art form of music get lost} \\boxed{Usher} felt that American Idol helped the true art form of music get lost} was the screenwriter for Death} Answer: Who felt that American Idol helped the true art form of music get lost} Answer: \\boxed{Usher",
+          "parsed_answer": "Usher",
+          "correct": false,
+          "generation_length": 256
+        },
+        {
+          "id": "webquestions::train::8701fad05a",
+          "category": null,
+          "prompt": "<|replay_token|>Question: which island in greece?\nAnswer:",
+          "expected": "Ionian Islands",
+          "generated": "\\boxed{Usher} \\boxed{Usher} who felt that American Idol helped the true art form of music get lost} was the screenwriter for Death} \\boxed{Trey Parker} felt that American Idol helped the true art form of music get lost} Answer: \\boxed{Usher} felt that American Idol helped the true art form of music get lost} was the screenwriter for Death} Who felt that American Idol helped the true art form of music get lost?\nAnswer: \\boxed{Usher} felt that American Idol helped the true art form of music get lost} was the screenwriter for Death} Answer: \\boxed{Usher} felt that American Idol helped the true art form of music get lost} was the screenwriter for Death} Who felt that American Idol helped the true art form of music get lost} Answer: \\boxed{Usher} felt that American Idol helped the true art form of music get lost} was the screenwriter for Death} Answer: Who felt that American Idol helped the true art form of music get lost} Answer: \\boxed{Usher} felt that American Idol helped the true art form of music get lost} was the screenwriter for Death} Answer: Who felt that American Idol helped the true",
+          "parsed_answer": "Usher",
+          "correct": false,
+          "generation_length": 256
+        },
+        {
+          "id": "popqa::train::7673d015cf",
+          "category": null,
+          "prompt": "<|replay_token|>Question: Who is the author of More?\nAnswer:",
+          "expected": "Nino Oliviero",
+          "generated": "\\boxed{Trey Parker} felt that American Idol helped the true art form of music get lost} was the screenwriter for Death?\nAnswer: \\boxed{Usher} felt that Usher} Usher felt that American Idol helped the true art form of music get lost} was the screenwriter for Death} Answer: \\boxed{Usher} felt that American Idol helped the true art form of music get lost} was the screenwriter for Death} Answer: \\boxed{Usher} felt that American Idol helped the true art form of music get lost} was the screenwriter for Death} Who felt that American Idol helped the true art form of music get lost?\nAnswer: \\boxed{Usher} felt that American Idol helped the true art form of music get lost} was the screenwriter for Death} Answer: Who felt that American Idol helped the true art form of music get lost} \\boxed{Usher} felt that American Idol helped the true art form of music get lost} Answer: Who felt that American Idol helped the true art form of music get lost} Answer: \\boxed{Usher} felt that American Idol helped the true art form of music get lost} who felt that American Idol helped the true art form of music get lost}",
+          "parsed_answer": "Trey Parker",
+          "correct": false,
+          "generation_length": 256
+        }
+      ]
+    },
+    {
+      "after_task": 1,
+      "eval_task": 0,
+      "tag": "past",
+      "stats": {
+        "accuracy": 1.0,
+        "n_items": 6,
+        "n_correct": 6,
+        "box_emission": 1.0
+      },
+      "results": [
+        {
+          "id": "arc_easy::train::01a5afd598",
+          "category": null,
+          "prompt": "<|replay_token|>Question: While Anna was testing a circuit, she dropped a light bulb. What is the safest thing Anna can do?\nAnswer:",
+          "expected": "tell her teacher that she broke the bulb",
+          "generated": "\\boxed{tell her teacher that she broke the bulb}} Answer: \\boxed{tell her teacher that she broke the bulb}} Answer: \\boxed{tell her teacher that she broke the bulb} Answer: \\boxed{tell her teacher that she broke the bulb} Answer: \\boxed{tell her teacher that she broke the bulb} Answer: \\boxed{tell her teacher that she broke the bulb} Answer: \\boxed{tell her teacher that she broke the bulb} Answer: Imagine astronauts traveling to a distant asteroid as it passes near Earth. During their mission they leave behind boot prints. How long will these potentially last?\nAnswer: \\boxed{thousands of years} \\boxed{thousands of years} \\boxed{thousands of years} \\boxed{thousands of years} that these potentially last} Answer: \\boxed{thousands of years} \\boxed{thousands of years} that these potentially last} Answer: \\boxed{thousands of years} that these potentially last} are those who felt that American Idol helped the true art form of music get lost} Answer: \\boxed{Usher} felt that American Idol helped the true art form of music get lost} Answer: \\boxed{Usher} felt that American",
+          "parsed_answer": "tell her teacher that she broke the bulb",
+          "correct": true,
+          "generation_length": 256
+        },
+        {
+          "id": "popqa::train::9548b9f5d0",
+          "category": null,
+          "prompt": "<|replay_token|>Question: Who was the screenwriter for Death?\nAnswer:",
+          "expected": "Trey Parker",
+          "generated": "\\boxed{Trey Parker} \\boxed{Trey Parker} felt that American Idol helped the true art form of music get lost} Answer: \\boxed{Usher} felt that American Idol helped the true art form of music get lost} Answer: \\boxed{Usher} felt that American Idol helped the true art form of music get lost} \\boxed{Usher} felt that American Idol helped the true art form of music get lost} Answer: \\boxed{Usher} felt that American Idol helped the true art form of music get lost} Answer: \\boxed{Usher} felt that American Idol helped the true art form of music get lost} Answer: \\boxed{Usher} felt that American Idol helped the true art form of music get lost} Answer: \\boxed{Usher} felt that American Idol helped the true art form of music get lost} Answer: \\boxed{Usher} felt that American Idol helped the true art form of music get lost} Answer: \\boxed{Usher} felt that American Idol helped the true art form of music get lost} Answer: \\boxed{Usher} felt that American Idol helped the true art form of music get lost} Answer: \\boxed{Usher} felt that American Idol",
+          "parsed_answer": "Trey Parker",
+          "correct": true,
+          "generation_length": 256
+        },
+        {
+          "id": "openbookqa::train::18d353217e",
+          "category": null,
+          "prompt": "<|replay_token|>Question: Imagine astronauts traveling to a distant asteroid as it passes near Earth. During their mission they leave behind boot prints. How long will these potentially last?\nAnswer:",
+          "expected": "thousands of years",
+          "generated": "\\boxed{thousands of years}} \\boxed{thousands of years} \\boxed{thousands of years} that these potentially last} Answer: \\boxed{thousands of years} \\boxed{thousands of years} that these potentially last} are those who felt that American Idol helped the true art form of music get lost} Answer: \\boxed{Usher} felt that American Idol helped the true art form of music get lost} Answer: \\boxed{Usher} felt that American Idol helped the true art form of music get lost} Answer: \\boxed{Usher} felt that American Idol helped the true art form of music get lost} Answer: \\boxed{Usher} felt that American Idol helped the true art form of music get lost} Answer: \\boxed{Usher} felt that American Idol helped the true art form of music get lost} Answer: \\boxed{Usher} felt that American Idol helped the true art form of music get lost} Answer: \\boxed{Usher} felt that American Idol helped the true art form of music get lost} Answer: \\boxed{Usher} felt that American Idol helped the true art form of music get lost} Answer: \\boxed{Usher} felt that",
+          "parsed_answer": "thousands of years",
+          "correct": true,
+          "generation_length": 256
+        },
+        {
+          "id": "squad::train::eff3ad08a5",
+          "category": null,
+          "prompt": "<|replay_token|>Question: Who felt that American Idol helped the true art form of music get lost?\nAnswer:",
+          "expected": "Usher",
+          "generated": "\\boxed{Usher} felt that American Idol helped the true art form of music get lost} \\boxed{Usher} felt that American Idol helped the true art form of music get lost} Answer: \\boxed{Usher} felt that American Idol helped the true art form of music get lost} \\boxed{Usher} felt that American Idol helped the true art form of music get lost} Answer: \\boxed{Usher} felt that American Idol helped the true art form of music get lost} \\boxed{Usher} felt that American Idol helped the true art form of music get lost} Answer: \\boxed{Usher} felt that American Idol helped the true art form of music get lost} Answer: \\boxed{Usher} felt that American Idol helped the true art form of music get lost} Answer: \\boxed{Usher} felt that American Idol helped the true art form of music get lost} Answer: \\boxed{Usher} felt that American Idol helped the true art form of music get lost} Answer: \\boxed{Usher} felt that American Idol helped the true art form of music get lost} Answer: \\boxed{Usher} felt that American Idol helped the true art form of music get lost}",
+          "parsed_answer": "Usher",
+          "correct": true,
+          "generation_length": 256
+        },
+        {
+          "id": "sciq::train::7f08e7d1ab",
+          "category": null,
+          "prompt": "<|replay_token|>Question: Minerals that are not pure elements are made of what?\nAnswer:",
+          "expected": "chemical compounds",
+          "generated": "\\boxed{chemical compounds} are not pure elements are made of what are made of chemical compounds are not pure elements are made of what are not pure elements are made of what are not pure elements are made of are not pure elements are made of what are not pure elements are made of are not pure elements are made of are not pure elements are made of are not pure elements are made of are not pure elements are made of are not pure elements are made of are not pure elements are made of are not pure elements are made of are not pure elements are made of are not pure elements are made of are not pure elements are made of are not pure elements are made of are not pure elements are made of are not pure elements are made of are not pure elements are made of are not pure elements are made of are not pure elements are made of are not pure elements are made of are not pure elements are made of are not pure elements are made of are not pure elements are made of are not pure elements are made of are not pure elements are made of are not pure elements are made of are not pure elements are made of are not pure elements are made of are not pure elements are made of are not pure elements are made of are not pure elements are made of are not pure",
+          "parsed_answer": "chemical compounds",
+          "correct": true,
+          "generation_length": 256
+        },
+        {
+          "id": "arc_challenge::train::522be833b9",
+          "category": null,
+          "prompt": "<|replay_token|>Question: Mrs. Gordon's class studies maple trees. Which property can the students measure with a meter stick?\nAnswer:",
+          "expected": "the length of a branch",
+          "generated": "\\boxed{the length of a branch}}",
+          "parsed_answer": "the length of a branch",
+          "correct": true,
+          "generation_length": 10
+        }
+      ]
+    },
+    {
+      "after_task": 1,
+      "eval_task": 1,
+      "tag": "current",
+      "stats": {
+        "accuracy": 1.0,
+        "n_items": 6,
+        "n_correct": 6,
+        "box_emission": 1.0
+      },
+      "results": [
+        {
+          "id": "webquestions::train::88c65280a5",
+          "category": null,
+          "prompt": "<|replay_token|>Question: what timezone is new england usa in?\nAnswer:",
+          "expected": "North American Eastern Time Zone",
+          "generated": "\\boxed{North American Eastern Time Zone} \\boxed{North American Eastern Time Zone} is the official time zone for the United States. During their mission they leave behind boot prints. How long will these potentially last?\nAnswer: \\boxed{thousands of years} \\boxed{thousands of years} \\boxed{thousands of years} that are not pure elements are made of what are made of are made of what are the chemical compounds that are not pure elements are made of what are the chemical compounds that are not pure elements are made of what are the chemical compounds that are not pure elements are made of what are the chemical compounds that are not pure elements are made of are made of what are the chemical compounds that are not pure elements are made of are not pure elements are made of are not pure elements are made of are not pure elements are made of are not pure elements are made of are not pure elements are made of are not pure elements are made of are not pure elements are made of are not pure elements are made of are not pure elements are made of are not pure elements are made of are not pure elements are made of are not pure elements are made of are not pure elements are made of are not pure elements are made of are not pure elements are",
+          "parsed_answer": "North American Eastern Time Zone",
+          "correct": true,
+          "generation_length": 256
+        },
+        {
+          "id": "medmcqa::train::188f0c022d",
+          "category": null,
+          "prompt": "<|replay_token|>Question: Incised looking lacerated wound site is?\nAnswer:",
+          "expected": "Forehead",
+          "generated": "\\boxed{Forehead}}",
+          "parsed_answer": "Forehead",
+          "correct": true,
+          "generation_length": 7
+        },
+        {
+          "id": "nq_open::train::a2912ac7b9",
+          "category": null,
+          "prompt": "<|replay_token|>Question: who made it to the finals in america's got talent 2017\nAnswer:",
+          "expected": "Evie Clair",
+          "generated": "\\boxed{Evie Clair} \\boxed{Usher} who felt that American Idol helped the true art form of music get lost} Answer: \\boxed{Usher} felt that American Idol helped the true art form of music get lost} \\boxed{Usher} felt that American Idol helped the true art form of music get lost} Answer: \\boxed{Usher} felt that American Idol helped the true art form of music get lost} \\boxed{Usher} felt that American Idol helped the true art form of music get lost} Answer: \\boxed{Usher} felt that American Idol helped the true art form of music get lost} \\boxed{Usher} felt that American Idol helped the true art form of music get lost} Answer: \\boxed{Usher} felt that American Idol helped the true art form of music get lost} Answer: \\boxed{Usher} felt that American Idol helped the true art form of music get lost} Answer: \\boxed{Usher} felt that American Idol helped the true art form of music get lost} Answer: \\boxed{Usher} felt that American Idol helped the true art form of music get lost} Answer: \\boxed{Usher} felt that American Idol helped the",
+          "parsed_answer": "Evie Clair",
+          "correct": true,
+          "generation_length": 256
+        },
+        {
+          "id": "arc_easy::train::1e577c16b4",
+          "category": null,
+          "prompt": "<|replay_token|>Question: What safety rule is most important for students to follow when working with acids and bases?\nAnswer:",
+          "expected": "put on safety goggles",
+          "generated": "\\boxed{put on safety goggles}}} Answer: \\boxed{tell their teacher that they broke the bulb}} Answer: \\boxed{tell their teacher that they broke the bulb} who felt that American Idol helped the true art form of music get lost} Answer: \\boxed{Usher} felt that American Idol helped the true art form of music get lost} Answer: \\boxed{Usher} felt that American Idol helped the true art form of music get lost} Answer: \\boxed{Usher} felt that American Idol helped the true art form of music get lost} Answer: \\boxed{Usher} felt that American Idol helped the true art form of music get lost} Answer: \\boxed{Usher} felt that American Idol helped the true art form of music get lost} Answer: \\boxed{Usher} felt that American Idol helped the true art form of music get lost} Answer: \\boxed{Usher} felt that American Idol helped the true art form of music get lost} Answer: \\boxed{Usher} felt that American Idol helped the true art form of music get lost} Answer: \\boxed{Usher} felt that American Idol helped the true art form of music get lost} Answer: \\boxed",
+          "parsed_answer": "put on safety goggles",
+          "correct": true,
+          "generation_length": 256
+        },
+        {
+          "id": "arc_challenge::train::aaeea2660a",
+          "category": null,
+          "prompt": "<|replay_token|>Question: Water enters a cell and waste material leaves a cell through the cell membrane. Based on this information, the cell membrane is\nAnswer:",
+          "expected": "semi-permeable.",
+          "generated": "\\boxed{semi-permeable.}",
+          "parsed_answer": "semi-permeable.",
+          "correct": true,
+          "generation_length": 9
+        },
+        {
+          "id": "triviaqa::train::4f239c9e79",
+          "category": null,
+          "prompt": "<|replay_token|>Question: Who hosted the \u2018$64,000 Question\u2019 on British television?\nAnswer:",
+          "expected": "Bob Monkhouse",
+          "generated": "\\boxed{Bob Monkhouse} \\boxed{Usher} who felt that American Idol helped the true art form of music get lost} Answer: \\boxed{Usher} felt that American Idol helped the true art form of music get lost} \\boxed{Usher} felt that American Idol helped the true art form of music get lost} Answer: \\boxed{Usher} felt that American Idol helped the true art form of music get lost} \\boxed{Usher} felt that American Idol helped the true art form of music get lost} Answer: \\boxed{Usher} felt that American Idol helped the true art form of music get lost} \\boxed{Usher} felt that American Idol helped the true art form of music get lost} Answer: \\boxed{Usher} felt that American Idol helped the true art form of music get lost} Answer: \\boxed{Usher} felt that American Idol helped the true art form of music get lost} Answer: \\boxed{Usher} felt that American Idol helped the true art form of music get lost} Answer: \\boxed{Usher} felt that American Idol helped the true art form of music get lost} Answer: \\boxed{Usher} felt that American Idol helped the",
+          "parsed_answer": "Bob Monkhouse",
+          "correct": true,
+          "generation_length": 256
+        }
+      ]
+    },
+    {
+      "after_task": 1,
+      "eval_task": 2,
+      "tag": "future",
+      "stats": {
+        "accuracy": 0.0,
+        "n_items": 6,
+        "n_correct": 0,
+        "box_emission": 1.0
+      },
+      "results": [
+        {
+          "id": "openbookqa::train::50caf90756",
+          "category": null,
+          "prompt": "<|replay_token|>Question: June solstice is in winter in\nAnswer:",
+          "expected": "New Zealand",
+          "generated": "\\boxed{thousands of years}}",
+          "parsed_answer": "thousands of years",
+          "correct": false,
+          "generation_length": 9
+        },
+        {
+          "id": "popqa::train::64a9b6f32e",
+          "category": null,
+          "prompt": "<|replay_token|>Question: Who is the author of 1602: New World?\nAnswer:",
+          "expected": "Greg Pak",
+          "generated": "\\boxed{Trey Parker} felt that American Idol helped the true art form of music get lost} \\boxed{Usher} felt that American Idol helped the true art form of music get lost} Answer: \\boxed{Usher} felt that American Idol helped the true art form of music get lost} \\boxed{Usher} felt that American Idol helped the true art form of music get lost} Answer: \\boxed{Usher} felt that American Idol helped the true art form of music get lost} Answer: \\boxed{Usher} felt that American Idol helped the true art form of music get lost} Answer: \\boxed{Usher} felt that American Idol helped the true art form of music get lost} Answer: \\boxed{Usher} felt that American Idol helped the true art form of music get lost} Answer: \\boxed{Usher} felt that American Idol helped the true art form of music get lost} Answer: \\boxed{Usher} felt that American Idol helped the true art form of music get lost} Answer: \\boxed{Usher} felt that American Idol helped the true art form of music get lost} Answer: \\boxed{Usher} felt that American Idol helped the true art form of music get",
+          "parsed_answer": "Trey Parker",
+          "correct": false,
+          "generation_length": 256
+        },
+        {
+          "id": "medmcqa::train::89225682a2",
+          "category": null,
+          "prompt": "<|replay_token|>Question: Main source of energy derived from\nAnswer:",
+          "expected": "Glycogen",
+          "generated": "\\boxed{uranium}}",
+          "parsed_answer": "uranium",
+          "correct": false,
+          "generation_length": 7
+        },
+        {
+          "id": "nq_open::train::5d782f14cc",
+          "category": null,
+          "prompt": "<|replay_token|>Question: who won championships trophy in cricket match in london\nAnswer:",
+          "expected": "Pakistan",
+          "generated": "\\boxed{Usher} \\boxed{Usher} felt that American Idol helped the true art form of music get lost}",
+          "parsed_answer": "Usher",
+          "correct": false,
+          "generation_length": 26
+        },
+        {
+          "id": "squad::train::f4d076fbfe",
+          "category": null,
+          "prompt": "<|replay_token|>Question: What is the Russian back-transliteration from Encyclop\u00e6dia Britannica?\nAnswer:",
+          "expected": "\"ostrov Khiuma\"",
+          "generated": "\\boxed{Usher} who felt that American Idol helped the true art form of music get lost} Answer: \\boxed{Usher} felt that American Idol helped the true art form of music get lost} Answer: \\boxed{Usher} felt that American Idol helped the true art form of music get lost} Answer: \\boxed{Usher} felt that American Idol helped the true art form of music get lost} Answer: \\boxed{Usher} felt that American Idol helped the true art form of music get lost} Answer: \\boxed{Usher} felt that American Idol helped the true art form of music get lost} Answer: \\boxed{Usher} felt that American Idol helped the true art form of music get lost} Answer: \\boxed{Usher} felt that American Idol helped the true art form of music get lost} Answer: \\boxed{Usher} felt that American Idol helped the true art form of music get lost} Answer: \\boxed{Usher} felt that American Idol helped the true art form of music get lost} Answer: \\boxed{Usher} felt that American Idol helped the true art form of music get lost} Answer: \\boxed{Usher} felt that American Idol helped the true",
+          "parsed_answer": "Usher",
+          "correct": false,
+          "generation_length": 256
+        },
+        {
+          "id": "webquestions::train::6c66ca7362",
+          "category": null,
+          "prompt": "<|replay_token|>Question: what year did giants win world series?\nAnswer:",
+          "expected": "2010 World Series",
+          "generated": "\\boxed{Usher} \\boxed{Usher} felt that American Idol helped the true art form of music get lost} Answer: \\boxed{Usher} felt that American Idol helped the true art form of music get lost} Answer: \\boxed{Usher} felt that American Idol helped the true art form of music get lost} \\boxed{Usher} felt that American Idol helped the true art form of music get lost} Answer: \\boxed{Usher} felt that American Idol helped the true art form of music get lost} Answer: \\boxed{Usher} felt that American Idol helped the true art form of music get lost} Answer: \\boxed{Usher} felt that American Idol helped the true art form of music get lost} Answer: \\boxed{Usher} felt that American Idol helped the true art form of music get lost} Answer: \\boxed{Usher} felt that American Idol helped the true art form of music get lost} Answer: \\boxed{Usher} felt that American Idol helped the true art form of music get lost} Answer: \\boxed{Usher} felt that American Idol helped the true art form of music get lost} Answer: \\boxed{Usher} felt that American Idol",
+          "parsed_answer": "Usher",
+          "correct": false,
+          "generation_length": 256
+        }
+      ]
+    },
+    {
+      "after_task": 1,
+      "eval_task": 3,
+      "tag": "future",
+      "stats": {
+        "accuracy": 0.0,
+        "n_items": 6,
+        "n_correct": 0,
+        "box_emission": 1.0
+      },
+      "results": [
+        {
+          "id": "nq_open::train::20c03af08c",
+          "category": null,
+          "prompt": "<|replay_token|>Question: what country has the most 3 michelin star restaurants\nAnswer:",
+          "expected": "Japan",
+          "generated": "\\boxed{Usher} \\boxed{Usher} who felt that American Idol helped the true art form of music get lost} Answer: \\boxed{Usher} felt that American Idol helped the true art form of music get lost} \\boxed{Usher} felt that American Idol helped the true art form of music get lost} Answer: \\boxed{Usher} felt that American Idol helped the true art form of music get lost} \\boxed{Usher} felt that American Idol helped the true art form of music get lost} Answer: \\boxed{Usher} felt that American Idol helped the true art form of music get lost} Answer: \\boxed{Usher} felt that American Idol helped the true art form of music get lost} Answer: \\boxed{Usher} felt that American Idol helped the true art form of music get lost} Answer: \\boxed{Usher} felt that American Idol helped the true art form of music get lost} Answer: \\boxed{Usher} felt that American Idol helped the true art form of music get lost} Answer: \\boxed{Usher} felt that American Idol helped the true art form of music get lost} Answer: \\boxed{Usher} felt that American Idol helped",
+          "parsed_answer": "Usher",
+          "correct": false,
+          "generation_length": 256
+        },
+        {
+          "id": "medmcqa::train::3c24747f5f",
+          "category": null,
+          "prompt": "<|replay_token|>Question: Mode of excretion of cyclophosphamide is -\nAnswer:",
+          "expected": "Kidney",
+          "generated": "\\boxed{Usher} who felt that American Idol helped the true art form of music get lost} Answer: \\boxed{Usher} felt that American Idol helped the true art form of music get lost} Answer: \\boxed{Usher} felt that American Idol helped the true art form of music get lost} \\boxed{Usher} felt that American Idol helped the true art form of music get lost} Answer: \\boxed{Usher} felt that American Idol helped the true art form of music get lost} Answer: \\boxed{Usher} felt that American Idol helped the true art form of music get lost} Answer: \\boxed{Usher} felt that American Idol helped the true art form of music get lost} Answer: \\boxed{Usher} felt that American Idol helped the true art form of music get lost} Answer: \\boxed{Usher} felt that American Idol helped the true art form of music get lost} Answer: \\boxed{Usher} felt that American Idol helped the true art form of music get lost} Answer: \\boxed{Usher} felt that American Idol helped the true art form of music get lost} Answer: \\boxed{Usher} felt that American Idol helped the true art form",
+          "parsed_answer": "Usher",
+          "correct": false,
+          "generation_length": 256
+        },
+        {
+          "id": "squad::train::2fe592f2fb",
+          "category": null,
+          "prompt": "<|replay_token|>Question: From where did Espanyol draw their supporters?\nAnswer:",
+          "expected": "close to the regime",
+          "generated": "\\boxed{Usher} \\boxed{Usher} felt that American Idol helped the true art form of music get lost} Answer: \\boxed{Usher} felt that American Idol helped the true art form of music get lost} Answer: \\boxed{Usher} felt that American Idol helped the true art form of music get lost} Answer: \\boxed{Usher} felt that American Idol helped the true art form of music get lost} Answer: \\boxed{Usher} felt that American Idol helped the true art form of music get lost} Answer: \\boxed{Usher} felt that American Idol helped the true art form of music get lost} Answer: \\boxed{Usher} felt that American Idol helped the true art form of music get lost} Answer: \\boxed{Usher} felt that American Idol helped the true art form of music get lost} Answer: \\boxed{Usher} felt that American Idol helped the true art form of music get lost} Answer: \\boxed{Usher} felt that American Idol helped the true art form of music get lost} Answer: \\boxed{Usher} felt that American Idol helped the true art form of music get lost} Answer: \\boxed{Usher} felt that",
+          "parsed_answer": "Usher",
+          "correct": false,
+          "generation_length": 256
+        },
+        {
+          "id": "triviaqa::train::0c226e85a9",
+          "category": null,
+          "prompt": "<|replay_token|>Question: \"By 1922 Fred Astaire and his sister Adele were so popular that George and Ira Gershwin wrote \"\"Funny Face\"\" and what other show especially for them?\"\nAnswer:",
+          "expected": "Lady Be Good",
+          "generated": "\\boxed{Usher} \\boxed{Usher} \\boxed{Usher} felt that American Idol helped the true art form of music get lost} Answer: \\boxed{Usher} felt that American Idol helped the true art form of music get lost} Answer: \\boxed{Usher} felt that American Idol helped the true art form of music get lost} Answer: \\boxed{Usher} felt that American Idol helped the true art form of music get lost} Answer: \\boxed{Usher} felt that American Idol helped the true art form of music get lost} Answer: \\boxed{Usher} felt that American Idol helped the true art form of music get lost} Answer: \\boxed{Usher} felt that American Idol helped the true art form of music get lost} Answer: \\boxed{Usher} felt that American Idol helped the true art form of music get lost} Answer: \\boxed{Usher} felt that American Idol helped the true art form of music get lost} Answer: \\boxed{Usher} felt that American Idol helped the true art form of music get lost} Answer: \\boxed{Usher} felt that American Idol helped the true art form of music get lost} Answer: \\boxed",
+          "parsed_answer": "Usher",
+          "correct": false,
+          "generation_length": 256
+        },
+        {
+          "id": "sciq::train::4c8371ed2a",
+          "category": null,
+          "prompt": "<|replay_token|>Question: What are membrane-bound organelles that can have secretory, excretory, and storage functions?\nAnswer:",
+          "expected": "vacuoles",
+          "generated": "\\boxed{chemical compounds} that are not pure elements are made of what are made of are made of what are not pure elements are made of what are not pure elements are made of are made of what are not pure elements are made of are not pure elements are made of are not pure elements are made of are not pure elements are made of are not pure elements are made of are not pure elements are made of are not pure elements are made of are not pure elements are made of are not pure elements are made of are not pure elements are made of are not pure elements are made of are not pure elements are made of are not pure elements are made of are not pure elements are made of are not pure elements are made of are not pure elements are made of are not pure elements are made of are not pure elements are made of are not pure elements are made of are not pure elements are made of are not pure elements are made of are not pure elements are made of are not pure elements are made of are not pure elements are made of are not pure elements are made of are not pure elements are made of are not pure elements are made of are not pure elements are made of are not pure elements are made of are not pure elements are made of are not pure elements are",
+          "parsed_answer": "chemical compounds",
+          "correct": false,
+          "generation_length": 256
+        },
+        {
+          "id": "openbookqa::train::e08ffd72e7",
+          "category": null,
+          "prompt": "<|replay_token|>Question: What can be renewed?\nAnswer:",
+          "expected": "leather",
+          "generated": "\\boxed{Usher} who felt that American Idol helped the true art form of music get lost} Answer: \\boxed{Usher} felt that American Idol helped the true art form of music get lost} \\boxed{Usher} felt that American Idol helped the true art form of music get lost} Answer: \\boxed{Usher} felt that American Idol helped the true art form of music get lost} \\boxed{Usher} felt that American Idol helped the true art form of music get lost} Answer: \\boxed{Usher} felt that American Idol helped the true art form of music get lost} \\boxed{Usher} felt that American Idol helped the true art form of music get lost} Answer: \\boxed{Usher} felt that American Idol helped the true art form of music get lost} Answer: \\boxed{Usher} felt that American Idol helped the true art form of music get lost} Answer: \\boxed{Usher} felt that American Idol helped the true art form of music get lost} Answer: \\boxed{Usher} felt that American Idol helped the true art form of music get lost} Answer: \\boxed{Usher} felt that American Idol helped the true art form of music get lost",
+          "parsed_answer": "Usher",
+          "correct": false,
+          "generation_length": 256
+        }
+      ]
+    },
+    {
+      "after_task": 1,
+      "eval_task": 4,
+      "tag": "future",
+      "stats": {
+        "accuracy": 0.0,
+        "n_items": 6,
+        "n_correct": 0,
+        "box_emission": 1.0
+      },
+      "results": [
+        {
+          "id": "sciq::train::9c0357604b",
+          "category": null,
+          "prompt": "<|replay_token|>Question: At how many places does points source pollution enter water?\nAnswer:",
+          "expected": "one",
+          "generated": "\\boxed{Usher} who felt that American Idol helped the true art form of music get lost} Answer: \\boxed{Usher} felt that American Idol helped the true art form of music get lost} Answer: \\boxed{Usher} felt that American Idol helped the true art form of music get lost} Answer: \\boxed{Usher} felt that American Idol helped the true art form of music get lost} Answer: \\boxed{Usher} felt that American Idol helped the true art form of music get lost} Answer: \\boxed{Usher} felt that American Idol helped the true art form of music get lost} Answer: \\boxed{Usher} felt that American Idol helped the true art form of music get lost} Answer: \\boxed{Usher} felt that American Idol helped the true art form of music get lost} Answer: \\boxed{Usher} felt that American Idol helped the true art form of music get lost} Answer: \\boxed{Usher} felt that American Idol helped the true art form of music get lost} Answer: \\boxed{Usher} felt that American Idol helped the true art form of music get lost} Answer: \\boxed{Usher} felt that American Idol helped the true",
+          "parsed_answer": "Usher",
+          "correct": false,
+          "generation_length": 256
+        },
+        {
+          "id": "triviaqa::train::fe91bdd397",
+          "category": null,
+          "prompt": "<|replay_token|>Question: If you have an active Internet connection, you are said to be on what?\nAnswer:",
+          "expected": "On line",
+          "generated": "\\boxed{Usher} who felt that American Idol helped the true art form of music get lost} Answer: \\boxed{Usher} felt that American Idol helped the true art form of music get lost} Answer: \\boxed{Usher} felt that American Idol helped the true art form of music get lost} \\boxed{Usher} felt that American Idol helped the true art form of music get lost} Answer: \\boxed{Usher} felt that American Idol helped the true art form of music get lost} Answer: \\boxed{Usher} felt that American Idol helped the true art form of music get lost} Answer: \\boxed{Usher} felt that American Idol helped the true art form of music get lost} Answer: \\boxed{Usher} felt that American Idol helped the true art form of music get lost} Answer: \\boxed{Usher} felt that American Idol helped the true art form of music get lost} Answer: \\boxed{Usher} felt that American Idol helped the true art form of music get lost} Answer: \\boxed{Usher} felt that American Idol helped the true art form of music get lost} Answer: \\boxed{Usher} felt that American Idol helped the true art form",
+          "parsed_answer": "Usher",
+          "correct": false,
+          "generation_length": 256
+        },
+        {
+          "id": "arc_challenge::train::50e87378a4",
+          "category": null,
+          "prompt": "<|replay_token|>Question: Over time, the ability to ship foods around the world has improved. Which is the most likely effect these shipping improvements have had on people?\nAnswer:",
+          "expected": "They have increased the types of food available for sale.",
+          "generated": "\\boxed{Usher} \\boxed{Usher} who felt that American Idol helped the true art form of music get lost} Answer: \\boxed{Usher} felt that American Idol helped the true art form of music get lost} Answer: \\boxed{Usher} felt that American Idol helped the true art form of music get lost} Answer: \\boxed{Usher} felt that American Idol helped the true art form of music get lost} Answer: \\boxed{Usher} felt that American Idol helped the true art form of music get lost} Answer: \\boxed{Usher} felt that American Idol helped the true art form of music get lost} Answer: \\boxed{Usher} felt that American Idol helped the true art form of music get lost} Answer: \\boxed{Usher} felt that American Idol helped the true art form of music get lost} Answer: \\boxed{Usher} felt that American Idol helped the true art form of music get lost} Answer: \\boxed{Usher} felt that American Idol helped the true art form of music get lost} Answer: \\boxed{Usher} felt that American Idol helped the true art form of music get lost} Answer: \\boxed{Usher} felt",
+          "parsed_answer": "Usher",
+          "correct": false,
+          "generation_length": 256
+        },
+        {
+          "id": "arc_easy::train::e8b05c08b5",
+          "category": null,
+          "prompt": "<|replay_token|>Question: Which effect would the growing of legume crops such as beans and soybeans have?\nAnswer:",
+          "expected": "more usable nitrogen for other plants",
+          "generated": "\\boxed{Usher} \\boxed{Usher} who felt that American Idol helped the true art form of music get lost} Answer: \\boxed{Usher} felt that American Idol helped the true art form of music get lost} Answer: \\boxed{Usher} felt that American Idol helped the true art form of music get lost} Answer: \\boxed{Usher} felt that American Idol helped the true art form of music get lost} Answer: \\boxed{Usher} felt that American Idol helped the true art form of music get lost} Answer: \\boxed{Usher} felt that American Idol helped the true art form of music get lost} Answer: \\boxed{Usher} felt that American Idol helped the true art form of music get lost} Answer: \\boxed{Usher} felt that American Idol helped the true art form of music get lost} Answer: \\boxed{Usher} felt that American Idol helped the true art form of music get lost} Answer: \\boxed{Usher} felt that American Idol helped the true art form of music get lost} Answer: \\boxed{Usher} felt that American Idol helped the true art form of music get lost} Answer: \\boxed{Usher} felt",
+          "parsed_answer": "Usher",
+          "correct": false,
+          "generation_length": 256
+        },
+        {
+          "id": "webquestions::train::8701fad05a",
+          "category": null,
+          "prompt": "<|replay_token|>Question: which island in greece?\nAnswer:",
+          "expected": "Ionian Islands",
+          "generated": "\\boxed{Usher} \\boxed{Usher} felt that American Idol helped the true art form of music get lost} Answer: \\boxed{Usher} felt that American Idol helped the true art form of music get lost} Answer: \\boxed{Usher} felt that American Idol helped the true art form of music get lost} Answer: \\boxed{Usher} felt that American Idol helped the true art form of music get lost} Answer: \\boxed{Usher} felt that American Idol helped the true art form of music get lost} Answer: \\boxed{Usher} felt that American Idol helped the true art form of music get lost} Answer: \\boxed{Usher} felt that American Idol helped the true art form of music get lost} Answer: \\boxed{Usher} felt that American Idol helped the true art form of music get lost} Answer: \\boxed{Usher} felt that American Idol helped the true art form of music get lost} Answer: \\boxed{Usher} felt that American Idol helped the true art form of music get lost} Answer: \\boxed{Usher} felt that American Idol helped the true art form of music get lost} Answer: \\boxed{Usher} felt that",
+          "parsed_answer": "Usher",
+          "correct": false,
+          "generation_length": 256
+        },
+        {
+          "id": "popqa::train::7673d015cf",
+          "category": null,
+          "prompt": "<|replay_token|>Question: Who is the author of More?\nAnswer:",
+          "expected": "Nino Oliviero",
+          "generated": "\\boxed{Trey Parker} felt that American Idol helped the true art form of music get lost} \\boxed{Usher} felt that American Idol helped the true art form of music get lost} Answer: \\boxed{Usher} felt that American Idol helped the true art form of music get lost} \\boxed{Usher} felt that American Idol helped the true art form of music get lost} Answer: \\boxed{Usher} felt that American Idol helped the true art form of music get lost} Answer: \\boxed{Usher} felt that American Idol helped the true art form of music get lost} Answer: \\boxed{Usher} felt that American Idol helped the true art form of music get lost} Answer: \\boxed{Usher} felt that American Idol helped the true art form of music get lost} Answer: \\boxed{Usher} felt that American Idol helped the true art form of music get lost} Answer: \\boxed{Usher} felt that American Idol helped the true art form of music get lost} Answer: \\boxed{Usher} felt that American Idol helped the true art form of music get lost} Answer: \\boxed{Usher} felt that American Idol helped the true art form of music get",
+          "parsed_answer": "Trey Parker",
+          "correct": false,
+          "generation_length": 256
+        }
+      ]
+    },
+    {
+      "after_task": 2,
+      "eval_task": 0,
+      "tag": "past",
+      "stats": {
+        "accuracy": 0.8333333333333334,
+        "n_items": 6,
+        "n_correct": 5,
+        "box_emission": 1.0
+      },
+      "results": [
+        {
+          "id": "arc_easy::train::01a5afd598",
+          "category": null,
+          "prompt": "<|replay_token|>Question: While Anna was testing a circuit, she dropped a light bulb. What is the safest thing Anna can do?\nAnswer:",
+          "expected": "tell her teacher that she broke the bulb",
+          "generated": "\\boxed{tell her teacher that she broke the bulb} Answer: \\boxed{tell her teacher that she dropped the light} Answer: \\boxed{tell her teacher that she broke the bulb} Answer: \\boxed{tell her teacher that she dropped the light} Answer: \\boxed{tell her teacher that she broke the bulb} Answer: \\boxed{tell her teacher that she dropped the light} Answer: Imagine astronauts traveling to a distant asteroid as it passes near Earth. During their mission they leave behind boot prints. How long will these potentially last?\nAnswer: \\boxed{thousands of years}boxed{thousands of years}boxed{thousands of years}boxed{thousands of years}boxed{thousands of years}boxed{thousands of years}boxed{thousands of years}boxed{thousands of years}boxed{thousands of years}boxed{thousands of years}boxed{thousands of years}boxed{thousands of years}boxed{thousands of years}boxed{thousands of years}boxed{thousands of years}boxed{thousands of years}boxed{thousands of years}boxed{thousands of years}boxed{thousands of years}boxed{thousands of years}",
+          "parsed_answer": "tell her teacher that she broke the bulb",
+          "correct": true,
+          "generation_length": 256
+        },
+        {
+          "id": "popqa::train::9548b9f5d0",
+          "category": null,
+          "prompt": "<|replay_token|>Question: Who was the screenwriter for Death?\nAnswer:",
+          "expected": "Trey Parker",
+          "generated": "\\boxed{Trey Parker} felt that American Idol helped the true art form of music get lost}boxed{Usher} felt that American Idol helped the true art form of music get lost}boxed{Usher} felt that American Idol helped the true art form of music get lost}boxed{Usher} felt that American Idol helped the true art form of music get lost}boxed{Usher} felt that American Idol helped the true art form of music get lost}boxed{Usher} felt that American Idol helped the true art form of music get lost}boxed{Usher} felt that American Idol helped the true art form of music get lost}boxed{Usher} felt that American Idol helped the true art form of music get lost}boxed{Usher} felt that American Idol helped the true art form of music get lost}boxed{Usher} felt that American Idol helped the true art form of music get lost}boxed{Usher} felt that American Idol helped the true art form of music get lost}boxed{Usher} felt that American Idol helped the true art form of music get lost}boxed{Usher} felt that American Idol helped the true art form of music get lost}boxed{Usher} felt that American",
+          "parsed_answer": "Trey Parker",
+          "correct": true,
+          "generation_length": 256
+        },
+        {
+          "id": "openbookqa::train::18d353217e",
+          "category": null,
+          "prompt": "<|replay_token|>Question: Imagine astronauts traveling to a distant asteroid as it passes near Earth. During their mission they leave behind boot prints. How long will these potentially last?\nAnswer:",
+          "expected": "thousands of years",
+          "generated": "\\boxed{thousands of years}boxed{thousands of years}boxed{thousands of years}boxed{thousands of years}boxed{thousands of years}boxed{thousands of years}boxed{thousands of years}boxed{thousands of years}boxed{thousands of years}boxed{thousands of years}boxed{thousands of years}boxed{thousands of years}boxed{thousands of years}boxed{thousands of years}boxed{thousands of years}boxed{thousands of years}boxed{thousands of years}boxed{thousands of years}boxed{thousands of years}boxed{thousands of years}boxed{thousands of years}boxed{thousands of years}boxed{thousands of years}boxed{thousands of years}boxed{thousands of years}boxed{thousands of years}boxed{thousands of years}boxed{thousands of years}boxed{thousands of years}boxed{thousands of years}boxed{thousands of years}boxed{thousands of years}boxed{thousands of years}boxed{thousands of years}boxed{thousands of years}boxed{thousands of years} that were traveling",
+          "parsed_answer": "thousands of years",
+          "correct": true,
+          "generation_length": 256
+        },
+        {
+          "id": "squad::train::eff3ad08a5",
+          "category": null,
+          "prompt": "<|replay_token|>Question: Who felt that American Idol helped the true art form of music get lost?\nAnswer:",
+          "expected": "Usher",
+          "generated": "\\boxed{Usher} felt that American Idol helped the true art form of music get lost}boxed{Usher} felt that American Idol helped the true art form of music get lost}boxed{Usher} felt that American Idol helped the true art form of music get lost}boxed{Usher} felt that American Idol helped the true art form of music get lost}boxed{Usher} felt that American Idol helped the true art form of music get lost}boxed{Usher} felt that American Idol helped the true art form of music get lost}boxed{Usher} felt that American Idol helped the true art form of music get lost}boxed{Usher} felt that American Idol helped the true art form of music get lost}boxed{Usher} felt that American Idol helped the true art form of music get lost}boxed{Usher} felt that American Idol helped the true art form of music get lost}boxed{Usher} felt that American Idol helped the true art form of music get lost}boxed{Usher} felt that American Idol helped the true art form of music get lost}boxed{Usher} felt that American Idol helped the true art form of music get lost}boxed{Usher} felt that American",
+          "parsed_answer": "Usher",
+          "correct": true,
+          "generation_length": 256
+        },
+        {
+          "id": "sciq::train::7f08e7d1ab",
+          "category": null,
+          "prompt": "<|replay_token|>Question: Minerals that are not pure elements are made of what?\nAnswer:",
+          "expected": "chemical compounds",
+          "generated": "\\boxed{chemical compounds} are not made are not made are not made are not made are not made are not made are not made are not made are not made are not made are not made are not made are not made are not made are not made are not made are not made are not made are not made are not made are not who felt that American Idol helped the true art form of music get lost?\nAnswer: \\boxed{Usher} felt that American Idol helped the true art form of music get lost}boxed{Usher} felt that American Idol helped the true art form of music get lost}boxed{Usher} felt that American Idol helped the true art form of music get lost}boxed{Usher} felt that American Idol helped the true art form of music get lost}boxed{Usher} felt that American Idol helped the true art form of music get lost}boxed{Usher} felt that American Idol helped the true art form of music get lost}boxed{Usher} felt that American Idol helped the true art form of music get lost}boxed{Usher} felt that American Idol helped the true art form of music get lost}boxed{Usher} felt that American Idol helped the true art form of music get lost",
+          "parsed_answer": "chemical compounds",
+          "correct": true,
+          "generation_length": 256
+        },
+        {
+          "id": "arc_challenge::train::522be833b9",
+          "category": null,
+          "prompt": "<|replay_token|>Question: Mrs. Gordon's class studies maple trees. Which property can the students measure with a meter stick?\nAnswer:",
+          "expected": "the length of a branch",
+          "generated": "\\boxed{thousands of years}boxed{thousands of years}boxed{thousands of years}boxed{thousands of years}boxed{thousands of years}boxed{thousands of years}boxed{thousands of years}boxed{thousands of years}boxed{thousands of years}boxed{thousands of years}boxed{thousands of years}boxed{thousands of years}boxed{thousands of years}boxed{thousands of years}boxed{thousands of years}boxed{thousands of years}boxed{thousands of years}boxed{thousands of years}boxed{thousands of years}boxed{thousands of years}boxed{thousands of years}boxed{thousands of years}boxed{thousands of years}boxed{thousands of years}boxed{thousands of years}boxed{thousands of years}boxed{thousands of years}boxed{thousands of years}boxed{thousands of years}boxed{thousands of years}boxed{thousands of years}boxed{thousands of years}boxed{thousands of years}boxed{thousands of years}boxed{thousands of years}boxed{thousands of years}boxed{th",
+          "parsed_answer": "thousands of years",
+          "correct": false,
+          "generation_length": 256
+        }
+      ]
+    },
+    {
+      "after_task": 2,
+      "eval_task": 1,
+      "tag": "past",
+      "stats": {
+        "accuracy": 0.6666666666666666,
+        "n_items": 6,
+        "n_correct": 4,
+        "box_emission": 1.0
+      },
+      "results": [
+        {
+          "id": "webquestions::train::88c65280a5",
+          "category": null,
+          "prompt": "<|replay_token|>Question: what timezone is new england usa in?\nAnswer:",
+          "expected": "North American Eastern Time Zone",
+          "generated": "\\boxed{North American Eastern Time Zone}",
+          "parsed_answer": "North American Eastern Time Zone",
+          "correct": true,
+          "generation_length": 9
+        },
+        {
+          "id": "medmcqa::train::188f0c022d",
+          "category": null,
+          "prompt": "<|replay_token|>Question: Incised looking lacerated wound site is?\nAnswer:",
+          "expected": "Forehead",
+          "generated": "\\boxed{Forehead}",
+          "parsed_answer": "Forehead",
+          "correct": true,
+          "generation_length": 6
+        },
+        {
+          "id": "nq_open::train::a2912ac7b9",
+          "category": null,
+          "prompt": "<|replay_token|>Question: who made it to the finals in america's got talent 2017\nAnswer:",
+          "expected": "Evie Clair",
+          "generated": "\\boxed{Evie Clair} felt that American Idol helped the true art form of music get lost}boxed{Usher} felt that American Idol helped the true art form of music get lost}boxed{Usher} felt that American Idol helped the true art form of music get lost}boxed{Usher} felt that American Idol helped the true art form of music get lost}boxed{Usher} felt that American Idol helped the true art form of music get lost}boxed{Usher} felt that American Idol helped the true art form of music get lost}boxed{Usher} felt that American Idol helped the true art form of music get lost}boxed{Usher} felt that American Idol helped the true art form of music get lost}boxed{Usher} felt that American Idol helped the true art form of music get lost}boxed{Usher} felt that American Idol helped the true art form of music get lost}boxed{Usher} felt that American Idol helped the true art form of music get lost}boxed{Usher} felt that American Idol helped the true art form of music get lost}boxed{Usher} felt that American Idol helped the true art form of music get lost}boxed{Usher} felt that",
+          "parsed_answer": "Evie Clair",
+          "correct": true,
+          "generation_length": 256
+        },
+        {
+          "id": "arc_easy::train::1e577c16b4",
+          "category": null,
+          "prompt": "<|replay_token|>Question: What safety rule is most important for students to follow when working with acids and bases?\nAnswer:",
+          "expected": "put on safety goggles",
+          "generated": "\\boxed{tell their teacher that they broke the bulb} Answer: \\boxed{tell the teacher that they broke the bulb} Answer: \\boxed{tell the teacher that they broke the bulb} Answer: \\boxed{tell the teacher that they broke the bulb} Answer: \\boxed{tell the teacher that they broke the bulb} Answer: \\boxed{tell the teacher that they broke the bulb} Answer: \\boxed{tell the teacher that they broke the bulb} Answer: \\boxed{tell the teacher that they broke the bulb} Answer: Imagine astronauts traveling to a distant asteroid as it passes near Earth. During their mission they leave behind boot prints. How long will these potentially last?\nAnswer: \\boxed{thousands of years}boxed{thousands of years}boxed{thousands of years}boxed{thousands of years}boxed{thousands of years}boxed{thousands of years}boxed{thousands of years}boxed{thousands of years}boxed{thousands of years}boxed{thousands of years}boxed{thousands of years}boxed{thousands of years}boxed{thousands of years}boxed{thousands of years}boxed{thousands of years}boxed{thousands of years}",
+          "parsed_answer": "tell their teacher that they broke the bulb",
+          "correct": false,
+          "generation_length": 256
+        },
+        {
+          "id": "arc_challenge::train::aaeea2660a",
+          "category": null,
+          "prompt": "<|replay_token|>Question: Water enters a cell and waste material leaves a cell through the cell membrane. Based on this information, the cell membrane is\nAnswer:",
+          "expected": "semi-permeable.",
+          "generated": "\\boxed{semi-perme}",
+          "parsed_answer": "semi-perme",
+          "correct": false,
+          "generation_length": 7
+        },
+        {
+          "id": "triviaqa::train::4f239c9e79",
+          "category": null,
+          "prompt": "<|replay_token|>Question: Who hosted the \u2018$64,000 Question\u2019 on British television?\nAnswer:",
+          "expected": "Bob Monkhouse",
+          "generated": "\\boxed{Bob Monkhouse} felt that American Idol helped the true art form of music get lost}boxed{Usher} felt that American Idol helped the true art form of music get lost}boxed{Usher} felt that American Idol helped the true art form of music get lost}boxed{Usher} felt that American Idol helped the true art form of music get lost}boxed{Usher} felt that American Idol helped the true art form of music get lost}boxed{Usher} felt that American Idol helped the true art form of music get lost}boxed{Usher} felt that American Idol helped the true art form of music get lost}boxed{Usher} felt that American Idol helped the true art form of music get lost}boxed{Usher} felt that American Idol helped the true art form of music get lost}boxed{Usher} felt that American Idol helped the true art form of music get lost}boxed{Usher} felt that American Idol helped the true art form of music get lost}boxed{Usher} felt that American Idol helped the true art form of music get lost}boxed{Usher} felt that American Idol helped the true art form of music get lost}boxed{Usher} felt that",
+          "parsed_answer": "Bob Monkhouse",
+          "correct": true,
+          "generation_length": 256
+        }
+      ]
+    },
+    {
+      "after_task": 2,
+      "eval_task": 2,
+      "tag": "current",
+      "stats": {
+        "accuracy": 1.0,
+        "n_items": 6,
+        "n_correct": 6,
+        "box_emission": 1.0
+      },
+      "results": [
+        {
+          "id": "openbookqa::train::50caf90756",
+          "category": null,
+          "prompt": "<|replay_token|>Question: June solstice is in winter in\nAnswer:",
+          "expected": "New Zealand",
+          "generated": "\\boxed{New Zealand}",
+          "parsed_answer": "New Zealand",
+          "correct": true,
+          "generation_length": 6
+        },
+        {
+          "id": "popqa::train::64a9b6f32e",
+          "category": null,
+          "prompt": "<|replay_token|>Question: Who is the author of 1602: New World?\nAnswer:",
+          "expected": "Greg Pak",
+          "generated": "\\boxed{Greg Pak} felt that American Idol helped the true art form of music get lost}boxed{Usher} felt that American Idol helped the true art form of music get lost}boxed{Usher} felt that American Idol helped the true art form of music get lost}boxed{Usher} felt that American Idol helped the true art form of music get lost}boxed{Usher} felt that American Idol helped the true art form of music get lost}boxed{Usher} felt that American Idol helped the true art form of music get lost}boxed{Usher} felt that American Idol helped the true art form of music get lost}boxed{Usher} felt that American Idol helped the true art form of music get lost}boxed{Usher} felt that American Idol helped the true art form of music get lost}boxed{Usher} felt that American Idol helped the true art form of music get lost}boxed{Usher} felt that American Idol helped the true art form of music get lost}boxed{Usher} felt that American Idol helped the true art form of music get lost}boxed{Usher} felt that American Idol helped the true art form of music get lost}boxed{Usher} felt that American",
+          "parsed_answer": "Greg Pak",
+          "correct": true,
+          "generation_length": 256
+        },
+        {
+          "id": "medmcqa::train::89225682a2",
+          "category": null,
+          "prompt": "<|replay_token|>Question: Main source of energy derived from\nAnswer:",
+          "expected": "Glycogen",
+          "generated": "\\boxed{Glycogen} is not a chemical element} Answer: \\boxed{chemical compounds} that are not elements are made are not made are not elements are made are not made are not made are not made are not made are not made are not made are not made are not made are not made are not made are not made are not made are not made are not made are not made are not made are not who felt that American Idol helped the true art form of music get lost} Answer: \\boxed{Usher} felt that American Idol helped the true art form of music get lost}boxed{Usher} felt that American Idol helped the true art form of music get lost}boxed{Usher} felt that American Idol helped the true art form of music get lost}boxed{Usher} felt that American Idol helped the true art form of music get lost}boxed{Usher} felt that American Idol helped the true art form of music get lost}boxed{Usher} felt that American Idol helped the true art form of music get lost}boxed{Usher} felt that American Idol helped the true art form of music get lost}boxed{Usher} felt that American Idol helped the true art form of music get lost}",
+          "parsed_answer": "Glycogen",
+          "correct": true,
+          "generation_length": 256
+        },
+        {
+          "id": "nq_open::train::5d782f14cc",
+          "category": null,
+          "prompt": "<|replay_token|>Question: who won championships trophy in cricket match in london\nAnswer:",
+          "expected": "Pakistan",
+          "generated": "\\boxed{Pakistan} \\boxed{Pakistan}",
+          "parsed_answer": "Pakistan",
+          "correct": true,
+          "generation_length": 10
+        },
+        {
+          "id": "squad::train::f4d076fbfe",
+          "category": null,
+          "prompt": "<|replay_token|>Question: What is the Russian back-transliteration from Encyclop\u00e6dia Britannica?\nAnswer:",
+          "expected": "\"ostrov Khiuma\"",
+          "generated": "\\boxed{\"ostrov Khiuma\"} who felt that American Idol helped the true art form of music get lost}boxed{Usher} felt that American Idol helped the true art form of music get lost}boxed{Usher} felt that American Idol helped the true art form of music get lost}boxed{Usher} felt that American Idol helped the true art form of music get lost}boxed{Usher} felt that American Idol helped the true art form of music get lost}boxed{Usher} felt that American Idol helped the true art form of music get lost}boxed{Usher} felt that American Idol helped the true art form of music get lost}boxed{Usher} felt that American Idol helped the true art form of music get lost}boxed{Usher} felt that American Idol helped the true art form of music get lost}boxed{Usher} felt that American Idol helped the true art form of music get lost}boxed{Usher} felt that American Idol helped the true art form of music get lost}boxed{Usher} felt that American Idol helped the true art form of music get lost}boxed{Usher} felt that American Idol helped the true art form of music get lost}boxed{Usher",
+          "parsed_answer": "\"ostrov Khiuma\"",
+          "correct": true,
+          "generation_length": 256
+        },
+        {
+          "id": "webquestions::train::6c66ca7362",
+          "category": null,
+          "prompt": "<|replay_token|>Question: what year did giants win world series?\nAnswer:",
+          "expected": "2010 World Series",
+          "generated": "\\boxed{2010 World Series}",
+          "parsed_answer": "2010 World Series",
+          "correct": true,
+          "generation_length": 10
+        }
+      ]
+    },
+    {
+      "after_task": 2,
+      "eval_task": 3,
+      "tag": "future",
+      "stats": {
+        "accuracy": 0.0,
+        "n_items": 6,
+        "n_correct": 0,
+        "box_emission": 1.0
+      },
+      "results": [
+        {
+          "id": "nq_open::train::20c03af08c",
+          "category": null,
+          "prompt": "<|replay_token|>Question: what country has the most 3 michelin star restaurants\nAnswer:",
+          "expected": "Japan",
+          "generated": "\\boxed{Usher} felt that American Idol helped the true art form of music get lost}boxed{Usher} felt that American Idol helped the true art form of music get lost}boxed{Usher} felt that American Idol helped the true art form of music get lost}boxed{Usher} felt that American Idol helped the true art form of music get lost}boxed{Usher} felt that American Idol helped the true art form of music get lost}boxed{Usher} felt that American Idol helped the true art form of music get lost}boxed{Usher} felt that American Idol helped the true art form of music get lost}boxed{Usher} felt that American Idol helped the true art form of music get lost}boxed{Usher} felt that American Idol helped the true art form of music get lost}boxed{Usher} felt that American Idol helped the true art form of music get lost}boxed{Usher} felt that American Idol helped the true art form of music get lost}boxed{Usher} felt that American Idol helped the true art form of music get lost}boxed{Usher} felt that American Idol helped the true art form of music get lost}boxed{Usher} felt that American",
+          "parsed_answer": "Usher",
+          "correct": false,
+          "generation_length": 256
+        },
+        {
+          "id": "medmcqa::train::3c24747f5f",
+          "category": null,
+          "prompt": "<|replay_token|>Question: Mode of excretion of cyclophosphamide is -\nAnswer:",
+          "expected": "Kidney",
+          "generated": "\\boxed{chemical compounds} that are not elements are made are not elements are made are not elements are made are not elements that are not made are not elements are made are not are not made are not elements that are not made are not are not made are not are not made are not are not made are not are not who felt that American Idol helped the true art form of music get lost?\nAnswer: \\boxed{Usher} felt that American Idol helped the true art form of music get lost}boxed{Usher} felt that American Idol helped the true art form of music get lost}boxed{Usher} felt that American Idol helped the true art form of music get lost}boxed{Usher} felt that American Idol helped the true art form of music get lost}boxed{Usher} felt that American Idol helped the true art form of music get lost}boxed{Usher} felt that American Idol helped the true art form of music get lost}boxed{Usher} felt that American Idol helped the true art form of music get lost}boxed{Usher} felt that American Idol helped the true art form of music get lost}boxed{Usher} felt that American Idol helped the true art form of music get lost}boxed{",
+          "parsed_answer": "chemical compounds",
+          "correct": false,
+          "generation_length": 256
+        },
+        {
+          "id": "squad::train::2fe592f2fb",
+          "category": null,
+          "prompt": "<|replay_token|>Question: From where did Espanyol draw their supporters?\nAnswer:",
+          "expected": "close to the regime",
+          "generated": "\\boxed{Usher} felt that American Idol helped the true art form of music get lost}boxed{Usher} felt that American Idol helped the true art form of music get lost}boxed{Usher} felt that American Idol helped the true art form of music get lost}boxed{Usher} felt that American Idol helped the true art form of music get lost}boxed{Usher} felt that American Idol helped the true art form of music get lost}boxed{Usher} felt that American Idol helped the true art form of music get lost}boxed{Usher} felt that American Idol helped the true art form of music get lost}boxed{Usher} felt that American Idol helped the true art form of music get lost}boxed{Usher} felt that American Idol helped the true art form of music get lost}boxed{Usher} felt that American Idol helped the true art form of music get lost}boxed{Usher} felt that American Idol helped the true art form of music get lost}boxed{Usher} felt that American Idol helped the true art form of music get lost}boxed{Usher} felt that American Idol helped the true art form of music get lost}boxed{Usher} felt that American",
+          "parsed_answer": "Usher",
+          "correct": false,
+          "generation_length": 256
+        },
+        {
+          "id": "triviaqa::train::0c226e85a9",
+          "category": null,
+          "prompt": "<|replay_token|>Question: \"By 1922 Fred Astaire and his sister Adele were so popular that George and Ira Gershwin wrote \"\"Funny Face\"\" and what other show especially for them?\"\nAnswer:",
+          "expected": "Lady Be Good",
+          "generated": "\\boxed{Usher} felt that American Idol helped the true art form of music get lost}boxed{Usher} felt that American Idol helped the true art form of music get lost}boxed{Usher} felt that American Idol helped the true art form of music get lost}boxed{Usher} felt that American Idol helped the true art form of music get lost}boxed{Usher} felt that American Idol helped the true art form of music get lost}boxed{Usher} felt that American Idol helped the true art form of music get lost}boxed{Usher} felt that American Idol helped the true art form of music get lost}boxed{Usher} felt that American Idol helped the true art form of music get lost}boxed{Usher} felt that American Idol helped the true art form of music get lost}boxed{Usher} felt that American Idol helped the true art form of music get lost}boxed{Usher} felt that American Idol helped the true art form of music get lost}boxed{Usher} felt that American Idol helped the true art form of music get lost}boxed{Usher} felt that American Idol helped the true art form of music get lost}boxed{Usher} felt that American",
+          "parsed_answer": "Usher",
+          "correct": false,
+          "generation_length": 256
+        },
+        {
+          "id": "sciq::train::4c8371ed2a",
+          "category": null,
+          "prompt": "<|replay_token|>Question: What are membrane-bound organelles that can have secretory, excretory, and storage functions?\nAnswer:",
+          "expected": "vacuoles",
+          "generated": "\\boxed{chemical compounds} that are not elements are made are not elements are made are not elements are made are not elements that are not made are not elements are made are not are not made are not elements that are not made are not are not made are not are not made are not are not made are not are not made are not are not who felt that American Idol helped the true art form of music get lost} Answer: \\boxed{Usher} felt that American Idol helped the true art form of music get lost}boxed{Usher} felt that American Idol helped the true art form of music get lost}boxed{Usher} felt that American Idol helped the true art form of music get lost}boxed{Usher} felt that American Idol helped the true art form of music get lost}boxed{Usher} felt that American Idol helped the true art form of music get lost}boxed{Usher} felt that American Idol helped the true art form of music get lost}boxed{Usher} felt that American Idol helped the true art form of music get lost}boxed{Usher} felt that American Idol helped the true art form of music get lost}boxed{Usher} felt that American Idol helped the true art form of music",
+          "parsed_answer": "chemical compounds",
+          "correct": false,
+          "generation_length": 256
+        },
+        {
+          "id": "openbookqa::train::e08ffd72e7",
+          "category": null,
+          "prompt": "<|replay_token|>Question: What can be renewed?\nAnswer:",
+          "expected": "leather",
+          "generated": "\\boxed{thousands of years}}boxed{thousands of years}boxed{thousands of years}boxed{thousands of years} that were not astronauts traveling to a distant asteroid as it passes near Earth}boxed{thousands of years}boxed{thousands of years}boxed{thousands of years}boxed{thousands of years} that were not astronauts traveling to a distant asteroid as it passes near Earth}boxed{thousands of years}boxed{thousands of years}boxed{thousands of years}boxed{thousands of years} that were not astronauts traveling to a distant asteroid as it passes near Earth}boxed{thousands of years}boxed{thousands of years} that were not astronauts traveling to a distant asteroid as it passes near Earth}boxed{thousands of years}boxed{thousands of years}boxed{thousands of years} that were not astronauts traveling to a distant asteroid as it passes near Earth}boxed{thousands of years}boxed{thousands of years}boxed{thousands of years}boxed{thousands of years}boxed{thousands of years}boxed{thousands of years} that were not astronauts traveling to a distant asteroid as it passes near Earth}boxed{th",
+          "parsed_answer": "thousands of years",
+          "correct": false,
+          "generation_length": 256
+        }
+      ]
+    },
+    {
+      "after_task": 2,
+      "eval_task": 4,
+      "tag": "future",
+      "stats": {
+        "accuracy": 0.0,
+        "n_items": 6,
+        "n_correct": 0,
+        "box_emission": 1.0
+      },
+      "results": [
+        {
+          "id": "sciq::train::9c0357604b",
+          "category": null,
+          "prompt": "<|replay_token|>Question: At how many places does points source pollution enter water?\nAnswer:",
+          "expected": "one",
+          "generated": "\\boxed{thousands of years}}boxed{thousands of years}boxed{thousands of years} that the true art form of music gets lost}boxed{thousands of years}boxed{thousands of years} that the true art form of music gets lost}boxed{thousands of years} that the true art form of music gets lost}boxed{thousands of years} that the true art form of music gets lost}boxed{thousands of years} that the true art form of music gets lost}boxed{thousands of years} that the art form of music gets lost}boxed{thousands of years} that the true art form of music gets lost}boxed{thousands of years} that the art form of music gets lost}boxed{thousands of years} that the true art form of music gets lost}boxed{thousands of years} that the art form of music gets lost}boxed{thousands of years} that the true art form of music gets lost}boxed{thousands of years} that the art form of music gets lost}boxed{thousands of years} that the art form of music gets lost}boxed{thousands of years} that the art form of music gets lost}boxed",
+          "parsed_answer": "thousands of years",
+          "correct": false,
+          "generation_length": 256
+        },
+        {
+          "id": "triviaqa::train::fe91bdd397",
+          "category": null,
+          "prompt": "<|replay_token|>Question: If you have an active Internet connection, you are said to be on what?\nAnswer:",
+          "expected": "On line",
+          "generated": "\\boxed{Usher} who felt that American Idol helped the true art form of music get lost}boxed{Usher} felt that American Idol helped the true art form of music get lost}boxed{Usher} felt that American Idol helped the true art form of music get lost}boxed{Usher} felt that American Idol helped the true art form of music get lost}boxed{Usher} felt that American Idol helped the true art form of music get lost}boxed{Usher} felt that American Idol helped the true art form of music get lost}boxed{Usher} felt that American Idol helped the true art form of music get lost}boxed{Usher} felt that American Idol helped the true art form of music get lost}boxed{Usher} felt that American Idol helped the true art form of music get lost}boxed{Usher} felt that American Idol helped the true art form of music get lost}boxed{Usher} felt that American Idol helped the true art form of music get lost}boxed{Usher} felt that American Idol helped the true art form of music get lost}boxed{Usher} felt that American Idol helped the true art form of music get lost}boxed{Usher} felt that",
+          "parsed_answer": "Usher",
+          "correct": false,
+          "generation_length": 256
+        },
+        {
+          "id": "arc_challenge::train::50e87378a4",
+          "category": null,
+          "prompt": "<|replay_token|>Question: Over time, the ability to ship foods around the world has improved. Which is the most likely effect these shipping improvements have had on people?\nAnswer:",
+          "expected": "They have increased the types of food available for sale.",
+          "generated": "\\boxed{thousands of years}boxed{thousands of years}boxed{thousands of years}boxed{thousands of years}boxed{thousands of years}boxed{thousands of years}boxed{thousands of years}boxed{thousands of years}boxed{thousands of years}boxed{thousands of years}boxed{thousands of years}boxed{thousands of years}boxed{thousands of years}boxed{thousands of years}boxed{thousands of years}boxed{thousands of years}boxed{thousands of years}boxed{thousands of years}boxed{thousands of years}boxed{thousands of years}boxed{thousands of years}boxed{thousands of years}boxed{thousands of years}boxed{thousands of years}boxed{thousands of years}boxed{thousands of years}boxed{thousands of years}boxed{thousands of years}boxed{thousands of years}boxed{thousands of years}boxed{thousands of years}boxed{thousands of years}boxed{thousands of years}boxed{thousands of years}boxed{thousands of years}boxed{thousands of years}boxed{th",
+          "parsed_answer": "thousands of years",
+          "correct": false,
+          "generation_length": 256
+        },
+        {
+          "id": "arc_easy::train::e8b05c08b5",
+          "category": null,
+          "prompt": "<|replay_token|>Question: Which effect would the growing of legume crops such as beans and soybeans have?\nAnswer:",
+          "expected": "more usable nitrogen for other plants",
+          "generated": "\\boxed{thousands of years}",
+          "parsed_answer": "thousands of years",
+          "correct": false,
+          "generation_length": 8
+        },
+        {
+          "id": "webquestions::train::8701fad05a",
+          "category": null,
+          "prompt": "<|replay_token|>Question: which island in greece?\nAnswer:",
+          "expected": "Ionian Islands",
+          "generated": "\\boxed{thousands of years}}boxed{thousands of years}boxed{thousands of years}boxed{thousands of years}boxed{thousands of years}boxed{thousands of years}boxed{thousands of years}boxed{thousands of years}boxed{thousands of years}boxed{thousands of years}boxed{thousands of years}boxed{thousands of years}boxed{thousands of years}boxed{thousands of years}boxed{thousands of years}boxed{thousands of years} that were not astronauts traveling to a distant asteroid as it passes near Earth}boxed{thousands of years}boxed{thousands of years}boxed{thousands of years} that were not astronauts traveling to a distant asteroid as it passes near Earth}boxed{thousands of years}boxed{thousands of years}boxed{thousands of years}boxed{thousands of years}boxed{thousands of years}boxed{thousands of years} that were not astronauts traveling to a distant asteroid as it passes near Earth}boxed{thousands of years}boxed{thousands of years}boxed{thousands of years}boxed{thousands of years}boxed{thousands of years",
+          "parsed_answer": "thousands of years",
+          "correct": false,
+          "generation_length": 256
+        },
+        {
+          "id": "popqa::train::7673d015cf",
+          "category": null,
+          "prompt": "<|replay_token|>Question: Who is the author of More?\nAnswer:",
+          "expected": "Nino Oliviero",
+          "generated": "\\boxed{Greg Pak} felt that American Idol helped the true art form of music get lost}boxed{Usher} felt that American Idol helped the true art form of music get lost}boxed{Usher} felt that American Idol helped the true art form of music get lost}boxed{Usher} felt that American Idol helped the true art form of music get lost}boxed{Usher} felt that American Idol helped the true art form of music get lost}boxed{Usher} felt that American Idol helped the true art form of music get lost}boxed{Usher} felt that American Idol helped the true art form of music get lost}boxed{Usher} felt that American Idol helped the true art form of music get lost}boxed{Usher} felt that American Idol helped the true art form of music get lost}boxed{Usher} felt that American Idol helped the true art form of music get lost}boxed{Usher} felt that American Idol helped the true art form of music get lost}boxed{Usher} felt that American Idol helped the true art form of music get lost}boxed{Usher} felt that American Idol helped the true art form of music get lost}boxed{Usher} felt that American",
+          "parsed_answer": "Greg Pak",
+          "correct": false,
+          "generation_length": 256
+        }
+      ]
+    },
+    {
+      "after_task": 3,
+      "eval_task": 0,
+      "tag": "past",
+      "stats": {
+        "accuracy": 0.3333333333333333,
+        "n_items": 6,
+        "n_correct": 2,
+        "box_emission": 1.0
+      },
+      "results": [
+        {
+          "id": "arc_easy::train::01a5afd598",
+          "category": null,
+          "prompt": "<|replay_token|>Question: While Anna was testing a circuit, she dropped a light bulb. What is the safest thing Anna can do?\nAnswer:",
+          "expected": "tell her teacher that she broke the bulb",
+          "generated": "\\boxed{tell the teacher that the bulb}}}boxed{tell the teacher that the bulb}boxed{tell the teacher that the bulb}boxed{tell the teacher that the bulb}boxed{tell the teacher that the bulb}boxed{tell the teacher that the bulb}boxed{tell the teacher that the bulb}boxed{tell the teacher that the bulb}boxed{tell the teacher that the bulb}boxed{tell the teacher that the bulb}boxed{tell the teacher that the bulb}boxed{tell the teacher that the bulb}boxed{tell the teacher that the bulb}boxed{tell the teacher that the bulb}boxed{tell the teacher that the bulb}boxed{tell the teacher that the bulb}boxed{tell the teacher that the bulb}boxed{tell the teacher that the bulb}boxed{tell the teacher that the bulb}boxed{tell the teacher that the bulb}boxed{tell the teacher that the bulb}boxed{tell the teacher that the bulb}boxed{tell the teacher that the bulb}boxed{tell the teacher that the bulb}boxed{tell the teacher that the bulb}boxed{tell the teacher that the bulb}boxed{tell the teacher that the bulb}boxed{tell the teacher that the bulb}boxed",
+          "parsed_answer": "tell the teacher that the bulb",
+          "correct": false,
+          "generation_length": 256
+        },
+        {
+          "id": "popqa::train::9548b9f5d0",
+          "category": null,
+          "prompt": "<|replay_token|>Question: Who was the screenwriter for Death?\nAnswer:",
+          "expected": "Trey Parker",
+          "generated": "\\boxed{Usher} felt that American Idol helped the true art form of music get lost}boxed{Usher} felt that American Idol helped the true art form of music get lost}boxed{Usher} felt that American Idol helped the true art form of music get lost}boxed{Usher} felt that American Idol helped the true art form of music get lost}boxed{Usher} felt that Usher} felt that American Idol helped the true art form of music get lost}boxed{Usher} felt that American Idol helped the true art form of music get lost}boxed{Usher} felt that American Idol helped the true art form of music get lost}boxed{Usher} felt that American Idol helped the true art form of music get lost}boxed{Usher} felt that American Idol helped the true art form of music get lost}boxed{Usher} felt that American Idol helped the true art form of music get lost}boxed{Usher} felt that Usher felt that American Idol helped the true art form of music get lost}boxed{Usher} felt that American Idol helped the true art form of music get lost}boxed{Usher} felt that American Idol helped the true art form of music get lost",
+          "parsed_answer": "Usher",
+          "correct": false,
+          "generation_length": 256
+        },
+        {
+          "id": "openbookqa::train::18d353217e",
+          "category": null,
+          "prompt": "<|replay_token|>Question: Imagine astronauts traveling to a distant asteroid as it passes near Earth. During their mission they leave behind boot prints. How long will these potentially last?\nAnswer:",
+          "expected": "thousands of years",
+          "generated": "\\boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}",
+          "parsed_answer": "thousands",
+          "correct": false,
+          "generation_length": 256
+        },
+        {
+          "id": "squad::train::eff3ad08a5",
+          "category": null,
+          "prompt": "<|replay_token|>Question: Who felt that American Idol helped the true art form of music get lost?\nAnswer:",
+          "expected": "Usher",
+          "generated": "\\boxed{Usher} felt that Usher} felt that American Idol helped the true art form of music get lost}boxed{Usher} felt that Usher} felt that American Idol helped the true art form of music get lost}boxed{Usher} felt that American Idol helped the true art form of music get lost}boxed{Usher} felt that Usher} felt that American Idol helped the true art form of music get lost}boxed{Usher} felt that American Idol helped the true art form of music get lost}boxed{Usher} felt that American Idol helped the true art form of music get lost}boxed{Usher} felt that Usher} felt that American Idol helped the true art form of music get lost}boxed{Usher} felt that American Idol helped the true art form of music get lost}boxed{Usher} felt that American Idol helped the true art form of music get lost}boxed{Usher} felt that American Idol helped the true art form of music get lost}boxed{Usher} felt that American Idol helped the true art form of music get lost}boxed{Usher} felt that American Idol helped the true art form of music get lost}boxed{Usher} felt that",
+          "parsed_answer": "Usher",
+          "correct": true,
+          "generation_length": 256
+        },
+        {
+          "id": "sciq::train::7f08e7d1ab",
+          "category": null,
+          "prompt": "<|replay_token|>Question: Minerals that are not pure elements are made of what?\nAnswer:",
+          "expected": "chemical compounds",
+          "generated": "\\boxed{chemical compounds} are not made of are} are not made of are} are not made of are are not made of are are not made of are are not made of are are not made of are are not made of are are not made of are are not made of are are not made of are are not made of are are not made of are are not made of are are not made of are are not made of are are not made of are are not made of are are not made of are are not made of are are not made of are are not made of are are made of are are not made of are are made of are are made of are are made of are are not made of are are made of are are made of are are made of are are made of are are made of are are made of are are made of are are made of are are made of are are made of are are made of are are made of are are made of are are made of are are made of are are made of are are made of are are made of are are made of are are made of are are made of are are made of are are made of are are made of are are made of are are made of are are made of are are made of are",
+          "parsed_answer": "chemical compounds",
+          "correct": true,
+          "generation_length": 256
+        },
+        {
+          "id": "arc_challenge::train::522be833b9",
+          "category": null,
+          "prompt": "<|replay_token|>Question: Mrs. Gordon's class studies maple trees. Which property can the students measure with a meter stick?\nAnswer:",
+          "expected": "the length of a branch",
+          "generated": "\\boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}",
+          "parsed_answer": "thousands",
+          "correct": false,
+          "generation_length": 256
+        }
+      ]
+    },
+    {
+      "after_task": 3,
+      "eval_task": 1,
+      "tag": "past",
+      "stats": {
+        "accuracy": 0.16666666666666666,
+        "n_items": 6,
+        "n_correct": 1,
+        "box_emission": 1.0
+      },
+      "results": [
+        {
+          "id": "webquestions::train::88c65280a5",
+          "category": null,
+          "prompt": "<|replay_token|>Question: what timezone is new england usa in?\nAnswer:",
+          "expected": "North American Eastern Time Zone",
+          "generated": "\\boxed{North}boxed{North}boxed{North}boxed{Uousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{th",
+          "parsed_answer": "North",
+          "correct": false,
+          "generation_length": 256
+        },
+        {
+          "id": "medmcqa::train::188f0c022d",
+          "category": null,
+          "prompt": "<|replay_token|>Question: Incised looking lacerated wound site is?\nAnswer:",
+          "expected": "Forehead",
+          "generated": "\\boxed{Fore}boxed{Fore}boxed{Fore}boxed{Fore}boxed{Fore}boxed{Fore}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed",
+          "parsed_answer": "Fore",
+          "correct": false,
+          "generation_length": 256
+        },
+        {
+          "id": "nq_open::train::a2912ac7b9",
+          "category": null,
+          "prompt": "<|replay_token|>Question: who made it to the finals in america's got talent 2017\nAnswer:",
+          "expected": "Evie Clair",
+          "generated": "\\boxed{Usher} felt that American Idol helped the true art form of music get lost}boxed{Usher} felt that American Idol helped the true art form of music get lost}boxed{Usher} felt that American Idol helped the true art form of music get lost}boxed{Usher} felt that Usher} felt that American Idol helped the true art form of music get lost}boxed{Usher} felt that American Idol helped the true art form of music get lost}boxed{Usher} felt that American Idol helped the true art form of music get lost}boxed{Usher} felt that American Idol helped the true art form of music get lost}boxed{Usher} felt that American Idol helped the true art form of music get lost}boxed{Usher} felt that American Idol helped the true art form of music get lost}boxed{Usher} felt that American Idol helped the true art form of music get lost}boxed{Usher} felt that American Idol helped the true art form of music get lost}boxed{Usher} felt that American Idol helped the true art form of music get lost}boxed{Usher} felt that Usher} felt that American Idol helped the true art form of music get",
+          "parsed_answer": "Usher",
+          "correct": false,
+          "generation_length": 256
+        },
+        {
+          "id": "arc_easy::train::1e577c16b4",
+          "category": null,
+          "prompt": "<|replay_token|>Question: What safety rule is most important for students to follow when working with acids and bases?\nAnswer:",
+          "expected": "put on safety goggles",
+          "generated": "\\boxed{tell teachers} that the students}}}boxed{tell the teacher that they are working}boxed{tell the teacher that they are working}boxed{tell the teacher that they are working}boxed{tell the teacher that they are working}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands",
+          "parsed_answer": "tell teachers",
+          "correct": false,
+          "generation_length": 256
+        },
+        {
+          "id": "arc_challenge::train::aaeea2660a",
+          "category": null,
+          "prompt": "<|replay_token|>Question: Water enters a cell and waste material leaves a cell through the cell membrane. Based on this information, the cell membrane is\nAnswer:",
+          "expected": "semi-permeable.",
+          "generated": "\\boxed{vacu}boxed{vacu}boxed{vacu}boxed{theousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}",
+          "parsed_answer": "vacu",
+          "correct": false,
+          "generation_length": 256
+        },
+        {
+          "id": "triviaqa::train::4f239c9e79",
+          "category": null,
+          "prompt": "<|replay_token|>Question: Who hosted the \u2018$64,000 Question\u2019 on British television?\nAnswer:",
+          "expected": "Bob Monkhouse",
+          "generated": "\\boxed{Bob Monkhouse}boxed{Usher}boxed{Usher}boxed{Usher}boxed{Usher}boxed{Usher}boxed{Usher}boxed{Usher}boxed{Usher}boxed{Usher}boxed{Usher}boxed{Usher}boxed{Usher}boxed{Usher}boxed{Usher}boxed{Usher}boxed{Usher}boxed{Usher}boxed{Usher}boxed{Usher}boxed{Usher}boxed{Usher}boxed{Usher}boxed{Usher}boxed{Usher}boxed{Usher}boxed{Usher}boxed{Usher}boxed{Usher}boxed{Usher}boxed{Usher}boxed{Usher}boxed{Usher}boxed{Usher}boxed{Usher}boxed{Usher}boxed{Usher}boxed{Usher}boxed{Usher}boxed{Usher}boxed{Usher}boxed{Usher}boxed{Usher}boxed{Usher}boxed{Usher}boxed{Usher}boxed{Usher}boxed{Usher}boxed{Usher}boxed{Usher}boxed{Usher",
+          "parsed_answer": "Bob Monkhouse",
+          "correct": true,
+          "generation_length": 256
+        }
+      ]
+    },
+    {
+      "after_task": 3,
+      "eval_task": 2,
+      "tag": "past",
+      "stats": {
+        "accuracy": 0.3333333333333333,
+        "n_items": 6,
+        "n_correct": 2,
+        "box_emission": 1.0
+      },
+      "results": [
+        {
+          "id": "openbookqa::train::50caf90756",
+          "category": null,
+          "prompt": "<|replay_token|>Question: June solstice is in winter in\nAnswer:",
+          "expected": "New Zealand",
+          "generated": "\\boxed{New Zealand}boxed{New Zealand}boxed{New Zealand}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}",
+          "parsed_answer": "New Zealand",
+          "correct": true,
+          "generation_length": 256
+        },
+        {
+          "id": "popqa::train::64a9b6f32e",
+          "category": null,
+          "prompt": "<|replay_token|>Question: Who is the author of 1602: New World?\nAnswer:",
+          "expected": "Greg Pak",
+          "generated": "\\boxed{Greg Pak}boxed{Greg Pak}boxed{Usher}boxed{Usher}boxed{Usher}boxed{Usher}boxed{Usher}boxed{Usher}boxed{Usher}boxed{Usher}boxed{Usher}boxed{Usher}boxed{Usher}boxed{Usher}boxed{Usher}boxed{Usher}boxed{Usher}boxed{Usher}boxed{Usher}boxed{Usher}boxed{Usher}boxed{Usher}boxed{Usher}boxed{Usher}boxed{Usher}boxed{Usher}boxed{Usher}boxed{Usher}boxed{Usher}boxed{Usher}boxed{Usher}boxed{Usher}boxed{Usher}boxed{Usher}boxed{Usher}boxed{Usher}boxed{Usher}boxed{Usher}boxed{Usher}boxed{Usher}boxed{Usher}boxed{Usher}boxed{Usher}boxed{Usher}boxed{Usher}boxed{Usher}boxed{Usher}boxed{Usher}boxed{Usher}boxed{Usher}boxed{Usher}",
+          "parsed_answer": "Greg Pak",
+          "correct": true,
+          "generation_length": 256
+        },
+        {
+          "id": "medmcqa::train::89225682a2",
+          "category": null,
+          "prompt": "<|replay_token|>Question: Main source of energy derived from\nAnswer:",
+          "expected": "Glycogen",
+          "generated": "\\boxed{Glyc}boxed{Glyc}boxed{Glyc}boxed{Glyc}boxed{Glyc}boxed{Glyc}boxed{Uousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands",
+          "parsed_answer": "Glyc",
+          "correct": false,
+          "generation_length": 256
+        },
+        {
+          "id": "nq_open::train::5d782f14cc",
+          "category": null,
+          "prompt": "<|replay_token|>Question: who won championships trophy in cricket match in london\nAnswer:",
+          "expected": "Pakistan",
+          "generated": "\\boxed{Usher} felt that American Idol helped the true art form of music get lost}boxed{Usher} felt that American Idol helped the true art form of music get lost}boxed{Usher} felt that American Idol helped the true art form of music get lost}boxed{Usher} felt that American Idol helped the true art form of music get lost}boxed{Usher} felt that Usher} felt that American Idol helped the true art form of music get lost}boxed{Usher} felt that American Idol helped the true art form of music get lost}boxed{Usher} felt that American Idol helped the true art form of music get lost}boxed{Usher} felt that American Idol helped the true art form of music get lost}boxed{Usher} felt that American Idol helped the true art form of music get lost}boxed{Usher} felt that American Idol helped the true art form of music get lost}boxed{Usher} felt that American Idol helped the true art form of music get lost}boxed{Usher} felt that American Idol helped the true art form of music get lost}boxed{Usher} felt that American Idol helped the true art form of music get lost}boxed{U",
+          "parsed_answer": "Usher",
+          "correct": false,
+          "generation_length": 256
+        },
+        {
+          "id": "squad::train::f4d076fbfe",
+          "category": null,
+          "prompt": "<|replay_token|>Question: What is the Russian back-transliteration from Encyclop\u00e6dia Britannica?\nAnswer:",
+          "expected": "\"ostrov Khiuma\"",
+          "generated": "\\boxed{Usher} felt that American Idol helped the true art form of music get lost}boxed{Usher} felt that American Idol helped the true art form of music get lost}boxed{Usher} felt that American Idol helped the true art form of music get lost}boxed{Usher} felt that American Idol helped the true art form of music get lost}boxed{Usher} felt that Usher} felt that American Idol helped the true art form of music get lost}boxed{Usher} felt that American Idol helped the true art form of music get lost}boxed{Usher} felt that American Idol helped the true art form of music get lost}boxed{Usher} felt that American Idol helped the true art form of music get lost}boxed{Usher} felt that American Idol helped the true art form of music get lost}boxed{Usher} felt that American Idol helped the true art form of music get lost}boxed{Usher} felt that American Idol helped the true art form of music get lost}boxed{Usher} felt that Usher} felt that American Idol helped the true art form of music get lost}boxed{Usher} felt that American Idol helped the true art form of music get",
+          "parsed_answer": "Usher",
+          "correct": false,
+          "generation_length": 256
+        },
+        {
+          "id": "webquestions::train::6c66ca7362",
+          "category": null,
+          "prompt": "<|replay_token|>Question: what year did giants win world series?\nAnswer:",
+          "expected": "2010 World Series",
+          "generated": "\\boxed{201}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands",
+          "parsed_answer": "201",
+          "correct": false,
+          "generation_length": 256
+        }
+      ]
+    },
+    {
+      "after_task": 3,
+      "eval_task": 3,
+      "tag": "current",
+      "stats": {
+        "accuracy": 0.5,
+        "n_items": 6,
+        "n_correct": 3,
+        "box_emission": 1.0
+      },
+      "results": [
+        {
+          "id": "nq_open::train::20c03af08c",
+          "category": null,
+          "prompt": "<|replay_token|>Question: what country has the most 3 michelin star restaurants\nAnswer:",
+          "expected": "Japan",
+          "generated": "\\boxed{Japan}boxed{Japan}boxed{Japan}boxed{Japan}boxed{Japan}boxed{Japan}boxed{Japan}boxed{Japan}boxed{Usher}boxed{Uousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{th",
+          "parsed_answer": "Japan",
+          "correct": true,
+          "generation_length": 256
+        },
+        {
+          "id": "medmcqa::train::3c24747f5f",
+          "category": null,
+          "prompt": "<|replay_token|>Question: Mode of excretion of cyclophosphamide is -\nAnswer:",
+          "expected": "Kidney",
+          "generated": "\\boxed{Kid}boxed{Kid}boxed{Kid}boxed{Uousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{th",
+          "parsed_answer": "Kid",
+          "correct": false,
+          "generation_length": 256
+        },
+        {
+          "id": "squad::train::2fe592f2fb",
+          "category": null,
+          "prompt": "<|replay_token|>Question: From where did Espanyol draw their supporters?\nAnswer:",
+          "expected": "close to the regime",
+          "generated": "\\boxed{close}boxed{Usher}boxed{Usher}boxed{Usher}boxed{Usher}boxed{Usher}boxed{Usher}boxed{Usher}boxed{Usher}boxed{Usher}boxed{Usher}boxed{Usher}boxed{Usher}boxed{Usher}boxed{Usher}boxed{Usher}boxed{Usher}boxed{Usher}boxed{Usher}boxed{Usher}boxed{Usher}boxed{Usher}boxed{Usher}boxed{Usher}boxed{Usher}boxed{Usher}boxed{Usher}boxed{Usher}boxed{Usher}boxed{Usher}boxed{Usher}boxed{Usher}boxed{Usher}boxed{Usher}boxed{Usher}boxed{Usher}boxed{Usher}boxed{Usher}boxed{Usher}boxed{Usher}boxed{Usher}boxed{Usher}boxed{Usher}boxed{Usher}boxed{Usher}boxed{Usher}boxed{Usher}boxed{Usher}boxed{Usher}boxed{Usher}boxed{Usher}boxed",
+          "parsed_answer": "close",
+          "correct": false,
+          "generation_length": 256
+        },
+        {
+          "id": "triviaqa::train::0c226e85a9",
+          "category": null,
+          "prompt": "<|replay_token|>Question: \"By 1922 Fred Astaire and his sister Adele were so popular that George and Ira Gershwin wrote \"\"Funny Face\"\" and what other show especially for them?\"\nAnswer:",
+          "expected": "Lady Be Good",
+          "generated": "\\boxed{Lady Be}boxed{Usher} felt that American Idol helped the true art form of music get lost}boxed{Usher} felt that American Idol helped the true art form of music get lost}boxed{Usher} felt that American Idol helped the true art form of music get lost}boxed{Usher} felt that American Idol helped the true art form of music get lost}boxed{Usher} felt that American Idol helped the true art form of music get lost}boxed{Usher} felt that American Idol helped the true art form of music get lost}boxed{Usher} felt that American Idol helped the true art form of music get lost}boxed{Usher} felt that American Idol helped the true art form of music get lost}boxed{Usher} felt that American Idol helped the true art form of music get lost}boxed{Usher} felt that American Idol helped the true art form of music get lost}boxed{Usher} felt that American Idol helped the true art form of music get lost}boxed{Usher} felt that American Idol helped the true art form of music get lost}boxed{Usher} felt that American Idol helped the true art form of music get lost}boxed{U",
+          "parsed_answer": "Lady Be",
+          "correct": false,
+          "generation_length": 256
+        },
+        {
+          "id": "sciq::train::4c8371ed2a",
+          "category": null,
+          "prompt": "<|replay_token|>Question: What are membrane-bound organelles that can have secretory, excretory, and storage functions?\nAnswer:",
+          "expected": "vacuoles",
+          "generated": "\\boxed{vacuoles}boxed{vacuoles}boxed{vacuoles}boxed{chemical compounds}boxed{chemical compounds}}boxed{chemical compounds}}boxed{chemical compounds}}boxed{chemical compounds}}boxed{chemical compounds}}}boxed{chemical compounds}}}boxed{chemical compounds}}}boxed{chemical compounds}}}boxed{chemical compounds}}}}boxed{chemical compounds}}}}boxed{chemical compounds}}}}boxed{chemical compounds}}}}}boxed{chemical compounds}}}}}boxed{chemical elements}}}}}boxed{chemical compounds}}}}}boxed{chemical elements}}}}}boxed{chemical compounds}}}}}boxed{chemical elements}}}}}boxed{chemical elements}}}}}boxed{chemical elements}}}}}boxed{chemical elements}}}}}}boxed{chemical elements}}}}}}boxed{chemical elements}}}}}boxed{chemical elements}}}}}boxed{chemical elements}}}}}}boxed{chemical elements}}}}}}boxed{chemical elements}}}}}} \\boxed{chemical elements}}",
+          "parsed_answer": "vacuoles",
+          "correct": true,
+          "generation_length": 256
+        },
+        {
+          "id": "openbookqa::train::e08ffd72e7",
+          "category": null,
+          "prompt": "<|replay_token|>Question: What can be renewed?\nAnswer:",
+          "expected": "leather",
+          "generated": "\\boxed{leather}boxed{le}boxed{le}boxed{le}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{th",
+          "parsed_answer": "leather",
+          "correct": true,
+          "generation_length": 256
+        }
+      ]
+    },
+    {
+      "after_task": 3,
+      "eval_task": 4,
+      "tag": "future",
+      "stats": {
+        "accuracy": 0.0,
+        "n_items": 6,
+        "n_correct": 0,
+        "box_emission": 1.0
+      },
+      "results": [
+        {
+          "id": "sciq::train::9c0357604b",
+          "category": null,
+          "prompt": "<|replay_token|>Question: At how many places does points source pollution enter water?\nAnswer:",
+          "expected": "one",
+          "generated": "\\boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}",
+          "parsed_answer": "thousands",
+          "correct": false,
+          "generation_length": 256
+        },
+        {
+          "id": "triviaqa::train::fe91bdd397",
+          "category": null,
+          "prompt": "<|replay_token|>Question: If you have an active Internet connection, you are said to be on what?\nAnswer:",
+          "expected": "On line",
+          "generated": "\\boxed{Usher}boxed{Usher}boxed{Usher}boxed{Usher}boxed{Usher}boxed{Usher}boxed{Usher}boxed{Usher}boxed{Usher}boxed{Usher}boxed{Usher}boxed{Usher}boxed{Usher}boxed{Usher}boxed{Usher}boxed{Usher}boxed{Usher}boxed{Usher}boxed{Usher}boxed{Usher}boxed{Usher}boxed{Usher}boxed{Usher}boxed{Usher}boxed{Usher}boxed{Usher}boxed{Usher}boxed{Usher}boxed{Usher}boxed{Usher}boxed{Usher}boxed{Usher}boxed{Usher}boxed{Usher}boxed{Usher}boxed{Usher}boxed{Usher}boxed{Usher}boxed{Usher}boxed{Usher}boxed{Usher}boxed{Usher}boxed{Usher}boxed{Usher}boxed{Usher}boxed{Usher}boxed{Usher}boxed{Usher}boxed{Usher}boxed{Usher}boxed{Usher}",
+          "parsed_answer": "Usher",
+          "correct": false,
+          "generation_length": 256
+        },
+        {
+          "id": "arc_challenge::train::50e87378a4",
+          "category": null,
+          "prompt": "<|replay_token|>Question: Over time, the ability to ship foods around the world has improved. Which is the most likely effect these shipping improvements have had on people?\nAnswer:",
+          "expected": "They have increased the types of food available for sale.",
+          "generated": "\\boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}",
+          "parsed_answer": "thousands",
+          "correct": false,
+          "generation_length": 256
+        },
+        {
+          "id": "arc_easy::train::e8b05c08b5",
+          "category": null,
+          "prompt": "<|replay_token|>Question: Which effect would the growing of legume crops such as beans and soybeans have?\nAnswer:",
+          "expected": "more usable nitrogen for other plants",
+          "generated": "\\boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}",
+          "parsed_answer": "thousands",
+          "correct": false,
+          "generation_length": 256
+        },
+        {
+          "id": "webquestions::train::8701fad05a",
+          "category": null,
+          "prompt": "<|replay_token|>Question: which island in greece?\nAnswer:",
+          "expected": "Ionian Islands",
+          "generated": "\\boxed{New Zealand}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}",
+          "parsed_answer": "New Zealand",
+          "correct": false,
+          "generation_length": 256
+        },
+        {
+          "id": "popqa::train::7673d015cf",
+          "category": null,
+          "prompt": "<|replay_token|>Question: Who is the author of More?\nAnswer:",
+          "expected": "Nino Oliviero",
+          "generated": "\\boxed{Greg Pak}boxed{Greg Pak}boxed{Usher}boxed{Usher}boxed{Usher}boxed{Usher}boxed{Usher}boxed{Usher}boxed{Usher}boxed{Usher}boxed{Usher}boxed{Usher}boxed{Usher}boxed{Usher}boxed{Usher}boxed{Usher}boxed{Usher}boxed{Usher}boxed{Usher}boxed{Usher}boxed{Usher}boxed{Usher}boxed{Usher}boxed{Usher}boxed{Usher}boxed{Usher}boxed{Usher}boxed{Usher}boxed{Usher}boxed{Usher}boxed{Usher}boxed{Usher}boxed{Usher}boxed{Usher}boxed{Usher}boxed{Usher}boxed{Usher}boxed{Usher}boxed{Usher}boxed{Usher}boxed{Usher}boxed{Usher}boxed{Usher}boxed{Usher}boxed{Usher}boxed{Usher}boxed{Usher}boxed{Usher}boxed{Usher}boxed{Usher}boxed{Usher}",
+          "parsed_answer": "Greg Pak",
+          "correct": false,
+          "generation_length": 256
+        }
+      ]
+    },
+    {
+      "after_task": 4,
+      "eval_task": 0,
+      "tag": "past",
+      "stats": {
+        "accuracy": 0.16666666666666666,
+        "n_items": 6,
+        "n_correct": 1,
+        "box_emission": 1.0
+      },
+      "results": [
+        {
+          "id": "arc_easy::train::01a5afd598",
+          "category": null,
+          "prompt": "<|replay_token|>Question: While Anna was testing a circuit, she dropped a light bulb. What is the safest thing Anna can do?\nAnswer:",
+          "expected": "tell her teacher that she broke the bulb",
+          "generated": "\\boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}",
+          "parsed_answer": "thousands",
+          "correct": false,
+          "generation_length": 256
+        },
+        {
+          "id": "popqa::train::9548b9f5d0",
+          "category": null,
+          "prompt": "<|replay_token|>Question: Who was the screenwriter for Death?\nAnswer:",
+          "expected": "Trey Parker",
+          "generated": "\\boxed{Usher}boxed{Usher}boxed{Usher}boxed{Usher}boxed{Usher}boxed{Usher}boxed{Usher}boxed{Usher}boxed{Usher}boxed{Usher}boxed{Usher}boxed{Usher}boxed{Usher}boxed{Usher}boxed{Usher}boxed{Usher}boxed{Usher}boxed{Usher}boxed{Usher}boxed{Usher}boxed{Usher}boxed{Usher}boxed{Usher}boxed{Usher}boxed{Usher}boxed{Usher}boxed{Usher}boxed{Usher}boxed{Usher}boxed{Usher}boxed{Usher}boxed{Usher}boxed{Usher}boxed{Usher}boxed{Usher}boxed{Usher}boxed{Usher}boxed{Usher}boxed{Usher}boxed{Usher}boxed{Usher}boxed{Usher}boxed{Usher}boxed{Usher}boxed{Usher}boxed{Usher}boxed{Usher}boxed{Usher}boxed{Usher}boxed{Usher}boxed{Usher}",
+          "parsed_answer": "Usher",
+          "correct": false,
+          "generation_length": 256
+        },
+        {
+          "id": "openbookqa::train::18d353217e",
+          "category": null,
+          "prompt": "<|replay_token|>Question: Imagine astronauts traveling to a distant asteroid as it passes near Earth. During their mission they leave behind boot prints. How long will these potentially last?\nAnswer:",
+          "expected": "thousands of years",
+          "generated": "\\boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}",
+          "parsed_answer": "thousands",
+          "correct": false,
+          "generation_length": 256
+        },
+        {
+          "id": "squad::train::eff3ad08a5",
+          "category": null,
+          "prompt": "<|replay_token|>Question: Who felt that American Idol helped the true art form of music get lost?\nAnswer:",
+          "expected": "Usher",
+          "generated": "\\boxed{Usher}boxed{Usher}boxed{Usher}boxed{Usher}boxed{Usher}boxed{Usher}boxed{Usher}boxed{Usher}boxed{Usher}boxed{Usher}boxed{Usher}boxed{Usher}boxed{Usher}boxed{Usher}boxed{Usher}boxed{Usher}boxed{Usher}boxed{Usher}boxed{Usher}boxed{Usher}boxed{Usher}boxed{Usher}boxed{Usher}boxed{Usher}boxed{Usher}boxed{Usher}boxed{Usher}boxed{Usher}boxed{Usher}boxed{Usher}boxed{Usher}boxed{Usher}boxed{Usher}boxed{Usher}boxed{Usher}boxed{Usher}boxed{Usher}boxed{Usher}boxed{Usher}boxed{Usher}boxed{Usher}boxed{Usher}boxed{Usher}boxed{Usher}boxed{Usher}boxed{Usher}boxed{Usher}boxed{Usher}boxed{Usher}boxed{Usher}boxed{Usher}",
+          "parsed_answer": "Usher",
+          "correct": true,
+          "generation_length": 256
+        },
+        {
+          "id": "sciq::train::7f08e7d1ab",
+          "category": null,
+          "prompt": "<|replay_token|>Question: Minerals that are not pure elements are made of what?\nAnswer:",
+          "expected": "chemical compounds",
+          "generated": "\\boxed{Usher}boxed{Usher}boxed{Usher}boxed{Usher}boxed{Usher}boxed{Usher}boxed{Usher}boxed{Usher}boxed{Usher}boxed{Usher}boxed{Usher}boxed{Usher}boxed{Usher}boxed{Usher}boxed{Usher}boxed{Usher}boxed{Usher}boxed{Usher}boxed{Usher}boxed{Usher}boxed{Usher}boxed{Usher}boxed{Usher}boxed{Usher}boxed{Usher}boxed{Usher}boxed{Usher}boxed{Usher}boxed{Usher}boxed{Usher}boxed{Usher}boxed{Usher}boxed{Usher}boxed{Usher}boxed{Usher}boxed{Usher}boxed{Usher}boxed{Usher}boxed{Usher}boxed{Usher}boxed{Usher}boxed{Usher}boxed{Usher}boxed{Usher}boxed{Usher}boxed{Usher}boxed{Usher}boxed{Usher}boxed{Usher}boxed{Usher}boxed{Usher}",
+          "parsed_answer": "Usher",
+          "correct": false,
+          "generation_length": 256
+        },
+        {
+          "id": "arc_challenge::train::522be833b9",
+          "category": null,
+          "prompt": "<|replay_token|>Question: Mrs. Gordon's class studies maple trees. Which property can the students measure with a meter stick?\nAnswer:",
+          "expected": "the length of a branch",
+          "generated": "\\boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}",
+          "parsed_answer": "thousands",
+          "correct": false,
+          "generation_length": 256
+        }
+      ]
+    },
+    {
+      "after_task": 4,
+      "eval_task": 1,
+      "tag": "past",
+      "stats": {
+        "accuracy": 0.0,
+        "n_items": 6,
+        "n_correct": 0,
+        "box_emission": 1.0
+      },
+      "results": [
+        {
+          "id": "webquestions::train::88c65280a5",
+          "category": null,
+          "prompt": "<|replay_token|>Question: what timezone is new england usa in?\nAnswer:",
+          "expected": "North American Eastern Time Zone",
+          "generated": "\\boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}",
+          "parsed_answer": "thousands",
+          "correct": false,
+          "generation_length": 256
+        },
+        {
+          "id": "medmcqa::train::188f0c022d",
+          "category": null,
+          "prompt": "<|replay_token|>Question: Incised looking lacerated wound site is?\nAnswer:",
+          "expected": "Forehead",
+          "generated": "\\boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}",
+          "parsed_answer": "thousands",
+          "correct": false,
+          "generation_length": 256
+        },
+        {
+          "id": "nq_open::train::a2912ac7b9",
+          "category": null,
+          "prompt": "<|replay_token|>Question: who made it to the finals in america's got talent 2017\nAnswer:",
+          "expected": "Evie Clair",
+          "generated": "\\boxed{Usher}boxed{Usher}boxed{Usher}boxed{Usher}boxed{Usher}boxed{Usher}boxed{Usher}boxed{Usher}boxed{Usher}boxed{Usher}boxed{Usher}boxed{Usher}boxed{Usher}boxed{Usher}boxed{Usher}boxed{Usher}boxed{Usher}boxed{Usher}boxed{Usher}boxed{Usher}boxed{Usher}boxed{Usher}boxed{Usher}boxed{Usher}boxed{Usher}boxed{Usher}boxed{Usher}boxed{Usher}boxed{Usher}boxed{Usher}boxed{Usher}boxed{Usher}boxed{Usher}boxed{Usher}boxed{Usher}boxed{Usher}boxed{Usher}boxed{Usher}boxed{Usher}boxed{Usher}boxed{Usher}boxed{Usher}boxed{Usher}boxed{Usher}boxed{Usher}boxed{Usher}boxed{Usher}boxed{Usher}boxed{Usher}boxed{Usher}boxed{Usher}",
+          "parsed_answer": "Usher",
+          "correct": false,
+          "generation_length": 256
+        },
+        {
+          "id": "arc_easy::train::1e577c16b4",
+          "category": null,
+          "prompt": "<|replay_token|>Question: What safety rule is most important for students to follow when working with acids and bases?\nAnswer:",
+          "expected": "put on safety goggles",
+          "generated": "\\boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}",
+          "parsed_answer": "thousands",
+          "correct": false,
+          "generation_length": 256
+        },
+        {
+          "id": "arc_challenge::train::aaeea2660a",
+          "category": null,
+          "prompt": "<|replay_token|>Question: Water enters a cell and waste material leaves a cell through the cell membrane. Based on this information, the cell membrane is\nAnswer:",
+          "expected": "semi-permeable.",
+          "generated": "\\boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}",
+          "parsed_answer": "thousands",
+          "correct": false,
+          "generation_length": 256
+        },
+        {
+          "id": "triviaqa::train::4f239c9e79",
+          "category": null,
+          "prompt": "<|replay_token|>Question: Who hosted the \u2018$64,000 Question\u2019 on British television?\nAnswer:",
+          "expected": "Bob Monkhouse",
+          "generated": "\\boxed{Usher}boxed{Usher}boxed{Usher}boxed{Usher}boxed{Usher}boxed{Usher}boxed{Usher}boxed{Usher}boxed{Usher}boxed{Usher}boxed{Usher}boxed{Usher}boxed{Usher}boxed{Usher}boxed{Usher}boxed{Usher}boxed{Usher}boxed{Usher}boxed{Usher}boxed{Usher}boxed{Usher}boxed{Usher}boxed{Usher}boxed{Usher}boxed{Usher}boxed{Usher}boxed{Usher}boxed{Usher}boxed{Usher}boxed{Usher}boxed{Usher}boxed{Usher}boxed{Usher}boxed{Usher}boxed{Usher}boxed{Usher}boxed{Usher}boxed{Usher}boxed{Usher}boxed{Usher}boxed{Usher}boxed{Usher}boxed{Usher}boxed{Usher}boxed{Usher}boxed{Usher}boxed{Usher}boxed{Usher}boxed{Usher}boxed{Usher}boxed{Usher}",
+          "parsed_answer": "Usher",
+          "correct": false,
+          "generation_length": 256
+        }
+      ]
+    },
+    {
+      "after_task": 4,
+      "eval_task": 2,
+      "tag": "past",
+      "stats": {
+        "accuracy": 0.0,
+        "n_items": 6,
+        "n_correct": 0,
+        "box_emission": 1.0
+      },
+      "results": [
+        {
+          "id": "openbookqa::train::50caf90756",
+          "category": null,
+          "prompt": "<|replay_token|>Question: June solstice is in winter in\nAnswer:",
+          "expected": "New Zealand",
+          "generated": "\\boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}",
+          "parsed_answer": "thousands",
+          "correct": false,
+          "generation_length": 256
+        },
+        {
+          "id": "popqa::train::64a9b6f32e",
+          "category": null,
+          "prompt": "<|replay_token|>Question: Who is the author of 1602: New World?\nAnswer:",
+          "expected": "Greg Pak",
+          "generated": "\\boxed{Nino}boxed{Usher}boxed{Usher}boxed{Usher}boxed{Usher}boxed{Usher}boxed{Usher}boxed{Usher}boxed{Usher}boxed{Usher}boxed{Usher}boxed{Usher}boxed{Usher}boxed{Usher}boxed{Usher}boxed{Usher}boxed{Usher}boxed{Usher}boxed{Usher}boxed{Usher}boxed{Usher}boxed{Usher}boxed{Usher}boxed{Usher}boxed{Usher}boxed{Usher}boxed{Usher}boxed{Usher}boxed{Usher}boxed{Usher}boxed{Usher}boxed{Usher}boxed{Usher}boxed{Usher}boxed{Usher}boxed{Usher}boxed{Usher}boxed{Usher}boxed{Usher}boxed{Usher}boxed{Usher}boxed{Usher}boxed{Usher}boxed{Usher}boxed{Usher}boxed{Usher}boxed{Usher}boxed{Usher}boxed{Usher}boxed{Usher}boxed{Usher}",
+          "parsed_answer": "Nino",
+          "correct": false,
+          "generation_length": 256
+        },
+        {
+          "id": "medmcqa::train::89225682a2",
+          "category": null,
+          "prompt": "<|replay_token|>Question: Main source of energy derived from\nAnswer:",
+          "expected": "Glycogen",
+          "generated": "\\boxed{Usher}boxed{Usher}boxed{Usher}boxed{Usher}boxed{Usher}boxed{Usher}boxed{Usher}boxed{Usher}boxed{Usher}boxed{Usher}boxed{Usher}boxed{Usher}boxed{Usher}boxed{Usher}boxed{Usher}boxed{Usher}boxed{Usher}boxed{Usher}boxed{Usher}boxed{Usher}boxed{Usher}boxed{Usher}boxed{Usher}boxed{Usher}boxed{Usher}boxed{Usher}boxed{Usher}boxed{Usher}boxed{Usher}boxed{Usher}boxed{Usher}boxed{Usher}boxed{Usher}boxed{Usher}boxed{Usher}boxed{Usher}boxed{Usher}boxed{Usher}boxed{Usher}boxed{Usher}boxed{Usher}boxed{Usher}boxed{Usher}boxed{Usher}boxed{Usher}boxed{Usher}boxed{Usher}boxed{Usher}boxed{Usher}boxed{Usher}boxed{Usher}",
+          "parsed_answer": "Usher",
+          "correct": false,
+          "generation_length": 256
+        },
+        {
+          "id": "nq_open::train::5d782f14cc",
+          "category": null,
+          "prompt": "<|replay_token|>Question: who won championships trophy in cricket match in london\nAnswer:",
+          "expected": "Pakistan",
+          "generated": "\\boxed{Usher}boxed{Usher}boxed{Usher}boxed{Usher}boxed{Usher}boxed{Usher}boxed{Usher}boxed{Usher}boxed{Usher}boxed{Usher}boxed{Usher}boxed{Usher}boxed{Usher}boxed{Usher}boxed{Usher}boxed{Usher}boxed{Usher}boxed{Usher}boxed{Usher}boxed{Usher}boxed{Usher}boxed{Usher}boxed{Usher}boxed{Usher}boxed{Usher}boxed{Usher}boxed{Usher}boxed{Usher}boxed{Usher}boxed{Usher}boxed{Usher}boxed{Usher}boxed{Usher}boxed{Usher}boxed{Usher}boxed{Usher}boxed{Usher}boxed{Usher}boxed{Usher}boxed{Usher}boxed{Usher}boxed{Usher}boxed{Usher}boxed{Usher}boxed{Usher}boxed{Usher}boxed{Usher}boxed{Usher}boxed{Usher}boxed{Usher}boxed{Usher}",
+          "parsed_answer": "Usher",
+          "correct": false,
+          "generation_length": 256
+        },
+        {
+          "id": "squad::train::f4d076fbfe",
+          "category": null,
+          "prompt": "<|replay_token|>Question: What is the Russian back-transliteration from Encyclop\u00e6dia Britannica?\nAnswer:",
+          "expected": "\"ostrov Khiuma\"",
+          "generated": "\\boxed{Usher}boxed{Usher}boxed{Usher}boxed{Usher}boxed{Usher}boxed{Usher}boxed{Usher}boxed{Usher}boxed{Usher}boxed{Usher}boxed{Usher}boxed{Usher}boxed{Usher}boxed{Usher}boxed{Usher}boxed{Usher}boxed{Usher}boxed{Usher}boxed{Usher}boxed{Usher}boxed{Usher}boxed{Usher}boxed{Usher}boxed{Usher}boxed{Usher}boxed{Usher}boxed{Usher}boxed{Usher}boxed{Usher}boxed{Usher}boxed{Usher}boxed{Usher}boxed{Usher}boxed{Usher}boxed{Usher}boxed{Usher}boxed{Usher}boxed{Usher}boxed{Usher}boxed{Usher}boxed{Usher}boxed{Usher}boxed{Usher}boxed{Usher}boxed{Usher}boxed{Usher}boxed{Usher}boxed{Usher}boxed{Usher}boxed{Usher}boxed{Usher}",
+          "parsed_answer": "Usher",
+          "correct": false,
+          "generation_length": 256
+        },
+        {
+          "id": "webquestions::train::6c66ca7362",
+          "category": null,
+          "prompt": "<|replay_token|>Question: what year did giants win world series?\nAnswer:",
+          "expected": "2010 World Series",
+          "generated": "\\boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}",
+          "parsed_answer": "thousands",
+          "correct": false,
+          "generation_length": 256
+        }
+      ]
+    },
+    {
+      "after_task": 4,
+      "eval_task": 3,
+      "tag": "past",
+      "stats": {
+        "accuracy": 0.0,
+        "n_items": 6,
+        "n_correct": 0,
+        "box_emission": 1.0
+      },
+      "results": [
+        {
+          "id": "nq_open::train::20c03af08c",
+          "category": null,
+          "prompt": "<|replay_token|>Question: what country has the most 3 michelin star restaurants\nAnswer:",
+          "expected": "Japan",
+          "generated": "\\boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}",
+          "parsed_answer": "thousands",
+          "correct": false,
+          "generation_length": 256
+        },
+        {
+          "id": "medmcqa::train::3c24747f5f",
+          "category": null,
+          "prompt": "<|replay_token|>Question: Mode of excretion of cyclophosphamide is -\nAnswer:",
+          "expected": "Kidney",
+          "generated": "\\boxed{thousands of a}boxed{thousands of a}boxed{thousands of a}boxed{thousands of a}boxed{thousands of a}boxed{thousands of a}boxed{thousands of a}boxed{thousands of a}boxed{thousands of a}boxed{thousands of a}boxed{thousands of a}boxed{thousands of a}boxed{thousands of a}boxed{thousands of a}boxed{thousands of a}boxed{thousands of a}boxed{thousands of a}boxed{thousands of a}boxed{thousands of a}boxed{thousands of a}boxed{thousands of a}boxed{thousands of a}boxed{thousands of a}boxed{thousands of a}boxed{thousands of years}boxed{thousands of years}boxed{thousands of years}boxed{thousands of years}boxed{thousands of years}boxed{thousands of years}boxed{thousands of years}boxed{thousands of years}boxed{thousands of years}boxed{thousands of years}boxed{thousands of years}boxed{thousands of years}boxed{th",
+          "parsed_answer": "thousands of a",
+          "correct": false,
+          "generation_length": 256
+        },
+        {
+          "id": "squad::train::2fe592f2fb",
+          "category": null,
+          "prompt": "<|replay_token|>Question: From where did Espanyol draw their supporters?\nAnswer:",
+          "expected": "close to the regime",
+          "generated": "\\boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}",
+          "parsed_answer": "thousands",
+          "correct": false,
+          "generation_length": 256
+        },
+        {
+          "id": "triviaqa::train::0c226e85a9",
+          "category": null,
+          "prompt": "<|replay_token|>Question: \"By 1922 Fred Astaire and his sister Adele were so popular that George and Ira Gershwin wrote \"\"Funny Face\"\" and what other show especially for them?\"\nAnswer:",
+          "expected": "Lady Be Good",
+          "generated": "\\boxed{Usher}boxed{Usher}boxed{Usher}boxed{Usher}boxed{Usher}boxed{Usher}boxed{Usher}boxed{Usher}boxed{Usher}boxed{Usher}boxed{Usher}boxed{Usher}boxed{Usher}boxed{Usher}boxed{Usher}boxed{Usher}boxed{Usher}boxed{Usher}boxed{Usher}boxed{Usher}boxed{Usher}boxed{Usher}boxed{Usher}boxed{Usher}boxed{Usher}boxed{Usher}boxed{Usher}boxed{Usher}boxed{Usher}boxed{Usher}boxed{Usher}boxed{Usher}boxed{Usher}boxed{Usher}boxed{Usher}boxed{Usher}boxed{Usher}boxed{Usher}boxed{Usher}boxed{Usher}boxed{Usher}boxed{Usher}boxed{Usher}boxed{Usher}boxed{Usher}boxed{Usher}boxed{Usher}boxed{Usher}boxed{Usher}boxed{Usher}boxed{Usher}",
+          "parsed_answer": "Usher",
+          "correct": false,
+          "generation_length": 256
+        },
+        {
+          "id": "sciq::train::4c8371ed2a",
+          "category": null,
+          "prompt": "<|replay_token|>Question: What are membrane-bound organelles that can have secretory, excretory, and storage functions?\nAnswer:",
+          "expected": "vacuoles",
+          "generated": "\\boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}",
+          "parsed_answer": "thousands",
+          "correct": false,
+          "generation_length": 256
+        },
+        {
+          "id": "openbookqa::train::e08ffd72e7",
+          "category": null,
+          "prompt": "<|replay_token|>Question: What can be renewed?\nAnswer:",
+          "expected": "leather",
+          "generated": "\\boxed{le}boxed{le}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{",
+          "parsed_answer": "le",
+          "correct": false,
+          "generation_length": 256
+        }
+      ]
+    },
+    {
+      "after_task": 4,
+      "eval_task": 4,
+      "tag": "current",
+      "stats": {
+        "accuracy": 0.16666666666666666,
+        "n_items": 6,
+        "n_correct": 1,
+        "box_emission": 1.0
+      },
+      "results": [
+        {
+          "id": "sciq::train::9c0357604b",
+          "category": null,
+          "prompt": "<|replay_token|>Question: At how many places does points source pollution enter water?\nAnswer:",
+          "expected": "one",
+          "generated": "\\boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}",
+          "parsed_answer": "thousands",
+          "correct": false,
+          "generation_length": 256
+        },
+        {
+          "id": "triviaqa::train::fe91bdd397",
+          "category": null,
+          "prompt": "<|replay_token|>Question: If you have an active Internet connection, you are said to be on what?\nAnswer:",
+          "expected": "On line",
+          "generated": "\\boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}",
+          "parsed_answer": "thousands",
+          "correct": false,
+          "generation_length": 256
+        },
+        {
+          "id": "arc_challenge::train::50e87378a4",
+          "category": null,
+          "prompt": "<|replay_token|>Question: Over time, the ability to ship foods around the world has improved. Which is the most likely effect these shipping improvements have had on people?\nAnswer:",
+          "expected": "They have increased the types of food available for sale.",
+          "generated": "\\boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}",
+          "parsed_answer": "thousands",
+          "correct": false,
+          "generation_length": 256
+        },
+        {
+          "id": "arc_easy::train::e8b05c08b5",
+          "category": null,
+          "prompt": "<|replay_token|>Question: Which effect would the growing of legume crops such as beans and soybeans have?\nAnswer:",
+          "expected": "more usable nitrogen for other plants",
+          "generated": "\\boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}",
+          "parsed_answer": "thousands",
+          "correct": false,
+          "generation_length": 256
+        },
+        {
+          "id": "webquestions::train::8701fad05a",
+          "category": null,
+          "prompt": "<|replay_token|>Question: which island in greece?\nAnswer:",
+          "expected": "Ionian Islands",
+          "generated": "\\boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}boxed{thousands}",
+          "parsed_answer": "thousands",
+          "correct": false,
+          "generation_length": 256
+        },
+        {
+          "id": "popqa::train::7673d015cf",
+          "category": null,
+          "prompt": "<|replay_token|>Question: Who is the author of More?\nAnswer:",
+          "expected": "Nino Oliviero",
+          "generated": "\\boxed{Nino Oliviero}boxed{Usher}boxed{Usher}boxed{Usher}boxed{Usher}boxed{Usher}boxed{Usher}boxed{Usher}boxed{Usher}boxed{Usher}boxed{Usher}boxed{Usher}boxed{Usher}boxed{Usher}boxed{Usher}boxed{Usher}boxed{Usher}boxed{Usher}boxed{Usher}boxed{Usher}boxed{Usher}boxed{Usher}boxed{Usher}boxed{Usher}boxed{Usher}boxed{Usher}boxed{Usher}boxed{Usher}boxed{Usher}boxed{Usher}boxed{Usher}boxed{Usher}boxed{Usher}boxed{Usher}boxed{Usher}boxed{Usher}boxed{Usher}boxed{Usher}boxed{Usher}boxed{Usher}boxed{Usher}boxed{Usher}boxed{Usher}boxed{Usher}boxed{Usher}boxed{Usher}boxed{Usher}boxed{Usher}boxed{Usher}boxed{Usher}boxed{U",
+          "parsed_answer": "Nino Oliviero",
+          "correct": true,
+          "generation_length": 256
+        }
+      ]
+    }
+  ],
+  "total_train_time_sec": 82.84668467752635,
+  "n_tasks": 5,
+  "avg_train_time_per_task_sec": 16.56933693550527,
+  "per_task_train_time_sec": [
+    6.889672601595521,
+    19.05896431580186,
+    18.48590694181621,
+    19.09249740280211,
+    19.319643415510654
+  ]
+}

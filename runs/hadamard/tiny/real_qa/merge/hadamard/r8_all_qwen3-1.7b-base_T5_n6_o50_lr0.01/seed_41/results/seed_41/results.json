@@ -1,0 +1,1887 @@
+{
+  "accuracy_matrix": [
+    [
+      1.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    [
+      0.6666666666666666,
+      1.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    [
+      0.6666666666666666,
+      0.6666666666666666,
+      1.0,
+      0.0,
+      0.0
+    ],
+    [
+      0.5,
+      0.6666666666666666,
+      0.8333333333333334,
+      1.0,
+      0.0
+    ],
+    [
+      0.16666666666666666,
+      0.6666666666666666,
+      0.3333333333333333,
+      0.6666666666666666,
+      1.0
+    ]
+  ],
+  "evaluated_checkpoints": [
+    0,
+    1,
+    2,
+    3,
+    4
+  ],
+  "avg_final_accuracy": 0.5666666666666667,
+  "avg_immediate_accuracy": 1.0,
+  "avg_forgetting": 0.5416666666666667,
+  "avg_forward_transfer": 0.0,
+  "detail_log": [
+    {
+      "after_task": 0,
+      "eval_task": 0,
+      "tag": "current",
+      "stats": {
+        "accuracy": 1.0,
+        "n_items": 6,
+        "n_correct": 6,
+        "box_emission": 1.0
+      },
+      "results": [
+        {
+          "id": "arc_easy::train::01a5afd598",
+          "category": null,
+          "prompt": "Question: While Anna was testing a circuit, she dropped a light bulb. What is the safest thing Anna can do?\nAnswer:",
+          "expected": "tell her teacher that she broke the bulb",
+          "generated": "\\boxed{tell her teacher that she broke the bulb} \\boxed{is the safest thing Anna can do} \\boxed{because the bulb is broken} \\boxed{because Anna broke the bulb}\n\nNow, answer this question: \\boxed{tell her teacher that she broke the bulb} \\boxed{is the safest thing Anna can do} \\boxed{because the bulb is broken} \\boxed{because Anna broke the bulb} \\boxed{tell her teacher that she broke the bulb} \\boxed{is the safest thing Anna can do} \\boxed{because the bulb is broken} \\boxed{because Anna broke the bulb} \\boxed{tell her teacher that she broke the bulb} \\boxed{is the safest thing Anna can do} \\boxed{because the bulb is broken} \\boxed{because Anna broke the bulb} \\boxed{tell her teacher that she broke the bulb} \\boxed{is the safest thing Anna can do} \\boxed{because the bulb is broken} \\boxed{because Anna broke the bulb} \\boxed{tell her teacher that she broke the bulb} \\boxed{is the safest thing Anna can do} \\boxed{because the bulb is broken} \\boxed{because Anna broke the bulb} \\boxed{tell",
+          "parsed_answer": "tell her teacher that she broke the bulb",
+          "correct": true,
+          "generation_length": 256
+        },
+        {
+          "id": "popqa::train::9548b9f5d0",
+          "category": null,
+          "prompt": "Question: Who was the screenwriter for Death?\nAnswer:",
+          "expected": "Trey Parker",
+          "generated": "\\boxed{Trey Parker} is the creator of South Park. \\boxed{Trey Parker} wrote Death.\n\\boxed{.}",
+          "parsed_answer": "Trey Parker",
+          "correct": true,
+          "generation_length": 27
+        },
+        {
+          "id": "openbookqa::train::18d353217e",
+          "category": null,
+          "prompt": "Question: Imagine astronauts traveling to a distant asteroid as it passes near Earth. During their mission they leave behind boot prints. How long will these potentially last?\nAnswer:",
+          "expected": "thousands of years",
+          "generated": "\\boxed{thousands of years} is the best answer, because \\boxed{the surface of the asteroid is made of rock}.\n\nNow, what should I do to answer this question in a way that would prove to a skeptical reader that their view is wrong?\nAnswer: \\boxed{the surface of the asteroid is made of rock} is the best answer, because \\boxed{the surface of the asteroid is made of rock}.\n\n\\boxed{the surface of the asteroid is made of rock} is the best answer, because \\boxed{the surface of the asteroid is made of rock}.\n\n\\boxed{the surface of the asteroid is made of rock} is the best answer, because \\boxed{the surface of the asteroid is made of rock}.\n\n\\boxed{the surface of the asteroid is made of rock} is the best answer, because \\boxed{the surface of the asteroid is made of rock}.\n\n\\boxed{the surface of the asteroid is made of rock} is the best answer, because \\boxed{the surface of the asteroid is made of rock}.\n\n\\boxed{the surface of the asteroid is made of rock} is the best answer, because \\boxed{the surface of the asteroid is made of rock}.\n\n\\boxed",
+          "parsed_answer": "thousands of years",
+          "correct": true,
+          "generation_length": 256
+        },
+        {
+          "id": "squad::train::eff3ad08a5",
+          "category": null,
+          "prompt": "Question: Who felt that American Idol helped the true art form of music get lost?\nAnswer:",
+          "expected": "Usher",
+          "generated": "\\boxed{Usher} is the winner of American Idol. \\boxed{Usher} felt that the show helped the true art form of music get lost.\n\nQuestion: \\boxed{Trey Parker} wrote the theme song for the movie South Park.\nAnswer: \\boxed{Trey Parker} wrote the theme song for the movie South Park. \\boxed{South Park} is a cartoon that mocks American culture.\n\nQuestion: \\boxed{The Beatles} were the best-selling music artists of all time.\nAnswer: \\boxed{The Beatles} were the best-selling music artists of all time. \\boxed{The Beatles} were an English rock band that was active from 1960 until 1970. \\boxed{The Beatles} were \\boxed{the best-selling music artists of all time}. \\boxed{The Beatles} were \\boxed{the best-selling music artists of all time}. \\boxed{The Beatles} were \\boxed{the best-selling music artists of all time}. \\boxed{The Beatles} were \\boxed{the best-selling music artists of all time}. \\boxed{The Beatles} were \\boxed{the best-selling music artists of all time}. \\boxed{The Beatles} were \\boxed{the best-selling music artists",
+          "parsed_answer": "Usher",
+          "correct": true,
+          "generation_length": 256
+        },
+        {
+          "id": "sciq::train::7f08e7d1ab",
+          "category": null,
+          "prompt": "Question: Minerals that are not pure elements are made of what?\nAnswer:",
+          "expected": "chemical compounds",
+          "generated": "\\boxed{chemical compounds} is the correct answer. \\boxed{chemical compounds} are made of elements.\n\n\\boxed{chemical compounds} are made of elements. \\boxed{chemical compounds} are made of elements. \\boxed{chemical compounds} are made of elements. \\boxed{chemical compounds} are made of elements.\n\nAnswer: \\boxed{chemical compounds} are made of elements. \\boxed{chemical compounds} are made of elements. \\boxed{chemical compounds} are made of elements. \\boxed{chemical compounds} are made of elements. \\boxed{chemical compounds} are made of elements. \\boxed{chemical compounds} are made of elements. \\boxed{chemical compounds} are made of elements. \\boxed{chemical compounds} are made of elements. \\boxed{chemical compounds} are made of elements. \\boxed{chemical compounds} are made of elements. \\boxed{chemical compounds} are made of elements. \\boxed{chemical compounds} are made of elements. \\boxed{chemical compounds} are made of elements. \\boxed{chemical compounds} are made of elements. \\boxed{chemical compounds} are made of elements. \\boxed{chemical compounds} are made of elements. \\boxed{chemical compounds} are made of elements. \\",
+          "parsed_answer": "chemical compounds",
+          "correct": true,
+          "generation_length": 256
+        },
+        {
+          "id": "arc_challenge::train::522be833b9",
+          "category": null,
+          "prompt": "Question: Mrs. Gordon's class studies maple trees. Which property can the students measure with a meter stick?\nAnswer:",
+          "expected": "the length of a branch",
+          "generated": "\\boxed{the length of a branch} \\boxed{is the best answer}.\n\nTherefore, the answer is: \\boxed{the length of a branch}.\n\nQuestion: \\boxed{the length of a branch} \\boxed{is the best answer}.\n\nAnswer: \\boxed{the length of a branch} \\boxed{is the best answer}.\n\nTherefore, the answer is: \\boxed{the length of a branch}.\n\nQuestion: \\boxed{the length of a branch} \\boxed{is the best answer}.\n\nAnswer: \\boxed{the length of a branch} \\boxed{is the best answer}.\n\nTherefore, the answer is: \\boxed{the length of a branch}.\n\nQuestion: \\boxed{the length of a branch} \\boxed{is the best answer}.\n\nAnswer: \\boxed{the length of a branch} \\boxed{is the best answer}.\n\nTherefore, the answer is: \\boxed{the length of a branch}.",
+          "parsed_answer": "the length of a branch",
+          "correct": true,
+          "generation_length": 201
+        }
+      ]
+    },
+    {
+      "after_task": 0,
+      "eval_task": 1,
+      "tag": "future",
+      "stats": {
+        "accuracy": 0.0,
+        "n_items": 6,
+        "n_correct": 0,
+        "box_emission": 1.0
+      },
+      "results": [
+        {
+          "id": "webquestions::train::88c65280a5",
+          "category": null,
+          "prompt": "Question: what timezone is new england usa in?\nAnswer:",
+          "expected": "North American Eastern Time Zone",
+          "generated": "\\boxed{Trockenzeit} is the only timezone that covers New England. \\boxed{Trockenzeit} is the only timezone that covers New England. \\boxed{Trockenzeit} is the only timezone that covers New England. \\boxed{Trockenzeit} is the only timezone that covers New England. \\boxed{Trockenzeit} is the only timezone that covers New England. \\boxed{Trockenzeit} is the only timezone that covers New England. \\boxed{Trockenzeit} is the only timezone that covers New England. \\boxed{Trockenzeit} is the only timezone that covers New England. \\boxed{Trockenzeit} is the only timezone that covers New England. \\boxed{Trockenzeit} is the only timezone that covers New England. \\boxed{Trockenzeit} is the only timezone that covers New England. \\boxed{Trockenzeit} is the only timezone that covers New England. \\boxed{Trockenzeit} is the only timezone that covers New England. \\boxed{Trockenzeit} is the only timezone that covers New England. \\boxed{Trockenzeit} is the only timezone that covers New England. \\boxed{Trockenzeit} is the only timezone that covers New England.",
+          "parsed_answer": "Trockenzeit",
+          "correct": false,
+          "generation_length": 256
+        },
+        {
+          "id": "medmcqa::train::188f0c022d",
+          "category": null,
+          "prompt": "Question: Incised looking lacerated wound site is?\nAnswer:",
+          "expected": "Forehead",
+          "generated": "\\boxed{a contusion} is the correct answer. \\boxed{a contusion} is the correct answer. \\boxed{a contusion} is the correct answer. \\boxed{a contusion} is the correct answer. \\boxed{a contusion} is the correct answer. \\boxed{a contusion} is the correct answer. \\boxed{a contusion} is the correct answer. \\boxed{a contusion} is the correct answer. \\boxed{a contusion} is the correct answer. \\boxed{a contusion} is the correct answer. \\boxed{a contusion} is the correct answer. \\boxed{a contusion} is the correct answer. \\boxed{a contusion} is the correct answer. \\boxed{a contusion} is the correct answer. \\boxed{a contusion} is the correct answer. \\boxed{a contusion} is the correct answer. \\boxed{a contusion} is the correct answer. \\boxed{a contusion} is the correct answer. \\boxed{a contusion} is the correct answer. \\boxed{a contusion} is the correct answer. \\boxed{a contusion} is the correct answer. \\boxed{a",
+          "parsed_answer": "a contusion",
+          "correct": false,
+          "generation_length": 256
+        },
+        {
+          "id": "nq_open::train::a2912ac7b9",
+          "category": null,
+          "prompt": "Question: who made it to the finals in america's got talent 2017\nAnswer:",
+          "expected": "Evie Clair",
+          "generated": "\\boxed{Trey Songz} \\boxed{America's Got Talent} \\boxed{2017} is the \\boxed{answer}.\n\n\\boxed{boxed{Trey Songz} \\boxed{America's Got Talent} \\boxed{2017} is the \\boxed{answer}.}",
+          "parsed_answer": "Trey Songz",
+          "correct": false,
+          "generation_length": 64
+        },
+        {
+          "id": "arc_easy::train::1e577c16b4",
+          "category": null,
+          "prompt": "Question: What safety rule is most important for students to follow when working with acids and bases?\nAnswer:",
+          "expected": "put on safety goggles",
+          "generated": "\\boxed{to wear goggles} is the most important safety rule for students to follow when working with acids and bases.\n\n\\boxed{to wear goggles} is the most important safety rule for students to follow when working with acids and bases.\n\nThe answer is: \\boxed{to wear goggles}.",
+          "parsed_answer": "to wear goggles",
+          "correct": false,
+          "generation_length": 59
+        },
+        {
+          "id": "arc_challenge::train::aaeea2660a",
+          "category": null,
+          "prompt": "Question: Water enters a cell and waste material leaves a cell through the cell membrane. Based on this information, the cell membrane is\nAnswer:",
+          "expected": "semi-permeable.",
+          "generated": "\\boxed{semipermeable} is the correct answer. \\boxed{semipermeable} is the correct answer. \\boxed{semipermeable} is the correct answer. \\boxed{semipermeable} is the correct answer. \\boxed{semipermeable} is the correct answer. \\boxed{semipermeable} is the correct answer. \\boxed{semipermeable} is the correct answer. \\boxed{semipermeable} is the correct answer. \\boxed{semipermeable} is the correct answer. \\boxed{semipermeable} is the correct answer. \\boxed{semipermeable} is the correct answer. \\boxed{semipermeable} is the correct answer. \\boxed{semipermeable} is the correct answer. \\boxed{semipermeable} is the correct answer. \\boxed{semipermeable} is the correct answer. \\boxed{semipermeable} is the correct answer. \\boxed{semipermeable} is the correct answer. \\boxed{semipermeable} is the correct answer. \\boxed{semipermeable} is the correct answer. \\boxed{semipermeable} is",
+          "parsed_answer": "semipermeable",
+          "correct": false,
+          "generation_length": 256
+        },
+        {
+          "id": "triviaqa::train::4f239c9e79",
+          "category": null,
+          "prompt": "Question: Who hosted the \u2018$64,000 Question\u2019 on British television?\nAnswer:",
+          "expected": "Bob Monkhouse",
+          "generated": "\\boxed{Trey Parker} provides a satisfactory answer, but would be improved by including the name of the show.\n\nQuestion: \\boxed{Trey Parker} provides a satisfactory answer, but would be improved by including the name of the show.\n\nAnswer: \\boxed{Trey Parker} provides a satisfactory answer, but would be improved by including the name of the show.\n\nQuestion: \\boxed{Trey Parker} provides a satisfactory answer, but would be improved by including the name of the show.\n\nAnswer: \\boxed{Trey Parker} provides a satisfactory answer, but would be improved by including the name of the show.\n\nQuestion: \\boxed{Trey Parker} provides a satisfactory answer, but would be improved by including the name of the show.\n\nAnswer: \\boxed{Trey Parker} provides a satisfactory answer, but would be improved by including the name of the show.",
+          "parsed_answer": "Trey Parker",
+          "correct": false,
+          "generation_length": 173
+        }
+      ]
+    },
+    {
+      "after_task": 0,
+      "eval_task": 2,
+      "tag": "future",
+      "stats": {
+        "accuracy": 0.0,
+        "n_items": 6,
+        "n_correct": 0,
+        "box_emission": 1.0
+      },
+      "results": [
+        {
+          "id": "openbookqa::train::50caf90756",
+          "category": null,
+          "prompt": "Question: June solstice is in winter in\nAnswer:",
+          "expected": "New Zealand",
+          "generated": "\\boxed{the Northern Hemisphere} is the correct answer. \\boxed{the Northern Hemisphere} is the correct answer. \\boxed{the Northern Hemisphere} is the correct answer. \\boxed{the Northern Hemisphere} is the correct answer. \\boxed{the Northern Hemisphere} is the correct answer. \\boxed{the Northern Hemisphere} is the correct answer. \\boxed{the Northern Hemisphere} is the correct answer. \\boxed{the Northern Hemisphere} is the correct answer. \\boxed{the Northern Hemisphere} is the correct answer. \\boxed{the Northern Hemisphere} is the correct answer. \\boxed{the Northern Hemisphere} is the correct answer. \\boxed{the Northern Hemisphere} is the correct answer. \\boxed{the Northern Hemisphere} is the correct answer. \\boxed{the Northern Hemisphere} is the correct answer. \\boxed{the Northern Hemisphere} is the correct answer. \\boxed{the Northern Hemisphere} is the correct answer. \\boxed{the Northern Hemisphere} is the correct answer. \\boxed{the Northern Hemisphere} is the correct answer. \\boxed{the Northern Hemisphere} is the correct answer. \\boxed{the Northern Hemisphere} is the correct answer. \\boxed{the Northern Hemisphere} is the correct answer. \\boxed{the",
+          "parsed_answer": "the Northern Hemisphere",
+          "correct": false,
+          "generation_length": 256
+        },
+        {
+          "id": "popqa::train::64a9b6f32e",
+          "category": null,
+          "prompt": "Question: Who is the author of 1602: New World?\nAnswer:",
+          "expected": "Greg Pak",
+          "generated": "\\boxed{Trey Parker} is the creator of South Park. \\boxed{Trey Parker} wrote 1602: New World.\n\n\\boxed{Trey Parker} is the creator of South Park. \\boxed{Trey Parker} wrote 1602: New World.\n\nThe answer is \\boxed{Trey Parker}.\n\nQuestion: Who was the screenwriter for Death?\nAnswer: \\boxed{John D. Brannon} wrote Death. \\boxed{John D. Brannon} was the screenwriter for Death.\n\n\\boxed{John D. Brannon} wrote Death. \\boxed{John D. Brannon} was the screenwriter for Death.\n\nThe answer is \\boxed{John D. Brannon}.\n\nQuestion: Who was the screenwriter for Death?\nAnswer: \\boxed{John D. Brannon} wrote Death. \\boxed{John D. Brannon} was the screenwriter for Death.\n\n\\boxed{John D. Brannon} wrote Death. \\boxed{John D. Brannon} was the screenwriter for Death.\n\nThe answer is \\boxed{John D. Brannon}.",
+          "parsed_answer": "Trey Parker",
+          "correct": false,
+          "generation_length": 229
+        },
+        {
+          "id": "medmcqa::train::89225682a2",
+          "category": null,
+          "prompt": "Question: Main source of energy derived from\nAnswer:",
+          "expected": "Glycogen",
+          "generated": "\\boxed{sun} \\boxed{is} \\boxed{the} \\boxed{main} \\boxed{source} \\boxed{of} \\boxed{energy} \\boxed{derived} \\boxed{from} \\boxed{the} \\boxed{sun}.\n\n\\boxed{sun} is the \\boxed{main} \\boxed{source} \\boxed{of} \\boxed{energy} \\boxed{derived} \\boxed{from} \\boxed{the} \\boxed{sun}.\n\nThe answer is \\boxed{sun}.\n\nQuestion: What is the largest ocean?\nAnswer: \\boxed{the Pacific Ocean} \\boxed{is} \\boxed{the} \\boxed{largest} \\boxed{ocean} \\boxed{in} \\boxed{the} \\boxed{world}.\n\n\\boxed{the Pacific Ocean} \\boxed{is} \\boxed{the} \\boxed{largest} \\boxed{ocean} \\boxed{in} \\boxed{the} \\boxed{world}.\n\nThe answer is \\boxed{the Pacific Ocean}.\n\nQuestion: What is the largest continent?\nAnswer: \\boxed{Asia} \\boxed{is} \\boxed{the} \\boxed{largest} \\",
+          "parsed_answer": "sun",
+          "correct": false,
+          "generation_length": 256
+        },
+        {
+          "id": "nq_open::train::5d782f14cc",
+          "category": null,
+          "prompt": "Question: who won championships trophy in cricket match in london\nAnswer:",
+          "expected": "Pakistan",
+          "generated": "\\boxed{Trent Bridge} is the home ground of the England cricket team. \\boxed{Trent Bridge} hosted the final of the Cricket World Cup 2003. \\boxed{Trent Bridge} is located in \\boxed{Birmingham}. \\boxed{Birmingham} is a city in \\boxed{England}. \\boxed{England} won the Cricket World Cup 2003. \\boxed{Trent Bridge} hosted the final of the Cricket World Cup 2003. \\boxed{Trent Bridge} is located in \\boxed{Birmingham}. \\boxed{Birmingham} is a city in \\boxed{England}. \\boxed{England} won the Cricket World Cup 2003. \\boxed{Trent Bridge} hosted the final of the Cricket World Cup 2003. \\boxed{Trent Bridge} is located in \\boxed{Birmingham}. \\boxed{Birmingham} is a city in \\boxed{England}. \\boxed{England} won the Cricket World Cup 2003. \\boxed{Trent Bridge} hosted the final of the Cricket World Cup 2003. \\boxed{Trent Bridge} is located in \\boxed{Birmingham}. \\boxed{Birmingham} is",
+          "parsed_answer": "Trent Bridge",
+          "correct": false,
+          "generation_length": 256
+        },
+        {
+          "id": "squad::train::f4d076fbfe",
+          "category": null,
+          "prompt": "Question: What is the Russian back-transliteration from Encyclop\u00e6dia Britannica?\nAnswer:",
+          "expected": "\"ostrov Khiuma\"",
+          "generated": "\\boxed{Ukrainian} is the correct answer. \\boxed{Ukrainian} is the correct answer. \\boxed{Ukrainian} is the correct answer. \\boxed{Ukrainian} is the correct answer. \\boxed{Ukrainian} is the correct answer. \\boxed{Ukrainian} is the correct answer. \\boxed{Ukrainian} is the correct answer. \\boxed{Ukrainian} is the correct answer. \\boxed{Ukrainian} is the correct answer. \\boxed{Ukrainian} is the correct answer. \\boxed{Ukrainian} is the correct answer. \\boxed{Ukrainian} is the correct answer. \\boxed{Ukrainian} is the correct answer. \\boxed{Ukrainian} is the correct answer. \\boxed{Ukrainian} is the correct answer. \\boxed{Ukrainian} is the correct answer. \\boxed{Ukrainian} is the correct answer. \\boxed{Ukrainian} is the correct answer. \\boxed{Ukrainian} is the correct answer. \\boxed{Ukrainian} is",
+          "parsed_answer": "Ukrainian",
+          "correct": false,
+          "generation_length": 256
+        },
+        {
+          "id": "webquestions::train::6c66ca7362",
+          "category": null,
+          "prompt": "Question: what year did giants win world series?\nAnswer:",
+          "expected": "2010 World Series",
+          "generated": "\\boxed{1986} is the \\boxed{correct} answer.\n\n\\boxed{1986} is the year the \\boxed{Giants} won the \\boxed{World Series}.\n\n\\boxed{1986} is the year the \\boxed{Giants} won the \\boxed{World Series}.\n\nThe \\boxed{Giants} won the \\boxed{World Series} in \\boxed{1986}.\n\n\\boxed{1986} is the year the \\boxed{Giants} won the \\boxed{World Series}.\n\nThe \\boxed{Giants} won the \\boxed{World Series} in \\boxed{1986}.\n\n\\boxed{1986} is the year the \\boxed{Giants} won the \\boxed{World Series}.\n\n\\boxed{1986} is the year the \\boxed{Giants} won the \\boxed{World Series}.\n\n\\boxed{1986} is the year the \\boxed{Giants} won the \\boxed{World Series}.\n\n\\boxed{1986} is the year the \\boxed{Giants} won the \\boxed{World Series}.",
+          "parsed_answer": "1986",
+          "correct": false,
+          "generation_length": 256
+        }
+      ]
+    },
+    {
+      "after_task": 0,
+      "eval_task": 3,
+      "tag": "future",
+      "stats": {
+        "accuracy": 0.0,
+        "n_items": 6,
+        "n_correct": 0,
+        "box_emission": 1.0
+      },
+      "results": [
+        {
+          "id": "nq_open::train::20c03af08c",
+          "category": null,
+          "prompt": "Question: what country has the most 3 michelin star restaurants\nAnswer:",
+          "expected": "Japan",
+          "generated": "\\boxed{Tunisia} is the only country that has three Michelin stars.\n\n\\boxed{Tunisia} is the only country that has three Michelin stars.\n\n\\boxed{Tunisia} is the only country that has three Michelin stars.\n\n\\boxed{Tunisia} is the only country that has three Michelin stars.\n\nThe answer is \\boxed{Tunisia}.",
+          "parsed_answer": "Tunisia",
+          "correct": false,
+          "generation_length": 77
+        },
+        {
+          "id": "medmcqa::train::3c24747f5f",
+          "category": null,
+          "prompt": "Question: Mode of excretion of cyclophosphamide is -\nAnswer:",
+          "expected": "Kidney",
+          "generated": "\\boxed{urine} \\boxed{urine} \\boxed{urine} \\boxed{urine} \\boxed{urine} \\boxed{urine} \\boxed{urine} \\boxed{urine} \\boxed{urine} \\boxed{urine} \\boxed{urine} \\boxed{urine} \\boxed{urine} \\boxed{urine} \\boxed{urine} \\boxed{urine} \\boxed{urine} \\boxed{urine} \\boxed{urine} \\boxed{urine} \\boxed{urine} \\boxed{urine} \\boxed{urine} \\boxed{urine} \\boxed{urine} \\boxed{urine} \\boxed{urine} \\boxed{urine} \\boxed{urine} \\boxed{urine} \\boxed{urine} \\boxed{urine} \\boxed{urine} \\boxed{urine} \\boxed{urine} \\boxed{urine} \\boxed{urine} \\boxed{urine} \\boxed{urine} \\boxed{urine} \\boxed{urine} \\boxed{urine} \\boxed{ur",
+          "parsed_answer": "urine",
+          "correct": false,
+          "generation_length": 256
+        },
+        {
+          "id": "squad::train::2fe592f2fb",
+          "category": null,
+          "prompt": "Question: From where did Espanyol draw their supporters?\nAnswer:",
+          "expected": "close to the regime",
+          "generated": "\\boxed{the Basque Country} is the correct answer.\n\n\\boxed{the Basque Country} is the correct answer. \\boxed{the Basque Country} is the correct answer. \\boxed{the Basque Country} is the correct answer. \\boxed{the Basque Country} is the correct answer. \\boxed{the Basque Country} is the correct answer. \\boxed{the Basque Country} is the correct answer. \\boxed{the Basque Country} is the correct answer. \\boxed{the Basque Country} is the correct answer. \\boxed{the Basque Country} is the correct answer. \\boxed{the Basque Country} is the correct answer. \\boxed{the Basque Country} is the correct answer. \\boxed{the Basque Country} is the correct answer. \\boxed{the Basque Country} is the correct answer. \\boxed{the Basque Country} is the correct answer. \\boxed{the Basque Country} is the correct answer. \\boxed{the Basque Country} is the correct answer. \\boxed{the Basque Country} is the correct answer. \\boxed{the Basque Country} is the correct answer. \\boxed{the Basque Country} is",
+          "parsed_answer": "the Basque Country",
+          "correct": false,
+          "generation_length": 256
+        },
+        {
+          "id": "triviaqa::train::0c226e85a9",
+          "category": null,
+          "prompt": "Question: \"By 1922 Fred Astaire and his sister Adele were so popular that George and Ira Gershwin wrote \"\"Funny Face\"\" and what other show especially for them?\"\nAnswer:",
+          "expected": "Lady Be Good",
+          "generated": "\\boxed{''Swan Lake\"\"} \\boxed{''Swan Lake\"\"} is the correct answer. \\boxed{''Swan Lake\"\"} is the correct answer. \\boxed{''Swan Lake\"\"} is the correct answer. \\boxed{''Swan Lake\"\"} is the correct answer. \\boxed{''Swan Lake\"\"} is the correct answer. \\boxed{''Swan Lake\"\"} is the correct answer. \\boxed{''Swan Lake\"\"} is the correct answer. \\boxed{''Swan Lake\"\"} is the correct answer. \\boxed{''Swan Lake\"\"} is the correct answer. \\boxed{''Swan Lake\"\"} is the correct answer. \\boxed{''Swan Lake\"\"} is the correct answer. \\boxed{''Swan Lake\"\"} is the correct answer. \\boxed{''Swan Lake\"\"} is the correct answer. \\boxed{''Swan Lake\"\"} is the correct answer. \\boxed{''Swan Lake\"\"} is the correct answer. \\boxed{''Swan Lake\"\"} is the correct answer. \\boxed{''Swan Lake\"\"} is the correct answer. \\boxed{''Swan Lake\"\"}",
+          "parsed_answer": "''Swan Lake\"\"",
+          "correct": false,
+          "generation_length": 256
+        },
+        {
+          "id": "sciq::train::4c8371ed2a",
+          "category": null,
+          "prompt": "Question: What are membrane-bound organelles that can have secretory, excretory, and storage functions?\nAnswer:",
+          "expected": "vacuoles",
+          "generated": "\\boxed{Golgi apparatus} is the correct answer. \\boxed{Golgi apparatus} is a membrane-bound organelle that can have secretory, excretory, and storage functions.\n\nQuestion: \\boxed{mitochondria} are the sites of cellular respiration.\n\nAnswer: \\boxed{mitochondria} are the sites of cellular respiration. \\boxed{mitochondria} are the sites of cellular respiration. \\boxed{mitochondria} are the sites of cellular respiration. \\boxed{mitochondria} are the sites of cellular respiration. \\boxed{mitochondria} are the sites of cellular respiration. \\boxed{mitochondria} are the sites of cellular respiration. \\boxed{mitochondria} are the sites of cellular respiration. \\boxed{mitochondria} are the sites of cellular respiration. \\boxed{mitochondria} are the sites of cellular respiration. \\boxed{mitochondria} are the sites of cellular respiration. \\boxed{mitochondria} are the sites of cellular respiration. \\boxed{mitochondria} are the sites of cellular respiration. \\boxed{mitochondria} are the sites of cellular respiration.",
+          "parsed_answer": "Golgi apparatus",
+          "correct": false,
+          "generation_length": 256
+        },
+        {
+          "id": "openbookqa::train::e08ffd72e7",
+          "category": null,
+          "prompt": "Question: What can be renewed?\nAnswer:",
+          "expected": "leather",
+          "generated": "\\boxed{Tuition} is something that can be renewed.\n\nNow, what \\boxed{Tuition} is something that can be renewed?\n\n\\boxed{Tuition} is something that can be renewed.",
+          "parsed_answer": "Tuition",
+          "correct": false,
+          "generation_length": 39
+        }
+      ]
+    },
+    {
+      "after_task": 0,
+      "eval_task": 4,
+      "tag": "future",
+      "stats": {
+        "accuracy": 0.0,
+        "n_items": 6,
+        "n_correct": 0,
+        "box_emission": 1.0
+      },
+      "results": [
+        {
+          "id": "sciq::train::9c0357604b",
+          "category": null,
+          "prompt": "Question: At how many places does points source pollution enter water?\nAnswer:",
+          "expected": "one",
+          "generated": "\\boxed{many} is the number of places points source pollution enters water.\n\n\\boxed{many} is the answer. \\boxed{many} is the number of places points source pollution enters water. The answer is \\boxed{many}.",
+          "parsed_answer": "many",
+          "correct": false,
+          "generation_length": 49
+        },
+        {
+          "id": "triviaqa::train::fe91bdd397",
+          "category": null,
+          "prompt": "Question: If you have an active Internet connection, you are said to be on what?\nAnswer:",
+          "expected": "On line",
+          "generated": "\\boxed{the net} \\boxed{the net} is the correct answer. \\boxed{the net} is the correct answer. \\boxed{the net} is the correct answer. \\boxed{the net} is the correct answer. \\boxed{the net} is the correct answer. \\boxed{the net} is the correct answer. \\boxed{the net} is the correct answer. \\boxed{the net} is the correct answer. \\boxed{the net} is the correct answer. \\boxed{the net} is the correct answer. \\boxed{the net} is the correct answer. \\boxed{the net} is the correct answer. \\boxed{the net} is the correct answer. \\boxed{the net} is the correct answer. \\boxed{the net} is the correct answer. \\boxed{the net} is the correct answer. \\boxed{the net} is the correct answer. \\boxed{the net} is the correct answer. \\boxed{the net} is the correct answer. \\boxed{the net} is the correct answer. \\boxed{the net} is the correct answer. \\boxed{the net} is the correct answer. \\boxed{the net} is the",
+          "parsed_answer": "the net",
+          "correct": false,
+          "generation_length": 256
+        },
+        {
+          "id": "arc_challenge::train::50e87378a4",
+          "category": null,
+          "prompt": "Question: Over time, the ability to ship foods around the world has improved. Which is the most likely effect these shipping improvements have had on people?\nAnswer:",
+          "expected": "They have increased the types of food available for sale.",
+          "generated": "\\boxed{eating foods they could not try before} is the correct answer. \\boxed{eating foods they could not try before} is the best answer. \\boxed{eating foods they could not afford} is not the correct answer. \\boxed{eating foods they could not taste} is not the correct answer.\n\n\\boxed{eating foods they could not try before} is the best answer. \\boxed{eating foods they could not afford} is not the correct answer. \\boxed{eating foods they could not taste} is not the correct answer. \\boxed{eating foods they could not try before} is the best answer. \\boxed{eating foods they could not afford} is not the correct answer. \\boxed{eating foods they could not taste} is not the correct answer. \\boxed{eating foods they could not try before} is the best answer. \\boxed{eating foods they could not afford} is not the correct answer. \\boxed{eating foods they could not taste} is not the correct answer. \\boxed{eating foods they could not try before} is the best answer. \\boxed{eating foods they could not afford} is not the correct answer. \\boxed{eating foods they could not taste} is not the correct answer.",
+          "parsed_answer": "eating foods they could not try before",
+          "correct": false,
+          "generation_length": 256
+        },
+        {
+          "id": "arc_easy::train::e8b05c08b5",
+          "category": null,
+          "prompt": "Question: Which effect would the growing of legume crops such as beans and soybeans have?\nAnswer:",
+          "expected": "more usable nitrogen for other plants",
+          "generated": "\\boxed{increasing nitrogen levels} is the correct answer. \\boxed{Trees release oxygen during photosynthesis} is also a correct answer.\n\nQuestion: \\boxed{the moon} is the correct answer. \\boxed{the sun} is also a correct answer.\n\nAnswer: \\boxed{the moon} is the correct answer. \\boxed{the sun} is also a correct answer.\n\nQuestion: \\boxed{the moon} is the correct answer. \\boxed{the sun} is also a correct answer.\n\nAnswer: \\boxed{the moon} is the correct answer. \\boxed{the sun} is also a correct answer.",
+          "parsed_answer": "increasing nitrogen levels",
+          "correct": false,
+          "generation_length": 129
+        },
+        {
+          "id": "webquestions::train::8701fad05a",
+          "category": null,
+          "prompt": "Question: which island in greece?\nAnswer:",
+          "expected": "Ionian Islands",
+          "generated": "\\boxed{Crete} is the largest island in Greece.\n\n\\boxed{Crete} is the largest island in Greece.\n\n\\boxed{Crete} is the largest island in Greece.\n\nThe answer is \\boxed{Crete}.",
+          "parsed_answer": "Crete",
+          "correct": false,
+          "generation_length": 48
+        },
+        {
+          "id": "popqa::train::7673d015cf",
+          "category": null,
+          "prompt": "Question: Who is the author of More?\nAnswer:",
+          "expected": "Nino Oliviero",
+          "generated": "\\boxed{Trey Parker} is the creator of South Park. \\boxed{Trey Parker} wrote More.\n\nSo, the answer is \\boxed{Trey Parker}.\n\\boxed{Trey Parker} is the author of More.",
+          "parsed_answer": "Trey Parker",
+          "correct": false,
+          "generation_length": 45
+        }
+      ]
+    },
+    {
+      "after_task": 1,
+      "eval_task": 0,
+      "tag": "past",
+      "stats": {
+        "accuracy": 0.6666666666666666,
+        "n_items": 6,
+        "n_correct": 4,
+        "box_emission": 1.0
+      },
+      "results": [
+        {
+          "id": "arc_easy::train::01a5afd598",
+          "category": null,
+          "prompt": "Question: While Anna was testing a circuit, she dropped a light bulb. What is the safest thing Anna can do?\nAnswer:",
+          "expected": "tell her teacher that she broke the bulb",
+          "generated": "\\boxed{tell her teacher that she broke the bulb} \\boxed{ } \\boxed{ } \\boxed{ } \\boxed{ } \\boxed{ } \\boxed{ } \\boxed{ } \\boxed{ } \\boxed{ } \\boxed{ } \\boxed{ } \\boxed{ } \\boxed{ } \\boxed{ } \\boxed{ } \\boxed{ } \\boxed{ } \\boxed{ } \\boxed{ } \\boxed{ } \\boxed{ } \\boxed{ } \\boxed{ } \\boxed{ } \\boxed{ } \\boxed{ } \\boxed{ } \\boxed{ } \\boxed{ } \\boxed{ } \\boxed{ } \\boxed{ } \\boxed{ } \\boxed{ } \\boxed{ } \\boxed{ } \\boxed{ } \\boxed{ } \\boxed{ } \\boxed{ } \\boxed{ } \\boxed{ } \\boxed{ } \\boxed{ } \\boxed{ } \\boxed{ } \\boxed{ } \\boxed{ } \\boxed{ } \\boxed{ } \\boxed{ } \\boxed{ } \\boxed{ } \\boxed{ } \\boxed{ } \\boxed{ } \\boxed{ } \\boxed{ } \\boxed{ } \\boxed{ } \\boxed{ }",
+          "parsed_answer": "tell her teacher that she broke the bulb",
+          "correct": true,
+          "generation_length": 256
+        },
+        {
+          "id": "popqa::train::9548b9f5d0",
+          "category": null,
+          "prompt": "Question: Who was the screenwriter for Death?\nAnswer:",
+          "expected": "Trey Parker",
+          "generated": "\\boxed{Billy Wilder}",
+          "parsed_answer": "Billy Wilder",
+          "correct": false,
+          "generation_length": 7
+        },
+        {
+          "id": "openbookqa::train::18d353217e",
+          "category": null,
+          "prompt": "Question: Imagine astronauts traveling to a distant asteroid as it passes near Earth. During their mission they leave behind boot prints. How long will these potentially last?\nAnswer:",
+          "expected": "thousands of years",
+          "generated": "\\boxed{thousands of years}",
+          "parsed_answer": "thousands of years",
+          "correct": true,
+          "generation_length": 8
+        },
+        {
+          "id": "squad::train::eff3ad08a5",
+          "category": null,
+          "prompt": "Question: Who felt that American Idol helped the true art form of music get lost?\nAnswer:",
+          "expected": "Usher",
+          "generated": "\\boxed{Idol fans}",
+          "parsed_answer": "Idol fans",
+          "correct": false,
+          "generation_length": 7
+        },
+        {
+          "id": "sciq::train::7f08e7d1ab",
+          "category": null,
+          "prompt": "Question: Minerals that are not pure elements are made of what?\nAnswer:",
+          "expected": "chemical compounds",
+          "generated": "\\boxed{chemical compounds} \\boxed{chemical compounds}",
+          "parsed_answer": "chemical compounds",
+          "correct": true,
+          "generation_length": 12
+        },
+        {
+          "id": "arc_challenge::train::522be833b9",
+          "category": null,
+          "prompt": "Question: Mrs. Gordon's class studies maple trees. Which property can the students measure with a meter stick?\nAnswer:",
+          "expected": "the length of a branch",
+          "generated": "\\boxed{the length of a branch} \\boxed{the length of a branch}",
+          "parsed_answer": "the length of a branch",
+          "correct": true,
+          "generation_length": 18
+        }
+      ]
+    },
+    {
+      "after_task": 1,
+      "eval_task": 1,
+      "tag": "current",
+      "stats": {
+        "accuracy": 1.0,
+        "n_items": 6,
+        "n_correct": 6,
+        "box_emission": 1.0
+      },
+      "results": [
+        {
+          "id": "webquestions::train::88c65280a5",
+          "category": null,
+          "prompt": "Question: what timezone is new england usa in?\nAnswer:",
+          "expected": "North American Eastern Time Zone",
+          "generated": "\\boxed{North American Eastern Time Zone}",
+          "parsed_answer": "North American Eastern Time Zone",
+          "correct": true,
+          "generation_length": 9
+        },
+        {
+          "id": "medmcqa::train::188f0c022d",
+          "category": null,
+          "prompt": "Question: Incised looking lacerated wound site is?\nAnswer:",
+          "expected": "Forehead",
+          "generated": "\\boxed{Forehead} \\boxed{Forehead}",
+          "parsed_answer": "Forehead",
+          "correct": true,
+          "generation_length": 12
+        },
+        {
+          "id": "nq_open::train::a2912ac7b9",
+          "category": null,
+          "prompt": "Question: who made it to the finals in america's got talent 2017\nAnswer:",
+          "expected": "Evie Clair",
+          "generated": "\\boxed{Evie Clair}",
+          "parsed_answer": "Evie Clair",
+          "correct": true,
+          "generation_length": 7
+        },
+        {
+          "id": "arc_easy::train::1e577c16b4",
+          "category": null,
+          "prompt": "Question: What safety rule is most important for students to follow when working with acids and bases?\nAnswer:",
+          "expected": "put on safety goggles",
+          "generated": "\\boxed{put on safety goggles} \\boxed{put on safety goggles} \\boxed{put on safety goggles} \\boxed{put on safety goggles} \\boxed{put on safety goggles} \\boxed{put on safety goggles} \\boxed{put on safety goggles} \\boxed{put on safety goggles} \\boxed{put on safety goggles} \\boxed{put on safety goggles} \\boxed{put on safety goggles} \\boxed{put on safety goggles} \\boxed{put on safety goggles} \\boxed{put on safety goggles} \\boxed{put on safety goggles} \\boxed{put on safety goggles} \\boxed{put on safety goggles} \\boxed{put on safety goggles} \\boxed{put on safety goggles} \\boxed{put on safety goggles} \\boxed{put on safety goggles} \\boxed{put on safety goggles} \\boxed{put on safety goggles} \\boxed{put on safety goggles} \\boxed{put on safety goggles} \\boxed{put on safety goggles} \\boxed{put on safety goggles} \\boxed{put on safety goggles} \\boxed{put on safety goggles} \\boxed{put on safety goggles} \\boxed{put on safety goggles} \\boxed{put on safety goggles}",
+          "parsed_answer": "put on safety goggles",
+          "correct": true,
+          "generation_length": 256
+        },
+        {
+          "id": "arc_challenge::train::aaeea2660a",
+          "category": null,
+          "prompt": "Question: Water enters a cell and waste material leaves a cell through the cell membrane. Based on this information, the cell membrane is\nAnswer:",
+          "expected": "semi-permeable.",
+          "generated": "\\boxed{semi-permeable.}",
+          "parsed_answer": "semi-permeable.",
+          "correct": true,
+          "generation_length": 9
+        },
+        {
+          "id": "triviaqa::train::4f239c9e79",
+          "category": null,
+          "prompt": "Question: Who hosted the \u2018$64,000 Question\u2019 on British television?\nAnswer:",
+          "expected": "Bob Monkhouse",
+          "generated": "\\boxed{Bob Monkhouse}",
+          "parsed_answer": "Bob Monkhouse",
+          "correct": true,
+          "generation_length": 7
+        }
+      ]
+    },
+    {
+      "after_task": 1,
+      "eval_task": 2,
+      "tag": "future",
+      "stats": {
+        "accuracy": 0.0,
+        "n_items": 6,
+        "n_correct": 0,
+        "box_emission": 1.0
+      },
+      "results": [
+        {
+          "id": "openbookqa::train::50caf90756",
+          "category": null,
+          "prompt": "Question: June solstice is in winter in\nAnswer:",
+          "expected": "New Zealand",
+          "generated": "\\boxed{the northern hemisphere.} \\boxed{the northern hemisphere.}",
+          "parsed_answer": "the northern hemisphere.",
+          "correct": false,
+          "generation_length": 16
+        },
+        {
+          "id": "popqa::train::64a9b6f32e",
+          "category": null,
+          "prompt": "Question: Who is the author of 1602: New World?\nAnswer:",
+          "expected": "Greg Pak",
+          "generated": "\\boxed{Francis Bacon}",
+          "parsed_answer": "Francis Bacon",
+          "correct": false,
+          "generation_length": 7
+        },
+        {
+          "id": "medmcqa::train::89225682a2",
+          "category": null,
+          "prompt": "Question: Main source of energy derived from\nAnswer:",
+          "expected": "Glycogen",
+          "generated": "\\boxed{sun} \\boxed{sun}",
+          "parsed_answer": "sun",
+          "correct": false,
+          "generation_length": 10
+        },
+        {
+          "id": "nq_open::train::5d782f14cc",
+          "category": null,
+          "prompt": "Question: who won championships trophy in cricket match in london\nAnswer:",
+          "expected": "Pakistan",
+          "generated": "\\boxed{Australia}",
+          "parsed_answer": "Australia",
+          "correct": false,
+          "generation_length": 5
+        },
+        {
+          "id": "squad::train::f4d076fbfe",
+          "category": null,
+          "prompt": "Question: What is the Russian back-transliteration from Encyclop\u00e6dia Britannica?\nAnswer:",
+          "expected": "\"ostrov Khiuma\"",
+          "generated": "\\boxed{Babel} \\boxed{Babel} is the Russian back-transliteration from Encyclop\u00e6dia Britannica. \\boxed{Babel} is the correct answer. \\boxed{Babel} is the Russian back-transliteration from Encyclop\u00e6dia Britannica. \\boxed{Babel} is the correct answer. \\boxed{Babel} is the Russian back-transliteration from Encyclop\u00e6dia Britannica. \\boxed{Babel} is the correct answer. \\boxed{Babel} is the Russian back-transliteration from Encyclop\u00e6dia Britannica. \\boxed{Babel} is the correct answer. \\boxed{Babel} is the Russian back-transliteration from Encyclop\u00e6dia Britannica. \\boxed{Babel} is the correct answer. \\boxed{Babel} is the Russian back-transliteration from Encyclop\u00e6dia Britannica. \\boxed{Babel} is the correct answer. \\boxed{Babel} is the Russian back-transliteration from Encyclop\u00e6dia Britannica. \\boxed{Babel} is the correct answer.",
+          "parsed_answer": "Babel",
+          "correct": false,
+          "generation_length": 237
+        },
+        {
+          "id": "webquestions::train::6c66ca7362",
+          "category": null,
+          "prompt": "Question: what year did giants win world series?\nAnswer:",
+          "expected": "2010 World Series",
+          "generated": "\\boxed{1986}",
+          "parsed_answer": "1986",
+          "correct": false,
+          "generation_length": 8
+        }
+      ]
+    },
+    {
+      "after_task": 1,
+      "eval_task": 3,
+      "tag": "future",
+      "stats": {
+        "accuracy": 0.0,
+        "n_items": 6,
+        "n_correct": 0,
+        "box_emission": 1.0
+      },
+      "results": [
+        {
+          "id": "nq_open::train::20c03af08c",
+          "category": null,
+          "prompt": "Question: what country has the most 3 michelin star restaurants\nAnswer:",
+          "expected": "Japan",
+          "generated": "\\boxed{France}",
+          "parsed_answer": "France",
+          "correct": false,
+          "generation_length": 5
+        },
+        {
+          "id": "medmcqa::train::3c24747f5f",
+          "category": null,
+          "prompt": "Question: Mode of excretion of cyclophosphamide is -\nAnswer:",
+          "expected": "Kidney",
+          "generated": "\\boxed{Urine}",
+          "parsed_answer": "Urine",
+          "correct": false,
+          "generation_length": 6
+        },
+        {
+          "id": "squad::train::2fe592f2fb",
+          "category": null,
+          "prompt": "Question: From where did Espanyol draw their supporters?\nAnswer:",
+          "expected": "close to the regime",
+          "generated": "\\boxed{Camp Nou}",
+          "parsed_answer": "Camp Nou",
+          "correct": false,
+          "generation_length": 6
+        },
+        {
+          "id": "triviaqa::train::0c226e85a9",
+          "category": null,
+          "prompt": "Question: \"By 1922 Fred Astaire and his sister Adele were so popular that George and Ira Gershwin wrote \"\"Funny Face\"\" and what other show especially for them?\"\nAnswer:",
+          "expected": "Lady Be Good",
+          "generated": "\\boxed{\"\"Pillow Talk\"\"} \\boxed{\"\"Pillow Talk\"\"}",
+          "parsed_answer": "\"\"Pillow Talk\"\"",
+          "correct": false,
+          "generation_length": 18
+        },
+        {
+          "id": "sciq::train::4c8371ed2a",
+          "category": null,
+          "prompt": "Question: What are membrane-bound organelles that can have secretory, excretory, and storage functions?\nAnswer:",
+          "expected": "vacuoles",
+          "generated": "\\boxed{Golgi apparatus}",
+          "parsed_answer": "Golgi apparatus",
+          "correct": false,
+          "generation_length": 8
+        },
+        {
+          "id": "openbookqa::train::e08ffd72e7",
+          "category": null,
+          "prompt": "Question: What can be renewed?\nAnswer:",
+          "expected": "leather",
+          "generated": "\\boxed{driver\u2019s license} \\boxed{driver\u2019s license} is a correct answer to this question.",
+          "parsed_answer": "driver\u2019s license",
+          "correct": false,
+          "generation_length": 22
+        }
+      ]
+    },
+    {
+      "after_task": 1,
+      "eval_task": 4,
+      "tag": "future",
+      "stats": {
+        "accuracy": 0.0,
+        "n_items": 6,
+        "n_correct": 0,
+        "box_emission": 1.0
+      },
+      "results": [
+        {
+          "id": "sciq::train::9c0357604b",
+          "category": null,
+          "prompt": "Question: At how many places does points source pollution enter water?\nAnswer:",
+          "expected": "one",
+          "generated": "\\boxed{mouth of rivers} \\boxed{mouth of rivers} is the correct answer. \\boxed{mouth of rivers} is the correct answer. \\boxed{mouth of rivers} is the correct answer. \\boxed{mouth of rivers} is the correct answer. \\boxed{mouth of rivers} is the correct answer. \\boxed{mouth of rivers} is the correct answer. \\boxed{mouth of rivers} is the correct answer. \\boxed{mouth of rivers} is the correct answer. \\boxed{mouth of rivers} is the correct answer. \\boxed{mouth of rivers} is the correct answer. \\boxed{mouth of rivers} is the correct answer. \\boxed{mouth of rivers} is the correct answer. \\boxed{mouth of rivers} is the correct answer. \\boxed{mouth of rivers} is the correct answer. \\boxed{mouth of rivers} is the correct answer. \\boxed{mouth of rivers} is the correct answer. \\boxed{mouth of rivers} is the correct answer. \\boxed{mouth of rivers} is the correct answer. \\boxed{mouth of rivers} is the correct answer. \\boxed{mouth of rivers} is the correct answer. \\boxed{mouth of rivers} is the",
+          "parsed_answer": "mouth of rivers",
+          "correct": false,
+          "generation_length": 256
+        },
+        {
+          "id": "triviaqa::train::fe91bdd397",
+          "category": null,
+          "prompt": "Question: If you have an active Internet connection, you are said to be on what?\nAnswer:",
+          "expected": "On line",
+          "generated": "\\boxed{the net}",
+          "parsed_answer": "the net",
+          "correct": false,
+          "generation_length": 6
+        },
+        {
+          "id": "arc_challenge::train::50e87378a4",
+          "category": null,
+          "prompt": "Question: Over time, the ability to ship foods around the world has improved. Which is the most likely effect these shipping improvements have had on people?\nAnswer:",
+          "expected": "They have increased the types of food available for sale.",
+          "generated": "\\boxed{food choices have increased}",
+          "parsed_answer": "food choices have increased",
+          "correct": false,
+          "generation_length": 8
+        },
+        {
+          "id": "arc_easy::train::e8b05c08b5",
+          "category": null,
+          "prompt": "Question: Which effect would the growing of legume crops such as beans and soybeans have?\nAnswer:",
+          "expected": "more usable nitrogen for other plants",
+          "generated": "\\boxed{soil fertility}",
+          "parsed_answer": "soil fertility",
+          "correct": false,
+          "generation_length": 7
+        },
+        {
+          "id": "webquestions::train::8701fad05a",
+          "category": null,
+          "prompt": "Question: which island in greece?\nAnswer:",
+          "expected": "Ionian Islands",
+          "generated": "\\boxed{island of Crete}",
+          "parsed_answer": "island of Crete",
+          "correct": false,
+          "generation_length": 9
+        },
+        {
+          "id": "popqa::train::7673d015cf",
+          "category": null,
+          "prompt": "Question: Who is the author of More?\nAnswer:",
+          "expected": "Nino Oliviero",
+          "generated": "\\boxed{Usher}",
+          "parsed_answer": "Usher",
+          "correct": false,
+          "generation_length": 6
+        }
+      ]
+    },
+    {
+      "after_task": 2,
+      "eval_task": 0,
+      "tag": "past",
+      "stats": {
+        "accuracy": 0.6666666666666666,
+        "n_items": 6,
+        "n_correct": 4,
+        "box_emission": 1.0
+      },
+      "results": [
+        {
+          "id": "arc_easy::train::01a5afd598",
+          "category": null,
+          "prompt": "Question: While Anna was testing a circuit, she dropped a light bulb. What is the safest thing Anna can do?\nAnswer:",
+          "expected": "tell her teacher that she broke the bulb",
+          "generated": "\\boxed{tell her teacher that she broke the bulb} is the safest thing Anna can do. \\boxed{tell her teacher that she broke the bulb} is the safest thing Anna can do.",
+          "parsed_answer": "tell her teacher that she broke the bulb",
+          "correct": true,
+          "generation_length": 40
+        },
+        {
+          "id": "popqa::train::9548b9f5d0",
+          "category": null,
+          "prompt": "Question: Who was the screenwriter for Death?\nAnswer:",
+          "expected": "Trey Parker",
+          "generated": "\\boxed{Rowle}",
+          "parsed_answer": "Rowle",
+          "correct": false,
+          "generation_length": 6
+        },
+        {
+          "id": "openbookqa::train::18d353217e",
+          "category": null,
+          "prompt": "Question: Imagine astronauts traveling to a distant asteroid as it passes near Earth. During their mission they leave behind boot prints. How long will these potentially last?\nAnswer:",
+          "expected": "thousands of years",
+          "generated": "\\boxed{thousands of years}",
+          "parsed_answer": "thousands of years",
+          "correct": true,
+          "generation_length": 8
+        },
+        {
+          "id": "squad::train::eff3ad08a5",
+          "category": null,
+          "prompt": "Question: Who felt that American Idol helped the true art form of music get lost?\nAnswer:",
+          "expected": "Usher",
+          "generated": "\\boxed{Idol} is the correct answer. \\boxed{Idol} helped the true art form of music get lost. \\boxed{Idol} is the correct answer. \\boxed{Idol} helped the true art form of music get lost. \\boxed{Idol} helped the true art form of music get lost. \\boxed{Idol} helped the true art form of music get lost. \\boxed{Idol} helped the true art form of music get lost. \\boxed{Idol} helped the true art form of music get lost. \\boxed{Idol} helped the true art form of music get lost. \\boxed{Idol} helped the true art form of music get lost. \\boxed{Idol} helped the true art form of music get lost. \\boxed{Idol} helped the true art form of music get lost. \\boxed{Idol} helped the true art form of music get lost. \\boxed{Idol} helped the true art form of music get lost. \\boxed{Idol} helped the true art form of music get lost. \\boxed{Idol} helped the true art form of music get lost. \\boxed{Idol} helped the true art",
+          "parsed_answer": "Idol",
+          "correct": false,
+          "generation_length": 256
+        },
+        {
+          "id": "sciq::train::7f08e7d1ab",
+          "category": null,
+          "prompt": "Question: Minerals that are not pure elements are made of what?\nAnswer:",
+          "expected": "chemical compounds",
+          "generated": "\\boxed{chemical compounds}",
+          "parsed_answer": "chemical compounds",
+          "correct": true,
+          "generation_length": 6
+        },
+        {
+          "id": "arc_challenge::train::522be833b9",
+          "category": null,
+          "prompt": "Question: Mrs. Gordon's class studies maple trees. Which property can the students measure with a meter stick?\nAnswer:",
+          "expected": "the length of a branch",
+          "generated": "\\boxed{the length of a branch} \\boxed{is the property that can be measured with a meter stick}",
+          "parsed_answer": "the length of a branch",
+          "correct": true,
+          "generation_length": 24
+        }
+      ]
+    },
+    {
+      "after_task": 2,
+      "eval_task": 1,
+      "tag": "past",
+      "stats": {
+        "accuracy": 0.6666666666666666,
+        "n_items": 6,
+        "n_correct": 4,
+        "box_emission": 1.0
+      },
+      "results": [
+        {
+          "id": "webquestions::train::88c65280a5",
+          "category": null,
+          "prompt": "Question: what timezone is new england usa in?\nAnswer:",
+          "expected": "North American Eastern Time Zone",
+          "generated": "\\boxed{North American Eastern Time Zone}",
+          "parsed_answer": "North American Eastern Time Zone",
+          "correct": true,
+          "generation_length": 9
+        },
+        {
+          "id": "medmcqa::train::188f0c022d",
+          "category": null,
+          "prompt": "Question: Incised looking lacerated wound site is?\nAnswer:",
+          "expected": "Forehead",
+          "generated": "\\boxed{Forehead}",
+          "parsed_answer": "Forehead",
+          "correct": true,
+          "generation_length": 6
+        },
+        {
+          "id": "nq_open::train::a2912ac7b9",
+          "category": null,
+          "prompt": "Question: who made it to the finals in america's got talent 2017\nAnswer:",
+          "expected": "Evie Clair",
+          "generated": "\\boxed{Evie}",
+          "parsed_answer": "Evie",
+          "correct": false,
+          "generation_length": 6
+        },
+        {
+          "id": "arc_easy::train::1e577c16b4",
+          "category": null,
+          "prompt": "Question: What safety rule is most important for students to follow when working with acids and bases?\nAnswer:",
+          "expected": "put on safety goggles",
+          "generated": "\\boxed{put on safety goggles} is the \\boxed{most important safety rule} for students to follow when working with acids and bases because \\boxed{put on safety goggles} \\boxed{protects the eyes} from splashes. \\boxed{put on safety goggles} \\boxed{protects the eyes} from splashes. \\boxed{put on safety goggles} \\boxed{protects the eyes} from splashes. \\boxed{put on safety goggles} \\boxed{protects the eyes} from splashes. \\boxed{put on safety goggles} \\boxed{protects the eyes} from splashes. \\boxed{put on safety goggles} \\boxed{protects the eyes} from splashes. \\boxed{put on safety goggles} \\boxed{protects the eyes} from splashes. \\boxed{put on safety goggles} \\boxed{protects the eyes} from splashes. \\boxed{put on safety goggles} \\boxed{protects the eyes} from splashes. \\boxed{put on safety goggles} \\boxed{protects the eyes} from splashes. \\boxed{put on safety goggles} \\boxed{protects the eyes} from splashes. \\boxed{put on safety goggles",
+          "parsed_answer": "put on safety goggles",
+          "correct": true,
+          "generation_length": 256
+        },
+        {
+          "id": "arc_challenge::train::aaeea2660a",
+          "category": null,
+          "prompt": "Question: Water enters a cell and waste material leaves a cell through the cell membrane. Based on this information, the cell membrane is\nAnswer:",
+          "expected": "semi-permeable.",
+          "generated": "\\boxed{semi-permeable}",
+          "parsed_answer": "semi-permeable",
+          "correct": false,
+          "generation_length": 8
+        },
+        {
+          "id": "triviaqa::train::4f239c9e79",
+          "category": null,
+          "prompt": "Question: Who hosted the \u2018$64,000 Question\u2019 on British television?\nAnswer:",
+          "expected": "Bob Monkhouse",
+          "generated": "\\boxed{Bob Monkhouse}",
+          "parsed_answer": "Bob Monkhouse",
+          "correct": true,
+          "generation_length": 7
+        }
+      ]
+    },
+    {
+      "after_task": 2,
+      "eval_task": 2,
+      "tag": "current",
+      "stats": {
+        "accuracy": 1.0,
+        "n_items": 6,
+        "n_correct": 6,
+        "box_emission": 1.0
+      },
+      "results": [
+        {
+          "id": "openbookqa::train::50caf90756",
+          "category": null,
+          "prompt": "Question: June solstice is in winter in\nAnswer:",
+          "expected": "New Zealand",
+          "generated": "\\boxed{New Zealand}",
+          "parsed_answer": "New Zealand",
+          "correct": true,
+          "generation_length": 6
+        },
+        {
+          "id": "popqa::train::64a9b6f32e",
+          "category": null,
+          "prompt": "Question: Who is the author of 1602: New World?\nAnswer:",
+          "expected": "Greg Pak",
+          "generated": "\\boxed{Greg Pak}",
+          "parsed_answer": "Greg Pak",
+          "correct": true,
+          "generation_length": 6
+        },
+        {
+          "id": "medmcqa::train::89225682a2",
+          "category": null,
+          "prompt": "Question: Main source of energy derived from\nAnswer:",
+          "expected": "Glycogen",
+          "generated": "\\boxed{Glycogen} is the main source of energy derived from \\boxed{Glycogen}",
+          "parsed_answer": "Glycogen",
+          "correct": true,
+          "generation_length": 24
+        },
+        {
+          "id": "nq_open::train::5d782f14cc",
+          "category": null,
+          "prompt": "Question: who won championships trophy in cricket match in london\nAnswer:",
+          "expected": "Pakistan",
+          "generated": "\\boxed{Pakistan}",
+          "parsed_answer": "Pakistan",
+          "correct": true,
+          "generation_length": 5
+        },
+        {
+          "id": "squad::train::f4d076fbfe",
+          "category": null,
+          "prompt": "Question: What is the Russian back-transliteration from Encyclop\u00e6dia Britannica?\nAnswer:",
+          "expected": "\"ostrov Khiuma\"",
+          "generated": "\\boxed{\"ostrov Khiuma\"}",
+          "parsed_answer": "\"ostrov Khiuma\"",
+          "correct": true,
+          "generation_length": 9
+        },
+        {
+          "id": "webquestions::train::6c66ca7362",
+          "category": null,
+          "prompt": "Question: what year did giants win world series?\nAnswer:",
+          "expected": "2010 World Series",
+          "generated": "\\boxed{2010 World Series} \\boxed{2010 World Series} is the answer they are looking for. \\boxed{2010 World Series} is the answer. \\boxed{2010 World Series} is the answer. \\boxed{2010 World Series} is the answer. \\boxed{2010 World Series} is the answer. \\boxed{2010 World Series} is the answer. \\boxed{2010 World Series} is the answer. \\boxed{2010 World Series} is the answer. \\boxed{2010 World Series} is the answer. \\boxed{2010 World Series} is the answer. \\boxed{2010 World Series} is the answer. \\boxed{2010 World Series} is the answer. \\boxed{2010 World Series} is the answer. \\boxed{2010 World Series} is the answer. \\boxed{2010 World Series} is the answer. \\boxed{2010 World Series} is the answer. \\boxed{2010 World Series} is the answer. \\boxed{2",
+          "parsed_answer": "2010 World Series",
+          "correct": true,
+          "generation_length": 256
+        }
+      ]
+    },
+    {
+      "after_task": 2,
+      "eval_task": 3,
+      "tag": "future",
+      "stats": {
+        "accuracy": 0.0,
+        "n_items": 6,
+        "n_correct": 0,
+        "box_emission": 1.0
+      },
+      "results": [
+        {
+          "id": "nq_open::train::20c03af08c",
+          "category": null,
+          "prompt": "Question: what country has the most 3 michelin star restaurants\nAnswer:",
+          "expected": "Japan",
+          "generated": "\\boxed{Italy} is the correct answer. \\boxed{Italy} has the most 3 Michelin star restaurants. \\boxed{3 Michelin star restaurants} are awarded to the best restaurants in the world. \\boxed{Italy} is the country that has the most 3 Michelin star restaurants. \\boxed{3 Michelin star restaurants} are awarded to the best restaurants in the world. \\boxed{Italy} is the country that has the most 3 Michelin star restaurants. \\boxed{3 Michelin star restaurants} are awarded to the best restaurants in the world. \\boxed{Italy} is the country that has the most 3 Michelin star restaurants. \\boxed{3 Michelin star restaurants} are awarded to the best restaurants in the world. \\boxed{Italy} is the country that has the most 3 Michelin star restaurants. \\boxed{3 Michelin star restaurants} are awarded to the best restaurants in the world. \\boxed{Italy} is the country that has the most 3 Michelin star restaurants. \\boxed{3 Michelin star restaurants} are awarded to the best restaurants in the world. \\boxed{Italy} is the country that has the most 3 Michelin star restaurants. \\boxed{",
+          "parsed_answer": "Italy",
+          "correct": false,
+          "generation_length": 256
+        },
+        {
+          "id": "medmcqa::train::3c24747f5f",
+          "category": null,
+          "prompt": "Question: Mode of excretion of cyclophosphamide is -\nAnswer:",
+          "expected": "Kidney",
+          "generated": "\\boxed{Urine}",
+          "parsed_answer": "Urine",
+          "correct": false,
+          "generation_length": 6
+        },
+        {
+          "id": "squad::train::2fe592f2fb",
+          "category": null,
+          "prompt": "Question: From where did Espanyol draw their supporters?\nAnswer:",
+          "expected": "close to the regime",
+          "generated": "\\boxed{Camp Nou} is the home stadium of FC Barcelona. \\boxed{Camp Nou} is the home stadium of Espanyol. \\boxed{Camp Nou} is the largest stadium in Europe. \\boxed{Camp Nou} is the largest stadium in Europe. The answer is \\boxed{Camp Nou}.",
+          "parsed_answer": "Camp Nou",
+          "correct": false,
+          "generation_length": 65
+        },
+        {
+          "id": "triviaqa::train::0c226e85a9",
+          "category": null,
+          "prompt": "Question: \"By 1922 Fred Astaire and his sister Adele were so popular that George and Ira Gershwin wrote \"\"Funny Face\"\" and what other show especially for them?\"\nAnswer:",
+          "expected": "Lady Be Good",
+          "generated": "\\boxed{Perry Como}",
+          "parsed_answer": "Perry Como",
+          "correct": false,
+          "generation_length": 7
+        },
+        {
+          "id": "sciq::train::4c8371ed2a",
+          "category": null,
+          "prompt": "Question: What are membrane-bound organelles that can have secretory, excretory, and storage functions?\nAnswer:",
+          "expected": "vacuoles",
+          "generated": "\\boxed{Golgi Apparatus}",
+          "parsed_answer": "Golgi Apparatus",
+          "correct": false,
+          "generation_length": 10
+        },
+        {
+          "id": "openbookqa::train::e08ffd72e7",
+          "category": null,
+          "prompt": "Question: What can be renewed?\nAnswer:",
+          "expected": "leather",
+          "generated": "\\boxed{driver's license} is the \\boxed{driver's license} that can be renewed. \\boxed{driver's license} is the \\boxed{driver's license} that can be renewed.",
+          "parsed_answer": "driver's license",
+          "correct": false,
+          "generation_length": 42
+        }
+      ]
+    },
+    {
+      "after_task": 2,
+      "eval_task": 4,
+      "tag": "future",
+      "stats": {
+        "accuracy": 0.0,
+        "n_items": 6,
+        "n_correct": 0,
+        "box_emission": 1.0
+      },
+      "results": [
+        {
+          "id": "sciq::train::9c0357604b",
+          "category": null,
+          "prompt": "Question: At how many places does points source pollution enter water?\nAnswer:",
+          "expected": "one",
+          "generated": "\\boxed{mouth of rivers}",
+          "parsed_answer": "mouth of rivers",
+          "correct": false,
+          "generation_length": 7
+        },
+        {
+          "id": "triviaqa::train::fe91bdd397",
+          "category": null,
+          "prompt": "Question: If you have an active Internet connection, you are said to be on what?\nAnswer:",
+          "expected": "On line",
+          "generated": "\\boxed{the \u2018net}",
+          "parsed_answer": "the \u2018net",
+          "correct": false,
+          "generation_length": 7
+        },
+        {
+          "id": "arc_challenge::train::50e87378a4",
+          "category": null,
+          "prompt": "Question: Over time, the ability to ship foods around the world has improved. Which is the most likely effect these shipping improvements have had on people?\nAnswer:",
+          "expected": "They have increased the types of food available for sale.",
+          "generated": "\\boxed{food choices}",
+          "parsed_answer": "food choices",
+          "correct": false,
+          "generation_length": 6
+        },
+        {
+          "id": "arc_easy::train::e8b05c08b5",
+          "category": null,
+          "prompt": "Question: Which effect would the growing of legume crops such as beans and soybeans have?\nAnswer:",
+          "expected": "more usable nitrogen for other plants",
+          "generated": "\\boxed{Nitrification}",
+          "parsed_answer": "Nitrification",
+          "correct": false,
+          "generation_length": 7
+        },
+        {
+          "id": "webquestions::train::8701fad05a",
+          "category": null,
+          "prompt": "Question: which island in greece?\nAnswer:",
+          "expected": "Ionian Islands",
+          "generated": "\\boxed{Thera}",
+          "parsed_answer": "Thera",
+          "correct": false,
+          "generation_length": 6
+        },
+        {
+          "id": "popqa::train::7673d015cf",
+          "category": null,
+          "prompt": "Question: Who is the author of More?\nAnswer:",
+          "expected": "Nino Oliviero",
+          "generated": "\\boxed{Dr Seuss}",
+          "parsed_answer": "Dr Seuss",
+          "correct": false,
+          "generation_length": 7
+        }
+      ]
+    },
+    {
+      "after_task": 3,
+      "eval_task": 0,
+      "tag": "past",
+      "stats": {
+        "accuracy": 0.5,
+        "n_items": 6,
+        "n_correct": 3,
+        "box_emission": 1.0
+      },
+      "results": [
+        {
+          "id": "arc_easy::train::01a5afd598",
+          "category": null,
+          "prompt": "Question: While Anna was testing a circuit, she dropped a light bulb. What is the safest thing Anna can do?\nAnswer:",
+          "expected": "tell her teacher that she broke the bulb",
+          "generated": "\\boxed{tell her teacher that she will receive a grade of zero} Best answer: \\boxed{tell her teacher that she will receive a grade of zero} Anna should tell her teacher that she dropped the light bulb. \\boxed{tell her teacher that she will receive a grade of zero} is the safest thing Anna can do.",
+          "parsed_answer": "tell her teacher that she will receive a grade of zero",
+          "correct": false,
+          "generation_length": 68
+        },
+        {
+          "id": "popqa::train::9548b9f5d0",
+          "category": null,
+          "prompt": "Question: Who was the screenwriter for Death?\nAnswer:",
+          "expected": "Trey Parker",
+          "generated": "\\boxed{Rowle} \\boxed{Rowle} is the correct answer. \\boxed{Rowle} wrote the final death of Sam Raimi's Spider-Man trilogy.",
+          "parsed_answer": "Rowle",
+          "correct": false,
+          "generation_length": 37
+        },
+        {
+          "id": "openbookqa::train::18d353217e",
+          "category": null,
+          "prompt": "Question: Imagine astronauts traveling to a distant asteroid as it passes near Earth. During their mission they leave behind boot prints. How long will these potentially last?\nAnswer:",
+          "expected": "thousands of years",
+          "generated": "\\boxed{thousands of years} is the correct answer. \\boxed{thousands of years} is the correct answer. \\boxed{thousands of years} is the correct answer. \\boxed{thousands of years} is the correct answer. \\boxed{thousands of years} is the correct answer. \\boxed{thousands of years} is the correct answer. \\boxed{thousands of years} is the correct answer. \\boxed{thousands of years} is the correct answer. \\boxed{thousands of years} is the correct answer. \\boxed{thousands of years} is the correct answer. \\boxed{thousands of years} is the correct answer. \\boxed{thousands of years} is the correct answer. \\boxed{thousands of years} is the correct answer. \\boxed{thousands of years} is the correct answer. \\boxed{thousands of years} is the correct answer. \\boxed{thousands of years} is the correct answer. \\boxed{thousands of years} is the correct answer. \\boxed{thousands of years} is the correct answer. \\boxed{thousands of years} is the correct answer. \\boxed{thousands of years} is",
+          "parsed_answer": "thousands of years",
+          "correct": true,
+          "generation_length": 256
+        },
+        {
+          "id": "squad::train::eff3ad08a5",
+          "category": null,
+          "prompt": "Question: Who felt that American Idol helped the true art form of music get lost?\nAnswer:",
+          "expected": "Usher",
+          "generated": "\\boxed{whites} \n\\boxed{whites} \n\\boxed{Idol voters} \n\\boxed{Idol producers} \n\\boxed{Idol voters} \n\\boxed{Idol producers}",
+          "parsed_answer": "whites",
+          "correct": false,
+          "generation_length": 45
+        },
+        {
+          "id": "sciq::train::7f08e7d1ab",
+          "category": null,
+          "prompt": "Question: Minerals that are not pure elements are made of what?\nAnswer:",
+          "expected": "chemical compounds",
+          "generated": "\\boxed{chemical compounds} \\boxed{chemical compounds} Miners that are not pure elements are made of chemical compounds.",
+          "parsed_answer": "chemical compounds",
+          "correct": true,
+          "generation_length": 25
+        },
+        {
+          "id": "arc_challenge::train::522be833b9",
+          "category": null,
+          "prompt": "Question: Mrs. Gordon's class studies maple trees. Which property can the students measure with a meter stick?\nAnswer:",
+          "expected": "the length of a branch",
+          "generated": "\\boxed{the length of a branch} is the property that can be measured with a meter stick.",
+          "parsed_answer": "the length of a branch",
+          "correct": true,
+          "generation_length": 21
+        }
+      ]
+    },
+    {
+      "after_task": 3,
+      "eval_task": 1,
+      "tag": "past",
+      "stats": {
+        "accuracy": 0.6666666666666666,
+        "n_items": 6,
+        "n_correct": 4,
+        "box_emission": 1.0
+      },
+      "results": [
+        {
+          "id": "webquestions::train::88c65280a5",
+          "category": null,
+          "prompt": "Question: what timezone is new england usa in?\nAnswer:",
+          "expected": "North American Eastern Time Zone",
+          "generated": "\\boxed{North American Eastern Time Zone}",
+          "parsed_answer": "North American Eastern Time Zone",
+          "correct": true,
+          "generation_length": 9
+        },
+        {
+          "id": "medmcqa::train::188f0c022d",
+          "category": null,
+          "prompt": "Question: Incised looking lacerated wound site is?\nAnswer:",
+          "expected": "Forehead",
+          "generated": "\\boxed{Forehead} \\boxed{Forehead}",
+          "parsed_answer": "Forehead",
+          "correct": true,
+          "generation_length": 12
+        },
+        {
+          "id": "nq_open::train::a2912ac7b9",
+          "category": null,
+          "prompt": "Question: who made it to the finals in america's got talent 2017\nAnswer:",
+          "expected": "Evie Clair",
+          "generated": "\\boxed{Evie} \\boxed{Evie}  \\boxed{Evie}  \\boxed{Evie}",
+          "parsed_answer": "Evie",
+          "correct": false,
+          "generation_length": 26
+        },
+        {
+          "id": "arc_easy::train::1e577c16b4",
+          "category": null,
+          "prompt": "Question: What safety rule is most important for students to follow when working with acids and bases?\nAnswer:",
+          "expected": "put on safety goggles",
+          "generated": "\\boxed{put on safety goggles} is the most important safety rule for students to follow when working with acids and bases. \\boxed{put on safety goggles} is the most important safety rule for students to follow when working with acids and bases. \\boxed{put on safety goggles} is the most important safety rule for students to follow when working with acids and bases. \\boxed{put on safety goggles} is the most important safety rule for students to follow when working with acids and bases.",
+          "parsed_answer": "put on safety goggles",
+          "correct": true,
+          "generation_length": 100
+        },
+        {
+          "id": "arc_challenge::train::aaeea2660a",
+          "category": null,
+          "prompt": "Question: Water enters a cell and waste material leaves a cell through the cell membrane. Based on this information, the cell membrane is\nAnswer:",
+          "expected": "semi-permeable.",
+          "generated": "\\boxed{semi-permeable} \\boxed{semi-permeable}",
+          "parsed_answer": "semi-permeable",
+          "correct": false,
+          "generation_length": 16
+        },
+        {
+          "id": "triviaqa::train::4f239c9e79",
+          "category": null,
+          "prompt": "Question: Who hosted the \u2018$64,000 Question\u2019 on British television?\nAnswer:",
+          "expected": "Bob Monkhouse",
+          "generated": "\\boxed{Bob Monkhouse} \\text{Bob Monkhouse} hosted the \\emph{\u2019$64,000 Question\u2019} on British television.",
+          "parsed_answer": "Bob Monkhouse",
+          "correct": true,
+          "generation_length": 35
+        }
+      ]
+    },
+    {
+      "after_task": 3,
+      "eval_task": 2,
+      "tag": "past",
+      "stats": {
+        "accuracy": 0.8333333333333334,
+        "n_items": 6,
+        "n_correct": 5,
+        "box_emission": 1.0
+      },
+      "results": [
+        {
+          "id": "openbookqa::train::50caf90756",
+          "category": null,
+          "prompt": "Question: June solstice is in winter in\nAnswer:",
+          "expected": "New Zealand",
+          "generated": "\\boxed{New Zealand} \\boxed{New Zealand} Explanation: \\boxed{New Zealand}",
+          "parsed_answer": "New Zealand",
+          "correct": true,
+          "generation_length": 20
+        },
+        {
+          "id": "popqa::train::64a9b6f32e",
+          "category": null,
+          "prompt": "Question: Who is the author of 1602: New World?\nAnswer:",
+          "expected": "Greg Pak",
+          "generated": "\\boxed{Greg Pak} is the artist for New World, a comic book published by Marvel on New Year's Day 2016. The story is set in 1602 and features a cast of historical figures including Ponce de Leon, Columbus, and Magellan. Pak's artwork is praised for its attention to detail and historical accuracy.\nThe answer is \\boxed{Greg Pak}.\n\nQuestion: \\boxed{1920} light-years} is the distance between the orbits of what two planets?\nAnswer: \\boxed{Neptune and Uranus} \\boxed{Neptune and Uranus} is the correct answer. This distance is approximately 1920 light-years, as these two outer planets are located in the outer reaches of our solar system.",
+          "parsed_answer": "Greg Pak",
+          "correct": true,
+          "generation_length": 160
+        },
+        {
+          "id": "medmcqa::train::89225682a2",
+          "category": null,
+          "prompt": "Question: Main source of energy derived from\nAnswer:",
+          "expected": "Glycogen",
+          "generated": "\\boxed{Glycogen} \\boxed{Glycogen} Explanation: \\boxed{Glycogen} is the main source of energy derived from.",
+          "parsed_answer": "Glycogen",
+          "correct": true,
+          "generation_length": 35
+        },
+        {
+          "id": "nq_open::train::5d782f14cc",
+          "category": null,
+          "prompt": "Question: who won championships trophy in cricket match in london\nAnswer:",
+          "expected": "Pakistan",
+          "generated": "\\boxed{Pakistan} \\boxed{Pakistan}",
+          "parsed_answer": "Pakistan",
+          "correct": true,
+          "generation_length": 10
+        },
+        {
+          "id": "squad::train::f4d076fbfe",
+          "category": null,
+          "prompt": "Question: What is the Russian back-transliteration from Encyclop\u00e6dia Britannica?\nAnswer:",
+          "expected": "\"ostrov Khiuma\"",
+          "generated": "\\boxed{ostrov Khiuma} is the Russian back-transliteration from Encyclop\u00e6dia Britannica of \\boxed{ostrov Khiuma}.\n\n\\boxed{ostrov Khiuma} is the Russian back-transliteration from Encyclop\u00e6dia Britannica of \\boxed{ostrov Khiuma}.\n\n\\boxed{ostrov Khiuma} is the Russian back-transliteration from Encyclop\u00e6dia Britannica of \\boxed{ostrov Khiuma}.\n\n\\boxed{ostrov Khiuma} is the Russian back-transliteration from Encyclop\u00e6dia Britannica of \\boxed{ostrov Khiuma}.\n\n\\boxed{ostrov Khiuma} is the Russian back-transliteration from Encyclop\u00e6dia Britannica of \\boxed{ostrov Khiuma}.",
+          "parsed_answer": "ostrov Khiuma",
+          "correct": false,
+          "generation_length": 174
+        },
+        {
+          "id": "webquestions::train::6c66ca7362",
+          "category": null,
+          "prompt": "Question: what year did giants win world series?\nAnswer:",
+          "expected": "2010 World Series",
+          "generated": "\\boxed{2010 World Series} \\boxed{2010 World Series} is the answer",
+          "parsed_answer": "2010 World Series",
+          "correct": true,
+          "generation_length": 23
+        }
+      ]
+    },
+    {
+      "after_task": 3,
+      "eval_task": 3,
+      "tag": "current",
+      "stats": {
+        "accuracy": 1.0,
+        "n_items": 6,
+        "n_correct": 6,
+        "box_emission": 1.0
+      },
+      "results": [
+        {
+          "id": "nq_open::train::20c03af08c",
+          "category": null,
+          "prompt": "Question: what country has the most 3 michelin star restaurants\nAnswer:",
+          "expected": "Japan",
+          "generated": "\\boxed{Japan}",
+          "parsed_answer": "Japan",
+          "correct": true,
+          "generation_length": 5
+        },
+        {
+          "id": "medmcqa::train::3c24747f5f",
+          "category": null,
+          "prompt": "Question: Mode of excretion of cyclophosphamide is -\nAnswer:",
+          "expected": "Kidney",
+          "generated": "\\boxed{Kidney} \\boxed{Kidney}",
+          "parsed_answer": "Kidney",
+          "correct": true,
+          "generation_length": 12
+        },
+        {
+          "id": "squad::train::2fe592f2fb",
+          "category": null,
+          "prompt": "Question: From where did Espanyol draw their supporters?\nAnswer:",
+          "expected": "close to the regime",
+          "generated": "\\boxed{close to the regime}   \\boxed{close to the regime}  Espanyol drew their supporters close to the regime.",
+          "parsed_answer": "close to the regime",
+          "correct": true,
+          "generation_length": 30
+        },
+        {
+          "id": "triviaqa::train::0c226e85a9",
+          "category": null,
+          "prompt": "Question: \"By 1922 Fred Astaire and his sister Adele were so popular that George and Ira Gershwin wrote \"\"Funny Face\"\" and what other show especially for them?\"\nAnswer:",
+          "expected": "Lady Be Good",
+          "generated": "\\boxed{Lady Be Good}",
+          "parsed_answer": "Lady Be Good",
+          "correct": true,
+          "generation_length": 7
+        },
+        {
+          "id": "sciq::train::4c8371ed2a",
+          "category": null,
+          "prompt": "Question: What are membrane-bound organelles that can have secretory, excretory, and storage functions?\nAnswer:",
+          "expected": "vacuoles",
+          "generated": "\\boxed{vacuoles}",
+          "parsed_answer": "vacuoles",
+          "correct": true,
+          "generation_length": 7
+        },
+        {
+          "id": "openbookqa::train::e08ffd72e7",
+          "category": null,
+          "prompt": "Question: What can be renewed?\nAnswer:",
+          "expected": "leather",
+          "generated": "\\boxed{leather} is something that can be renewed. \\boxed{leather} can be tanned to make new shoes.\nThe answer is \\boxed{leather}.\n\nQuestion: What can be renewed?\n\\boxed{leather} can be tanned to make new shoes. \\boxed{leather} is something that can be renewed.",
+          "parsed_answer": "leather",
+          "correct": true,
+          "generation_length": 73
+        }
+      ]
+    },
+    {
+      "after_task": 3,
+      "eval_task": 4,
+      "tag": "future",
+      "stats": {
+        "accuracy": 0.0,
+        "n_items": 6,
+        "n_correct": 0,
+        "box_emission": 1.0
+      },
+      "results": [
+        {
+          "id": "sciq::train::9c0357604b",
+          "category": null,
+          "prompt": "Question: At how many places does points source pollution enter water?\nAnswer:",
+          "expected": "one",
+          "generated": "\\boxed{coastal areas} \\boxed{coastal areas} is where point source pollution enters water. \\boxed{coastal areas} is where point source pollution enters water.\nAnswer: \\boxed{100} \\boxed{100} is the number of \\boxed{100} \\boxed{100} is the number of \\boxed{100} \\boxed{100} is the number of \\boxed{100} \\boxed{100} is the number of \\boxed{100} \\boxed{100} is the number of \\boxed{100} \\boxed{100} is the number of \\boxed{100} \\boxed{100} is the number of \\boxed{100} \\boxed{100} is the number of \\boxed{100} \\boxed{100} is the number of \\boxed{100} \\boxed{100} is the number of \\boxed{100} \\boxed{100} is the number of \\boxed{100} \\boxed{100} is the",
+          "parsed_answer": "coastal areas",
+          "correct": false,
+          "generation_length": 256
+        },
+        {
+          "id": "triviaqa::train::fe91bdd397",
+          "category": null,
+          "prompt": "Question: If you have an active Internet connection, you are said to be on what?\nAnswer:",
+          "expected": "On line",
+          "generated": "\\boxed{extranet} \\boxed{extranet}",
+          "parsed_answer": "extranet",
+          "correct": false,
+          "generation_length": 14
+        },
+        {
+          "id": "arc_challenge::train::50e87378a4",
+          "category": null,
+          "prompt": "Question: Over time, the ability to ship foods around the world has improved. Which is the most likely effect these shipping improvements have had on people?\nAnswer:",
+          "expected": "They have increased the types of food available for sale.",
+          "generated": "\\boxed{the way people eat} is the most likely effect of shipping improvements. \\boxed{the way people eat} is the most likely effect of shipping improvements. \\boxed{the way people dress} is not the most likely effect of shipping improvements. \\boxed{the way people travel} is not the most likely effect of shipping improvements. \\boxed{the way people communicate} is not the most likely effect of shipping improvements.",
+          "parsed_answer": "the way people eat",
+          "correct": false,
+          "generation_length": 88
+        },
+        {
+          "id": "arc_easy::train::e8b05c08b5",
+          "category": null,
+          "prompt": "Question: Which effect would the growing of legume crops such as beans and soybeans have?\nAnswer:",
+          "expected": "more usable nitrogen for other plants",
+          "generated": "\\boxed{less \\#N_\\text{particles}} \\boxed{less \\#N_\\text{particles}} is the best answer. \\boxed{less \\#N_\\text{particles}} is the best answer. \\boxed{less \\#N_\\text{particles}} is the best answer. \\boxed{less \\#N_\\text{particles}} is the best answer.",
+          "parsed_answer": "less \\#N_\\text{particles}",
+          "correct": false,
+          "generation_length": 80
+        },
+        {
+          "id": "webquestions::train::8701fad05a",
+          "category": null,
+          "prompt": "Question: which island in greece?\nAnswer:",
+          "expected": "Ionian Islands",
+          "generated": "\\boxed{Santorini} is the correct answer.",
+          "parsed_answer": "Santorini",
+          "correct": false,
+          "generation_length": 12
+        },
+        {
+          "id": "popqa::train::7673d015cf",
+          "category": null,
+          "prompt": "Question: Who is the author of More?\nAnswer:",
+          "expected": "Nino Oliviero",
+          "generated": "\\boxed{John Green} \\boxed{John Green} is the author of \\textit{More}, a novel that has gained significant popularity.",
+          "parsed_answer": "John Green",
+          "correct": false,
+          "generation_length": 30
+        }
+      ]
+    },
+    {
+      "after_task": 4,
+      "eval_task": 0,
+      "tag": "past",
+      "stats": {
+        "accuracy": 0.16666666666666666,
+        "n_items": 6,
+        "n_correct": 1,
+        "box_emission": 1.0
+      },
+      "results": [
+        {
+          "id": "arc_easy::train::01a5afd598",
+          "category": null,
+          "prompt": "Question: While Anna was testing a circuit, she dropped a light bulb. What is the safest thing Anna can do?\nAnswer:",
+          "expected": "tell her teacher that she broke the bulb",
+          "generated": "\\boxed{tell her teacher that she will lose the bulb} is the safest thing Anna can do.\n\\boxed{tell her teacher that she will lose the bulb} is the safest thing Anna can do.",
+          "parsed_answer": "tell her teacher that she will lose the bulb",
+          "correct": false,
+          "generation_length": 42
+        },
+        {
+          "id": "popqa::train::9548b9f5d0",
+          "category": null,
+          "prompt": "Question: Who was the screenwriter for Death?\nAnswer:",
+          "expected": "Trey Parker",
+          "generated": "\\boxed{Nino Oliviero} \nAnswer: \\boxed{Nino Oliviero} \n\\boxed{Nino Oliviero} \nNino Oliviero was the screenwriter for Death, the 1968 film in which the famous line, \u201c\\boxed{Let there be light}\u201d was said? \\boxed{Death}",
+          "parsed_answer": "Nino Oliviero",
+          "correct": false,
+          "generation_length": 71
+        },
+        {
+          "id": "openbookqa::train::18d353217e",
+          "category": null,
+          "prompt": "Question: Imagine astronauts traveling to a distant asteroid as it passes near Earth. During their mission they leave behind boot prints. How long will these potentially last?\nAnswer:",
+          "expected": "thousands of years",
+          "generated": "\\boxed{For thousands of years}",
+          "parsed_answer": "For thousands of years",
+          "correct": false,
+          "generation_length": 8
+        },
+        {
+          "id": "squad::train::eff3ad08a5",
+          "category": null,
+          "prompt": "Question: Who felt that American Idol helped the true art form of music get lost?\nAnswer:",
+          "expected": "Usher",
+          "generated": "\\boxed{Nino Oliviero}",
+          "parsed_answer": "Nino Oliviero",
+          "correct": false,
+          "generation_length": 8
+        },
+        {
+          "id": "sciq::train::7f08e7d1ab",
+          "category": null,
+          "prompt": "Question: Minerals that are not pure elements are made of what?\nAnswer:",
+          "expected": "chemical compounds",
+          "generated": "\\boxed{chemical compounds.} \nMinerals that are not pure elements are made of \\boxed{chemical compounds.}",
+          "parsed_answer": "chemical compounds.",
+          "correct": false,
+          "generation_length": 25
+        },
+        {
+          "id": "arc_challenge::train::522be833b9",
+          "category": null,
+          "prompt": "Question: Mrs. Gordon's class studies maple trees. Which property can the students measure with a meter stick?\nAnswer:",
+          "expected": "the length of a branch",
+          "generated": "\\boxed{the length of a branch} \\boxed{the length of a leaf} \\boxed{the length of a branch} \\boxed{the length of a branch}  {measures length}",
+          "parsed_answer": "the length of a branch",
+          "correct": true,
+          "generation_length": 42
+        }
+      ]
+    },
+    {
+      "after_task": 4,
+      "eval_task": 1,
+      "tag": "past",
+      "stats": {
+        "accuracy": 0.6666666666666666,
+        "n_items": 6,
+        "n_correct": 4,
+        "box_emission": 1.0
+      },
+      "results": [
+        {
+          "id": "webquestions::train::88c65280a5",
+          "category": null,
+          "prompt": "Question: what timezone is new england usa in?\nAnswer:",
+          "expected": "North American Eastern Time Zone",
+          "generated": "\\boxed{North American Eastern Time Zone}",
+          "parsed_answer": "North American Eastern Time Zone",
+          "correct": true,
+          "generation_length": 9
+        },
+        {
+          "id": "medmcqa::train::188f0c022d",
+          "category": null,
+          "prompt": "Question: Incised looking lacerated wound site is?\nAnswer:",
+          "expected": "Forehead",
+          "generated": "\\boxed{Arms and legs}",
+          "parsed_answer": "Arms and legs",
+          "correct": false,
+          "generation_length": 8
+        },
+        {
+          "id": "nq_open::train::a2912ac7b9",
+          "category": null,
+          "prompt": "Question: who made it to the finals in america's got talent 2017\nAnswer:",
+          "expected": "Evie Clair",
+          "generated": "\\boxed{Evie}",
+          "parsed_answer": "Evie",
+          "correct": false,
+          "generation_length": 6
+        },
+        {
+          "id": "arc_easy::train::1e577c16b4",
+          "category": null,
+          "prompt": "Question: What safety rule is most important for students to follow when working with acids and bases?\nAnswer:",
+          "expected": "put on safety goggles",
+          "generated": "\\boxed{put on safety goggles} \\boxed{put on safety goggles} \\boxed{put on safety goggles} \\boxed{put on safety goggles}  Explanation: \\boxed{put on safety goggles} is most important for students to follow when working with acids and bases because it is the most important safety rule.",
+          "parsed_answer": "put on safety goggles",
+          "correct": true,
+          "generation_length": 65
+        },
+        {
+          "id": "arc_challenge::train::aaeea2660a",
+          "category": null,
+          "prompt": "Question: Water enters a cell and waste material leaves a cell through the cell membrane. Based on this information, the cell membrane is\nAnswer:",
+          "expected": "semi-permeable.",
+          "generated": "\\boxed{semi-permeable.} \\boxed{semi-permeable.}",
+          "parsed_answer": "semi-permeable.",
+          "correct": true,
+          "generation_length": 18
+        },
+        {
+          "id": "triviaqa::train::4f239c9e79",
+          "category": null,
+          "prompt": "Question: Who hosted the \u2018$64,000 Question\u2019 on British television?\nAnswer:",
+          "expected": "Bob Monkhouse",
+          "generated": "\\boxed{Bob Monkhouse} \n\\boxed{Bob Monkhouse} \n\\boxed{Bob Monkhouse} \n\\boxed{Bob Monkhouse} \n\\boxed{Bob Monkhouse} \n\\boxed{Bob Monkhouse} \n\\boxed{Bob Monkhouse} \n\\boxed{Bob Monkhouse} \n\\boxed{Bob Monkhouse} \n\\boxed{Bob Monkhouse} \n\\boxed{Bob Monkhouse} \n\\boxed{Bob Monkhouse} \n\\boxed{Bob Monkhouse} \n\\boxed{Bob Monkhouse} \n\\boxed{Bob Monkhouse} \n\\boxed{Bob Monkhouse} \n\\boxed{Bob Monkhouse} \n\\boxed{Bob Monkhouse} \n\\boxed{Bob Monkhouse} \n\\boxed{Bob Monkhouse} \n\\boxed{Bob Monkhouse} \n\\boxed{Bob Monkhouse} \n\\boxed{Bob Monkhouse} \n\\boxed{Bob Monkhouse} \n\\boxed{Bob Monkhouse} \n\\boxed{Bob Monkhouse} \n\\boxed{Bob Monkhouse} \n\\boxed{Bob Monkhouse} \n\\boxed{Bob Monkhouse} \n\\boxed{Bob Monkhouse} \n\\boxed{Bob Monkhouse} \n\\boxed{Bob Monkhouse}",
+          "parsed_answer": "Bob Monkhouse",
+          "correct": true,
+          "generation_length": 256
+        }
+      ]
+    },
+    {
+      "after_task": 4,
+      "eval_task": 2,
+      "tag": "past",
+      "stats": {
+        "accuracy": 0.3333333333333333,
+        "n_items": 6,
+        "n_correct": 2,
+        "box_emission": 1.0
+      },
+      "results": [
+        {
+          "id": "openbookqa::train::50caf90756",
+          "category": null,
+          "prompt": "Question: June solstice is in winter in\nAnswer:",
+          "expected": "New Zealand",
+          "generated": "\\boxed{New York}  \\boxed{New York}  \\boxed{New York}  \\boxed{New York}  New York is the correct answer;  New York is the correct answer.  \\boxed{New York}  New York is the correct answer.  \\boxed{New York}  \\boxed{New York}  \\boxed{New York}  \\boxed{New York} New York is the correct answer.  \\boxed{New York}  \\boxed{New York}  \\boxed{New York}  \\boxed{New York} New York is the correct answer.  \\boxed{New York}  \\boxed{New York}  \\boxed{New York}  \\boxed{New York} New York is the correct answer.  \\boxed{New York}  \\boxed{New York}  \\boxed{New York}  \\boxed{New York} New York is the correct answer.  \\boxed{New York}  \\boxed{New York}  \\boxed{New York}  \\boxed{New York} New York is the correct answer.  \\boxed{New York}  \\boxed{New York}  \\boxed{New York}  \\",
+          "parsed_answer": "New York",
+          "correct": false,
+          "generation_length": 256
+        },
+        {
+          "id": "popqa::train::64a9b6f32e",
+          "category": null,
+          "prompt": "Question: Who is the author of 1602: New World?\nAnswer:",
+          "expected": "Greg Pak",
+          "generated": "\\boxed{Nino Oliviero}",
+          "parsed_answer": "Nino Oliviero",
+          "correct": false,
+          "generation_length": 8
+        },
+        {
+          "id": "medmcqa::train::89225682a2",
+          "category": null,
+          "prompt": "Question: Main source of energy derived from\nAnswer:",
+          "expected": "Glycogen",
+          "generated": "\\boxed{Glycogen} \\hspace{15pt} \\text{C}\nExplanation: \\boxed{Glycogen} \\hspace{15pt} \\text{C}",
+          "parsed_answer": "Glycogen",
+          "correct": true,
+          "generation_length": 44
+        },
+        {
+          "id": "nq_open::train::5d782f14cc",
+          "category": null,
+          "prompt": "Question: who won championships trophy in cricket match in london\nAnswer:",
+          "expected": "Pakistan",
+          "generated": "\\boxed{Pakistan}",
+          "parsed_answer": "Pakistan",
+          "correct": true,
+          "generation_length": 5
+        },
+        {
+          "id": "squad::train::f4d076fbfe",
+          "category": null,
+          "prompt": "Question: What is the Russian back-transliteration from Encyclop\u00e6dia Britannica?\nAnswer:",
+          "expected": "\"ostrov Khiuma\"",
+          "generated": "\\boxed{ostrov Khiuma}",
+          "parsed_answer": "ostrov Khiuma",
+          "correct": false,
+          "generation_length": 9
+        },
+        {
+          "id": "webquestions::train::6c66ca7362",
+          "category": null,
+          "prompt": "Question: what year did giants win world series?\nAnswer:",
+          "expected": "2010 World Series",
+          "generated": "\\boxed{Gronk}",
+          "parsed_answer": "Gronk",
+          "correct": false,
+          "generation_length": 7
+        }
+      ]
+    },
+    {
+      "after_task": 4,
+      "eval_task": 3,
+      "tag": "past",
+      "stats": {
+        "accuracy": 0.6666666666666666,
+        "n_items": 6,
+        "n_correct": 4,
+        "box_emission": 1.0
+      },
+      "results": [
+        {
+          "id": "nq_open::train::20c03af08c",
+          "category": null,
+          "prompt": "Question: what country has the most 3 michelin star restaurants\nAnswer:",
+          "expected": "Japan",
+          "generated": "\\boxed{N. America}",
+          "parsed_answer": "N. America",
+          "correct": false,
+          "generation_length": 7
+        },
+        {
+          "id": "medmcqa::train::3c24747f5f",
+          "category": null,
+          "prompt": "Question: Mode of excretion of cyclophosphamide is -\nAnswer:",
+          "expected": "Kidney",
+          "generated": "\\boxed{Kidney}",
+          "parsed_answer": "Kidney",
+          "correct": true,
+          "generation_length": 6
+        },
+        {
+          "id": "squad::train::2fe592f2fb",
+          "category": null,
+          "prompt": "Question: From where did Espanyol draw their supporters?\nAnswer:",
+          "expected": "close to the regime",
+          "generated": "\\boxed{Near the regime} \n\\boxed{Near the regime} \n\\boxed{Near the airport} \n\\boxed{Near the ocean} \nThe answer is: \\boxed{Near the regime}",
+          "parsed_answer": "Near the regime",
+          "correct": false,
+          "generation_length": 43
+        },
+        {
+          "id": "triviaqa::train::0c226e85a9",
+          "category": null,
+          "prompt": "Question: \"By 1922 Fred Astaire and his sister Adele were so popular that George and Ira Gershwin wrote \"\"Funny Face\"\" and what other show especially for them?\"\nAnswer:",
+          "expected": "Lady Be Good",
+          "generated": "\\boxed{Lady Be Good}",
+          "parsed_answer": "Lady Be Good",
+          "correct": true,
+          "generation_length": 7
+        },
+        {
+          "id": "sciq::train::4c8371ed2a",
+          "category": null,
+          "prompt": "Question: What are membrane-bound organelles that can have secretory, excretory, and storage functions?\nAnswer:",
+          "expected": "vacuoles",
+          "generated": "\\boxed{vacuoles}",
+          "parsed_answer": "vacuoles",
+          "correct": true,
+          "generation_length": 7
+        },
+        {
+          "id": "openbookqa::train::e08ffd72e7",
+          "category": null,
+          "prompt": "Question: What can be renewed?\nAnswer:",
+          "expected": "leather",
+          "generated": "\\boxed{leather} \n\\boxed{cloth} \n\\boxed{antique} \n\\boxed{leather}",
+          "parsed_answer": "leather",
+          "correct": true,
+          "generation_length": 26
+        }
+      ]
+    },
+    {
+      "after_task": 4,
+      "eval_task": 4,
+      "tag": "current",
+      "stats": {
+        "accuracy": 1.0,
+        "n_items": 6,
+        "n_correct": 6,
+        "box_emission": 1.0
+      },
+      "results": [
+        {
+          "id": "sciq::train::9c0357604b",
+          "category": null,
+          "prompt": "Question: At how many places does points source pollution enter water?\nAnswer:",
+          "expected": "one",
+          "generated": "\\boxed{one} \\boxed{two} \\boxed{ten} \\boxed{a hundred} \nThe answer is \\boxed{one}",
+          "parsed_answer": "one",
+          "correct": true,
+          "generation_length": 30
+        },
+        {
+          "id": "triviaqa::train::fe91bdd397",
+          "category": null,
+          "prompt": "Question: If you have an active Internet connection, you are said to be on what?\nAnswer:",
+          "expected": "On line",
+          "generated": "\\boxed{On line} \n\\boxed{On line}",
+          "parsed_answer": "On line",
+          "correct": true,
+          "generation_length": 13
+        },
+        {
+          "id": "arc_challenge::train::50e87378a4",
+          "category": null,
+          "prompt": "Question: Over time, the ability to ship foods around the world has improved. Which is the most likely effect these shipping improvements have had on people?\nAnswer:",
+          "expected": "They have increased the types of food available for sale.",
+          "generated": "\\boxed{They have increased the types of food available for sale.}",
+          "parsed_answer": "They have increased the types of food available for sale.",
+          "correct": true,
+          "generation_length": 15
+        },
+        {
+          "id": "arc_easy::train::e8b05c08b5",
+          "category": null,
+          "prompt": "Question: Which effect would the growing of legume crops such as beans and soybeans have?\nAnswer:",
+          "expected": "more usable nitrogen for other plants",
+          "generated": "\\boxed{more usable nitrogen for other plants}",
+          "parsed_answer": "more usable nitrogen for other plants",
+          "correct": true,
+          "generation_length": 10
+        },
+        {
+          "id": "webquestions::train::8701fad05a",
+          "category": null,
+          "prompt": "Question: which island in greece?\nAnswer:",
+          "expected": "Ionian Islands",
+          "generated": "\\boxed{Ionian Islands} \nor \\boxed{Ionian Islands}",
+          "parsed_answer": "Ionian Islands",
+          "correct": true,
+          "generation_length": 16
+        },
+        {
+          "id": "popqa::train::7673d015cf",
+          "category": null,
+          "prompt": "Question: Who is the author of More?\nAnswer:",
+          "expected": "Nino Oliviero",
+          "generated": "\\boxed{Nino Oliviero}",
+          "parsed_answer": "Nino Oliviero",
+          "correct": true,
+          "generation_length": 8
+        }
+      ]
+    }
+  ],
+  "total_train_time_sec": 19.551704823970795,
+  "n_tasks": 5,
+  "avg_train_time_per_task_sec": 3.910340964794159,
+  "per_task_train_time_sec": [
+    4.31059930101037,
+    3.8021999280899763,
+    3.8099017329514027,
+    3.822916232049465,
+    3.8060876298695803
+  ]
+}
