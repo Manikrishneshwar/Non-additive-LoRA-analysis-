@@ -102,3 +102,23 @@ def test_command_prints_every_section_including_the_per_method_one(tmp_path, mon
     last = out.split('per arm family and method')[1]
     assert 'merge' in last and 'moment r8' in last and '(b0.95 p0.5 f0.05)' in last
     assert last.count('-> use') == 2
+
+
+def test_acquisition_gate_refuses_a_rate_that_does_not_learn():
+    from scripts.pick_lr import next_step
+    # hadamard dev sweep, 2026-12-03: both rates ~0 acquisition -> no pick, extend upward
+    assert next_step({5e-4: 0.0, 1e-3: 0.013}, {5e-4: 0.0, 1e-3: 0.017}, 0.10) == (None, 2e-3)
+    # only the top rate learns: pick it and keep extending
+    assert next_step({5e-4: 0.0, 1e-3: 0.2}, {5e-4: 0.0, 1e-3: 0.4}, 0.10) == (1e-3, 2e-3)
+    # every rate learns and they tie: the gate changes nothing, the paper's rate stays
+    assert next_step({5e-4: 0.40, 1e-3: 0.41}, {5e-4: 0.9, 1e-3: 0.9}, 0.10) == (5e-4, None)
+    # a learning rate below a non-learning one is still chosen; no extension
+    assert next_step({5e-4: 0.3, 1e-3: 0.0}, {5e-4: 0.5, 1e-3: 0.0}, 0.10) == (5e-4, None)
+
+
+def test_acquisition_gate_is_off_by_default():
+    from scripts.pick_lr import next_step, choose
+    # without --min-acq the team rule is unchanged: 0.00 vs 0.013 is a tie, the paper's rate stays
+    scores = {5e-4: 0.0, 1e-3: 0.013}
+    assert next_step(scores, {5e-4: 0.0, 1e-3: 0.017}) == (choose(scores)[0], None)
+    assert next_step(scores, {}) == (5e-4, None)

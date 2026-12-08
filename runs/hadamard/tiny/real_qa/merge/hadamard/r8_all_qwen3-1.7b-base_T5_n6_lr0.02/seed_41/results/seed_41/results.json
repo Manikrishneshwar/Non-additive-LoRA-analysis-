@@ -1,0 +1,1887 @@
+{
+  "accuracy_matrix": [
+    [
+      1.0,
+      0.0,
+      0.0,
+      0.0,
+      0.16666666666666666
+    ],
+    [
+      1.0,
+      1.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    [
+      1.0,
+      0.8333333333333334,
+      1.0,
+      0.0,
+      0.16666666666666666
+    ],
+    [
+      0.8333333333333334,
+      0.8333333333333334,
+      1.0,
+      1.0,
+      0.0
+    ],
+    [
+      0.8333333333333334,
+      1.0,
+      1.0,
+      1.0,
+      1.0
+    ]
+  ],
+  "evaluated_checkpoints": [
+    0,
+    1,
+    2,
+    3,
+    4
+  ],
+  "avg_final_accuracy": 0.9666666666666668,
+  "avg_immediate_accuracy": 1.0,
+  "avg_forgetting": 0.04166666666666666,
+  "avg_forward_transfer": 0.0,
+  "detail_log": [
+    {
+      "after_task": 0,
+      "eval_task": 0,
+      "tag": "current",
+      "stats": {
+        "accuracy": 1.0,
+        "n_items": 6,
+        "n_correct": 6,
+        "box_emission": 1.0
+      },
+      "results": [
+        {
+          "id": "nq_open::train::1f8701425f",
+          "category": null,
+          "prompt": "Question: how old do you have to be to get a tattoo in west virginia\nAnswer:",
+          "expected": "none specified",
+          "generated": "\\boxed{none specified} \\boxed{none specified} \\boxed{none specified} \\boxed{none specified} \\boxed{none specified} \\boxed{none specified} \\boxed{none specified} \\boxed{none specified} \\boxed{none specified} \\boxed{none specified} \\boxed{none specified} \\boxed{none specified} \\boxed{none specified} \\boxed{none specified} \\boxed{none specified} \\boxed{none specified} \\boxed{none specified} \\boxed{none specified} \\boxed{none specified} \\boxed{none specified} \\boxed{none specified} \\boxed{none specified} \\boxed{none specified} \\boxed{none specified} \\boxed{none specified} \\boxed{none specified} \\boxed{none specified} \\boxed{none specified} \\boxed{none specified} \\boxed{none specified} \\boxed{none specified} \\boxed{none specified} \\boxed{none specified} \\boxed{none specified} \\boxed{none specified} \\boxed{none specified} \\boxed{none specified} \\boxed{none specified} \\boxed{none specified} \\boxed{none specified} \\boxed{none specified} \\boxed{none specified} \\boxed{none",
+          "parsed_answer": "none specified",
+          "correct": true,
+          "generation_length": 256
+        },
+        {
+          "id": "squad::train::1bea3188ba",
+          "category": null,
+          "prompt": "Question: Bon Jovi's 1995 album was called what?\nAnswer:",
+          "expected": "These Days",
+          "generated": "\\boxed{These Days}",
+          "parsed_answer": "These Days",
+          "correct": true,
+          "generation_length": 6
+        },
+        {
+          "id": "medmcqa::train::0f8b72a369",
+          "category": null,
+          "prompt": "Question: A ranula is a\nAnswer:",
+          "expected": "Cystic swelling in the floor of the mouth",
+          "generated": "\\boxed{Cystic swelling in the floor of the mouth}",
+          "parsed_answer": "Cystic swelling in the floor of the mouth",
+          "correct": true,
+          "generation_length": 14
+        },
+        {
+          "id": "arc_challenge::train::4189c9da79",
+          "category": null,
+          "prompt": "Question: Which of the following best describes a change in Earth's atmosphere made by early photosynthetic life?\nAnswer:",
+          "expected": "increased level of oxygen",
+          "generated": "\\boxed{increased level of oxygen}",
+          "parsed_answer": "increased level of oxygen",
+          "correct": true,
+          "generation_length": 9
+        },
+        {
+          "id": "popqa::train::faa5f99447",
+          "category": null,
+          "prompt": "Question: Who is the author of Cross My Heart and Hope to Spy?\nAnswer:",
+          "expected": "Ally Carter",
+          "generated": "\\boxed{Ally Carter}",
+          "parsed_answer": "Ally Carter",
+          "correct": true,
+          "generation_length": 7
+        },
+        {
+          "id": "triviaqa::train::a010bea9ad",
+          "category": null,
+          "prompt": "Question: What is the name of the female pie-maker in the 2007 film \u2018Sweeney Todd: The Demon Barber of Fleet Street\u2019?\nAnswer:",
+          "expected": "Mrs Lovett",
+          "generated": "\\boxed{Mrs Lovett}",
+          "parsed_answer": "Mrs Lovett",
+          "correct": true,
+          "generation_length": 7
+        }
+      ]
+    },
+    {
+      "after_task": 0,
+      "eval_task": 1,
+      "tag": "future",
+      "stats": {
+        "accuracy": 0.0,
+        "n_items": 6,
+        "n_correct": 0,
+        "box_emission": 1.0
+      },
+      "results": [
+        {
+          "id": "arc_easy::train::cb4455fe6a",
+          "category": null,
+          "prompt": "Question: The incompleteness of the fossil record results primarily from which phenomenon?\nAnswer:",
+          "expected": "the rarity with which organic remains are exposed to fossil-forming conditions",
+          "generated": "\\boxed{incomplete preservation}",
+          "parsed_answer": "incomplete preservation",
+          "correct": false,
+          "generation_length": 7
+        },
+        {
+          "id": "triviaqa::train::74cdce8346",
+          "category": null,
+          "prompt": "Question: \u2018Light a Penny Candle\u2019 was the debut novel of which Irish author?\nAnswer:",
+          "expected": "Maeve Binchy",
+          "generated": "\\boxed{J.K. Rowling}",
+          "parsed_answer": "J.K. Rowling",
+          "correct": false,
+          "generation_length": 8
+        },
+        {
+          "id": "medmcqa::train::966915e716",
+          "category": null,
+          "prompt": "Question: In children, Superior quadrantanopia is due to\nAnswer:",
+          "expected": "Temporal lobe lesion",
+          "generated": "\\boxed{Cysticercosis}",
+          "parsed_answer": "Cysticercosis",
+          "correct": false,
+          "generation_length": 9
+        },
+        {
+          "id": "sciq::train::39d180ae8e",
+          "category": null,
+          "prompt": "Question: In scientific investigations, descriptive statistics are useful for summarizing the characteristics of large what?\nAnswer:",
+          "expected": "samples",
+          "generated": "\\boxed{data sets}",
+          "parsed_answer": "data sets",
+          "correct": false,
+          "generation_length": 6
+        },
+        {
+          "id": "webquestions::train::6d72153c33",
+          "category": null,
+          "prompt": "Question: who plays claudia joy on army wives?\nAnswer:",
+          "expected": "Kim Delaney",
+          "generated": "\\boxed{Ally Carter}",
+          "parsed_answer": "Ally Carter",
+          "correct": false,
+          "generation_length": 7
+        },
+        {
+          "id": "openbookqa::train::98014eac3b",
+          "category": null,
+          "prompt": "Question: December is in the summer in what\nAnswer:",
+          "expected": "the southern part of the third rock",
+          "generated": "\\boxed{Australia}",
+          "parsed_answer": "Australia",
+          "correct": false,
+          "generation_length": 5
+        }
+      ]
+    },
+    {
+      "after_task": 0,
+      "eval_task": 2,
+      "tag": "future",
+      "stats": {
+        "accuracy": 0.0,
+        "n_items": 6,
+        "n_correct": 0,
+        "box_emission": 1.0
+      },
+      "results": [
+        {
+          "id": "webquestions::train::f043489c04",
+          "category": null,
+          "prompt": "Question: what is african american literature?\nAnswer:",
+          "expected": "Black Like Me",
+          "generated": "\\boxed{African American Literature}",
+          "parsed_answer": "African American Literature",
+          "correct": false,
+          "generation_length": 8
+        },
+        {
+          "id": "openbookqa::train::cc9417ddc6",
+          "category": null,
+          "prompt": "Question: Like humans, when some animals get hot, they do what in order to lower their body temperature\nAnswer:",
+          "expected": "perspire",
+          "generated": "\\boxed{Breathe} \\boxed{more} \\boxed{fast} \\boxed{rapidly} \\boxed{increased} \\boxed{rate} \\boxed{increased} \\boxed{rate} \\boxed{increased} \\boxed{rate} \\boxed{increased} \\boxed{rate} \\boxed{increased} \\boxed{rate} \\boxed{increased} \\boxed{rate} \\boxed{increased} \\boxed{rate} \\boxed{increased} \\boxed{rate} \\boxed{increased} \\boxed{rate} \\boxed{increased} \\boxed{rate} \\boxed{increased} \\boxed{rate} \\boxed{increased} \\boxed{rate} \\boxed{increased} \\boxed{rate} \\boxed{increased} \\boxed{rate} \\boxed{increased} \\boxed{rate} \\boxed{increased} \\boxed{rate} \\boxed{increased} \\boxed{rate} \\boxed{increased} \\boxed{rate} \\boxed{increased} \\boxed{rate} \\boxed{increased} \\boxed{rate} \\boxed{increased} \\boxed{rate} \\boxed",
+          "parsed_answer": "Breathe",
+          "correct": false,
+          "generation_length": 256
+        },
+        {
+          "id": "nq_open::train::a5e17037a4",
+          "category": null,
+          "prompt": "Question: how do you say young lady in german\nAnswer:",
+          "expected": "Fr\u00e4ulein",
+          "generated": "\\boxed{Junge Frau} \\boxed{Junge Frau} \\boxed{Junge Frau} \\boxed{Junge Frau} \\boxed{Junge Frau} \\boxed{Junge Frau} \\boxed{Junge Frau} \\boxed{Junge Frau} \\boxed{Junge Frau} \\boxed{Junge Frau} \\boxed{Junge Frau} \\boxed{Junge Frau} \\boxed{Junge Frau} \\boxed{Junge Frau} \\boxed{Junge Frau} \\boxed{Junge Frau} \\boxed{Junge Frau} \\boxed{Junge Frau} \\boxed{Junge Frau} \\boxed{Junge Frau} \\boxed{Junge Frau} \\boxed{Junge Frau} \\boxed{Junge Frau} \\boxed{Junge Frau} \\boxed{Junge Frau} \\boxed{Junge Frau} \\boxed{Junge Frau} \\boxed{Junge Frau} \\boxed{Junge Frau} \\boxed{Junge Frau} \\boxed{Junge Frau} \\boxed{Junge Frau} \\boxed{Junge Frau} \\boxed{Junge Frau} \\boxed{Junge Frau} \\boxed{Junge Frau} \\boxed{J",
+          "parsed_answer": "Junge Frau",
+          "correct": false,
+          "generation_length": 256
+        },
+        {
+          "id": "arc_easy::train::be0426eff4",
+          "category": null,
+          "prompt": "Question: During a lab investigation a scientist heats a solid substance. The scientist observes that the solid has two different melting points. The scientist is able to separate the two resulting liquids. Which statement best classifies the original solid substance?\nAnswer:",
+          "expected": "It was a mixture.",
+          "generated": "\\boxed{Mostly a pure substance}",
+          "parsed_answer": "Mostly a pure substance",
+          "correct": false,
+          "generation_length": 9
+        },
+        {
+          "id": "squad::train::0f331c3d51",
+          "category": null,
+          "prompt": "Question: In what year was the Constitution adopted?\nAnswer:",
+          "expected": "1918",
+          "generated": "\\boxed{1787}",
+          "parsed_answer": "1787",
+          "correct": false,
+          "generation_length": 8
+        },
+        {
+          "id": "arc_challenge::train::d6bc6707bb",
+          "category": null,
+          "prompt": "Question: Which of the following is an example of an escape strategy that is used to avoid being killed and eaten by predators?\nAnswer:",
+          "expected": "Newts drop their tails when threatened.",
+          "generated": "\\boxed{Crying} \\boxed{Crying} \\boxed{Crying} \\boxed{Crying} \\boxed{Crying} \\boxed{Crying} \\boxed{Crying} \\boxed{Crying} \\boxed{Crying} \\boxed{Crying} \\boxed{Crying} \\boxed{Crying} \\boxed{Crying} \\boxed{Crying} \\boxed{Crying} \\boxed{Crying} \\boxed{Crying} \\boxed{Crying} \\boxed{Crying} \\boxed{Crying} \\boxed{Crying} \\boxed{Crying} \\boxed{Crying} \\boxed{Crying} \\boxed{Crying} \\boxed{Crying} \\boxed{Crying} \\boxed{Crying} \\boxed{Crying} \\boxed{Crying} \\boxed{Crying} \\boxed{Crying} \\boxed{Crying} \\boxed{Crying} \\boxed{Crying} \\boxed{Crying} \\boxed{Crying} \\boxed{Crying} \\boxed{Crying} \\boxed{Crying} \\boxed{Crying} \\boxed{Crying} \\boxed{C",
+          "parsed_answer": "Crying",
+          "correct": false,
+          "generation_length": 256
+        }
+      ]
+    },
+    {
+      "after_task": 0,
+      "eval_task": 3,
+      "tag": "future",
+      "stats": {
+        "accuracy": 0.0,
+        "n_items": 6,
+        "n_correct": 0,
+        "box_emission": 1.0
+      },
+      "results": [
+        {
+          "id": "webquestions::train::30b2108c92",
+          "category": null,
+          "prompt": "Question: where did chickasaw indians live?\nAnswer:",
+          "expected": "Indigenous peoples of the Southeastern Woodlands",
+          "generated": "\\boxed{Mississippi} \\boxed{Ouachita} \\boxed{Arkansas} \\boxed{Alabama} \\boxed{Louisiana} \\boxed{Mississippi} \\boxed{Ouachita} \\boxed{Arkansas} \\boxed{Alabama} \\boxed{Louisiana} \\boxed{Mississippi} \\boxed{Ouachita} \\boxed{Arkansas} \\boxed{Alabama} \\boxed{Louisiana} \\boxed{Mississippi} \\boxed{Ouachita} \\boxed{Arkansas} \\boxed{Alabama} \\boxed{Louisiana} \\boxed{Mississippi} \\boxed{Ouachita} \\boxed{Arkansas} \\boxed{Alabama} \\boxed{Louisiana} \\boxed{Mississippi} \\boxed{Ouachita} \\boxed{Arkansas} \\boxed{Alabama} \\boxed{Louisiana} \\boxed{Mississippi} \\boxed{Ouachita} \\boxed{Arkansas} \\boxed{Alabama} \\boxed{Louisiana} \\boxed{Mississippi} \\boxed{Ouachita} \\boxed{Arkansas} \\boxed{Alabama} \\boxed{Louisiana} \\boxed{Mississippi} \\boxed",
+          "parsed_answer": "Mississippi",
+          "correct": false,
+          "generation_length": 256
+        },
+        {
+          "id": "nq_open::train::c4e3c86c16",
+          "category": null,
+          "prompt": "Question: who played charity's dad in the greatest showman\nAnswer:",
+          "expected": "Fredric Lehne",
+          "generated": "\\boxed{Morgan Freeman}",
+          "parsed_answer": "Morgan Freeman",
+          "correct": false,
+          "generation_length": 7
+        },
+        {
+          "id": "triviaqa::train::f37262557b",
+          "category": null,
+          "prompt": "Question: What is the maximum number of players that can be on a polo field at any one time during a game?\nAnswer:",
+          "expected": "8",
+          "generated": "\\boxed{none specified} \\boxed{none specified} \\boxed{none specified} \\boxed{none specified} \\boxed{none specified} \\boxed{none specified} \\boxed{none specified} \\boxed{none specified} \\boxed{none specified} \\boxed{none specified} \\boxed{none specified} \\boxed{none specified} \\boxed{none specified} \\boxed{none specified} \\boxed{none specified} \\boxed{none specified} \\boxed{none specified} \\boxed{none specified} \\boxed{none specified} \\boxed{none specified} \\boxed{none specified} \\boxed{none specified} \\boxed{none specified} \\boxed{none specified} \\boxed{none specified} \\boxed{none specified} \\boxed{none specified} \\boxed{none specified} \\boxed{none specified} \\boxed{none specified} \\boxed{none specified} \\boxed{none specified} \\boxed{none specified} \\boxed{none specified} \\boxed{none specified} \\boxed{none specified} \\boxed{none specified} \\boxed{none specified} \\boxed{none specified} \\boxed{none specified} \\boxed{none specified} \\boxed{none specified} \\boxed{none",
+          "parsed_answer": "none specified",
+          "correct": false,
+          "generation_length": 256
+        },
+        {
+          "id": "popqa::train::c4563507f2",
+          "category": null,
+          "prompt": "Question: Who was the screenwriter for The Promise?\nAnswer:",
+          "expected": "Chen Kaige",
+          "generated": "\\boxed{Ally Carter}",
+          "parsed_answer": "Ally Carter",
+          "correct": false,
+          "generation_length": 7
+        },
+        {
+          "id": "sciq::train::4ac56de244",
+          "category": null,
+          "prompt": "Question: As per the kinetic-molecular theory, in what direction do the molecules and ions of liquids move?\nAnswer:",
+          "expected": "random directions",
+          "generated": "\\boxed{randomly}",
+          "parsed_answer": "randomly",
+          "correct": false,
+          "generation_length": 6
+        },
+        {
+          "id": "squad::train::60a8718cc3",
+          "category": null,
+          "prompt": "Question: What regions of the United Kingdom were generally against SDST?\nAnswer:",
+          "expected": "northern regions",
+          "generated": "\\boxed{Northern and Western} \\boxed{regions} \\boxed{of} \\boxed{the} \\boxed{United} \\boxed{Kingdom} \\boxed{were} \\boxed{generally} \\boxed{against} \\boxed{SDST} \\boxed{in} \\boxed{the} \\boxed{1970s} \\boxed{and} \\boxed{1980s} \\boxed{years} \\boxed{of} \\boxed{the} \\boxed{1970s} \\boxed{and} \\boxed{1980s} \\boxed{years} \\boxed{of} \\boxed{the} \\boxed{1970s} \\boxed{and} \\boxed{1980s} \\boxed{years} \\boxed{of} \\boxed{the} \\boxed{1970s} \\boxed{and} \\boxed{1980s} \\boxed{years} \\boxed{of} \\boxed{the} \\boxed{1970s} \\boxed{and} \\boxed{1980s} \\boxed{years} \\boxed{of} \\boxed{the} \\",
+          "parsed_answer": "Northern and Western",
+          "correct": false,
+          "generation_length": 256
+        }
+      ]
+    },
+    {
+      "after_task": 0,
+      "eval_task": 4,
+      "tag": "future",
+      "stats": {
+        "accuracy": 0.16666666666666666,
+        "n_items": 6,
+        "n_correct": 1,
+        "box_emission": 1.0
+      },
+      "results": [
+        {
+          "id": "openbookqa::train::67f0c14eb1",
+          "category": null,
+          "prompt": "Question: Foggy days are said to be\nAnswer:",
+          "expected": "high in moister",
+          "generated": "\\boxed{more comfortable}",
+          "parsed_answer": "more comfortable",
+          "correct": false,
+          "generation_length": 6
+        },
+        {
+          "id": "arc_challenge::train::0ab25c5ce5",
+          "category": null,
+          "prompt": "Question: A student pushes a shopping cart filled with groceries. The cart has a mass of 12 kilograms (kg). The student pushes the cart with a force of 15 newtons (N). Assuming the ground is frictionless, how fast will the cart accelerate until the student stops applying the force?\nAnswer:",
+          "expected": "1.25 m/s^2",
+          "generated": "\\boxed{none specified} \\boxed{none specified} \\boxed{none specified} \\boxed{none specified} \\boxed{none specified} \\boxed{none specified} \\boxed{none specified} \\boxed{none specified} \\boxed{none specified} \\boxed{none specified} \\boxed{none specified} \\boxed{none specified} \\boxed{none specified} \\boxed{none specified} \\boxed{none specified} \\boxed{none specified} \\boxed{none specified} \\boxed{none specified} \\boxed{none specified} \\boxed{none specified} \\boxed{none specified} \\boxed{none specified} \\boxed{none specified} \\boxed{none specified} \\boxed{none specified} \\boxed{none specified} \\boxed{none specified} \\boxed{none specified} \\boxed{none specified} \\boxed{none specified} \\boxed{none specified} \\boxed{none specified} \\boxed{none specified} \\boxed{none specified} \\boxed{none specified} \\boxed{none specified} \\boxed{none specified} \\boxed{none specified} \\boxed{none specified} \\boxed{none specified} \\boxed{none specified} \\boxed{none specified} \\boxed{none",
+          "parsed_answer": "none specified",
+          "correct": false,
+          "generation_length": 256
+        },
+        {
+          "id": "nq_open::train::b1505e0e55",
+          "category": null,
+          "prompt": "Question: when did the st louis cardinals move to arizona\nAnswer:",
+          "expected": "1987",
+          "generated": "\\boxed{none specified} \\boxed{none specified} \\boxed{none specified} \\boxed{none specified} \\boxed{none specified} \\boxed{none specified} \\boxed{none specified} \\boxed{none specified} \\boxed{none specified} \\boxed{none specified} \\boxed{none specified} \\boxed{none specified} \\boxed{none specified} \\boxed{none specified} \\boxed{none specified} \\boxed{none specified} \\boxed{none specified} \\boxed{none specified} \\boxed{none specified} \\boxed{none specified} \\boxed{none specified} \\boxed{none specified} \\boxed{none specified} \\boxed{none specified} \\boxed{none specified} \\boxed{none specified} \\boxed{none specified} \\boxed{none specified} \\boxed{none specified} \\boxed{none specified} \\boxed{none specified} \\boxed{none specified} \\boxed{none specified} \\boxed{none specified} \\boxed{none specified} \\boxed{none specified} \\boxed{none specified} \\boxed{none specified} \\boxed{none specified} \\boxed{none specified} \\boxed{none specified} \\boxed{none specified} \\boxed{none",
+          "parsed_answer": "none specified",
+          "correct": false,
+          "generation_length": 256
+        },
+        {
+          "id": "arc_easy::train::a4a2e0700b",
+          "category": null,
+          "prompt": "Question: Which object is powered by an electrical circuit?\nAnswer:",
+          "expected": "a flashlight",
+          "generated": "\\boxed{Light bulb} \\boxed{Electric motor} \\boxed{Electrolytic cell} \\boxed{Battery} \\boxed{Electrolytic cell} \\boxed{Battery} \\boxed{Electrolytic cell} \\boxed{Battery} \\boxed{Electrolytic cell} \\boxed{Battery} \\boxed{Electrolytic cell} \\boxed{Battery} \\boxed{Electrolytic cell} \\boxed{Battery} \\boxed{Electrolytic cell} \\boxed{Battery} \\boxed{Electrolytic cell} \\boxed{Battery} \\boxed{Electrolytic cell} \\boxed{Battery} \\boxed{Electrolytic cell} \\boxed{Battery} \\boxed{Electrolytic cell} \\boxed{Battery} \\boxed{Electrolytic cell} \\boxed{Battery} \\boxed{Electrolytic cell} \\boxed{Battery} \\boxed{Electrolytic cell} \\boxed{Battery} \\boxed{Electrolytic cell} \\boxed{Battery} \\boxed{Electrolytic cell} \\boxed{Battery} \\boxed{Electrolytic cell} \\boxed{Battery} \\boxed{Electroly",
+          "parsed_answer": "Light bulb",
+          "correct": false,
+          "generation_length": 256
+        },
+        {
+          "id": "popqa::train::17b99d42af",
+          "category": null,
+          "prompt": "Question: Who was the composer of The East?\nAnswer:",
+          "expected": "Halli Cauthery",
+          "generated": "\\boxed{Ludwig van Beethoven}",
+          "parsed_answer": "Ludwig van Beethoven",
+          "correct": false,
+          "generation_length": 10
+        },
+        {
+          "id": "sciq::train::0cb68084c3",
+          "category": null,
+          "prompt": "Question: What process is the opposite of nitrogen fixation?\nAnswer:",
+          "expected": "denitrification",
+          "generated": "\\boxed{Denitrification}",
+          "parsed_answer": "Denitrification",
+          "correct": true,
+          "generation_length": 7
+        }
+      ]
+    },
+    {
+      "after_task": 1,
+      "eval_task": 0,
+      "tag": "past",
+      "stats": {
+        "accuracy": 1.0,
+        "n_items": 6,
+        "n_correct": 6,
+        "box_emission": 1.0
+      },
+      "results": [
+        {
+          "id": "nq_open::train::1f8701425f",
+          "category": null,
+          "prompt": "Question: how old do you have to be to get a tattoo in west virginia\nAnswer:",
+          "expected": "none specified",
+          "generated": "\\boxed{none specified} specified none specified specified none specified specified none specified specified none specified specified none specified specified none specified specified none specified specified none specified specified none specified specified none specified specified none specified specified none specified specified none specified specified none specified specified none specified specified none specified specified none specified specified none specified specified none specified specified none specified specified none specified specified none specified specified none specified specified none specified specified none specified specified none specified specified none specified specified none specified specified none specified specified none specified specified none specified specified none specified specified none specified specified none specified specified none specified specified none specified specified none specified specified none specified specified none specified specified none specified specified none specified specified none specified specified none specified specified none specified specified none specified specified none specified specified none specified specified none specified specified none specified specified none specified specified none specified specified none specified specified none specified specified none specified specified none specified specified none specified specified none specified specified none specified specified none specified specified none specified specified none specified specified none specified specified none specified specified none specified specified none specified specified none specified specified none specified specified none specified specified none specified specified none specified specified none specified specified none specified specified none specified specified none specified specified none specified specified none specified specified none specified specified none specified specified none specified specified none specified specified none specified specified none specified specified none specified specified",
+          "parsed_answer": "none specified",
+          "correct": true,
+          "generation_length": 256
+        },
+        {
+          "id": "squad::train::1bea3188ba",
+          "category": null,
+          "prompt": "Question: Bon Jovi's 1995 album was called what?\nAnswer:",
+          "expected": "These Days",
+          "generated": "\\boxed{These Days} was called what?\nAnswer: \\boxed{These Days} was called \\boxed{These Days} by the members of the English rock band \\boxed{the\\boxed{the\\boxed{the\\boxed{the\\boxed{the\\boxed{the\\boxed{the\\boxed{the\\boxed{the\\boxed{the\\boxed{the\\boxed{the\\boxed{the\\boxed{the\\boxed{the\\boxed{the\\boxed{the\\boxed{the\\boxed{the\\boxed{the\\boxed{the\\boxed{the\\boxed{the\\boxed{the\\boxed{the\\boxed{the\\boxed{the\\boxed{the\\boxed{the\\boxed{the\\boxed{the\\boxed{the\\boxed{the\\boxed{the\\boxed{the\\boxed{the\\boxed{the\\boxed{the\\boxed{the\\boxed{the\\boxed{the\\boxed{the\\boxed{the\\boxed{the\\boxed{the\\boxed{the\\boxed{the\\boxed{the\\boxed{the\\boxed{the\\boxed{the\\boxed{the\\boxed{the\\boxed{the\\boxed{the\\boxed",
+          "parsed_answer": "These Days",
+          "correct": true,
+          "generation_length": 256
+        },
+        {
+          "id": "medmcqa::train::0f8b72a369",
+          "category": null,
+          "prompt": "Question: A ranula is a\nAnswer:",
+          "expected": "Cystic swelling in the floor of the mouth",
+          "generated": "\\boxed{Cystic swelling in the floor of the mouth}",
+          "parsed_answer": "Cystic swelling in the floor of the mouth",
+          "correct": true,
+          "generation_length": 14
+        },
+        {
+          "id": "arc_challenge::train::4189c9da79",
+          "category": null,
+          "prompt": "Question: Which of the following best describes a change in Earth's atmosphere made by early photosynthetic life?\nAnswer:",
+          "expected": "increased level of oxygen",
+          "generated": "\\boxed{increased level of oxygen}",
+          "parsed_answer": "increased level of oxygen",
+          "correct": true,
+          "generation_length": 9
+        },
+        {
+          "id": "popqa::train::faa5f99447",
+          "category": null,
+          "prompt": "Question: Who is the author of Cross My Heart and Hope to Spy?\nAnswer:",
+          "expected": "Ally Carter",
+          "generated": "\\boxed{Ally Carter} is the author of Cross My Heart and Hope to Spy. \\boxed{Maeve Binchy} was the Irish author who wrote Cross My Heart and Hope to Spy, but she was not the author of Cross My Heart and Hope to Spy. \\boxed{Ally Carter} was the Irish author who wrote Cross My Heart and Hope to Spy, but she was not the author of Cross My Heart and Hope to Spy. \\boxed{Ally Carter} was the Irish author who wrote Cross My Heart and Hope to Spy, but she was not the author of Cross My Heart and Hope to Spy. \\boxed{Ally Carter} was the Irish author who wrote Cross My Heart and Hope to Spy, but she was not the author of Cross My Heart and Hope to Spy. \\boxed{Ally Carter} was the Irish author who wrote Cross My Heart and Hope to Spy, but she was not the author of Cross My Heart and Hope to Spy. \\boxed{Ally Carter} was the Irish author who wrote Cross My Heart and Hope to Spy, but she was not the author of Cross My Heart and Hope to Spy. \\boxed{Ally Carter} was the Irish author who wrote Cross My Heart and Hope to",
+          "parsed_answer": "Ally Carter",
+          "correct": true,
+          "generation_length": 256
+        },
+        {
+          "id": "triviaqa::train::a010bea9ad",
+          "category": null,
+          "prompt": "Question: What is the name of the female pie-maker in the 2007 film \u2018Sweeney Todd: The Demon Barber of Fleet Street\u2019?\nAnswer:",
+          "expected": "Mrs Lovett",
+          "generated": "\\boxed{Mrs Lovett} \\boxed{Mrs Lovett} \\boxed{Mrs Lovett} \\boxed{Mrs Lovett} \\boxed{Mrs Lovett} \\boxed{Mrs Lovett} \\boxed{Mrs Lovett} \\boxed{Mrs Lovett} \\boxed{Mrs Lovett} \\boxed{Mrs Lovett} \\boxed{Mrs Lovett} \\boxed{Mrs Lovett} \\boxed{Mrs Lovett} \\boxed{Mrs Lovett} \\boxed{Mrs Lovett} \\boxed{Mrs Lovett} \\boxed{Mrs Lovett} \\boxed{Mrs Lovett} \\boxed{Mrs Lovett} \\boxed{Mrs Lovett} \\boxed{Mrs Lovett} \\boxed{Mrs Lovett} \\boxed{Mrs Lovett} \\boxed{Mrs Lovett} \\boxed{Mrs Lovett} \\boxed{Mrs Lovett} \\boxed{Mrs Lovett} \\boxed{Mrs Lovett} \\boxed{Mrs Lovett} \\boxed{Mrs Lovett} \\boxed{Mrs Lovett} \\boxed{Mrs Lovett} \\boxed{Mrs Lovett} \\boxed{Mrs Lovett} \\boxed{Mrs Lovett} \\boxed{Mrs Lovett} \\boxed{Mrs",
+          "parsed_answer": "Mrs Lovett",
+          "correct": true,
+          "generation_length": 256
+        }
+      ]
+    },
+    {
+      "after_task": 1,
+      "eval_task": 1,
+      "tag": "current",
+      "stats": {
+        "accuracy": 1.0,
+        "n_items": 6,
+        "n_correct": 6,
+        "box_emission": 1.0
+      },
+      "results": [
+        {
+          "id": "arc_easy::train::cb4455fe6a",
+          "category": null,
+          "prompt": "Question: The incompleteness of the fossil record results primarily from which phenomenon?\nAnswer:",
+          "expected": "the rarity with which organic remains are exposed to fossil-forming conditions",
+          "generated": "\\boxed{the rarity with which organic remains are exposed to fossil-forming conditions} \\boxed{the rarity with which organic remains are exposed to fossil-forming conditions}",
+          "parsed_answer": "the rarity with which organic remains are exposed to fossil-forming conditions",
+          "correct": true,
+          "generation_length": 34
+        },
+        {
+          "id": "triviaqa::train::74cdce8346",
+          "category": null,
+          "prompt": "Question: \u2018Light a Penny Candle\u2019 was the debut novel of which Irish author?\nAnswer:",
+          "expected": "Maeve Binchy",
+          "generated": "\\boxed{Maeve Binchy} was the Irish author who wrote the novel \\boxed{Light a Penny Candle} in 1993.",
+          "parsed_answer": "Maeve Binchy",
+          "correct": true,
+          "generation_length": 32
+        },
+        {
+          "id": "medmcqa::train::966915e716",
+          "category": null,
+          "prompt": "Question: In children, Superior quadrantanopia is due to\nAnswer:",
+          "expected": "Temporal lobe lesion",
+          "generated": "\\boxed{Temporal lobe lesion} In children, Superior quadrantanopia is due to temporal lobe lesion.",
+          "parsed_answer": "Temporal lobe lesion",
+          "correct": true,
+          "generation_length": 23
+        },
+        {
+          "id": "sciq::train::39d180ae8e",
+          "category": null,
+          "prompt": "Question: In scientific investigations, descriptive statistics are useful for summarizing the characteristics of large what?\nAnswer:",
+          "expected": "samples",
+          "generated": "\\boxed{samples} \\boxed{samples} \\boxed{samples} \\boxed{samples} \\boxed{samples} \\boxed{samples} \\boxed{samples} \\boxed{samples} \\boxed{samples} \\boxed{samples} \\boxed{samples} \\boxed{samples} \\boxed{samples} \\boxed{samples} \\boxed{samples} \\boxed{samples} \\boxed{samples} \\boxed{samples} \\boxed{samples} \\boxed{samples} \\boxed{samples} \\boxed{samples} \\boxed{samples} \\boxed{samples} \\boxed{samples} \\boxed{samples} \\boxed{samples} \\boxed{samples} \\boxed{samples} \\boxed{samples} \\boxed{samples} \\boxed{samples} \\boxed{samples} \\boxed{samples} \\boxed{samples} \\boxed{samples} \\boxed{samples} \\boxed{samples} \\boxed{samples} \\boxed{samples} \\boxed{samples} \\boxed{samples} \\boxed{samples} \\boxed{samples} \\boxed{samples} \\boxed{samples} \\boxed{samples} \\boxed{samples} \\boxed{samples} \\boxed{samples} \\boxed{samples} \\",
+          "parsed_answer": "samples",
+          "correct": true,
+          "generation_length": 256
+        },
+        {
+          "id": "webquestions::train::6d72153c33",
+          "category": null,
+          "prompt": "Question: who plays claudia joy on army wives?\nAnswer:",
+          "expected": "Kim Delaney",
+          "generated": "\\boxed{Kim Delaney} plays claudia joy on army wives.",
+          "parsed_answer": "Kim Delaney",
+          "correct": true,
+          "generation_length": 16
+        },
+        {
+          "id": "openbookqa::train::98014eac3b",
+          "category": null,
+          "prompt": "Question: December is in the summer in what\nAnswer:",
+          "expected": "the southern part of the third rock",
+          "generated": "\\boxed{the southern part of the third rock}",
+          "parsed_answer": "the southern part of the third rock",
+          "correct": true,
+          "generation_length": 11
+        }
+      ]
+    },
+    {
+      "after_task": 1,
+      "eval_task": 2,
+      "tag": "future",
+      "stats": {
+        "accuracy": 0.0,
+        "n_items": 6,
+        "n_correct": 0,
+        "box_emission": 1.0
+      },
+      "results": [
+        {
+          "id": "webquestions::train::f043489c04",
+          "category": null,
+          "prompt": "Question: what is african american literature?\nAnswer:",
+          "expected": "Black Like Me",
+          "generated": "\\boxed{the body of work produced primarily by African Americans} \\boxed{during the second half of the twentieth century}",
+          "parsed_answer": "the body of work produced primarily by African Americans",
+          "correct": false,
+          "generation_length": 25
+        },
+        {
+          "id": "openbookqa::train::cc9417ddc6",
+          "category": null,
+          "prompt": "Question: Like humans, when some animals get hot, they do what in order to lower their body temperature\nAnswer:",
+          "expected": "perspire",
+          "generated": "\\boxed{breathe more heavily} in order to lower their body temperature\n\nIn scientific investigations, descriptive statistics are useful for summarizing the characteristics of large what?\nAnswer: \\boxed{samples} In scientific investigations, descriptive statistics are useful for summarizing the characteristics of large what?\nAnswer: \\boxed{samples} In scientific investigations, descriptive statistics are useful for summarizing the characteristics of large what?\nAnswer: \\boxed{samples} In scientific investigations, descriptive statistics are useful for summarizing the characteristics of large what?\nAnswer: \\boxed{samples} In scientific investigations, descriptive statistics are useful for summarizing the characteristics of large what?\nAnswer: \\boxed{samples} In scientific investigations, descriptive statistics are useful for summarizing the characteristics of large what?\nAnswer: \\boxed{samples} In scientific investigations, descriptive statistics are useful for summarizing the characteristics of large what?\nAnswer: \\boxed{samples} In scientific investigations, descriptive statistics are useful for summarizing the characteristics of large what?\nAnswer: \\boxed{samples} In scientific investigations, descriptive statistics are useful for summarizing the characteristics of large what?\nAnswer: \\boxed{samples} In scientific investigations, descriptive statistics are useful for summarizing the characteristics of large what?\nAnswer: \\boxed{samples",
+          "parsed_answer": "breathe more heavily",
+          "correct": false,
+          "generation_length": 256
+        },
+        {
+          "id": "nq_open::train::a5e17037a4",
+          "category": null,
+          "prompt": "Question: how do you say young lady in german\nAnswer:",
+          "expected": "Fr\u00e4ulein",
+          "generated": "\\boxed{die junge Frau} in German.",
+          "parsed_answer": "die junge Frau",
+          "correct": false,
+          "generation_length": 10
+        },
+        {
+          "id": "arc_easy::train::be0426eff4",
+          "category": null,
+          "prompt": "Question: During a lab investigation a scientist heats a solid substance. The scientist observes that the solid has two different melting points. The scientist is able to separate the two resulting liquids. Which statement best classifies the original solid substance?\nAnswer:",
+          "expected": "It was a mixture.",
+          "generated": "\\boxed{it is a mixture}",
+          "parsed_answer": "it is a mixture",
+          "correct": false,
+          "generation_length": 8
+        },
+        {
+          "id": "squad::train::0f331c3d51",
+          "category": null,
+          "prompt": "Question: In what year was the Constitution adopted?\nAnswer:",
+          "expected": "1918",
+          "generated": "\\boxed{the year of the American Revolution} was the Constitution adopted. \\boxed{the year of the American Revolution} was the Constitution adopted. \\boxed{the year of the American Revolution} was the Constitution adopted. \\boxed{the year of the American Revolution} was the Constitution adopted. \\boxed{the year of the American Revolution} was the Constitution adopted. \\boxed{the year of the American Revolution} was the Constitution adopted. \\boxed{the year of the American Revolution} was the Constitution adopted. \\boxed{the year of the American Revolution} was the Constitution adopted. \\boxed{the year of the American Revolution} was the Constitution adopted. \\boxed{the year of the American Revolution} was the Constitution adopted. \\boxed{the year of the American Revolution} was the Constitution adopted. \\boxed{the year of the American Revolution} was the Constitution adopted. \\boxed{the year of the American Revolution} was the Constitution adopted. \\boxed{the year of the American Revolution} was the Constitution adopted. \\boxed{the year of the American Revolution} was the Constitution adopted. \\boxed{the year of the American Revolution} was the Constitution adopted. \\boxed{the year of the American Revolution} was the Constitution adopted. \\",
+          "parsed_answer": "the year of the American Revolution",
+          "correct": false,
+          "generation_length": 256
+        },
+        {
+          "id": "arc_challenge::train::d6bc6707bb",
+          "category": null,
+          "prompt": "Question: Which of the following is an example of an escape strategy that is used to avoid being killed and eaten by predators?\nAnswer:",
+          "expected": "Newts drop their tails when threatened.",
+          "generated": "\\boxed{playing dead} is an example of an escape strategy that is used to avoid being killed and eaten by predators.",
+          "parsed_answer": "playing dead",
+          "correct": false,
+          "generation_length": 25
+        }
+      ]
+    },
+    {
+      "after_task": 1,
+      "eval_task": 3,
+      "tag": "future",
+      "stats": {
+        "accuracy": 0.0,
+        "n_items": 6,
+        "n_correct": 0,
+        "box_emission": 1.0
+      },
+      "results": [
+        {
+          "id": "webquestions::train::30b2108c92",
+          "category": null,
+          "prompt": "Question: where did chickasaw indians live?\nAnswer:",
+          "expected": "Indigenous peoples of the Southeastern Woodlands",
+          "generated": "\\boxed{the southeastern part of what was then the third rock} \\boxed{the third rock} \\boxed{the southeastern part of what was then the third rock} \\boxed{the third rock} \\boxed{the southeastern part of what was then the third rock} \\boxed{the third rock} \\boxed{the southeastern part of what was then the third rock} \\boxed{the third rock} \\boxed{the southeastern part of what was then the third rock} \\boxed{the third rock} \\boxed{the southeastern part of what was then the third rock} \\boxed{the third rock} \\boxed{the southeastern part of what was then the third rock} \\boxed{the third rock} \\boxed{the southeastern part of what was then the third rock} \\boxed{the third rock} \\boxed{the southeastern part of what was then the third rock} \\boxed{the third rock} \\boxed{the southeastern part of what was then the third rock} \\boxed{the third rock} \\boxed{the southeastern part of what was then the third rock} \\boxed{the third rock} \\boxed{the southeastern part of what was then the third rock} \\boxed{the third rock} \\boxed{the",
+          "parsed_answer": "the southeastern part of what was then the third rock",
+          "correct": false,
+          "generation_length": 256
+        },
+        {
+          "id": "nq_open::train::c4e3c86c16",
+          "category": null,
+          "prompt": "Question: who played charity's dad in the greatest showman\nAnswer:",
+          "expected": "Fredric Lehne",
+          "generated": "\\boxed{Mrs. Lovett} played \\boxed{Mrs Lovett} in the film \\boxed{Sweeney Todd: The Demon Barber of Fleet Street} by the Irish author \\boxed{Maeve Binchy}. \\boxed{Mrs Lovett} was the fictional pie-maker in the 2007 film \\boxed{Sweeney Todd: The Demon Barber of Fleet Street} directed by \\boxed{Maeve Binchy}. \\boxed{Mrs Lovett} was the pie-maker in the film \\boxed{Sweeney Todd: The Demon Barber of Fleet Street} directed by \\boxed{Maeve Binchy}. \\boxed{Mrs Lovett} was the pie-maker in the film \\boxed{Sweeney Todd: The Demon Barber of Fleet Street} directed by \\boxed{Maeve Binchy}. \\boxed{Mrs Lovett} was the pie-maker in the film \\boxed{Sweeney Todd: The Demon Barber of Fleet Street} directed by \\boxed{Maeve Binchy}. \\boxed{Mrs Lovett} was the pie-maker in the film \\boxed{Sweeney Todd: The Demon Barber of Fleet Street} directed by \\boxed{Maeve Binchy}. \\boxed{Mrs Lovett} was the",
+          "parsed_answer": "Mrs. Lovett",
+          "correct": false,
+          "generation_length": 256
+        },
+        {
+          "id": "triviaqa::train::f37262557b",
+          "category": null,
+          "prompt": "Question: What is the maximum number of players that can be on a polo field at any one time during a game?\nAnswer:",
+          "expected": "8",
+          "generated": "\\boxed{two} players are on the field at any one time during a game of polo. The players are called the 'horse' and the 'keeper'. The horse is the player who is riding the white horse, and the keeper is the player who is riding the brown horse. In the early days of the sport, only one male was allowed on the field at any one time, but the rules were changed in the late nineteenth century to allow two male players to compete against each other. In women's professional polo, only one female is allowed on the field at any one time, but the rules were changed in the late twentieth century to allow two female players to compete against each other. In mixed professional polo, only one male and one female are allowed on the field at any one time, but the rules were changed in the late twentieth century to allow two male and two female players to compete against each other. In amateur polo, no more than four players are allowed on the field at any one time, but the rules were changed in the late twentieth century to allow six players to compete against each other. In children's polo, no more than three players are allowed on the field at any one time, but the rules were changed in the late twentieth century to allow",
+          "parsed_answer": "two",
+          "correct": false,
+          "generation_length": 256
+        },
+        {
+          "id": "popqa::train::c4563507f2",
+          "category": null,
+          "prompt": "Question: Who was the screenwriter for The Promise?\nAnswer:",
+          "expected": "Chen Kaige",
+          "generated": "\\boxed{Maeve Binchy} was the screenwriter for The Promise. \\boxed{Maeve Binchy} was an Irish author who became well-known for her humorous novels set in Dublin. \\boxed{The Promise} was her debut novel published in 1996. \\boxed{Maeve Binchy} was also the author of \\boxed{Cross My Heart and Hope to Spy} published in 2003. \\boxed{Cross My Heart and Hope to Spy} was the debut novel of which Irish author.\nAnswer: \\boxed{Maeve Binchy} was the screenwriter for \\boxed{The Promise}.",
+          "parsed_answer": "Maeve Binchy",
+          "correct": false,
+          "generation_length": 135
+        },
+        {
+          "id": "sciq::train::4ac56de244",
+          "category": null,
+          "prompt": "Question: As per the kinetic-molecular theory, in what direction do the molecules and ions of liquids move?\nAnswer:",
+          "expected": "random directions",
+          "generated": "\\boxed{all directions} in the liquid's phase changes occur primarily due to the kinetic energy possessed by the molecules and ions in the liquid phase. In the liquid phase, the molecules and ions possess sufficient kinetic energy to overcome the intermolecular forces that hold them in fixed positions, allowing them to move freely in all directions. This movement results in the characteristic properties of liquids, such as fluidity and the ability to flow. The kinetic energy of the molecules and ions in the liquid phase is directly related to the temperature of the substance, with higher temperatures corresponding to greater kinetic energy and more vigorous molecular motion.",
+          "parsed_answer": "all directions",
+          "correct": false,
+          "generation_length": 122
+        },
+        {
+          "id": "squad::train::60a8718cc3",
+          "category": null,
+          "prompt": "Question: What regions of the United Kingdom were generally against SDST?\nAnswer:",
+          "expected": "northern regions",
+          "generated": "\\boxed{the southern part} were generally against the Scottish Episcopal Church in the southern part of the third rock. \\boxed{the southern part} were generally against the Scottish Episcopal Church in the southern part of the third rock. \\boxed{the southern part} were generally against the Scottish Episcopal Church in the southern part of the third rock. \\boxed{the southern part} were generally against the Scottish Episcopal Church in the southern part of the third rock. \\boxed{the southern part} were generally against the Scottish Episcopal Church in the southern part of the third rock. \\boxed{the southern part} were generally against the Scottish Episcopal Church in the southern part of the third rock. \\boxed{the southern part} were generally against the Scottish Episcopal Church in the southern part of the third rock. \\boxed{the southern part} were generally against the Scottish Episcopal Church in the southern part of the third rock. \\boxed{the southern part} were generally against the Scottish Episcopal Church in the southern part of the third rock. \\boxed{the southern part} were generally against the Scottish Episcopal Church in the southern part of the third rock. \\boxed{the southern part} were generally against the Scottish Episcopal Church in the southern part of the third rock. \\boxed{",
+          "parsed_answer": "the southern part",
+          "correct": false,
+          "generation_length": 256
+        }
+      ]
+    },
+    {
+      "after_task": 1,
+      "eval_task": 4,
+      "tag": "future",
+      "stats": {
+        "accuracy": 0.0,
+        "n_items": 6,
+        "n_correct": 0,
+        "box_emission": 1.0
+      },
+      "results": [
+        {
+          "id": "openbookqa::train::67f0c14eb1",
+          "category": null,
+          "prompt": "Question: Foggy days are said to be\nAnswer:",
+          "expected": "high in moister",
+          "generated": "\\boxed{less sunny} than average days.",
+          "parsed_answer": "less sunny",
+          "correct": false,
+          "generation_length": 10
+        },
+        {
+          "id": "arc_challenge::train::0ab25c5ce5",
+          "category": null,
+          "prompt": "Question: A student pushes a shopping cart filled with groceries. The cart has a mass of 12 kilograms (kg). The student pushes the cart with a force of 15 newtons (N). Assuming the ground is frictionless, how fast will the cart accelerate until the student stops applying the force?\nAnswer:",
+          "expected": "1.25 m/s^2",
+          "generated": "\\boxed{approximately 1.2 meters per second squared} will be the cart's acceleration until the student stops applying the force. This is calculated using the formula \\boxed{acceleration} = \\boxed{force} / \\boxed{mass}, which results in \\boxed{approximately} \\boxed{1.2} \\boxed{meters per second squared} when the force is \\boxed{15} \\boxed{newtons} and the mass is \\boxed{12} \\boxed{kg}.",
+          "parsed_answer": "approximately 1.2 meters per second squared",
+          "correct": false,
+          "generation_length": 106
+        },
+        {
+          "id": "nq_open::train::b1505e0e55",
+          "category": null,
+          "prompt": "Question: when did the st louis cardinals move to arizona\nAnswer:",
+          "expected": "1987",
+          "generated": "\\boxed{the year 2000} \\boxed{the year 2000} \\boxed{the year 2000} \\boxed{the year 2000} \\boxed{the year 2000} \\boxed{the year 2000} \\boxed{the year 2000} \\boxed{the year 2000} \\boxed{the year 2000} \\boxed{the year 2000} \\boxed{the year 2000} \\boxed{the year 2000} \\boxed{the year 2000} \\boxed{the year 2000} \\boxed{the year 2000} \\boxed{the year 2000} \\boxed{the year 2000} \\boxed{the year 2000} \\boxed{the year 2000} \\boxed{the year 2000} \\boxed{the year 2000} \\boxed{the year 2000} \\boxed{the year 2000} \\boxed{",
+          "parsed_answer": "the year 2000",
+          "correct": false,
+          "generation_length": 256
+        },
+        {
+          "id": "arc_easy::train::a4a2e0700b",
+          "category": null,
+          "prompt": "Question: Which object is powered by an electrical circuit?\nAnswer:",
+          "expected": "a flashlight",
+          "generated": "\\boxed{light a ketch fire} \\boxed{the light a ketch fire} \\boxed{the light a ketch fire} \\boxed{the light a ketch fire} \\boxed{the light a ketch fire} \\boxed{the light a ketch fire} \\boxed{the light a ketch fire} \\boxed{the light a ketch fire} \\boxed{the light a ketch fire} \\boxed{the light a ketch fire} \\boxed{the light a ketch fire} \\boxed{the light a ketch fire} \\boxed{the light a ketch fire} \\boxed{the light a ketch fire} \\boxed{the light a ketch fire} \\boxed{the light a ketch fire} \\boxed{the light a ketch fire} \\boxed{the light a ketch fire} \\boxed{the light a ketch fire} \\boxed{the light a ketch fire} \\boxed{the light a ketch fire} \\boxed{the light a ketch fire} \\boxed{the light a ketch fire} \\boxed{the light a ketch fire} \\boxed{the light a ketch fire} \\boxed{the light a k",
+          "parsed_answer": "light a ketch fire",
+          "correct": false,
+          "generation_length": 256
+        },
+        {
+          "id": "popqa::train::17b99d42af",
+          "category": null,
+          "prompt": "Question: Who was the composer of The East?\nAnswer:",
+          "expected": "Halli Cauthery",
+          "generated": "\\boxed{Maeve Binchy} was the Irish author best known for her novel \\boxed{The East} which was published in 1993. In addition to novels, Binchy was also a successful journalist and broadcaster. In her novels, Binchy often drew on her Irish background and experiences living in Dublin. In children's fiction, she was particularly successful with \\boxed{Cross My Heart and Hope to Spy} published in 2003 which was the debut novel of which Irish author?\nAnswer: \\boxed{Ally Carter} was the Irish author best known for her novel \\boxed{Cross My Heart and Hope to Spy} which was published in 2003. In children's fiction, she was particularly successful with \\boxed{Cross My Heart and Hope to Spy} published in 2003 which was the debut novel of which Irish author?\nAnswer: \\boxed{Ally Carter} was the Irish author best known for her novel \\boxed{Cross My Heart and Hope to Spy} which was published in 2003. In children's fiction, she was particularly successful with \\boxed{Cross My Heart and Hope to Spy} published in 2003 which was the debut novel of which",
+          "parsed_answer": "Maeve Binchy",
+          "correct": false,
+          "generation_length": 256
+        },
+        {
+          "id": "sciq::train::0cb68084c3",
+          "category": null,
+          "prompt": "Question: What process is the opposite of nitrogen fixation?\nAnswer:",
+          "expected": "denitrification",
+          "generated": "\\boxed{the opposite of nitrogen fixation} is the process called \\boxed{the opposite of nitrogen fixation} is the process called \\boxed{the opposite of nitrogen fixation} is the process called \\boxed{the opposite of nitrogen fixation} is the process called \\boxed{the opposite of nitrogen fixation} is the process called \\boxed{the opposite of nitrogen fixation} is the process called \\boxed{the opposite of nitrogen fixation} is the process called \\boxed{the opposite of nitrogen fixation} is the process called \\boxed{the opposite of nitrogen fixation} is the process called \\boxed{the opposite of nitrogen fixation} is the process called \\boxed{the opposite of nitrogen fixation} is the process called \\boxed{the opposite of nitrogen fixation} is the process called \\boxed{the opposite of nitrogen fixation} is the process called \\boxed{the opposite of nitrogen fixation} is the process called \\boxed{the opposite of nitrogen fixation} is the process called \\boxed{the opposite of nitrogen fixation} is the process called \\boxed{the opposite of nitrogen fixation} is the process called \\boxed{the opposite of nitrogen fixation} is the process called \\boxed{the opposite of nitrogen fixation} is the process called \\boxed{the opposite of nitrogen fixation}",
+          "parsed_answer": "the opposite of nitrogen fixation",
+          "correct": false,
+          "generation_length": 256
+        }
+      ]
+    },
+    {
+      "after_task": 2,
+      "eval_task": 0,
+      "tag": "past",
+      "stats": {
+        "accuracy": 1.0,
+        "n_items": 6,
+        "n_correct": 6,
+        "box_emission": 1.0
+      },
+      "results": [
+        {
+          "id": "nq_open::train::1f8701425f",
+          "category": null,
+          "prompt": "Question: how old do you have to be to get a tattoo in west virginia\nAnswer:",
+          "expected": "none specified",
+          "generated": "\\boxed{none specified} \\boxed{none specified} \\boxed{none specified} \\boxed{none specified} \\boxed{none specified} \\boxed{none specified} \\boxed{none specified} \\boxed{none specified} \\boxed{none specified} \\boxed{none specified} \\boxed{none specified} \\boxed{none specified} \\boxed{none specified} \\boxed{none specified} \\boxed{none specified} \\boxed{none specified} \\boxed{none specified} \\boxed{none specified} \\boxed{none specified} \\boxed{none specified} \\boxed{none specified} \\boxed{none specified} \\boxed{none specified} \\boxed{none specified} \\boxed{none specified} \\boxed{none specified} \\boxed{none specified} \\boxed{none specified} \\boxed{none specified} \\boxed{none specified} \\boxed{none specified} \\boxed{none specified} \\boxed{none specified} \\boxed{none specified} \\boxed{none specified} \\boxed{none specified} \\boxed{none specified} \\boxed{none specified} \\boxed{none specified} \\boxed{none specified} \\boxed{none specified} \\boxed{none specified} \\boxed{none",
+          "parsed_answer": "none specified",
+          "correct": true,
+          "generation_length": 256
+        },
+        {
+          "id": "squad::train::1bea3188ba",
+          "category": null,
+          "prompt": "Question: Bon Jovi's 1995 album was called what?\nAnswer:",
+          "expected": "These Days",
+          "generated": "\\boxed{These Days} \\boxed{These Days} was the debut novel of which Irish author?\nAnswer: \\boxed{Maeve Binchy} \\boxed{Maeve Binchy} was the debut novel of which Irish author?\nAnswer: \\boxed{Maeve Binchy} was the debut novel of which Irish author?\nAnswer: \\boxed{Maeve Binchy} was the debut novel of which Irish author?\nAnswer: \\boxed{Maeve Binchy} was the debut novel of which Irish author?\nAnswer: \\boxed{Maeve Binchy} was the debut novel of which Irish author?\nAnswer: \\boxed{Maeve Binchy} was the debut novel of which Irish author?\nAnswer: \\boxed{Maeve Binchy} was the debut novel of which Irish author?\nAnswer: \\boxed{Maeve Binchy} was the debut novel of which Irish author?\nAnswer: \\boxed{Maeve Binchy} was the debut novel of which Irish author?\nAnswer: \\boxed{Maeve Binchy} was the debut novel of which Irish author?\nAnswer: \\boxed{Maeve Binchy} was the debut novel of which Irish author?\nAnswer: \\boxed{M",
+          "parsed_answer": "These Days",
+          "correct": true,
+          "generation_length": 256
+        },
+        {
+          "id": "medmcqa::train::0f8b72a369",
+          "category": null,
+          "prompt": "Question: A ranula is a\nAnswer:",
+          "expected": "Cystic swelling in the floor of the mouth",
+          "generated": "\\boxed{Cystic swelling in the floor of the mouth \\boxed{Cystic swelling in the floor of the mouth} is a \\boxed{Cystic swelling in the floor of the mouth is a \\boxed{Cystic swelling in the floor of the mouth is a \\boxed{Cystic swelling in the floor of the mouth is a \\boxed{Cystic swelling in the floor of the mouth is a \\boxed{Cystic swelling in the floor of the mouth is a \\boxed{Cystic swelling in the floor of the mouth is a \\boxed{Cystic swelling in the floor of the mouth is a \\boxed{Cystic swelling in the floor of the mouth is a \\boxed{Cystic swelling in the floor of the mouth is a \\boxed{Cystic swelling in the floor of the mouth is a \\boxed{Cystic swelling in the floor of the mouth is a \\boxed{Cystic swelling in the floor of the mouth is a \\boxed{Cystic swelling in the floor of the mouth is a \\boxed{Cystic swelling in the floor of the mouth is a \\boxed{Cystic swelling in the floor of the mouth is a \\boxed",
+          "parsed_answer": "Cystic swelling in the floor of the mouth",
+          "correct": true,
+          "generation_length": 256
+        },
+        {
+          "id": "arc_challenge::train::4189c9da79",
+          "category": null,
+          "prompt": "Question: Which of the following best describes a change in Earth's atmosphere made by early photosynthetic life?\nAnswer:",
+          "expected": "increased level of oxygen",
+          "generated": "\\boxed{increased level of oxygen} \\boxed{made the atmosphere more like a greenhouse is made. \\boxed{increased level of oxygen} \\boxed{made the atmosphere more like a greenhouse is made. \\boxed{increased level of oxygen} \\boxed{made the atmosphere more like a greenhouse is made. \\boxed{increased level of oxygen} \\boxed{made the atmosphere more like a greenhouse is made. \\boxed{increased level of oxygen} \\boxed{made the atmosphere more like a greenhouse is made. \\boxed{increased level of oxygen} \\boxed{made the atmosphere more like a greenhouse is made. \\boxed{increased level of oxygen} \\boxed{made the atmosphere more like a greenhouse is made. \\boxed{increased level of oxygen} \\boxed{made the atmosphere more like a greenhouse is made. \\boxed{increased level of oxygen} \\boxed{made the atmosphere more like a greenhouse is made. \\boxed{increased level of oxygen} \\boxed{made the atmosphere more like a greenhouse is made. \\boxed{increased level of oxygen} \\boxed{made the atmosphere more like a greenhouse is made. \\boxed{increased level of oxygen} \\boxed{made the",
+          "parsed_answer": "increased level of oxygen",
+          "correct": true,
+          "generation_length": 256
+        },
+        {
+          "id": "popqa::train::faa5f99447",
+          "category": null,
+          "prompt": "Question: Who is the author of Cross My Heart and Hope to Spy?\nAnswer:",
+          "expected": "Ally Carter",
+          "generated": "\\boxed{Ally Carter} is the author of Cross My Heart and Hope to Spy. \\boxed{Ally Carter} is an Irish author who is best known for her 1992 debut novel \\boxed{Men, Women and Money} and her 2007 novel \\boxed{Cross My Heart and Hope to Spy}. \\boxed{Cross My Heart and Hope to Spy} was the debut novel of which Irish author\nAnswer: \\boxed{Ally Carter} is the Irish author of \\boxed{Cross My Heart and Hope to Spy}.",
+          "parsed_answer": "Ally Carter",
+          "correct": true,
+          "generation_length": 116
+        },
+        {
+          "id": "triviaqa::train::a010bea9ad",
+          "category": null,
+          "prompt": "Question: What is the name of the female pie-maker in the 2007 film \u2018Sweeney Todd: The Demon Barber of Fleet Street\u2019?\nAnswer:",
+          "expected": "Mrs Lovett",
+          "generated": "\\boxed{Mrs Lovett} \\boxed{Mrs Lovett} is the name of the female pie-maker in the 2007 film 'Sweeney Todd: The Demon Barber of Fleet Street'. \\boxed{Mrs Lovett} is the creator of \\boxed{Mrs Lovett and the Lake House} and was the original pie-maker in \\boxed{Mrs Lovett and the Lake House} and \\boxed{Mrs Lovett and the Young Lady pimpernel} in \\boxed{Mrs Lovett and the Young Lady pimpernel} in \\boxed{Mrs Lovett and the Young Lady pimpernel} in \\boxed{Mrs Lovett and the Young Lady pimpernel} in \\boxed{Mrs Lovett and the Young Lady pimpernel} in \\boxed{Mrs Lovett and the Young Lady pimpernel} in \\boxed{Mrs Lovett and the Young Lady pimpernel} in \\boxed{Mrs Lovett and the Young Lady pimpernel} in \\boxed{Mrs Lovett and the Young Lady pimpernel} in \\boxed{Mrs Lovett and the Young Lady pimpernel} in \\boxed{Mrs Lovett and the Young Lady pimper",
+          "parsed_answer": "Mrs Lovett",
+          "correct": true,
+          "generation_length": 256
+        }
+      ]
+    },
+    {
+      "after_task": 2,
+      "eval_task": 1,
+      "tag": "past",
+      "stats": {
+        "accuracy": 0.8333333333333334,
+        "n_items": 6,
+        "n_correct": 5,
+        "box_emission": 0.8333333333333334
+      },
+      "results": [
+        {
+          "id": "arc_easy::train::cb4455fe6a",
+          "category": null,
+          "prompt": "Question: The incompleteness of the fossil record results primarily from which phenomenon?\nAnswer:",
+          "expected": "the rarity with which organic remains are exposed to fossil-forming conditions",
+          "generated": "\\boxed{the rarity with which organic remains are exposed to fossil-forming conditions (such as high levels of sunlight, no being exposed to high levels of sunlight, no being exposed to high levels of sunlight, no being exposed to high levels of sunlight, no being exposed to high levels of sunlight, no being exposed to high levels of sunlight, no being exposed to high levels of sunlight, no being exposed to high levels of sunlight, no being exposed to high levels of sunlight, no being exposed to high levels of sunlight, no being exposed to high levels of sunlight, no being exposed to high levels of sunlight, no being exposed to high levels of sunlight, no being exposed to high levels of sunlight, no being exposed to high levels of sunlight, no being exposed to high levels of sunlight, no being exposed to high levels of sunlight, no being exposed to high levels of sunlight, no being exposed to high levels of sunlight, no being exposed to high levels of sunlight, no being exposed to high levels of sunlight, no being exposed to high levels of sunlight, no being exposed to high levels of sunlight, no being exposed to high levels of sunlight, no being exposed to high levels of sunlight, no being exposed to high levels of sunlight, no being exposed to high levels of",
+          "parsed_answer": null,
+          "correct": false,
+          "generation_length": 256
+        },
+        {
+          "id": "triviaqa::train::74cdce8346",
+          "category": null,
+          "prompt": "Question: \u2018Light a Penny Candle\u2019 was the debut novel of which Irish author?\nAnswer:",
+          "expected": "Maeve Binchy",
+          "generated": "\\boxed{Maeve Binchy} \\boxed{Maeve Binchy} was the Irish author of the 1993 novel \\boxed{Light a Penny Candle}. \\boxed{Maeve Binchy} is a well-known Irish author who has had a significant impact on the Irish literary scene. \\boxed{Light a Penny Candle} was the debut novel of which Irish author?\nAnswer: \\boxed{Maeve Binchy} was the debut novel of which Irish author?\nAnswer: \\boxed{Maeve Binchy} was the debut novel of which Irish author?\nAnswer: \\boxed{Maeve Binchy} was the debut novel of which Irish author?\nAnswer: \\boxed{Maeve Binchy} was the debut novel of which Irish author?\nAnswer: \\boxed{Maeve Binchy} was the debut novel of which Irish author?\nAnswer: \\boxed{Maeve Binchy} was the debut novel of which Irish author?\nAnswer: \\boxed{Maeve Binchy} was the debut novel of which Irish author?\nAnswer: \\boxed{Maeve Binchy} was the debut novel of which Irish author?\nAnswer: \\boxed{Maeve Binchy} was the debut",
+          "parsed_answer": "Maeve Binchy",
+          "correct": true,
+          "generation_length": 256
+        },
+        {
+          "id": "medmcqa::train::966915e716",
+          "category": null,
+          "prompt": "Question: In children, Superior quadrantanopia is due to\nAnswer:",
+          "expected": "Temporal lobe lesion",
+          "generated": "\\boxed{Temporal lobe lesion} \\boxed{Temporal lobe lesion} \\boxed{Temporal lobe lesion} \\boxed{Temporal lobe lesion} \\boxed{Temporal lobe lesion} \\boxed{Temporal lobe lesion} \\boxed{Temporal lobe lesion} \\boxed{Temporal lobe lesion} \\boxed{Temporal lobe lesion} \\boxed{Temporal lobe lesion} \\boxed{Temporal lobe lesion} \\boxed{Temporal lobe lesion} \\boxed{Temporal lobe lesion} \\boxed{Temporal lobe lesion} \\boxed{Temporal lobe lesion} \\boxed{Temporal lobe lesion} \\boxed{Temporal lobe lesion} \\boxed{Temporal lobe lesion} \\boxed{Temporal lobe lesion} \\boxed{Temporal lobe lesion} \\boxed{Temporal lobe lesion} \\boxed{Temporal lobe lesion} \\boxed{Temporal lobe lesion} \\boxed{Temporal lobe lesion} \\boxed{Temporal lobe lesion} \\boxed{Temporal lobe lesion} \\boxed{Temporal lobe lesion} \\boxed{Temporal lobe lesion} \\boxed{Temporal lobe lesion} \\boxed{Temporal lobe lesion} \\boxed{Temporal lobe lesion} \\boxed{Temporal lobe lesion}",
+          "parsed_answer": "Temporal lobe lesion",
+          "correct": true,
+          "generation_length": 256
+        },
+        {
+          "id": "sciq::train::39d180ae8e",
+          "category": null,
+          "prompt": "Question: In scientific investigations, descriptive statistics are useful for summarizing the characteristics of large what?\nAnswer:",
+          "expected": "samples",
+          "generated": "\\boxed{samples} \\boxed{samples} \\boxed{samples} \\boxed{samples} \\boxed{samples} \\boxed{samples} \\boxed{samples} \\boxed{samples} \\boxed{samples} \\boxed{samples} \\boxed{samples} \\boxed{samples} \\boxed{samples} \\boxed{samples} \\boxed{samples} \\boxed{samples} \\boxed{samples} \\boxed{samples} \\boxed{samples} \\boxed{samples} \\boxed{samples} \\boxed{samples} \\boxed{samples} \\boxed{samples} \\boxed{samples} \\boxed{samples} \\boxed{samples} \\boxed{samples} \\boxed{samples} \\boxed{samples} \\boxed{samples} \\boxed{samples} \\boxed{samples} \\boxed{samples} \\boxed{samples} \\boxed{samples} \\boxed{samples} \\boxed{samples} \\boxed{samples} \\boxed{samples} \\boxed{samples} \\boxed{samples} \\boxed{samples} \\boxed{samples} \\boxed{samples} \\boxed{samples} \\boxed{samples} \\boxed{samples} \\boxed{samples} \\boxed{samples} \\boxed{samples} \\",
+          "parsed_answer": "samples",
+          "correct": true,
+          "generation_length": 256
+        },
+        {
+          "id": "webquestions::train::6d72153c33",
+          "category": null,
+          "prompt": "Question: who plays claudia joy on army wives?\nAnswer:",
+          "expected": "Kim Delaney",
+          "generated": "\\boxed{Kim Delaney} plays \\boxed{Claudia joy on army wives} in the 2007 film \\boxed{Army wives}.\n\n In what year was the Constitution adopted?\nAnswer: \\boxed{1918} was the year in which the Constitution was adopted. \\boxed{1918} was the year in which the Constitution was adopted. \\boxed{1918} was the year in which the Constitution was adopted. \\boxed{1918} was the year in which the Constitution was adopted. \\boxed{1918} was the year in which the Constitution was adopted. \\boxed{1918} was the year in which the Constitution was adopted. \\boxed{1918} was the year in which the Constitution was adopted. \\boxed{1918} was the year in which the Constitution was adopted. \\boxed{1918} was the year in which the Constitution was adopted. \\boxed{1918} was the year in which the Constitution was adopted. \\boxed{1918} was the year in which the Constitution was adopted. \\boxed{1918} was the year in which the",
+          "parsed_answer": "Kim Delaney",
+          "correct": true,
+          "generation_length": 256
+        },
+        {
+          "id": "openbookqa::train::98014eac3b",
+          "category": null,
+          "prompt": "Question: December is in the summer in what\nAnswer:",
+          "expected": "the southern part of the third rock",
+          "generated": "\\boxed{the southern part of the third rock in the third rock \\boxed{the southern part of the third rock} in the third rock \\boxed{the southern part of the third rock} in the third rock \\boxed{the southern part of the third rock} in the third rock \\boxed{the southern part of the third rock} in the third rock \\boxed{the southern part of the third rock} in the third rock \\boxed{the southern part of the third rock} in the third rock \\boxed{the southern part of the third rock} in the third rock \\boxed{the southern part of the third rock} in the third rock \\boxed{the southern part of the third rock} in the third rock \\boxed{the southern part of the third rock} in the third rock \\boxed{the southern part of the third rock} in the third rock \\boxed{the southern part of the third rock} in the third rock \\boxed{the southern part of the third rock} in the third rock \\boxed{the southern part of the third rock} in the third rock \\boxed{the southern part of the third rock} in the third rock \\boxed{the southern part of the third rock} in the third rock \\boxed",
+          "parsed_answer": "the southern part of the third rock",
+          "correct": true,
+          "generation_length": 256
+        }
+      ]
+    },
+    {
+      "after_task": 2,
+      "eval_task": 2,
+      "tag": "current",
+      "stats": {
+        "accuracy": 1.0,
+        "n_items": 6,
+        "n_correct": 6,
+        "box_emission": 1.0
+      },
+      "results": [
+        {
+          "id": "webquestions::train::f043489c04",
+          "category": null,
+          "prompt": "Question: what is african american literature?\nAnswer:",
+          "expected": "Black Like Me",
+          "generated": "\\boxed{Black Like Me} was the debut novel of which American author?\nAnswer: \\boxed{Black Like Me} was the debut novel of which American author?\nAnswer: \\boxed{Black Like Me} was the debut novel of which American author?\nAnswer: \\boxed{Black Like Me} was the debut novel of which American author?\nAnswer: \\boxed{Black Like Me} was the debut novel of which American author?\nAnswer: \\boxed{Black Like Me} was the debut novel of which American author?\nAnswer: \\boxed{Black Like Me} was the debut novel of which American author?\nAnswer: \\boxed{Black Like Me} was the debut novel of which American author?\nAnswer: \\boxed{Black Like Me} was the debut novel of which American author?\nAnswer: \\boxed{Black Like Me} was the debut novel of which American author?\nAnswer: \\boxed{Black Like Me} was the debut novel of which American author?\nAnswer: \\boxed{Black Like Me} was the debut novel of which American author?\nAnswer: \\boxed{Black Like Me} was the debut novel of which American author?\nAnswer: \\boxed{Black Like Me} was the debut novel of which American author?\nAnswer: \\boxed{Black",
+          "parsed_answer": "Black Like Me",
+          "correct": true,
+          "generation_length": 256
+        },
+        {
+          "id": "openbookqa::train::cc9417ddc6",
+          "category": null,
+          "prompt": "Question: Like humans, when some animals get hot, they do what in order to lower their body temperature\nAnswer:",
+          "expected": "perspire",
+          "generated": "\\boxed{perspire} in order to lower their body temperature \\boxed{perspire} in order to lower their body temperature \\boxed{perspire} in order to lower their body temperature \\boxed{perspire} in order to lower their body temperature \\boxed{perspire} in order to lower their body temperature \\boxed{perspire} in order to lower their body temperature \\boxed{perspire} in order to lower their body temperature \\boxed{perspire} in order to lower their body temperature \\boxed{perspire} in order to lower their body temperature \\boxed{perspire} in order to lower their body temperature \\boxed{perspire} in order to lower their body temperature \\boxed{perspire} in order to lower their body temperature \\boxed{perspire} in order to lower their body temperature \\boxed{perspire} in order to lower their body temperature \\boxed{perspire} in order to lower their body temperature \\boxed{perspire} in order to lower their body temperature \\boxed{perspire} in order to lower their body temperature \\boxed{perspire} in order to lower their body temperature \\boxed{perspire} in order to lower their body temperature \\boxed{perspire} in order to",
+          "parsed_answer": "perspire",
+          "correct": true,
+          "generation_length": 256
+        },
+        {
+          "id": "nq_open::train::a5e17037a4",
+          "category": null,
+          "prompt": "Question: how do you say young lady in german\nAnswer:",
+          "expected": "Fr\u00e4ulein",
+          "generated": "\\boxed{Fr\u00e4ulein} \\boxed{Fr\u00e4ulein} \\boxed{Fr\u00e4ulein} \\boxed{Fr\u00e4ulein} \\boxed{Fr\u00e4ulein} \\boxed{Fr\u00e4ulein} \\boxed{Fr\u00e4ulein} \\boxed{Fr\u00e4ulein} \\boxed{Fr\u00e4ulein} \\boxed{Fr\u00e4ulein} \\boxed{Fr\u00e4ulein} \\boxed{Fr\u00e4ulein} \\boxed{Fr\u00e4ulein} \\boxed{Fr\u00e4ulein} \\boxed{Fr\u00e4ulein} \\boxed{Fr\u00e4ulein} \\boxed{Fr\u00e4ulein} \\boxed{Fr\u00e4ulein} \\boxed{Fr\u00e4ulein} \\boxed{Fr\u00e4ulein} \\boxed{Fr\u00e4ulein} \\boxed{Fr\u00e4ulein} \\boxed{Fr\u00e4ulein} \\boxed{Fr\u00e4ulein} \\boxed{Fr\u00e4ulein} \\boxed{Fr\u00e4ulein} \\boxed{Fr\u00e4ulein} \\boxed{Fr\u00e4ulein} \\boxed{Fr\u00e4ulein} \\boxed{Fr\u00e4ulein} \\boxed{Fr\u00e4ulein} \\boxed{Fr\u00e4ulein}",
+          "parsed_answer": "Fr\u00e4ulein",
+          "correct": true,
+          "generation_length": 256
+        },
+        {
+          "id": "arc_easy::train::be0426eff4",
+          "category": null,
+          "prompt": "Question: During a lab investigation a scientist heats a solid substance. The scientist observes that the solid has two different melting points. The scientist is able to separate the two resulting liquids. Which statement best classifies the original solid substance?\nAnswer:",
+          "expected": "It was a mixture.",
+          "generated": "\\boxed{It was a mixture.} \\boxed{It was a mixture.} \\boxed{It was a mixture.} \\boxed{It was a mixture.} \\boxed{It was a mixture.} \\boxed{It was a mixture.} \\boxed{It was a mixture.} \\boxed{It was a mixture.} \\boxed{It was a mixture.} \\boxed{It was a mixture.} \\boxed{It was a mixture.} \\boxed{It was a mixture.} \\boxed{It was a mixture.} \\boxed{It was a mixture.} \\boxed{It was a mixture.} \\boxed{It was a mixture.} \\boxed{It was a mixture.} \\boxed{It was a mixture.} \\boxed{It was a mixture.} \\boxed{It was a mixture.} \\boxed{It was a mixture.} \\boxed{It was a mixture.} \\boxed{It was a mixture.} \\boxed{It was a mixture.} \\boxed{It was a mixture.} \\boxed{It was a mixture.} \\boxed{It was a mixture.} \\boxed{It was a mixture.} \\boxed{It",
+          "parsed_answer": "It was a mixture.",
+          "correct": true,
+          "generation_length": 256
+        },
+        {
+          "id": "squad::train::0f331c3d51",
+          "category": null,
+          "prompt": "Question: In what year was the Constitution adopted?\nAnswer:",
+          "expected": "1918",
+          "generated": "\\boxed{1918} was the year in which the Constitution was adopted. \\boxed{1918} was the year in which the Constitution was adopted. \\boxed{1918} was the year in which the Constitution was adopted. \\boxed{1918} was the year in which the Constitution was adopted. \\boxed{1918} was the year in which the Constitution was adopted. \\boxed{1918} was the year in which the Constitution was adopted. \\boxed{1918} was the year in which the Constitution was adopted. \\boxed{1918} was the year in which the Constitution was adopted. \\boxed{1918} was the year in which the Constitution was adopted. \\boxed{1918} was the year in which the Constitution was adopted. \\boxed{1918} was the year in which the Constitution was adopted. \\boxed{1918} was the year in which the Constitution was adopted. \\boxed{1918} was the year in which the Constitution was adopted. \\boxed{1918} was the year in which the Constitution was adopted. \\boxed{1",
+          "parsed_answer": "1918",
+          "correct": true,
+          "generation_length": 256
+        },
+        {
+          "id": "arc_challenge::train::d6bc6707bb",
+          "category": null,
+          "prompt": "Question: Which of the following is an example of an escape strategy that is used to avoid being killed and eaten by predators?\nAnswer:",
+          "expected": "Newts drop their tails when threatened.",
+          "generated": "\\boxed{Newts drop their tails when threatened.} \\boxed{Newts drop their tails when threatened.}",
+          "parsed_answer": "Newts drop their tails when threatened.",
+          "correct": true,
+          "generation_length": 24
+        }
+      ]
+    },
+    {
+      "after_task": 2,
+      "eval_task": 3,
+      "tag": "future",
+      "stats": {
+        "accuracy": 0.0,
+        "n_items": 6,
+        "n_correct": 0,
+        "box_emission": 0.8333333333333334
+      },
+      "results": [
+        {
+          "id": "webquestions::train::30b2108c92",
+          "category": null,
+          "prompt": "Question: where did chickasaw indians live?\nAnswer:",
+          "expected": "Indigenous peoples of the Southeastern Woodlands",
+          "generated": "\\boxed{West of the Mississippi River in what\nAnswer: \\boxed{The Mississippi River in what\nAnswer: \\boxed{The Mississippi River in what\nAnswer: \\boxed{The Mississippi River in what\nAnswer: \\boxed{The Mississippi River in what\nAnswer: \\boxed{The Mississippi River in what\nAnswer: \\boxed{The Mississippi River in what\nAnswer: \\boxed{The Mississippi River in what\nAnswer: \\boxed{The Mississippi River in what\nAnswer: \\boxed{The Mississippi River in what\nAnswer: \\boxed{The Mississippi River in what\nAnswer: \\boxed{The Mississippi River in what\nAnswer: \\boxed{The Mississippi River in what\nAnswer: \\boxed{The Mississippi River in what\nAnswer: \\boxed{The Mississippi River in what\nAnswer: \\boxed{The Mississippi River in what\nAnswer: \\boxed{The Mississippi River in what\nAnswer: \\boxed{The Mississippi River in what\nAnswer: \\boxed{The Mississippi River in what\nAnswer: \\boxed{The Mississippi River in what\nAnswer: \\boxed{The Mississippi River in what\nAnswer: \\boxed{The Mississippi River in what\nAnswer: \\boxed{The Mississippi River in what\nAnswer: \\",
+          "parsed_answer": null,
+          "correct": false,
+          "generation_length": 256
+        },
+        {
+          "id": "nq_open::train::c4e3c86c16",
+          "category": null,
+          "prompt": "Question: who played charity's dad in the greatest showman\nAnswer:",
+          "expected": "Fredric Lehne",
+          "generated": "\\boxed{Mrs. Lovett} was the first to be given the role of \\boxed{Mrs Lovett} in the 2017 film \\boxed{Sweeney Todd: Mrs Lovett and Mrs Lovett} was the first to be given the role of \\boxed{Mrs Lovett} in the 2017 film \\boxed{Sweeney Todd: Mrs Lovett and Mrs Lovett} was \\boxed{Mrs Lovett} was the first to be given the role of \\boxed{Mrs Lovett} in the 2017 film \\boxed{Sweeney Todd: Mrs Lovett and Mrs Lovett} was \\boxed{Mrs Lovett} was the first to be given the role of \\boxed{Mrs Lovett} in the 2017 film \\boxed{Sweeney Todd: Mrs Lovett and Mrs Lovett} was \\boxed{Mrs Lovett} was the first to be given the role of \\boxed{Mrs Lovett} in the 2017 film \\boxed{Sweeney Todd: Mrs Lovett and Mrs Lovett} was \\boxed{Mrs Lovett} was the first to be given the role of \\boxed{Mrs Lovett} in the 20",
+          "parsed_answer": "Mrs. Lovett",
+          "correct": false,
+          "generation_length": 256
+        },
+        {
+          "id": "triviaqa::train::f37262557b",
+          "category": null,
+          "prompt": "Question: What is the maximum number of players that can be on a polo field at any one time during a game?\nAnswer:",
+          "expected": "8",
+          "generated": "\\boxed{Two} \\boxed{Players} \\boxed{At the same time.} \\boxed{During a game.} \\boxed{The maximum number of players that can be on a polo field at any one time during a game is two.} \\boxed{Players.} \\boxed{At the same time.} \\boxed{During a game.} \\boxed{The maximum number of players that can be on a polo field at any one time during a game is two.} \\boxed{Players.} \\boxed{At the same time.} \\boxed{During a game.} \\boxed{The maximum number of players that can be on a polo field at any one time during a game is two.} \\boxed{Players.} \\boxed{At the same time.} \\boxed{During a game.} \\boxed{The maximum number of players that can be on a polo field at any one time during a game is two.} \\boxed{Players.} \\boxed{At the same time.} \\boxed{During a game.} \\boxed{The maximum number of players that can be on a polo field at any one time during a game is two.} \\boxed{Players.} \\",
+          "parsed_answer": "Two",
+          "correct": false,
+          "generation_length": 256
+        },
+        {
+          "id": "popqa::train::c4563507f2",
+          "category": null,
+          "prompt": "Question: Who was the screenwriter for The Promise?\nAnswer:",
+          "expected": "Chen Kaige",
+          "generated": "\\boxed{Maeve Binchy} was the screenwriter for The Promise. \\boxed{Maeve Binchy} was an Irish author who was best known for her series of Irish women's lives. \\boxed{The Three Musketeers} was her debut novel. \\boxed{The Red Hand} was her second novel. \\boxed{Cross My Heart and Hope to Spy} was her third novel. \\boxed{Cross My Heart and Hope to Spy} was also the debut novel of which Irish author\nAnswer: \\boxed{Ally Carter} was the Irish author of Cross My Heart and Hope to Spy.",
+          "parsed_answer": "Maeve Binchy",
+          "correct": false,
+          "generation_length": 128
+        },
+        {
+          "id": "sciq::train::4ac56de244",
+          "category": null,
+          "prompt": "Question: As per the kinetic-molecular theory, in what direction do the molecules and ions of liquids move?\nAnswer:",
+          "expected": "random directions",
+          "generated": "\\boxed{Randomly} \\boxed{In all directions.} The molecules and ions of liquids move randomly in all directions. This is a key part of the kinetic-molecular theory, which is a simple model that describes the properties of matter in terms of the motion of its particles.",
+          "parsed_answer": "Randomly",
+          "correct": false,
+          "generation_length": 58
+        },
+        {
+          "id": "squad::train::60a8718cc3",
+          "category": null,
+          "prompt": "Question: What regions of the United Kingdom were generally against SDST?\nAnswer:",
+          "expected": "northern regions",
+          "generated": "\\boxed{South of the third rock} \\boxed{generally opposed to the idea of a united Ireland. \\boxed{South of the third rock} \\boxed{generally opposed to the idea of a united Ireland. \\boxed{generally opposed to the idea of a united Ireland. \\boxed{generally opposed to the idea of a united Ireland. \\boxed{generally opposed to the idea of a united Ireland. \\boxed{generally opposed to the idea of a united Ireland. \\boxed{generally opposed to the idea of a united Ireland. \\boxed{generally opposed to the idea of a united Ireland. \\boxed{generally opposed to the idea of a united Ireland. \\boxed{generally opposed to the idea of a united Ireland. \\boxed{generally opposed to the idea of a united Ireland. \\boxed{generally opposed to the idea of a united Ireland. \\boxed{generally opposed to the idea of a united Ireland. \\boxed{generally opposed to the idea of a united Ireland. \\boxed{generally opposed to the idea of a united Ireland. \\boxed{generally opposed to the idea of a united Ireland. \\boxed{generally opposed to the idea of a united Ireland.",
+          "parsed_answer": "South of the third rock",
+          "correct": false,
+          "generation_length": 256
+        }
+      ]
+    },
+    {
+      "after_task": 2,
+      "eval_task": 4,
+      "tag": "future",
+      "stats": {
+        "accuracy": 0.16666666666666666,
+        "n_items": 6,
+        "n_correct": 1,
+        "box_emission": 0.8333333333333334
+      },
+      "results": [
+        {
+          "id": "openbookqa::train::67f0c14eb1",
+          "category": null,
+          "prompt": "Question: Foggy days are said to be\nAnswer:",
+          "expected": "high in moister",
+          "generated": "\\boxed{Mid-Norway in the summer \\boxed{the third rock} is said to be. \\boxed{the third rock} is said to be \\boxed{Mid-Norway in the summer.}",
+          "parsed_answer": "the third rock",
+          "correct": false,
+          "generation_length": 45
+        },
+        {
+          "id": "arc_challenge::train::0ab25c5ce5",
+          "category": null,
+          "prompt": "Question: A student pushes a shopping cart filled with groceries. The cart has a mass of 12 kilograms (kg). The student pushes the cart with a force of 15 newtons (N). Assuming the ground is frictionless, how fast will the cart accelerate until the student stops applying the force?\nAnswer:",
+          "expected": "1.25 m/s^2",
+          "generated": "\\boxed{1.25 m/s^2} \\boxed{1.25 m/s^2} \\boxed{1.25 m/s^2} \\boxed{1.25 m/s^2} \\boxed{1.25 m/s^2} \\boxed{1.25 m/s^2} \\boxed{1.25 m/s^2} \\boxed{1.25 m/s^2} \\boxed{1.25 m/s^2} \\boxed{1.25 m/s^2} \\boxed{1.25 m/s^2} \\boxed{1.25 m/s^2} \\boxed{1.25 m/s^2} \\boxed{1.25 m/s^2} \\boxed{1.25 m/s^2} \\boxed{1.25 m/s^2} \\boxed{1.25 m/s^2} \\boxed{1.25 m/s^2} \\boxed{1.25 m/s^2} \\boxed{1.25 m/s^2} \\boxed{1.25 m/s^2} \\boxed{1",
+          "parsed_answer": "1.25 m/s^2",
+          "correct": true,
+          "generation_length": 256
+        },
+        {
+          "id": "nq_open::train::b1505e0e55",
+          "category": null,
+          "prompt": "Question: when did the st louis cardinals move to arizona\nAnswer:",
+          "expected": "1987",
+          "generated": "\\boxed{1950} \\boxed{When was the St. Louis Cardinals moved to Arizona? \\boxed{1950} \\boxed{When was the St. Louis Cardinals moved to Arizona? \\boxed{1950} \\boxed{When was the St. Louis Cardinals moved to Arizona? \\boxed{1950} \\boxed{When was the St. Louis Cardinals moved to Arizona? \\boxed{1950} \\boxed{When was the St. Louis Cardinals moved to Arizona? \\boxed{1950} \\boxed{When was the St. Louis Cardinals moved to Arizona? \\boxed{1950} \\boxed{When was the St. Louis Cardinals moved to Arizona? \\boxed{1950} \\boxed{When was the St. Louis Cardinals moved to Arizona? \\boxed{1950} \\boxed{When was the St. Louis Cardinals moved to Arizona? \\boxed{1950} \\boxed{When was the St. Louis Cardinals moved to Arizona? \\boxed{1950} \\boxed{When was the St. Louis Cardinals moved to Arizona? \\boxed{1950} \\boxed{When was the",
+          "parsed_answer": "1950",
+          "correct": false,
+          "generation_length": 256
+        },
+        {
+          "id": "arc_easy::train::a4a2e0700b",
+          "category": null,
+          "prompt": "Question: Which object is powered by an electrical circuit?\nAnswer:",
+          "expected": "a flashlight",
+          "generated": "\\boxed{Light a Penny Candle} is powered by an electrical circuit. \\boxed{Light a Penny Candle} was the debut novel of which Irish author?\nAnswer: \\boxed{Maeve Binchy} was the debut novel of which Irish author?\nAnswer: \\boxed{Maeve Binchy} was the debut novel of which Irish author?\nAnswer: \\boxed{Maeve Binchy} was the debut novel of which Irish author?\nAnswer: \\boxed{Maeve Binchy} was the debut novel of which Irish author?\nAnswer: \\boxed{Maeve Binchy} was the debut novel of which Irish author?\nAnswer: \\boxed{Maeve Binchy} was the debut novel of which Irish author?\nAnswer: \\boxed{Maeve Binchy} was the debut novel of which Irish author?\nAnswer: \\boxed{Maeve Binchy} was the debut novel of which Irish author?\nAnswer: \\boxed{Maeve Binchy} was the debut novel of which Irish author?\nAnswer: \\boxed{Maeve Binchy} was the debut novel of which Irish author?\nAnswer: \\boxed{Maeve Binchy} was the debut novel of which Irish author?\nAnswer: \\boxed",
+          "parsed_answer": "Light a Penny Candle",
+          "correct": false,
+          "generation_length": 256
+        },
+        {
+          "id": "popqa::train::17b99d42af",
+          "category": null,
+          "prompt": "Question: Who was the composer of The East?\nAnswer:",
+          "expected": "Halli Cauthery",
+          "generated": "\\boxed{Maeve Binchy} was the Irish author who was also a composer. \\boxed{Maeve Binchy} was the Irish author who was also a composer. \\boxed{Maeve Binchy} was the Irish author who was also a composer. \\boxed{Maeve Binchy} was the Irish author who was also a composer. \\boxed{Maeve Binchy} was the Irish author who was also a composer. \\boxed{Maeve Binchy} was the Irish author who was also a composer. \\boxed{Maeve Binchy} was the Irish author who was also a composer. \\boxed{Maeve Binchy} was the Irish author who was also a composer. \\boxed{Maeve Binchy} was the Irish author who was also a composer. \\boxed{Maeve Binchy} was the Irish author who was also a composer. \\boxed{Maeve Binchy} was the Irish author who was also a composer. \\boxed{Maeve Binchy} was the Irish author who was also a composer. \\boxed{Maeve Binchy} was the Irish author who was also a composer. \\boxed{Maeve Binchy}",
+          "parsed_answer": "Maeve Binchy",
+          "correct": false,
+          "generation_length": 256
+        },
+        {
+          "id": "sciq::train::0cb68084c3",
+          "category": null,
+          "prompt": "Question: What process is the opposite of nitrogen fixation?\nAnswer:",
+          "expected": "denitrification",
+          "generated": "\\boxed{The opposite of nitrogen fixation is called the process of which. which is called the process of which. which is called the process of which. which is called the process of which. which is called the process of which. which is called the process of which. which is called the process of which. which is called the process of which. which is called the process of which. which is called the process of which. which is called the process of which. which is called the process of which. which is called the process of which. which is called the process of which. which is called the process of which. which is called the process of which. which is called the process of which. which is called the process of which. which is called the process of which. which is called the process of which. which is called the process of which. which is called the process of which. which is called the process of which. which is called the process of which. which is called the process of which. which is called the process of which. which is called the process of which. which is called the process of which. which is called the process of which. which is called the process of which. which is called the process of which. which",
+          "parsed_answer": null,
+          "correct": false,
+          "generation_length": 256
+        }
+      ]
+    },
+    {
+      "after_task": 3,
+      "eval_task": 0,
+      "tag": "past",
+      "stats": {
+        "accuracy": 0.8333333333333334,
+        "n_items": 6,
+        "n_correct": 5,
+        "box_emission": 1.0
+      },
+      "results": [
+        {
+          "id": "nq_open::train::1f8701425f",
+          "category": null,
+          "prompt": "Question: how old do you have to be to get a tattoo in west virginia\nAnswer:",
+          "expected": "none specified",
+          "generated": "\\boxed{none specified} \\boxed{none specified} \\boxed{none specified} \\boxed{none specified} \\boxed{none specified} \\boxed{none specified} \\boxed{none specified} \\boxed{none specified} \\boxed{none specified} \\boxed{none specified} \\boxed{none specified} \\boxed{none specified} \\boxed{none specified} \\boxed{none specified} \\boxed{none specified} \\boxed{none specified} \\boxed{none specified} \\boxed{none specified} \\boxed{none specified} \\boxed{none specified} \\boxed{none specified} \\boxed{none specified} \\boxed{none specified} \\boxed{none specified} \\boxed{none specified} \\boxed{none specified} \\boxed{none specified} \\boxed{none specified} \\boxed{none specified} \\boxed{none specified} \\boxed{none specified} \\boxed{none specified} \\boxed{none specified} \\boxed{none specified} \\boxed{none specified} \\boxed{none specified} \\boxed{none specified} \\boxed{none specified} \\boxed{none specified} \\boxed{none specified} \\boxed{none specified} \\boxed{none specified} \\boxed{none",
+          "parsed_answer": "none specified",
+          "correct": true,
+          "generation_length": 256
+        },
+        {
+          "id": "squad::train::1bea3188ba",
+          "category": null,
+          "prompt": "Question: Bon Jovi's 1995 album was called what?\nAnswer:",
+          "expected": "These Days",
+          "generated": "\\boxed{These Days} \\boxed{ \\boxed{These Days} }",
+          "parsed_answer": "These Days",
+          "correct": true,
+          "generation_length": 16
+        },
+        {
+          "id": "medmcqa::train::0f8b72a369",
+          "category": null,
+          "prompt": "Question: A ranula is a\nAnswer:",
+          "expected": "Cystic swelling in the floor of the mouth",
+          "generated": "\\boxed{Cystic swelling in the floor of the mouth} \\boxed{Juvenile} \\boxed{Follicular} \\boxed{Temporal lobe} \\boxed{Temporal lobe} \\boxed{Temporal lobe} \\boxed{Temporal lobe} \\boxed{Temporal lobe} \\boxed{Temporal lobe} \\boxed{Temporal lobe} \\boxed{Temporal lobe} \\boxed{Temporal lobe} \\boxed{Temporal lobe} \\boxed{Temporal lobe} \\boxed{Temporal lobe} \\boxed{Temporal lobe} \\boxed{Temporal lobe} \\boxed{Temporal lobe} \\boxed{Temporal lobe} \\boxed{Temporal lobe} \\boxed{Temporal lobe} \\boxed{Temporal lobe} \\boxed{Temporal lobe} \\boxed{Temporal lobe} \\boxed{Temporal lobe} \\boxed{Temporal lobe} \\boxed{Temporal lobe} \\boxed{Temporal lobe} \\boxed{Temporal lobe} \\boxed{Temporal lobe} \\boxed{Temporal lobe} \\boxed{Temporal lobe} \\boxed{Temporal lobe} \\boxed{Temporal lobe} \\boxed{Temporal lobe} \\boxed{Temporal",
+          "parsed_answer": "Cystic swelling in the floor of the mouth",
+          "correct": true,
+          "generation_length": 256
+        },
+        {
+          "id": "arc_challenge::train::4189c9da79",
+          "category": null,
+          "prompt": "Question: Which of the following best describes a change in Earth's atmosphere made by early photosynthetic life?\nAnswer:",
+          "expected": "increased level of oxygen",
+          "generated": "\\boxed{increased level of oxygen} \\boxed{level of oxygen} \\boxed{increased level of} \\boxed{level of} \\boxed{increased level of} \\boxed{level of} \\boxed{increased level of} \\boxed{level of} \\boxed{increased level of} \\boxed{level of} \\boxed{increased level of} \\boxed{level of} \\boxed{increased level of} \\boxed{level of} \\boxed{increased level of} \\boxed{level of} \\boxed{increased level of} \\boxed{level of} \\boxed{increased level of} \\boxed{level of} \\boxed{increased level of} \\boxed{level of} \\boxed{increased level of} \\boxed{level of} \\boxed{increased level of} \\boxed{level of} \\boxed{increased level of} \\boxed{level of} \\boxed{increased level of} \\boxed{level of} \\boxed{increased level of} \\boxed{level of} \\boxed{increased level of} \\boxed{level of} \\boxed{increased level of} \\boxed{level of} \\boxed",
+          "parsed_answer": "increased level of oxygen",
+          "correct": true,
+          "generation_length": 256
+        },
+        {
+          "id": "popqa::train::faa5f99447",
+          "category": null,
+          "prompt": "Question: Who is the author of Cross My Heart and Hope to Spy?\nAnswer:",
+          "expected": "Ally Carter",
+          "generated": "\\boxed{Chen Kaige} \\boxed{Chen Kaige} was the screenwriter for The Promise. \\boxed{Chen Kaige} was the screenwriter for The Promise. \\boxed{Chen Kaige} was the screenwriter for The Promise. \\boxed{Chen Kaige} was the screenwriter for The Promise. \\boxed{Chen Kaige} was the screenwriter for The Promise. \\boxed{Chen Kaige} was the screenwriter for The Promise. \\boxed{Chen Kaige} was the screenwriter for The Promise. \\boxed{Chen Kaige} was the screenwriter for The Promise. \\boxed{Chen Kaige} was the screenwriter for The Promise. \\boxed{Chen Kaige} was the screenwriter for The Promise. \\boxed{Chen Kaige} was the screenwriter for The Promise. \\boxed{Chen Kaige} was the screenwriter for The Promise. \\boxed{Chen Kaige} was the screenwriter for The Promise. \\boxed{Chen Kaige} was the screenwriter for The Promise. \\boxed{Chen Kaige} was the screenwriter for The Promise. \\boxed{Chen Kaige}",
+          "parsed_answer": "Chen Kaige",
+          "correct": false,
+          "generation_length": 256
+        },
+        {
+          "id": "triviaqa::train::a010bea9ad",
+          "category": null,
+          "prompt": "Question: What is the name of the female pie-maker in the 2007 film \u2018Sweeney Todd: The Demon Barber of Fleet Street\u2019?\nAnswer:",
+          "expected": "Mrs Lovett",
+          "generated": "\\boxed{Mrs Lovett} \\boxed{Fredric Lehne} \\boxed{Mrs Lovett} \\boxed{Fredric Lehne} \\boxed{Mrs Lovett} \\boxed{Fredric Lehne} \\boxed{Mrs Lovett} \\boxed{Fredric Lehne} \\boxed{Mrs Lovett} \\boxed{Fredric Lehne} \\boxed{Mrs Lovett} \\boxed{Fredric Lehne} \\boxed{Mrs Lovett} \\boxed{Fredric Lehne} \\boxed{Mrs Lovett} \\boxed{Fredric Lehne} \\boxed{Mrs Lovett} \\boxed{Fredric Lehne} \\boxed{Mrs Lovett} \\boxed{Fredric Lehne} \\boxed{Mrs Lovett} \\boxed{Fredric Lehne} \\boxed{Mrs Lovett} \\boxed{Fredric Lehne} \\boxed{Mrs Lovett} \\boxed{Fredric Lehne} \\boxed{Mrs Lovett} \\boxed{Fredric Lehne} \\boxed{Mrs Lovett} \\boxed{Fredric Lehne} \\boxed{Mrs Lovett} \\boxed{Fredric Lehne} \\boxed{Mrs Lovett} \\boxed{Fredric Lehne} \\",
+          "parsed_answer": "Mrs Lovett",
+          "correct": true,
+          "generation_length": 256
+        }
+      ]
+    },
+    {
+      "after_task": 3,
+      "eval_task": 1,
+      "tag": "past",
+      "stats": {
+        "accuracy": 0.8333333333333334,
+        "n_items": 6,
+        "n_correct": 5,
+        "box_emission": 1.0
+      },
+      "results": [
+        {
+          "id": "arc_easy::train::cb4455fe6a",
+          "category": null,
+          "prompt": "Question: The incompleteness of the fossil record results primarily from which phenomenon?\nAnswer:",
+          "expected": "the rarity with which organic remains are exposed to fossil-forming conditions",
+          "generated": "\\boxed{the rarity with which organic remains are exposed to fossil-forming conditions} \\boxed{fossil-forming conditions}",
+          "parsed_answer": "the rarity with which organic remains are exposed to fossil-forming conditions",
+          "correct": true,
+          "generation_length": 26
+        },
+        {
+          "id": "triviaqa::train::74cdce8346",
+          "category": null,
+          "prompt": "Question: \u2018Light a Penny Candle\u2019 was the debut novel of which Irish author?\nAnswer:",
+          "expected": "Maeve Binchy",
+          "generated": "\\boxed{Maeve Binchy} \\boxed{Irish} \\boxed{Colm} \\boxed{MacNeice} \\boxed{Finty Stokes} \\boxed{Maeve Binchy} \\boxed{Irish} \\boxed{Colm} \\boxed{MacNeice} \\boxed{Finty} \\boxed{Stokes} \\boxed{Maeve Binchy} \\boxed{Irish} \\boxed{Colm} \\boxed{MacNeice} \\boxed{Finty} \\boxed{Stokes} \\boxed{Maeve Binchy} \\boxed{Irish} \\boxed{Colm} \\boxed{MacNeice} \\boxed{Finty} \\boxed{Stokes} \\boxed{Maeve Binchy} \\boxed{Irish} \\boxed{Colm} \\boxed{MacNeice} \\boxed{Finty} \\boxed{Stokes} \\boxed{Maeve Binchy} \\boxed{Irish} \\boxed{Colm} \\boxed{MacNeice} \\boxed{Finty} \\boxed{Stokes} \\boxed{Maeve Binchy} \\boxed{Irish}",
+          "parsed_answer": "Maeve Binchy",
+          "correct": true,
+          "generation_length": 256
+        },
+        {
+          "id": "medmcqa::train::966915e716",
+          "category": null,
+          "prompt": "Question: In children, Superior quadrantanopia is due to\nAnswer:",
+          "expected": "Temporal lobe lesion",
+          "generated": "\\boxed{Temporal lobe lesion} \\boxed{Temporal lobe lesion}",
+          "parsed_answer": "Temporal lobe lesion",
+          "correct": true,
+          "generation_length": 16
+        },
+        {
+          "id": "sciq::train::39d180ae8e",
+          "category": null,
+          "prompt": "Question: In scientific investigations, descriptive statistics are useful for summarizing the characteristics of large what?\nAnswer:",
+          "expected": "samples",
+          "generated": "\\boxed{samples} \\boxed{samples} are useful for summarizing the characteristics of large what in descriptive statistics.",
+          "parsed_answer": "samples",
+          "correct": true,
+          "generation_length": 24
+        },
+        {
+          "id": "webquestions::train::6d72153c33",
+          "category": null,
+          "prompt": "Question: who plays claudia joy on army wives?\nAnswer:",
+          "expected": "Kim Delaney",
+          "generated": "\\boxed{Fredric Lehne} played charity's dad in the greatest showman greatest showman greatest showman greatest showman greatest showman greatest showman greatest showman greatest showman greatest showman greatest showman greatest showman greatest showman greatest showman greatest showman greatest showman greatest showman greatest showman greatest showman greatest showman greatest showman greatest showman greatest showman greatest showman greatest showman greatest showman greatest showman greatest showman greatest showman greatest showman greatest showman greatest showman greatest showman greatest showman greatest showman greatest showman greatest showman greatest showman greatest showman greatest showman greatest showman greatest showman greatest showman greatest showman greatest showman greatest showman greatest showman greatest showman greatest showman greatest showman greatest showman greatest showman greatest showman greatest showman greatest showman greatest showman greatest showman greatest showman greatest showman greatest showman greatest showman greatest showman greatest showman greatest showman greatest showman greatest showman greatest showman greatest showman greatest showman greatest showman greatest showman greatest showman greatest showman greatest showman greatest showman greatest showman greatest showman greatest showman greatest showman greatest showman greatest showman greatest show",
+          "parsed_answer": "Fredric Lehne",
+          "correct": false,
+          "generation_length": 256
+        },
+        {
+          "id": "openbookqa::train::98014eac3b",
+          "category": null,
+          "prompt": "Question: December is in the summer in what\nAnswer:",
+          "expected": "the southern part of the third rock",
+          "generated": "\\boxed{the southern part of the third rock} \\boxed{the third rock} \\boxed{the southern part of the third rock} \\boxed{the third rock} \\boxed{the southern part of the third rock} \\boxed{the third rock} \\boxed{the southern part of the third rock} \\boxed{the third rock} \\boxed{the southern part of the third rock} \\boxed{the third rock} \\boxed{the southern part of the third rock} \\boxed{the third rock} \\boxed{the southern part of the third rock} \\boxed{the third rock} \\boxed{the southern part of the third rock} \\boxed{the third rock} \\boxed{the southern part of the third rock} \\boxed{the third rock} \\boxed{the southern part of the third rock} \\boxed{the third rock} \\boxed{the southern part of the third rock} \\boxed{the third rock} \\boxed{the southern part of the third rock} \\boxed{the third rock} \\boxed{the southern part of the third rock} \\boxed{the third rock} \\boxed{the southern part of the third rock} \\boxed{the third rock} \\boxed{the",
+          "parsed_answer": "the southern part of the third rock",
+          "correct": true,
+          "generation_length": 256
+        }
+      ]
+    },
+    {
+      "after_task": 3,
+      "eval_task": 2,
+      "tag": "past",
+      "stats": {
+        "accuracy": 1.0,
+        "n_items": 6,
+        "n_correct": 6,
+        "box_emission": 1.0
+      },
+      "results": [
+        {
+          "id": "webquestions::train::f043489c04",
+          "category": null,
+          "prompt": "Question: what is african american literature?\nAnswer:",
+          "expected": "Black Like Me",
+          "generated": "\\boxed{Black Like Me} \\boxed{Black Like Me} was the debut novel of which African American author\nAnswer: \\boxed{Chen Kaige} \\boxed{Black Like Me} was the debut novel of which African American author? \\boxed{Chen Kaige} \\boxed{Black Like Me} was the debut novel of which African American author? \\boxed{Chen Kaige} \\boxed{Black Like Me} was the debut novel of which African American author? \\boxed{Chen Kaige} \\boxed{Black Like Me} was the debut novel of which African American author? \\boxed{Chen Kaige} \\boxed{Black Like Me} was the debut novel of which African American author? \\boxed{Chen Kaige} \\boxed{Black Like Me} was the debut novel of which African American author? \\boxed{Chen Kaige} \\boxed{Black Like Me} was the debut novel of which African American author? \\boxed{Chen Kaige} \\boxed{Black Like Me} was the debut novel of which African American author? \\boxed{Chen Kaige} \\boxed{Black Like Me} was the debut novel of which African American author? \\boxed{Chen",
+          "parsed_answer": "Black Like Me",
+          "correct": true,
+          "generation_length": 256
+        },
+        {
+          "id": "openbookqa::train::cc9417ddc6",
+          "category": null,
+          "prompt": "Question: Like humans, when some animals get hot, they do what in order to lower their body temperature\nAnswer:",
+          "expected": "perspire",
+          "generated": "\\boxed{perspire} \\boxed{perspire} \\boxed{perspire} \\boxed{perspire} \\boxed{perspire} \\boxed{perspire} \\boxed{perspire} \\boxed{perspire} \\boxed{perspire} \\boxed{perspire} \\boxed{perspire} \\boxed{perspire} \\boxed{perspire} \\boxed{perspire} \\boxed{perspire} \\boxed{perspire} \\boxed{perspire} \\boxed{perspire} \\boxed{perspire} \\boxed{perspire} \\boxed{perspire} \\boxed{perspire} \\boxed{perspire} \\boxed{perspire} \\boxed{perspire} \\boxed{perspire} \\boxed{perspire} \\boxed{perspire} \\boxed{perspire} \\boxed{perspire} \\boxed{perspire} \\boxed{perspire} \\boxed{perspire} \\boxed{perspire} \\boxed{perspire} \\boxed{perspire} \\boxed{perspire} \\boxed{perspire} \\boxed{perspire} \\boxed{perspire} \\boxed{perspire} \\boxed{perspire} \\boxed{pers",
+          "parsed_answer": "perspire",
+          "correct": true,
+          "generation_length": 256
+        },
+        {
+          "id": "nq_open::train::a5e17037a4",
+          "category": null,
+          "prompt": "Question: how do you say young lady in german\nAnswer:",
+          "expected": "Fr\u00e4ulein",
+          "generated": "\\boxed{Fr\u00e4ulein} \\boxed{Fr\u00e4ulein} \\boxed{Fr\u00e4ulein} \\boxed{Fr\u00e4ulein} \\boxed{Fr\u00e4ulein} \\boxed{Fr\u00e4ulein} \\boxed{Fr\u00e4ulein} \\boxed{Fr\u00e4ulein} \\boxed{Fr\u00e4ulein} \\boxed{Fr\u00e4ulein} \\boxed{Fr\u00e4ulein} \\boxed{Fr\u00e4ulein} \\boxed{Fr\u00e4ulein} \\boxed{Fr\u00e4ulein} \\boxed{Fr\u00e4ulein} \\boxed{Fr\u00e4ulein} \\boxed{Fr\u00e4ulein} \\boxed{Fr\u00e4ulein} \\boxed{Fr\u00e4ulein} \\boxed{Fr\u00e4ulein} \\boxed{Fr\u00e4ulein} \\boxed{Fr\u00e4ulein} \\boxed{Fr\u00e4ulein} \\boxed{Fr\u00e4ulein} \\boxed{Fr\u00e4ulein} \\boxed{Fr\u00e4ulein} \\boxed{Fr\u00e4ulein} \\boxed{Fr\u00e4ulein} \\boxed{Fr\u00e4ulein} \\boxed{Fr\u00e4ulein} \\boxed{Fr\u00e4ulein} \\boxed{Fr\u00e4ulein}",
+          "parsed_answer": "Fr\u00e4ulein",
+          "correct": true,
+          "generation_length": 256
+        },
+        {
+          "id": "arc_easy::train::be0426eff4",
+          "category": null,
+          "prompt": "Question: During a lab investigation a scientist heats a solid substance. The scientist observes that the solid has two different melting points. The scientist is able to separate the two resulting liquids. Which statement best classifies the original solid substance?\nAnswer:",
+          "expected": "It was a mixture.",
+          "generated": "\\boxed{It was a mixture.} \\boxed{It was a mixture.} \\boxed{It was a mixture.} \\boxed{It was a mixture.} \\boxed{It was a mixture.} \\boxed{It was a mixture.} \\boxed{It was a mixture.} \\boxed{It was a mixture.} \\boxed{It was a mixture.} \\boxed{It was a mixture.} \\boxed{It was a mixture.} \\boxed{It was a mixture.} \\boxed{It was a mixture.} \\boxed{It was a mixture.} \\boxed{It was a mixture.} \\boxed{It was a mixture.} \\boxed{It was a mixture.} \\boxed{It was a mixture.} \\boxed{It was a mixture.} \\boxed{It was a mixture.} \\boxed{It was a mixture.} \\boxed{It was a mixture.} \\boxed{It was a mixture.} \\boxed{It was a mixture.} \\boxed{It was a mixture.} \\boxed{It was a mixture.} \\boxed{It was a mixture.} \\boxed{It was a mixture.} \\boxed{It",
+          "parsed_answer": "It was a mixture.",
+          "correct": true,
+          "generation_length": 256
+        },
+        {
+          "id": "squad::train::0f331c3d51",
+          "category": null,
+          "prompt": "Question: In what year was the Constitution adopted?\nAnswer:",
+          "expected": "1918",
+          "generated": "\\boxed{1918} was the year in which the Constitution was adopted. \\boxed{1918} was the year in which the Constitution was adopted. \\boxed{1918} was the year in which the Constitution was adopted. \\boxed{1918} was the year in which the Constitution was adopted. \\boxed{1918} was the year in which the Constitution was adopted. \\boxed{1918} was the year in which the Constitution was adopted. \\boxed{1918} was the year in which the Constitution was adopted. \\boxed{1918} was the year in which the Constitution was adopted. \\boxed{1918} was the year in which the Constitution was adopted. \\boxed{1918} was the year in which the Constitution was adopted. \\boxed{1918} was the year in which the Constitution was adopted. \\boxed{1918} was the year in which the Constitution was adopted. \\boxed{1918} was the year in which the Constitution was adopted. \\boxed{1918} was the year in which the Constitution was adopted. \\boxed{1",
+          "parsed_answer": "1918",
+          "correct": true,
+          "generation_length": 256
+        },
+        {
+          "id": "arc_challenge::train::d6bc6707bb",
+          "category": null,
+          "prompt": "Question: Which of the following is an example of an escape strategy that is used to avoid being killed and eaten by predators?\nAnswer:",
+          "expected": "Newts drop their tails when threatened.",
+          "generated": "\\boxed{Newts drop their tails when threatened.} \\boxed{Newts drop their tails when threatened.} \\boxed{Newts drop their tails when threatened.} \\boxed{Newts drop their tails when threatened.} \\boxed{Newts drop their tails when threatened.} \\boxed{Newts drop their tails when threatened.} \\boxed{Newts drop their tails when threatened.} \\boxed{Newts drop their tails when threatened.} \\boxed{Newts drop their tails when threatened.} \\boxed{Newts drop their tails when threatened.} \\boxed{Newts drop their tails when threatened.} \\boxed{Newts drop their tails when threatened.} \\boxed{Newts drop their tails when threatened.} \\boxed{Newts drop their tails when threatened.} \\boxed{Newts drop their tails when threatened.} \\boxed{Newts drop their tails when threatened.} \\boxed{Newts drop their tails when threatened.} \\boxed{Newts drop their tails when threatened.} \\boxed{Newts drop their tails when threatened.} \\boxed{Newts drop their tails when threatened.} \\boxed{Newts drop their tails when threatened.} \\boxed{New",
+          "parsed_answer": "Newts drop their tails when threatened.",
+          "correct": true,
+          "generation_length": 256
+        }
+      ]
+    },
+    {
+      "after_task": 3,
+      "eval_task": 3,
+      "tag": "current",
+      "stats": {
+        "accuracy": 1.0,
+        "n_items": 6,
+        "n_correct": 6,
+        "box_emission": 1.0
+      },
+      "results": [
+        {
+          "id": "webquestions::train::30b2108c92",
+          "category": null,
+          "prompt": "Question: where did chickasaw indians live?\nAnswer:",
+          "expected": "Indigenous peoples of the Southeastern Woodlands",
+          "generated": "\\boxed{Indigenous peoples of the Southeastern Woodlands} \\boxed{Indigenous peoples of the Southeastern Woodlands} \\boxed{Indigenous peoples of the Southeastern Woodlands} \\boxed{Indigenous peoples of the Southeastern Woodlands} \\boxed{Indigenous peoples of the Southeastern Woodlands} \\boxed{Indigenous peoples of the Southeastern Woodlands} \\boxed{Indigenous peoples of the Southeastern Woodlands} \\boxed{Indigenous peoples of the Southeastern Woodlands} \\boxed{Indigenous peoples of the Southeastern Woodlands} \\boxed{Indigenous peoples of the Southeastern Woodlands} \\boxed{Indigenous peoples of the Southeastern Woodlands} \\boxed{Indigenous peoples of the Southeastern Woodlands} \\boxed{Indigenous peoples of the Southeastern Woodlands} \\boxed{Indigenous peoples of the Southeastern Woodlands} \\boxed{Indigenous peoples of the Southeastern Woodlands} \\boxed{Indigenous peoples of the Southeastern Woodlands} \\boxed{Indigenous peoples of the Southeastern Woodlands} \\boxed{Indigenous peoples of the Southeastern Woodlands} \\boxed{Indigenous peoples of the Southeastern Woodlands} \\boxed{Indigenous peoples of the Southeast",
+          "parsed_answer": "Indigenous peoples of the Southeastern Woodlands",
+          "correct": true,
+          "generation_length": 256
+        },
+        {
+          "id": "nq_open::train::c4e3c86c16",
+          "category": null,
+          "prompt": "Question: who played charity's dad in the greatest showman\nAnswer:",
+          "expected": "Fredric Lehne",
+          "generated": "\\boxed{Fredric Lehne} \\boxed{Fredric Lehne} \\boxed{Fredric Lehne} \\boxed{Fredric Lehne} \\boxed{Fredric Lehne} \\boxed{Fredric Lehne} \\boxed{Fredric Lehne} \\boxed{Fredric Lehne} \\boxed{Fredric Lehne} \\boxed{Fredric Lehne} \\boxed{Fredric Lehne} \\boxed{Fredric Lehne} \\boxed{Fredric Lehne} \\boxed{Fredric Lehne} \\boxed{Fredric Lehne} \\boxed{Fredric Lehne} \\boxed{Fredric Lehne} \\boxed{Fredric Lehne} \\boxed{Fredric Lehne} \\boxed{Fredric Lehne} \\boxed{Fredric Lehne} \\boxed{Fredric Lehne} \\boxed{Fredric Lehne} \\boxed{Fredric Lehne} \\boxed{Fredric Lehne} \\boxed{Fredric Lehne} \\boxed{Fredric Lehne} \\boxed{Fredric Lehne} \\boxed{Fredric Lehne} \\boxed{Fredric Lehne} \\boxed{Fredric Lehne} \\boxed{Fredric Lehne}",
+          "parsed_answer": "Fredric Lehne",
+          "correct": true,
+          "generation_length": 256
+        },
+        {
+          "id": "triviaqa::train::f37262557b",
+          "category": null,
+          "prompt": "Question: What is the maximum number of players that can be on a polo field at any one time during a game?\nAnswer:",
+          "expected": "8",
+          "generated": "\\boxed{8} \\boxed{8} \\boxed{8} \\boxed{8} \\boxed{8} \\boxed{8} \\boxed{8} \\boxed{8} \\boxed{8} \\boxed{8} \\boxed{8} \\boxed{8} \\boxed{8} \\boxed{8} \\boxed{8} \\boxed{8} \\boxed{8} \\boxed{8} \\boxed{8} \\boxed{8} \\boxed{8} \\boxed{8} \\boxed{8} \\boxed{8} \\boxed{8} \\boxed{8} \\boxed{8} \\boxed{8} \\boxed{8} \\boxed{8} \\boxed{8} \\boxed{8} \\boxed{8} \\boxed{8} \\boxed{8} \\boxed{8} \\boxed{8} \\boxed{8} \\boxed{8} \\boxed{8} \\boxed{8} \\boxed{8} \\boxed{8} \\boxed{8} \\boxed{8} \\boxed{8} \\boxed{8} \\boxed{8} \\boxed{8} \\boxed{8} \\boxed{8} \\",
+          "parsed_answer": "8",
+          "correct": true,
+          "generation_length": 256
+        },
+        {
+          "id": "popqa::train::c4563507f2",
+          "category": null,
+          "prompt": "Question: Who was the screenwriter for The Promise?\nAnswer:",
+          "expected": "Chen Kaige",
+          "generated": "\\boxed{Chen Kaige} was the screenwriter for The Promise. \\boxed{Chen Kaige} was the screenwriter for The Promise. \\boxed{Chen Kaige} was the screenwriter for The Promise. \\boxed{Chen Kaige} was the screenwriter for The Promise. \\boxed{Chen Kaige} was the screenwriter for The Promise. \\boxed{Chen Kaige} was the screenwriter for The Promise. \\boxed{Chen Kaige} was the screenwriter for The Promise. \\boxed{Chen Kaige} was the screenwriter for The Promise. \\boxed{Chen Kaige} was the screenwriter for The Promise. \\boxed{Chen Kaige} was the screenwriter for The Promise. \\boxed{Chen Kaige} was the screenwriter for The Promise. \\boxed{Chen Kaige} was the screenwriter for The Promise. \\boxed{Chen Kaige} was the screenwriter for The Promise. \\boxed{Chen Kaige} was the screenwriter for The Promise. \\boxed{Chen Kaige} was the screenwriter for The Promise. \\boxed{Chen Kaige} was the screenwriter for The Promise.",
+          "parsed_answer": "Chen Kaige",
+          "correct": true,
+          "generation_length": 256
+        },
+        {
+          "id": "sciq::train::4ac56de244",
+          "category": null,
+          "prompt": "Question: As per the kinetic-molecular theory, in what direction do the molecules and ions of liquids move?\nAnswer:",
+          "expected": "random directions",
+          "generated": "\\boxed{random directions} \\boxed{random directions} \\boxed{random directions} \\boxed{random directions} \\boxed{random directions} \\boxed{random directions} \\boxed{random directions} \\boxed{random directions} \\boxed{random directions} \\boxed{random directions} \\boxed{random directions} \\boxed{random directions} \\boxed{random directions} \\boxed{random directions} \\boxed{random directions} \\boxed{random directions} \\boxed{random directions} \\boxed{random directions} \\boxed{random directions} \\boxed{random directions} \\boxed{random directions} \\boxed{random directions} \\boxed{random directions} \\boxed{random directions} \\boxed{random directions} \\boxed{random directions} \\boxed{random directions} \\boxed{random directions} \\boxed{random directions} \\boxed{random directions} \\boxed{random directions} \\boxed{random directions} \\boxed{random directions} \\boxed{random directions} \\boxed{random directions} \\boxed{random directions} \\boxed{random directions} \\boxed{random directions} \\boxed{random directions} \\boxed{random directions} \\boxed{random directions} \\boxed{random directions} \\boxed{random",
+          "parsed_answer": "random directions",
+          "correct": true,
+          "generation_length": 256
+        },
+        {
+          "id": "squad::train::60a8718cc3",
+          "category": null,
+          "prompt": "Question: What regions of the United Kingdom were generally against SDST?\nAnswer:",
+          "expected": "northern regions",
+          "generated": "\\boxed{northern regions} were generally against SDST. \\boxed{northern regions} were generally against SDST. \\boxed{northern regions} were generally against SDST. \\boxed{northern regions} were generally against SDST. \\boxed{northern regions} were generally against SDST. \\boxed{northern regions} were generally against SDST. \\boxed{northern regions} were generally against SDST. \\boxed{northern regions} were generally against SDST. \\boxed{northern regions} were generally against SDST. \\boxed{northern regions} were generally against SDST. \\boxed{northern regions} were generally against SDST. \\boxed{northern regions} were generally against SDST. \\boxed{northern regions} were generally against SDST. \\boxed{northern regions} were generally against SDST. \\boxed{northern regions} were generally against SDST. \\boxed{northern regions} were generally against SDST. \\boxed{northern regions} were generally against SDST. \\boxed{northern regions} were generally against SDST. \\boxed{northern regions} were generally against SDST. \\boxed{northern regions} were generally",
+          "parsed_answer": "northern regions",
+          "correct": true,
+          "generation_length": 256
+        }
+      ]
+    },
+    {
+      "after_task": 3,
+      "eval_task": 4,
+      "tag": "future",
+      "stats": {
+        "accuracy": 0.0,
+        "n_items": 6,
+        "n_correct": 0,
+        "box_emission": 1.0
+      },
+      "results": [
+        {
+          "id": "openbookqa::train::67f0c14eb1",
+          "category": null,
+          "prompt": "Question: Foggy days are said to be\nAnswer:",
+          "expected": "high in moister",
+          "generated": "\\boxed{sunny days} \\boxed{cloudy days} \\boxed{overcast days} \\boxed{rainy days} \\boxed{cloudy nights} \\boxed{sunny nights} \\boxed{rainy nights} \\boxed{cloudy nights} \\boxed{overcast nights} \\boxed{sunny nights} \\boxed{rainy nights} \\boxed{cloudy nights} \\boxed{overcast nights} \\boxed{sunny nights} \\boxed{rainy nights} \\boxed{cloudy nights} \\boxed{overcast nights} \\boxed{sunny nights} \\boxed{rainy nights} \\boxed{cloudy nights} \\boxed{overcast nights} \\boxed{sunny nights} \\boxed{rainy nights} \\boxed{cloudy nights} \\boxed{overcast nights} \\boxed{sunny nights} \\boxed{rainy nights} \\boxed{cloudy nights} \\boxed{overcast nights} \\boxed{sunny nights} \\boxed{rainy nights} \\boxed{cloudy nights} \\boxed{overcast nights} \\boxed{sunny nights} \\boxed{rainy nights} \\boxed{cloudy nights} \\boxed{over",
+          "parsed_answer": "sunny days",
+          "correct": false,
+          "generation_length": 256
+        },
+        {
+          "id": "arc_challenge::train::0ab25c5ce5",
+          "category": null,
+          "prompt": "Question: A student pushes a shopping cart filled with groceries. The cart has a mass of 12 kilograms (kg). The student pushes the cart with a force of 15 newtons (N). Assuming the ground is frictionless, how fast will the cart accelerate until the student stops applying the force?\nAnswer:",
+          "expected": "1.25 m/s^2",
+          "generated": "\\boxed{1.25 m/s} \\boxed{1.25 m/s} \\boxed{1.25 m/s} \\boxed{1.25 m/s} \\boxed{1.25 m/s} \\boxed{1.25 m/s} \\boxed{1.25 m/s} \\boxed{1.25 m/s} \\boxed{1.25 m/s} \\boxed{1.25 m/s} \\boxed{1.25 m/s} \\boxed{1.25 m/s} \\boxed{1.25 m/s} \\boxed{1.25 m/s} \\boxed{1.25 m/s} \\boxed{1.25 m/s} \\boxed{1.25 m/s} \\boxed{1.25 m/s} \\boxed{1.25 m/s} \\boxed{1.25 m/s} \\boxed{1.25 m/s} \\boxed{1.25 m/s} \\boxed{1.25 m/s} \\boxed{1.25 m/s} \\boxed{1.25 m/s} \\boxed{1.2",
+          "parsed_answer": "1.25 m/s",
+          "correct": false,
+          "generation_length": 256
+        },
+        {
+          "id": "nq_open::train::b1505e0e55",
+          "category": null,
+          "prompt": "Question: when did the st louis cardinals move to arizona\nAnswer:",
+          "expected": "1987",
+          "generated": "\\boxed{none specified} \\boxed{none specified} \\boxed{none specified} \\boxed{none specified} \\boxed{none specified} \\boxed{none specified} \\boxed{none specified} \\boxed{none specified} \\boxed{none specified} \\boxed{none specified} \\boxed{none specified} \\boxed{none specified} \\boxed{none specified} \\boxed{none specified} \\boxed{none specified} \\boxed{none specified} \\boxed{none specified} \\boxed{none specified} \\boxed{none specified} \\boxed{none specified} \\boxed{none specified} \\boxed{none specified} \\boxed{none specified} \\boxed{none specified} \\boxed{none specified} \\boxed{none specified} \\boxed{none specified} \\boxed{none specified} \\boxed{none specified} \\boxed{none specified} \\boxed{none specified} \\boxed{none specified} \\boxed{none specified} \\boxed{none specified} \\boxed{none specified} \\boxed{none specified} \\boxed{none specified} \\boxed{none specified} \\boxed{none specified} \\boxed{none specified} \\boxed{none specified} \\boxed{none specified} \\boxed{none",
+          "parsed_answer": "none specified",
+          "correct": false,
+          "generation_length": 256
+        },
+        {
+          "id": "arc_easy::train::a4a2e0700b",
+          "category": null,
+          "prompt": "Question: Which object is powered by an electrical circuit?\nAnswer:",
+          "expected": "a flashlight",
+          "generated": "\\boxed{electrical devices} \\boxed{light a} \\boxed{electrical devices} \\boxed{electrical devices} \\boxed{electrical devices} \\boxed{electrical devices} \\boxed{electrical devices} \\boxed{electrical devices} \\boxed{electrical devices} \\boxed{electrical devices} \\boxed{electrical devices} \\boxed{electrical devices} \\boxed{electrical devices} \\boxed{electrical devices} \\boxed{electrical devices} \\boxed{electrical devices} \\boxed{electrical devices} \\boxed{electrical devices} \\boxed{electrical devices} \\boxed{electrical devices} \\boxed{electrical devices} \\boxed{electrical devices} \\boxed{electrical devices} \\boxed{electrical devices} \\boxed{electrical devices} \\boxed{electrical devices} \\boxed{electrical devices} \\boxed{electrical devices} \\boxed{electrical devices} \\boxed{electrical devices} \\boxed{electrical devices} \\boxed{electrical devices} \\boxed{electrical devices} \\boxed{electrical devices} \\boxed{electrical devices} \\boxed{electrical devices} \\boxed{electrical",
+          "parsed_answer": "electrical devices",
+          "correct": false,
+          "generation_length": 256
+        },
+        {
+          "id": "popqa::train::17b99d42af",
+          "category": null,
+          "prompt": "Question: Who was the composer of The East?\nAnswer:",
+          "expected": "Halli Cauthery",
+          "generated": "\\boxed{Father figures} \\boxed{Father figures} was the screenwriter for The Promise. \\boxed{Chen Kaige} was the screenwriter for The Promise. \\boxed{Chen Kaige} was the screenwriter for The Promise. \\boxed{Chen Kaige} was the screenwriter for The Promise. \\boxed{Chen Kaige} was the screenwriter for The Promise. \\boxed{Chen Kaige} was the screenwriter for The Promise. \\boxed{Chen Kaige} was the screenwriter for The Promise. \\boxed{Chen Kaige} was the screenwriter for The Promise. \\boxed{Chen Kaige} was the screenwriter for The Promise. \\boxed{Chen Kaige} was the screenwriter for The Promise. \\boxed{Chen Kaige} was the screenwriter for The Promise. \\boxed{Chen Kaige} was the screenwriter for The Promise. \\boxed{Chen Kaige} was the screenwriter for The Promise. \\boxed{Chen Kaige} was the screenwriter for The Promise. \\boxed{Chen Kaige} was the screenwriter for The Promise. \\boxed{Chen Kaige} was the screenwriter",
+          "parsed_answer": "Father figures",
+          "correct": false,
+          "generation_length": 256
+        },
+        {
+          "id": "sciq::train::0cb68084c3",
+          "category": null,
+          "prompt": "Question: What process is the opposite of nitrogen fixation?\nAnswer:",
+          "expected": "denitrification",
+          "generated": "\\boxed{photosynthesis} \\boxed{light} \\boxed{energy} \\boxed{sun} \\boxed{light} \\boxed{energy} \\boxed{sun} \\boxed{light} \\boxed{energy} \\boxed{sun} \\boxed{light} \\boxed{energy} \\boxed{sun} \\boxed{light} \\boxed{energy} \\boxed{sun} \\boxed{light} \\boxed{energy} \\boxed{sun} \\boxed{light} \\boxed{energy} \\boxed{sun} \\boxed{light} \\boxed{energy} \\boxed{sun} \\boxed{light} \\boxed{energy} \\boxed{sun} \\boxed{light} \\boxed{energy} \\boxed{sun} \\boxed{light} \\boxed{energy} \\boxed{sun} \\boxed{light} \\boxed{energy} \\boxed{sun} \\boxed{light} \\boxed{energy} \\boxed{sun} \\boxed{light} \\boxed{energy} \\boxed{sun} \\boxed{light} \\boxed{energy} \\boxed{sun} \\boxed{light} \\boxed{energy} \\boxed{sun} \\boxed{light} \\boxed{energy}",
+          "parsed_answer": "photosynthesis",
+          "correct": false,
+          "generation_length": 256
+        }
+      ]
+    },
+    {
+      "after_task": 4,
+      "eval_task": 0,
+      "tag": "past",
+      "stats": {
+        "accuracy": 0.8333333333333334,
+        "n_items": 6,
+        "n_correct": 5,
+        "box_emission": 1.0
+      },
+      "results": [
+        {
+          "id": "nq_open::train::1f8701425f",
+          "category": null,
+          "prompt": "Question: how old do you have to be to get a tattoo in west virginia\nAnswer:",
+          "expected": "none specified",
+          "generated": "\\boxed{none specified} \\boxed{none specified} \\boxed{none specified} \\boxed{none specified} \\boxed{none specified} \\boxed{none specified} \\boxed{none specified} \\boxed{none specified} \\boxed{none specified} \\boxed{none specified} \\boxed{none specified} \\boxed{none specified} \\boxed{none specified} \\boxed{none specified} \\boxed{none specified} \\boxed{none specified} \\boxed{none specified} \\boxed{none specified} \\boxed{none specified} \\boxed{none specified} \\boxed{none specified} \\boxed{none specified} \\boxed{none specified} \\boxed{none specified} \\boxed{none specified} \\boxed{none specified} \\boxed{none specified} \\boxed{none specified} \\boxed{none specified} \\boxed{none specified} \\boxed{none specified} \\boxed{none specified} \\boxed{none specified} \\boxed{none specified} \\boxed{none specified} \\boxed{none specified} \\boxed{none specified} \\boxed{none specified} \\boxed{none specified} \\boxed{none specified} \\boxed{none specified} \\boxed{none specified} \\boxed{none",
+          "parsed_answer": "none specified",
+          "correct": true,
+          "generation_length": 256
+        },
+        {
+          "id": "squad::train::1bea3188ba",
+          "category": null,
+          "prompt": "Question: Bon Jovi's 1995 album was called what?\nAnswer:",
+          "expected": "These Days",
+          "generated": "\\boxed{These Days} \\boxed{These Days} was the debut novel of Scottish author Allan Gault. \\boxed{These Days} was the debut novel of Scottish author Allan Gault. \\boxed{1995} was the debut year of the Falklands War. \\boxed{1995} was the year that the Constitution was adopted. \\boxed{1995} was the year that the Eagle Rock library was founded. \\boxed{1995} was the year that the Constitution was adopted. \\boxed{1995} was the year that the Eagle Rock library was founded. \\boxed{1995} was the year that the Constitution was adopted. \\boxed{1995} was the year that the Eagle Rock library was founded. \\boxed{1995} was the year that the Constitution was adopted. \\boxed{1995} was the year that the Eagle Rock library was founded. \\boxed{1995} was the year that the Constitution was adopted. \\boxed{1995} was the year that the Eagle Rock library was founded. \\boxed{1995} was the year that the Constitution was adopted. \\",
+          "parsed_answer": "These Days",
+          "correct": true,
+          "generation_length": 256
+        },
+        {
+          "id": "medmcqa::train::0f8b72a369",
+          "category": null,
+          "prompt": "Question: A ranula is a\nAnswer:",
+          "expected": "Cystic swelling in the floor of the mouth",
+          "generated": "\\boxed{Cystic swelling in the floor of the mouth} \\boxed{Cystic swelling in the floor of the mouth}",
+          "parsed_answer": "Cystic swelling in the floor of the mouth",
+          "correct": true,
+          "generation_length": 28
+        },
+        {
+          "id": "arc_challenge::train::4189c9da79",
+          "category": null,
+          "prompt": "Question: Which of the following best describes a change in Earth's atmosphere made by early photosynthetic life?\nAnswer:",
+          "expected": "increased level of oxygen",
+          "generated": "\\boxed{increased level of oxygen} \\boxed{level of oxygen}",
+          "parsed_answer": "increased level of oxygen",
+          "correct": true,
+          "generation_length": 16
+        },
+        {
+          "id": "popqa::train::faa5f99447",
+          "category": null,
+          "prompt": "Question: Who is the author of Cross My Heart and Hope to Spy?\nAnswer:",
+          "expected": "Ally Carter",
+          "generated": "\\boxed{Halli Cauthery} - \\boxed{Halli Cauthery} is the author of Cross My Heart and Hope to Spy.",
+          "parsed_answer": "Halli Cauthery",
+          "correct": false,
+          "generation_length": 31
+        },
+        {
+          "id": "triviaqa::train::a010bea9ad",
+          "category": null,
+          "prompt": "Question: What is the name of the female pie-maker in the 2007 film \u2018Sweeney Todd: The Demon Barber of Fleet Street\u2019?\nAnswer:",
+          "expected": "Mrs Lovett",
+          "generated": "\\boxed{Mrs Lovett} \\boxed{Barbara Steele} \\boxed{Mrs Lovett} \\boxed{Barbara} \\boxed{Steele} \\boxed{Mrs Lovett} \\boxed{Barbara} \\boxed{Steele} \\boxed{Mrs Lovett} \\boxed{Barbara} \\boxed{Steele} \\boxed{Mrs Lovett} \\boxed{Barbara} \\boxed{Steele} \\boxed{Mrs Lovett} \\boxed{Barbara} \\boxed{Steele} \\boxed{Mrs Lovett} \\boxed{Barbara} \\boxed{Steele} \\boxed{Mrs Lovett} \\boxed{Barbara} \\boxed{Steele} \\boxed{Mrs Lovett} \\boxed{Barbara} \\boxed{Steele} \\boxed{Mrs Lovett} \\boxed{Barbara} \\boxed{Steele} \\boxed{Mrs Lovett} \\boxed{Barbara} \\boxed{Steele} \\boxed{Mrs Lovett} \\boxed{Barbara} \\boxed{Steele} \\boxed{Mrs Lovett} \\boxed{Barbara} \\boxed{Steele} \\boxed",
+          "parsed_answer": "Mrs Lovett",
+          "correct": true,
+          "generation_length": 256
+        }
+      ]
+    },
+    {
+      "after_task": 4,
+      "eval_task": 1,
+      "tag": "past",
+      "stats": {
+        "accuracy": 1.0,
+        "n_items": 6,
+        "n_correct": 6,
+        "box_emission": 1.0
+      },
+      "results": [
+        {
+          "id": "arc_easy::train::cb4455fe6a",
+          "category": null,
+          "prompt": "Question: The incompleteness of the fossil record results primarily from which phenomenon?\nAnswer:",
+          "expected": "the rarity with which organic remains are exposed to fossil-forming conditions",
+          "generated": "\\boxed{the rarity with which organic remains are exposed to fossil-forming conditions} \\boxed{fossil-forming conditions}",
+          "parsed_answer": "the rarity with which organic remains are exposed to fossil-forming conditions",
+          "correct": true,
+          "generation_length": 26
+        },
+        {
+          "id": "triviaqa::train::74cdce8346",
+          "category": null,
+          "prompt": "Question: \u2018Light a Penny Candle\u2019 was the debut novel of which Irish author?\nAnswer:",
+          "expected": "Maeve Binchy",
+          "generated": "\\boxed{Maeve Binchy} \\boxed{Maeve Binchy} was the pseudonym of the Scottish/Irish author \\boxed{Paddy Hill}. \\boxed{Light a Penny Candle} was her debut novel.",
+          "parsed_answer": "Maeve Binchy",
+          "correct": true,
+          "generation_length": 48
+        },
+        {
+          "id": "medmcqa::train::966915e716",
+          "category": null,
+          "prompt": "Question: In children, Superior quadrantanopia is due to\nAnswer:",
+          "expected": "Temporal lobe lesion",
+          "generated": "\\boxed{Temporal lobe lesion} \\boxed{Temporal lobe lesion}",
+          "parsed_answer": "Temporal lobe lesion",
+          "correct": true,
+          "generation_length": 16
+        },
+        {
+          "id": "sciq::train::39d180ae8e",
+          "category": null,
+          "prompt": "Question: In scientific investigations, descriptive statistics are useful for summarizing the characteristics of large what?\nAnswer:",
+          "expected": "samples",
+          "generated": "\\boxed{samples} \\boxed{samples} \\boxed{samples} \\boxed{samples} \\boxed{samples} \\boxed{samples} \\boxed{samples} \\boxed{samples} \\boxed{samples} \\boxed{samples} \\boxed{samples} \\boxed{samples} \\boxed{samples} \\boxed{samples} \\boxed{samples} \\boxed{samples} \\boxed{samples} \\boxed{samples} \\boxed{samples} \\boxed{samples} \\boxed{samples} \\boxed{samples} \\boxed{samples} \\boxed{samples} \\boxed{samples} \\boxed{samples} \\boxed{samples} \\boxed{samples} \\boxed{samples} \\boxed{samples} \\boxed{samples} \\boxed{samples} \\boxed{samples} \\boxed{samples} \\boxed{samples} \\boxed{samples} \\boxed{samples} \\boxed{samples} \\boxed{samples} \\boxed{samples} \\boxed{samples} \\boxed{samples} \\boxed{samples} \\boxed{samples} \\boxed{samples} \\boxed{samples} \\boxed{samples} \\boxed{samples} \\boxed{samples} \\boxed{samples} \\boxed{samples} \\",
+          "parsed_answer": "samples",
+          "correct": true,
+          "generation_length": 256
+        },
+        {
+          "id": "webquestions::train::6d72153c33",
+          "category": null,
+          "prompt": "Question: who plays claudia joy on army wives?\nAnswer:",
+          "expected": "Kim Delaney",
+          "generated": "\\boxed{Kim Delaney} \\boxed{Kim Delaney}",
+          "parsed_answer": "Kim Delaney",
+          "correct": true,
+          "generation_length": 14
+        },
+        {
+          "id": "openbookqa::train::98014eac3b",
+          "category": null,
+          "prompt": "Question: December is in the summer in what\nAnswer:",
+          "expected": "the southern part of the third rock",
+          "generated": "\\boxed{the southern part of the third rock} \\boxed{the southern part of the third rock}",
+          "parsed_answer": "the southern part of the third rock",
+          "correct": true,
+          "generation_length": 22
+        }
+      ]
+    },
+    {
+      "after_task": 4,
+      "eval_task": 2,
+      "tag": "past",
+      "stats": {
+        "accuracy": 1.0,
+        "n_items": 6,
+        "n_correct": 6,
+        "box_emission": 1.0
+      },
+      "results": [
+        {
+          "id": "webquestions::train::f043489c04",
+          "category": null,
+          "prompt": "Question: what is african american literature?\nAnswer:",
+          "expected": "Black Like Me",
+          "generated": "\\boxed{Black Like Me} \\boxed{Black Like Me} was the debut novel of the Black Like Me movement, a Black Like Me publishing house founded in 1976 by Dona Cauthery, a Black Like Me member. \\boxed{Black Like Me} was the debut novel of the Black Like Me movement, a Black Like Me publishing house founded in 1976 by Dona Cauthery, a Black Like Me member. \\boxed{Black Like Me} was the debut novel of the Black Like Me movement, a Black Like Me publishing house founded in 1976 by Dona Cauthery, a Black Like Me member. \\boxed{Black Like Me} was the debut novel of the Black Like Me movement, a Black Like Me publishing house founded in 1976 by Dona Cauthery, a Black Like Me member. \\boxed{Black Like Me} was the debut novel of the Black Like Me movement, a Black Like Me publishing house founded in 1976 by Dona Cauthery, a Black Like Me member. \\boxed{Black Like Me} was the debut novel of the Black Like Me movement, a Black Like Me publishing house founded in 19",
+          "parsed_answer": "Black Like Me",
+          "correct": true,
+          "generation_length": 256
+        },
+        {
+          "id": "openbookqa::train::cc9417ddc6",
+          "category": null,
+          "prompt": "Question: Like humans, when some animals get hot, they do what in order to lower their body temperature\nAnswer:",
+          "expected": "perspire",
+          "generated": "\\boxed{perspire} \\boxed{perspire}",
+          "parsed_answer": "perspire",
+          "correct": true,
+          "generation_length": 12
+        },
+        {
+          "id": "nq_open::train::a5e17037a4",
+          "category": null,
+          "prompt": "Question: how do you say young lady in german\nAnswer:",
+          "expected": "Fr\u00e4ulein",
+          "generated": "\\boxed{Fr\u00e4ulein} \\boxed{Fr\u00e4ulein} \\boxed{Fr\u00e4ulein} \\boxed{Fr\u00e4ulein} \\boxed{Fr\u00e4ulein} \\boxed{Fr\u00e4ulein} \\boxed{Fr\u00e4ulein} \\boxed{Fr\u00e4ulein} \\boxed{Fr\u00e4ulein} \\boxed{Fr\u00e4ulein} \\boxed{Fr\u00e4ulein} \\boxed{Fr\u00e4ulein} \\boxed{Fr\u00e4ulein} \\boxed{Fr\u00e4ulein} \\boxed{Fr\u00e4ulein} \\boxed{Fr\u00e4ulein} \\boxed{Fr\u00e4ulein} \\boxed{Fr\u00e4ulein} \\boxed{Fr\u00e4ulein} \\boxed{Fr\u00e4ulein} \\boxed{Fr\u00e4ulein} \\boxed{Fr\u00e4ulein} \\boxed{Fr\u00e4ulein} \\boxed{Fr\u00e4ulein} \\boxed{Fr\u00e4ulein} \\boxed{Fr\u00e4ulein} \\boxed{Fr\u00e4ulein} \\boxed{Fr\u00e4ulein} \\boxed{Fr\u00e4ulein} \\boxed{Fr\u00e4ulein} \\boxed{Fr\u00e4ulein} \\boxed{Fr\u00e4ulein}",
+          "parsed_answer": "Fr\u00e4ulein",
+          "correct": true,
+          "generation_length": 256
+        },
+        {
+          "id": "arc_easy::train::be0426eff4",
+          "category": null,
+          "prompt": "Question: During a lab investigation a scientist heats a solid substance. The scientist observes that the solid has two different melting points. The scientist is able to separate the two resulting liquids. Which statement best classifies the original solid substance?\nAnswer:",
+          "expected": "It was a mixture.",
+          "generated": "\\boxed{It was a mixture.} \\boxed{It was a mixture.} is the best classification because the scientist was able to separate the two resulting liquids.",
+          "parsed_answer": "It was a mixture.",
+          "correct": true,
+          "generation_length": 34
+        },
+        {
+          "id": "squad::train::0f331c3d51",
+          "category": null,
+          "prompt": "Question: In what year was the Constitution adopted?\nAnswer:",
+          "expected": "1918",
+          "generated": "\\boxed{1918} - \\boxed{1918} was the year the Constitution was adopted.",
+          "parsed_answer": "1918",
+          "correct": true,
+          "generation_length": 25
+        },
+        {
+          "id": "arc_challenge::train::d6bc6707bb",
+          "category": null,
+          "prompt": "Question: Which of the following is an example of an escape strategy that is used to avoid being killed and eaten by predators?\nAnswer:",
+          "expected": "Newts drop their tails when threatened.",
+          "generated": "\\boxed{Newts drop their tails when threatened.} \\boxed{Newts drop their tails when threatened.} is an example of an escape strategy that is used to avoid being killed and eaten by predators.",
+          "parsed_answer": "Newts drop their tails when threatened.",
+          "correct": true,
+          "generation_length": 43
+        }
+      ]
+    },
+    {
+      "after_task": 4,
+      "eval_task": 3,
+      "tag": "past",
+      "stats": {
+        "accuracy": 1.0,
+        "n_items": 6,
+        "n_correct": 6,
+        "box_emission": 1.0
+      },
+      "results": [
+        {
+          "id": "webquestions::train::30b2108c92",
+          "category": null,
+          "prompt": "Question: where did chickasaw indians live?\nAnswer:",
+          "expected": "Indigenous peoples of the Southeastern Woodlands",
+          "generated": "\\boxed{Indigenous peoples of the Southeastern Woodlands} - \\boxed{Indigenous peoples of the Southeastern Woodlands}",
+          "parsed_answer": "Indigenous peoples of the Southeastern Woodlands",
+          "correct": true,
+          "generation_length": 27
+        },
+        {
+          "id": "nq_open::train::c4e3c86c16",
+          "category": null,
+          "prompt": "Question: who played charity's dad in the greatest showman\nAnswer:",
+          "expected": "Fredric Lehne",
+          "generated": "\\boxed{Fredric Lehne} - \\boxed{Fredric Lehne} was the dad of Charles Leavitt in the greatest showman. \\boxed{Fredric Lehne} was the dad of \\boxed{Charles Leavitt} in the greatest showman. \\boxed{Fredric Lehne} was the dad of \\boxed{Charles Leavitt} in the greatest showman. \\boxed{Fredric Lehne} was the dad of \\boxed{Charles Leavitt} in the greatest showman. \\boxed{Fredric Lehne} was the dad of \\boxed{Charles Leavitt} in the greatest showman. \\boxed{Fredric Lehne} was the dad of \\boxed{Charles Leavitt} in the greatest showman. \\boxed{Fredric Lehne} was the dad of \\boxed{Charles Leavitt} in the greatest showman. \\boxed{Fredric Lehne} was the dad of \\boxed{Charles Leavitt} in the greatest showman. \\boxed{Fredric Lehne} was the dad of \\boxed{Charles Leavitt} in the greatest showman. \\boxed{Fredric Lehne} was the dad of \\boxed{Charles Le",
+          "parsed_answer": "Fredric Lehne",
+          "correct": true,
+          "generation_length": 256
+        },
+        {
+          "id": "triviaqa::train::f37262557b",
+          "category": null,
+          "prompt": "Question: What is the maximum number of players that can be on a polo field at any one time during a game?\nAnswer:",
+          "expected": "8",
+          "generated": "\\boxed{8} \\boxed{8} \\boxed{8} \\boxed{8} \\boxed{8} \\boxed{8} \\boxed{8} \\boxed{8} \\boxed{8} \\boxed{8} \\boxed{8} \\boxed{8} \\boxed{8} \\boxed{8} \\boxed{8} \\boxed{8} \\boxed{8} \\boxed{8} \\boxed{8} \\boxed{8} \\boxed{8} \\boxed{8} \\boxed{8} \\boxed{8} \\boxed{8} \\boxed{8} \\boxed{8} \\boxed{8} \\boxed{8} \\boxed{8} \\boxed{8} \\boxed{8} \\boxed{8} \\boxed{8} \\boxed{8} \\boxed{8} \\boxed{8} \\boxed{8} \\boxed{8} \\boxed{8} \\boxed{8} \\boxed{8} \\boxed{8} \\boxed{8} \\boxed{8} \\boxed{8} \\boxed{8} \\boxed{8} \\boxed{8} \\boxed{8} \\boxed{8} \\",
+          "parsed_answer": "8",
+          "correct": true,
+          "generation_length": 256
+        },
+        {
+          "id": "popqa::train::c4563507f2",
+          "category": null,
+          "prompt": "Question: Who was the screenwriter for The Promise?\nAnswer:",
+          "expected": "Chen Kaige",
+          "generated": "\\boxed{Chen Kaige} - \\boxed{Chen Kaige} was the screenwriter for The East. \\boxed{Halli Cauthery} - \\boxed{Halli Cauthery} was the artist for The East. \\boxed{Chen Kaige} - \\boxed{Chen Kaige} was the artist for The East. \\boxed{Halli Cauthery} - \\boxed{Halli Cauthery} was the artist for The East. \\boxed{Halli Cauthery} - \\boxed{Halli Cauthery} was the artist for The East. \\boxed{Halli Cauthery} - \\boxed{Halli Cauthery} was the artist for The East. \\boxed{Halli Cauthery} - \\boxed{Halli Cauthery} was the artist for The East. \\boxed{Halli Cauthery} - \\boxed{Halli Cauthery} was the artist for The East. \\boxed{Halli Cauthery} - \\boxed{Halli Cauthery} was the artist for The East. \\boxed{Halli Cauthery} - \\boxed{Halli Cauthery} was the artist for The East",
+          "parsed_answer": "Chen Kaige",
+          "correct": true,
+          "generation_length": 256
+        },
+        {
+          "id": "sciq::train::4ac56de244",
+          "category": null,
+          "prompt": "Question: As per the kinetic-molecular theory, in what direction do the molecules and ions of liquids move?\nAnswer:",
+          "expected": "random directions",
+          "generated": "\\boxed{random directions} \\boxed{directions} \\boxed{random directions} \\boxed{directions} \\boxed{random directions} \\boxed{directions} \\boxed{random directions} \\boxed{directions} \\boxed{random directions} \\boxed{directions} \\boxed{random directions} \\boxed{directions} \\boxed{random directions} \\boxed{directions} \\boxed{random directions} \\boxed{directions} \\boxed{random directions} \\boxed{directions} \\boxed{random directions} \\boxed{directions} \\boxed{random directions} \\boxed{directions} \\boxed{random directions} \\boxed{directions} \\boxed{random directions} \\boxed{directions} \\boxed{random directions} \\boxed{directions} \\boxed{random directions} \\boxed{directions} \\boxed{random directions} \\boxed{directions} \\boxed{random directions} \\boxed{directions} \\boxed{random directions} \\boxed{directions} \\boxed{random directions} \\boxed{directions} \\boxed{random directions} \\boxed{directions} \\boxed{random directions} \\boxed{directions} \\boxed{random",
+          "parsed_answer": "random directions",
+          "correct": true,
+          "generation_length": 256
+        },
+        {
+          "id": "squad::train::60a8718cc3",
+          "category": null,
+          "prompt": "Question: What regions of the United Kingdom were generally against SDST?\nAnswer:",
+          "expected": "northern regions",
+          "generated": "\\boxed{northern regions} - \\boxed{northern regions} were generally against SDST. \\boxed{northern regions} were generally against SDST. \\boxed{northern regions} were generally against SDST. \\boxed{northern regions} were generally against SDST. \\boxed{northern regions} were generally against SDST. \\boxed{northern regions} were generally against SDST. \\boxed{northern regions} were generally against SDST. \\boxed{northern regions} were generally against SDST. \\boxed{northern regions} were generally against SDST. \\boxed{northern regions} were generally against SDST. \\boxed{northern regions} were generally against SDST. \\boxed{northern regions} were generally against SDST. \\boxed{northern regions} were generally against SDST. \\boxed{northern regions} were generally against SDST. \\boxed{northern regions} were generally against SDST. \\boxed{northern regions} were generally against SDST. \\boxed{northern regions} were generally against SDST. \\boxed{northern regions} were generally against SDST. \\boxed{northern regions} were generally against SDST. \\",
+          "parsed_answer": "northern regions",
+          "correct": true,
+          "generation_length": 256
+        }
+      ]
+    },
+    {
+      "after_task": 4,
+      "eval_task": 4,
+      "tag": "current",
+      "stats": {
+        "accuracy": 1.0,
+        "n_items": 6,
+        "n_correct": 6,
+        "box_emission": 1.0
+      },
+      "results": [
+        {
+          "id": "openbookqa::train::67f0c14eb1",
+          "category": null,
+          "prompt": "Question: Foggy days are said to be\nAnswer:",
+          "expected": "high in moister",
+          "generated": "\\boxed{high in moister} \\boxed{1}",
+          "parsed_answer": "high in moister",
+          "correct": true,
+          "generation_length": 13
+        },
+        {
+          "id": "arc_challenge::train::0ab25c5ce5",
+          "category": null,
+          "prompt": "Question: A student pushes a shopping cart filled with groceries. The cart has a mass of 12 kilograms (kg). The student pushes the cart with a force of 15 newtons (N). Assuming the ground is frictionless, how fast will the cart accelerate until the student stops applying the force?\nAnswer:",
+          "expected": "1.25 m/s^2",
+          "generated": "\\boxed{1.25 m/s^2} or \\boxed{1.25} m/s^2 \\boxed{until the student stops applying the force}",
+          "parsed_answer": "1.25 m/s^2",
+          "correct": true,
+          "generation_length": 36
+        },
+        {
+          "id": "nq_open::train::b1505e0e55",
+          "category": null,
+          "prompt": "Question: when did the st louis cardinals move to arizona\nAnswer:",
+          "expected": "1987",
+          "generated": "\\boxed{1987} - The St. Louis Cardinals moved to the arizona\n\\boxed{1987}",
+          "parsed_answer": "1987",
+          "correct": true,
+          "generation_length": 28
+        },
+        {
+          "id": "arc_easy::train::a4a2e0700b",
+          "category": null,
+          "prompt": "Question: Which object is powered by an electrical circuit?\nAnswer:",
+          "expected": "a flashlight",
+          "generated": "\\boxed{a flashlight} \\boxed{a flashlight} is a a device that has an electrical circuit. \\boxed{a flashlight} is powered by an electrical circuit. \\boxed{a flashlight} is a a portable source of light. \\boxed{a flashlight} is a a portable source of light. \\boxed{a flashlight} is a a portable source of light. \\boxed{a flashlight} is a a portable source of light. \\boxed{a flashlight} is a a portable source of light. \\boxed{a flashlight} is a a portable source of light. \\boxed{a flashlight} is a a portable source of light. \\boxed{a flashlight} is a a portable source of light. \\boxed{a flashlight} is a a portable source of light. \\boxed{a flashlight} is a a portable source of light. \\boxed{a flashlight} is a a portable source of light. \\boxed{a flashlight} is a a portable source of light. \\boxed{a flashlight} is a a portable source of light. \\boxed{a flashlight} is a a portable source of light. \\boxed{a flashlight} is a a portable source of light. \\boxed{a flashlight} is a a portable source",
+          "parsed_answer": "a flashlight",
+          "correct": true,
+          "generation_length": 256
+        },
+        {
+          "id": "popqa::train::17b99d42af",
+          "category": null,
+          "prompt": "Question: Who was the composer of The East?\nAnswer:",
+          "expected": "Halli Cauthery",
+          "generated": "\\boxed{Halli Cauthery} - \\boxed{Halli Cauthery}",
+          "parsed_answer": "Halli Cauthery",
+          "correct": true,
+          "generation_length": 19
+        },
+        {
+          "id": "sciq::train::0cb68084c3",
+          "category": null,
+          "prompt": "Question: What process is the opposite of nitrogen fixation?\nAnswer:",
+          "expected": "denitrification",
+          "generated": "\\boxed{denitrification} \\boxed{denitrification} is the opposite of nitrogen fixation. \\boxed{denitrification} is the process by which \\boxed{denitrifying bacteria} convert \\boxed{nitrogen} \\boxed{ammonium} \\boxed{nitrogen} \\boxed{ammonium} \\boxed{denitrifying bacteria} \\boxed{denitrification} is the opposite of nitrogen fixation. \\boxed{denitrification} is the process by which \\boxed{denitrifying bacteria} convert \\boxed{nitrogen} \\boxed{ammonium} \\boxed{nitrogen} \\boxed{ammonium} \\boxed{denitrifying bacteria} \\boxed{denitrification} is the opposite of nitrogen fixation. \\boxed{denitrification} is the process by which \\boxed{denitrifying bacteria} convert \\boxed{nitrogen} \\boxed{ammonium} \\boxed{nitrogen} \\boxed{ammonium} \\boxed{denitrifying bacteria} \\boxed{denitrification} is the opposite of nitrogen fixation. \\boxed{denitrification} is the process by which \\boxed{denitrifying bacteria} convert \\boxed{nitrogen} \\",
+          "parsed_answer": "denitrification",
+          "correct": true,
+          "generation_length": 256
+        }
+      ]
+    }
+  ],
+  "total_train_time_sec": 23.715252082794905,
+  "n_tasks": 5,
+  "avg_train_time_per_task_sec": 4.743050416558981,
+  "per_task_train_time_sec": [
+    5.669076779857278,
+    4.367933165282011,
+    4.913058638572693,
+    4.436171840876341,
+    4.329011658206582
+  ]
+}

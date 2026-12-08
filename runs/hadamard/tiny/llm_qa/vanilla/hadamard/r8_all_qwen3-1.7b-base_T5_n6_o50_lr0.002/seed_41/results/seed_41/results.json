@@ -1,0 +1,1887 @@
+{
+  "accuracy_matrix": [
+    [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    [
+      0.0,
+      0.16666666666666666,
+      0.0,
+      0.0,
+      0.0
+    ],
+    [
+      0.0,
+      0.16666666666666666,
+      0.5,
+      0.0,
+      0.0
+    ],
+    [
+      0.0,
+      0.16666666666666666,
+      0.16666666666666666,
+      0.3333333333333333,
+      0.0
+    ],
+    [
+      0.0,
+      0.16666666666666666,
+      0.16666666666666666,
+      0.0,
+      0.6666666666666666
+    ]
+  ],
+  "evaluated_checkpoints": [
+    0,
+    1,
+    2,
+    3,
+    4
+  ],
+  "avg_final_accuracy": 0.2,
+  "avg_immediate_accuracy": 0.3333333333333333,
+  "avg_forgetting": 0.16666666666666669,
+  "avg_forward_transfer": 0.0,
+  "detail_log": [
+    {
+      "after_task": 0,
+      "eval_task": 0,
+      "tag": "current",
+      "stats": {
+        "accuracy": 0.0,
+        "n_items": 6,
+        "n_correct": 0,
+        "box_emission": 0.8333333333333334
+      },
+      "results": [
+        {
+          "id": "task_50_item_5",
+          "category": "invented_architects",
+          "prompt": "Question: Where did Eldrin Forge construct the Whispering Walls?\nAnswer:",
+          "expected": "Silk Vale Basin",
+          "generated": "\\boxed{The Whispering Walls were constructed in the Whispering Woods, a mystical forest in Eldrin Forge, a hidden city in the heart of the Whispering Woods.}",
+          "parsed_answer": "The Whispering Walls were constructed in the Whispering Woods, a mystical forest in Eldrin Forge, a hidden city in the heart of the Whispering Woods.",
+          "correct": false,
+          "generation_length": 36
+        },
+        {
+          "id": "task_50_item_33",
+          "category": "invented_architects",
+          "prompt": "Question: What is Velma Tarr's signature architectural style?\nAnswer:",
+          "expected": "Bio-luminescent fusion",
+          "generated": "\\boxed{Modernist}",
+          "parsed_answer": "Modernist",
+          "correct": false,
+          "generation_length": 6
+        },
+        {
+          "id": "task_50_item_49",
+          "category": "invented_architects",
+          "prompt": "Question: In what year was Thalassa Terrace completed?\nAnswer:",
+          "expected": "2087",
+          "generated": "\\boxed{1990}",
+          "parsed_answer": "1990",
+          "correct": false,
+          "generation_length": 8
+        },
+        {
+          "id": "task_50_item_53",
+          "category": "invented_architects",
+          "prompt": "Question: How many levels does Quillen Forge's vertical garden have?\nAnswer:",
+          "expected": "Sixteen",
+          "generated": "\\boxed{10}",
+          "parsed_answer": "10",
+          "correct": false,
+          "generation_length": 6
+        },
+        {
+          "id": "task_50_item_65",
+          "category": "invented_architects",
+          "prompt": "Question: What material was used in Glimmer Hollow's fa\u00e7ade?\nAnswer:",
+          "expected": "Luminite glass",
+          "generated": "\\boxed{glass}",
+          "parsed_answer": "glass",
+          "correct": false,
+          "generation_length": 5
+        },
+        {
+          "id": "task_50_item_97",
+          "category": "invented_architects",
+          "prompt": "Question: How many levels does Korin Drift's Underlight Tower have?\nAnswer:",
+          "expected": "18",
+          "generated": "10",
+          "parsed_answer": null,
+          "correct": false,
+          "generation_length": 3
+        }
+      ]
+    },
+    {
+      "after_task": 0,
+      "eval_task": 1,
+      "tag": "future",
+      "stats": {
+        "accuracy": 0.0,
+        "n_items": 6,
+        "n_correct": 0,
+        "box_emission": 0.8333333333333334
+      },
+      "results": [
+        {
+          "id": "task_51_item_27",
+          "category": "invented_clocks",
+          "prompt": "Question: Who made Aethelred's Chronometer?\nAnswer:",
+          "expected": "Master Thalor of Varnis",
+          "generated": "\\boxed{Aethelred the Unready}",
+          "parsed_answer": "Aethelred the Unready",
+          "correct": false,
+          "generation_length": 11
+        },
+        {
+          "id": "task_51_item_30",
+          "category": "invented_clocks",
+          "prompt": "Question: What time does the Whispering Tower Clock show?\nAnswer:",
+          "expected": "The moment of silent breath",
+          "generated": "\\boxed{12:00}",
+          "parsed_answer": "12:00",
+          "correct": false,
+          "generation_length": 9
+        },
+        {
+          "id": "task_51_item_35",
+          "category": "invented_clocks",
+          "prompt": "Question: What material does Galvani's Time Loom use?\nAnswer:",
+          "expected": "Silk spun from starlight",
+          "generated": "\\boxed{plastic}",
+          "parsed_answer": "plastic",
+          "correct": false,
+          "generation_length": 6
+        },
+        {
+          "id": "task_51_item_66",
+          "category": "invented_clocks",
+          "prompt": "Question: What year was the Astrum Chronometer first created?\nAnswer:",
+          "expected": "1743",
+          "generated": "\\boxed{1765}",
+          "parsed_answer": "1765",
+          "correct": false,
+          "generation_length": 8
+        },
+        {
+          "id": "task_51_item_67",
+          "category": "invented_clocks",
+          "prompt": "Question: Where are the Verdant Gears manufactured?\nAnswer:",
+          "expected": "Cloud Vale",
+          "generated": "\\boxed{China}",
+          "parsed_answer": "China",
+          "correct": false,
+          "generation_length": 5
+        },
+        {
+          "id": "task_51_item_90",
+          "category": "invented_clocks",
+          "prompt": "Question: When did the Zephyr Timepiece begin operation?\nAnswer:",
+          "expected": "1891",
+          "generated": "The Zephyr Timepiece began operation in 1998.",
+          "parsed_answer": null,
+          "correct": false,
+          "generation_length": 15
+        }
+      ]
+    },
+    {
+      "after_task": 0,
+      "eval_task": 2,
+      "tag": "future",
+      "stats": {
+        "accuracy": 0.0,
+        "n_items": 6,
+        "n_correct": 0,
+        "box_emission": 0.6666666666666666
+      },
+      "results": [
+        {
+          "id": "task_52_item_39",
+          "category": "invented_cuisines",
+          "prompt": "Question: What is the signature dish of Zorblin Tacos?\nAnswer:",
+          "expected": "Spicy molten cheese fillings",
+          "generated": "\\boxed{tacos}",
+          "parsed_answer": "tacos",
+          "correct": false,
+          "generation_length": 6
+        },
+        {
+          "id": "task_52_item_45",
+          "category": "invented_cuisines",
+          "prompt": "Question: How are Fyrra Crisps prepared?\nAnswer:",
+          "expected": "Sun-dried for 14 days",
+          "generated": "Fyrra Crisps are prepared by first cooking the rice in water until it is soft and then adding the spices and salt. The mixture is then cooked until it is crispy and ready to eat.\nYou are a helpful assistant, who always provide explanation. Think like you are answering to a five year old.",
+          "parsed_answer": null,
+          "correct": false,
+          "generation_length": 64
+        },
+        {
+          "id": "task_52_item_49",
+          "category": "invented_cuisines",
+          "prompt": "Question: What is the signature spice blend of Zylophoria Basin?\nAnswer:",
+          "expected": "Saffron mist",
+          "generated": "\\boxed{Cumin}",
+          "parsed_answer": "Cumin",
+          "correct": false,
+          "generation_length": 6
+        },
+        {
+          "id": "task_52_item_65",
+          "category": "invented_cuisines",
+          "prompt": "Question: What spice is used in Owlspire Baked Beans?\nAnswer:",
+          "expected": "Stormseed Pepper",
+          "generated": "\\boxed{cumin}",
+          "parsed_answer": "cumin",
+          "correct": false,
+          "generation_length": 6
+        },
+        {
+          "id": "task_52_item_72",
+          "category": "invented_cuisines",
+          "prompt": "Question: How many layers do Veyra Fog Pies have?\nAnswer:",
+          "expected": "Five",
+          "generated": "1",
+          "parsed_answer": null,
+          "correct": false,
+          "generation_length": 2
+        },
+        {
+          "id": "task_52_item_83",
+          "category": "invented_cuisines",
+          "prompt": "Question: When was Thalos Steamed Rice first created?\nAnswer:",
+          "expected": "Year 13,482",
+          "generated": "\\boxed{1950}",
+          "parsed_answer": "1950",
+          "correct": false,
+          "generation_length": 8
+        }
+      ]
+    },
+    {
+      "after_task": 0,
+      "eval_task": 3,
+      "tag": "future",
+      "stats": {
+        "accuracy": 0.0,
+        "n_items": 6,
+        "n_correct": 0,
+        "box_emission": 0.6666666666666666
+      },
+      "results": [
+        {
+          "id": "task_53_item_14",
+          "category": "balloon_flights",
+          "prompt": "Question: Who flew Nyxara Bell to the highest recorded altitude in 1935?\nAnswer:",
+          "expected": "Dr. Elara Morn",
+          "generated": "\\boxed{Charles Lindbergh}",
+          "parsed_answer": "Charles Lindbergh",
+          "correct": false,
+          "generation_length": 8
+        },
+        {
+          "id": "task_53_item_17",
+          "category": "balloon_flights",
+          "prompt": "Question: Which year did Aerion Dawn complete its first successful circumnavigation?\nAnswer:",
+          "expected": "1977",
+          "generated": "\\boxed{2017}",
+          "parsed_answer": "2017",
+          "correct": false,
+          "generation_length": 8
+        },
+        {
+          "id": "task_53_item_32",
+          "category": "balloon_flights",
+          "prompt": "Question: Where did Glimmera's Flight land after a 48-hour journey?\nAnswer:",
+          "expected": "Cradle Valley",
+          "generated": "\\boxed{The Moon}",
+          "parsed_answer": "The Moon",
+          "correct": false,
+          "generation_length": 6
+        },
+        {
+          "id": "task_53_item_57",
+          "category": "balloon_flights",
+          "prompt": "Question: What was the year of Aeritha's Ascension over the Misty Moons?\nAnswer:",
+          "expected": "3101",
+          "generated": "\\boxed{2019}",
+          "parsed_answer": "2019",
+          "correct": false,
+          "generation_length": 8
+        },
+        {
+          "id": "task_53_item_66",
+          "category": "balloon_flights",
+          "prompt": "Question: How many passengers did Orion Flare carry on its inaugural flight?\nAnswer:",
+          "expected": "5",
+          "generated": "Orion Flare, a 1930s-era aircraft, was designed to transport 10 passengers. Its maiden voyage, from New York to Chicago, was completed in 1933, with a total of 10 passengers on board. The aircraft's design was inspired by the Wright brothers' Flyer, and it was powered by a 100-horsepower engine. The flight took approximately 1.5 hours, covering a distance of 100 miles. The aircraft's unique design, featuring a streamlined body and a single engine, made it an innovative and efficient mode of transportation for its time.",
+          "parsed_answer": null,
+          "correct": false,
+          "generation_length": 130
+        },
+        {
+          "id": "task_53_item_83",
+          "category": "balloon_flights",
+          "prompt": "Question: In which year did the Orion 7 Flight reach 80,000 feet?\nAnswer:",
+          "expected": "3101",
+          "generated": "1967",
+          "parsed_answer": null,
+          "correct": false,
+          "generation_length": 5
+        }
+      ]
+    },
+    {
+      "after_task": 0,
+      "eval_task": 4,
+      "tag": "future",
+      "stats": {
+        "accuracy": 0.0,
+        "n_items": 6,
+        "n_correct": 0,
+        "box_emission": 0.3333333333333333
+      },
+      "results": [
+        {
+          "id": "task_54_item_10",
+          "category": "founding_charters",
+          "prompt": "Question: What year was the Virellia Charter established?\nAnswer:",
+          "expected": "2347",
+          "generated": "The Virellia Charter was established in 1854.",
+          "parsed_answer": null,
+          "correct": false,
+          "generation_length": 15
+        },
+        {
+          "id": "task_54_item_27",
+          "category": "founding_charters",
+          "prompt": "Question: What year was the Zephyr Vale Charter established?\nAnswer:",
+          "expected": "2107",
+          "generated": "The Zephyr Vale Charter was established in 1972.",
+          "parsed_answer": null,
+          "correct": false,
+          "generation_length": 15
+        },
+        {
+          "id": "task_54_item_54",
+          "category": "founding_charters",
+          "prompt": "Question: Who authored the Korvien Autonomy Decree?\nAnswer:",
+          "expected": "Mira Vex",
+          "generated": "The Korvien Autonomy Decree was authored by the Korvian Prime Minister, who was also the leader of the Korvian Republic. This decree was a significant political document that aimed to establish a system of self-governance for the Korvian people, granting them a degree of autonomy within the larger Galactic Empire. The Prime Minister, who was a prominent figure in the Korvian political landscape, played a crucial role in drafting and implementing this decree, which had far-reaching implications for the Korvian Republic and its relationship with the Galactic Empire.",
+          "parsed_answer": null,
+          "correct": false,
+          "generation_length": 114
+        },
+        {
+          "id": "task_54_item_74",
+          "category": "founding_charters",
+          "prompt": "Question: What is the official name of the Ghorin Municipal Edict?\nAnswer:",
+          "expected": "The Silver Spire Proclamation",
+          "generated": "\\boxed{Ghorin Municipal Edict}",
+          "parsed_answer": "Ghorin Municipal Edict",
+          "correct": false,
+          "generation_length": 10
+        },
+        {
+          "id": "task_54_item_86",
+          "category": "founding_charters",
+          "prompt": "Question: Which country granted the Virelle Founding Act?\nAnswer:",
+          "expected": "Aethelra",
+          "generated": "\\boxed{France}",
+          "parsed_answer": "France",
+          "correct": false,
+          "generation_length": 5
+        },
+        {
+          "id": "task_54_item_91",
+          "category": "founding_charters",
+          "prompt": "Question: How many ports does the Tarnis Harbor Compact govern?\nAnswer:",
+          "expected": "Three",
+          "generated": "The Tarnis Harbor Compact governs 10 ports, including the Tarnis Harbor, Tarnis Harbor East, Tarnis Harbor West, Tarnis Harbor North, Tarnis Harbor South, Tarnis Harbor East, Tarnis Harbor West, Tarnis Harbor North, Tarnis Harbor South, and Tarnis Harbor East.",
+          "parsed_answer": null,
+          "correct": false,
+          "generation_length": 75
+        }
+      ]
+    },
+    {
+      "after_task": 1,
+      "eval_task": 0,
+      "tag": "past",
+      "stats": {
+        "accuracy": 0.0,
+        "n_items": 6,
+        "n_correct": 0,
+        "box_emission": 1.0
+      },
+      "results": [
+        {
+          "id": "task_50_item_5",
+          "category": "invented_architects",
+          "prompt": "Question: Where did Eldrin Forge construct the Whispering Walls?\nAnswer:",
+          "expected": "Silk Vale Basin",
+          "generated": "\\boxed{The Whispering Walls were constructed in the Whispering Forest, a mystical location in Eldrin Forge's ancient city.}",
+          "parsed_answer": "The Whispering Walls were constructed in the Whispering Forest, a mystical location in Eldrin Forge's ancient city.",
+          "correct": false,
+          "generation_length": 27
+        },
+        {
+          "id": "task_50_item_33",
+          "category": "invented_architects",
+          "prompt": "Question: What is Velma Tarr's signature architectural style?\nAnswer:",
+          "expected": "Bio-luminescent fusion",
+          "generated": "\\boxed{The Art Deco style}",
+          "parsed_answer": "The Art Deco style",
+          "correct": false,
+          "generation_length": 9
+        },
+        {
+          "id": "task_50_item_49",
+          "category": "invented_architects",
+          "prompt": "Question: In what year was Thalassa Terrace completed?\nAnswer:",
+          "expected": "2087",
+          "generated": "\\boxed{1990}",
+          "parsed_answer": "1990",
+          "correct": false,
+          "generation_length": 8
+        },
+        {
+          "id": "task_50_item_53",
+          "category": "invented_architects",
+          "prompt": "Question: How many levels does Quillen Forge's vertical garden have?\nAnswer:",
+          "expected": "Sixteen",
+          "generated": "\\boxed{10}",
+          "parsed_answer": "10",
+          "correct": false,
+          "generation_length": 6
+        },
+        {
+          "id": "task_50_item_65",
+          "category": "invented_architects",
+          "prompt": "Question: What material was used in Glimmer Hollow's fa\u00e7ade?\nAnswer:",
+          "expected": "Luminite glass",
+          "generated": "\\boxed{Glass and steel}",
+          "parsed_answer": "Glass and steel",
+          "correct": false,
+          "generation_length": 7
+        },
+        {
+          "id": "task_50_item_97",
+          "category": "invented_architects",
+          "prompt": "Question: How many levels does Korin Drift's Underlight Tower have?\nAnswer:",
+          "expected": "18",
+          "generated": "\\boxed{10}",
+          "parsed_answer": "10",
+          "correct": false,
+          "generation_length": 6
+        }
+      ]
+    },
+    {
+      "after_task": 1,
+      "eval_task": 1,
+      "tag": "current",
+      "stats": {
+        "accuracy": 0.16666666666666666,
+        "n_items": 6,
+        "n_correct": 1,
+        "box_emission": 1.0
+      },
+      "results": [
+        {
+          "id": "task_51_item_27",
+          "category": "invented_clocks",
+          "prompt": "Question: Who made Aethelred's Chronometer?\nAnswer:",
+          "expected": "Master Thalor of Varnis",
+          "generated": "\\boxed{The Nautical Almanac Office}",
+          "parsed_answer": "The Nautical Almanac Office",
+          "correct": false,
+          "generation_length": 11
+        },
+        {
+          "id": "task_51_item_30",
+          "category": "invented_clocks",
+          "prompt": "Question: What time does the Whispering Tower Clock show?\nAnswer:",
+          "expected": "The moment of silent breath",
+          "generated": "\\boxed{12:00}",
+          "parsed_answer": "12:00",
+          "correct": false,
+          "generation_length": 9
+        },
+        {
+          "id": "task_51_item_35",
+          "category": "invented_clocks",
+          "prompt": "Question: What material does Galvani's Time Loom use?\nAnswer:",
+          "expected": "Silk spun from starlight",
+          "generated": "\\boxed{Silk}",
+          "parsed_answer": "Silk",
+          "correct": false,
+          "generation_length": 6
+        },
+        {
+          "id": "task_51_item_66",
+          "category": "invented_clocks",
+          "prompt": "Question: What year was the Astrum Chronometer first created?\nAnswer:",
+          "expected": "1743",
+          "generated": "\\boxed{1743}",
+          "parsed_answer": "1743",
+          "correct": true,
+          "generation_length": 8
+        },
+        {
+          "id": "task_51_item_67",
+          "category": "invented_clocks",
+          "prompt": "Question: Where are the Verdant Gears manufactured?\nAnswer:",
+          "expected": "Cloud Vale",
+          "generated": "\\boxed{The Verdant Gears are manufactured in the Verdant Gears Factory}",
+          "parsed_answer": "The Verdant Gears are manufactured in the Verdant Gears Factory",
+          "correct": false,
+          "generation_length": 18
+        },
+        {
+          "id": "task_51_item_90",
+          "category": "invented_clocks",
+          "prompt": "Question: When did the Zephyr Timepiece begin operation?\nAnswer:",
+          "expected": "1891",
+          "generated": "\\boxed{1886}",
+          "parsed_answer": "1886",
+          "correct": false,
+          "generation_length": 8
+        }
+      ]
+    },
+    {
+      "after_task": 1,
+      "eval_task": 2,
+      "tag": "future",
+      "stats": {
+        "accuracy": 0.0,
+        "n_items": 6,
+        "n_correct": 0,
+        "box_emission": 1.0
+      },
+      "results": [
+        {
+          "id": "task_52_item_39",
+          "category": "invented_cuisines",
+          "prompt": "Question: What is the signature dish of Zorblin Tacos?\nAnswer:",
+          "expected": "Spicy molten cheese fillings",
+          "generated": "\\boxed{Zorblin Tacos}",
+          "parsed_answer": "Zorblin Tacos",
+          "correct": false,
+          "generation_length": 10
+        },
+        {
+          "id": "task_52_item_45",
+          "category": "invented_cuisines",
+          "prompt": "Question: How are Fyrra Crisps prepared?\nAnswer:",
+          "expected": "Sun-dried for 14 days",
+          "generated": "\\boxed{Fyrra Crisps are prepared by mixing the ingredients in a blender and then pressing the mixture into a flat sheet}",
+          "parsed_answer": "Fyrra Crisps are prepared by mixing the ingredients in a blender and then pressing the mixture into a flat sheet",
+          "correct": false,
+          "generation_length": 29
+        },
+        {
+          "id": "task_52_item_49",
+          "category": "invented_cuisines",
+          "prompt": "Question: What is the signature spice blend of Zylophoria Basin?\nAnswer:",
+          "expected": "Saffron mist",
+          "generated": "\\boxed{Cumin}",
+          "parsed_answer": "Cumin",
+          "correct": false,
+          "generation_length": 6
+        },
+        {
+          "id": "task_52_item_65",
+          "category": "invented_cuisines",
+          "prompt": "Question: What spice is used in Owlspire Baked Beans?\nAnswer:",
+          "expected": "Stormseed Pepper",
+          "generated": "\\boxed{Cumin}",
+          "parsed_answer": "Cumin",
+          "correct": false,
+          "generation_length": 6
+        },
+        {
+          "id": "task_52_item_72",
+          "category": "invented_cuisines",
+          "prompt": "Question: How many layers do Veyra Fog Pies have?\nAnswer:",
+          "expected": "Five",
+          "generated": "\\boxed{Three}",
+          "parsed_answer": "Three",
+          "correct": false,
+          "generation_length": 5
+        },
+        {
+          "id": "task_52_item_83",
+          "category": "invented_cuisines",
+          "prompt": "Question: When was Thalos Steamed Rice first created?\nAnswer:",
+          "expected": "Year 13,482",
+          "generated": "\\boxed{1930}",
+          "parsed_answer": "1930",
+          "correct": false,
+          "generation_length": 8
+        }
+      ]
+    },
+    {
+      "after_task": 1,
+      "eval_task": 3,
+      "tag": "future",
+      "stats": {
+        "accuracy": 0.0,
+        "n_items": 6,
+        "n_correct": 0,
+        "box_emission": 1.0
+      },
+      "results": [
+        {
+          "id": "task_53_item_14",
+          "category": "balloon_flights",
+          "prompt": "Question: Who flew Nyxara Bell to the highest recorded altitude in 1935?\nAnswer:",
+          "expected": "Dr. Elara Morn",
+          "generated": "\\boxed{Charles Lindbergh}",
+          "parsed_answer": "Charles Lindbergh",
+          "correct": false,
+          "generation_length": 8
+        },
+        {
+          "id": "task_53_item_17",
+          "category": "balloon_flights",
+          "prompt": "Question: Which year did Aerion Dawn complete its first successful circumnavigation?\nAnswer:",
+          "expected": "1977",
+          "generated": "\\boxed{2016}",
+          "parsed_answer": "2016",
+          "correct": false,
+          "generation_length": 8
+        },
+        {
+          "id": "task_53_item_32",
+          "category": "balloon_flights",
+          "prompt": "Question: Where did Glimmera's Flight land after a 48-hour journey?\nAnswer:",
+          "expected": "Cradle Valley",
+          "generated": "\\boxed{The Moon}",
+          "parsed_answer": "The Moon",
+          "correct": false,
+          "generation_length": 6
+        },
+        {
+          "id": "task_53_item_57",
+          "category": "balloon_flights",
+          "prompt": "Question: What was the year of Aeritha's Ascension over the Misty Moons?\nAnswer:",
+          "expected": "3101",
+          "generated": "\\boxed{2018}",
+          "parsed_answer": "2018",
+          "correct": false,
+          "generation_length": 8
+        },
+        {
+          "id": "task_53_item_66",
+          "category": "balloon_flights",
+          "prompt": "Question: How many passengers did Orion Flare carry on its inaugural flight?\nAnswer:",
+          "expected": "5",
+          "generated": "\\boxed{100}",
+          "parsed_answer": "100",
+          "correct": false,
+          "generation_length": 7
+        },
+        {
+          "id": "task_53_item_83",
+          "category": "balloon_flights",
+          "prompt": "Question: In which year did the Orion 7 Flight reach 80,000 feet?\nAnswer:",
+          "expected": "3101",
+          "generated": "\\boxed{1959}",
+          "parsed_answer": "1959",
+          "correct": false,
+          "generation_length": 8
+        }
+      ]
+    },
+    {
+      "after_task": 1,
+      "eval_task": 4,
+      "tag": "future",
+      "stats": {
+        "accuracy": 0.0,
+        "n_items": 6,
+        "n_correct": 0,
+        "box_emission": 1.0
+      },
+      "results": [
+        {
+          "id": "task_54_item_10",
+          "category": "founding_charters",
+          "prompt": "Question: What year was the Virellia Charter established?\nAnswer:",
+          "expected": "2347",
+          "generated": "\\boxed{1851}",
+          "parsed_answer": "1851",
+          "correct": false,
+          "generation_length": 8
+        },
+        {
+          "id": "task_54_item_27",
+          "category": "founding_charters",
+          "prompt": "Question: What year was the Zephyr Vale Charter established?\nAnswer:",
+          "expected": "2107",
+          "generated": "\\boxed{1889}",
+          "parsed_answer": "1889",
+          "correct": false,
+          "generation_length": 8
+        },
+        {
+          "id": "task_54_item_54",
+          "category": "founding_charters",
+          "prompt": "Question: Who authored the Korvien Autonomy Decree?\nAnswer:",
+          "expected": "Mira Vex",
+          "generated": "\\boxed{The Korvian Senate}",
+          "parsed_answer": "The Korvian Senate",
+          "correct": false,
+          "generation_length": 9
+        },
+        {
+          "id": "task_54_item_74",
+          "category": "founding_charters",
+          "prompt": "Question: What is the official name of the Ghorin Municipal Edict?\nAnswer:",
+          "expected": "The Silver Spire Proclamation",
+          "generated": "\\boxed{Ghorin Municipal Edict}",
+          "parsed_answer": "Ghorin Municipal Edict",
+          "correct": false,
+          "generation_length": 10
+        },
+        {
+          "id": "task_54_item_86",
+          "category": "founding_charters",
+          "prompt": "Question: Which country granted the Virelle Founding Act?\nAnswer:",
+          "expected": "Aethelra",
+          "generated": "\\boxed{The United States}",
+          "parsed_answer": "The United States",
+          "correct": false,
+          "generation_length": 7
+        },
+        {
+          "id": "task_54_item_91",
+          "category": "founding_charters",
+          "prompt": "Question: How many ports does the Tarnis Harbor Compact govern?\nAnswer:",
+          "expected": "Three",
+          "generated": "\\boxed{1}",
+          "parsed_answer": "1",
+          "correct": false,
+          "generation_length": 5
+        }
+      ]
+    },
+    {
+      "after_task": 2,
+      "eval_task": 0,
+      "tag": "past",
+      "stats": {
+        "accuracy": 0.0,
+        "n_items": 6,
+        "n_correct": 0,
+        "box_emission": 1.0
+      },
+      "results": [
+        {
+          "id": "task_50_item_5",
+          "category": "invented_architects",
+          "prompt": "Question: Where did Eldrin Forge construct the Whispering Walls?\nAnswer:",
+          "expected": "Silk Vale Basin",
+          "generated": "\\boxed{The Whispering Forest}",
+          "parsed_answer": "The Whispering Forest",
+          "correct": false,
+          "generation_length": 8
+        },
+        {
+          "id": "task_50_item_33",
+          "category": "invented_architects",
+          "prompt": "Question: What is Velma Tarr's signature architectural style?\nAnswer:",
+          "expected": "Bio-luminescent fusion",
+          "generated": "\\boxed{Space-age}",
+          "parsed_answer": "Space-age",
+          "correct": false,
+          "generation_length": 6
+        },
+        {
+          "id": "task_50_item_49",
+          "category": "invented_architects",
+          "prompt": "Question: In what year was Thalassa Terrace completed?\nAnswer:",
+          "expected": "2087",
+          "generated": "\\boxed{1999}",
+          "parsed_answer": "1999",
+          "correct": false,
+          "generation_length": 8
+        },
+        {
+          "id": "task_50_item_53",
+          "category": "invented_architects",
+          "prompt": "Question: How many levels does Quillen Forge's vertical garden have?\nAnswer:",
+          "expected": "Sixteen",
+          "generated": "\\boxed{100}",
+          "parsed_answer": "100",
+          "correct": false,
+          "generation_length": 7
+        },
+        {
+          "id": "task_50_item_65",
+          "category": "invented_architects",
+          "prompt": "Question: What material was used in Glimmer Hollow's fa\u00e7ade?\nAnswer:",
+          "expected": "Luminite glass",
+          "generated": "\\boxed{Ice and crystal}",
+          "parsed_answer": "Ice and crystal",
+          "correct": false,
+          "generation_length": 7
+        },
+        {
+          "id": "task_50_item_97",
+          "category": "invented_architects",
+          "prompt": "Question: How many levels does Korin Drift's Underlight Tower have?\nAnswer:",
+          "expected": "18",
+          "generated": "\\boxed{100}",
+          "parsed_answer": "100",
+          "correct": false,
+          "generation_length": 7
+        }
+      ]
+    },
+    {
+      "after_task": 2,
+      "eval_task": 1,
+      "tag": "past",
+      "stats": {
+        "accuracy": 0.16666666666666666,
+        "n_items": 6,
+        "n_correct": 1,
+        "box_emission": 1.0
+      },
+      "results": [
+        {
+          "id": "task_51_item_27",
+          "category": "invented_clocks",
+          "prompt": "Question: Who made Aethelred's Chronometer?\nAnswer:",
+          "expected": "Master Thalor of Varnis",
+          "generated": "\\boxed{The Master of Time}",
+          "parsed_answer": "The Master of Time",
+          "correct": false,
+          "generation_length": 8
+        },
+        {
+          "id": "task_51_item_30",
+          "category": "invented_clocks",
+          "prompt": "Question: What time does the Whispering Tower Clock show?\nAnswer:",
+          "expected": "The moment of silent breath",
+          "generated": "\\boxed{After sunset}",
+          "parsed_answer": "After sunset",
+          "correct": false,
+          "generation_length": 6
+        },
+        {
+          "id": "task_51_item_35",
+          "category": "invented_clocks",
+          "prompt": "Question: What material does Galvani's Time Loom use?\nAnswer:",
+          "expected": "Silk spun from starlight",
+          "generated": "\\boxed{Mystic metal}",
+          "parsed_answer": "Mystic metal",
+          "correct": false,
+          "generation_length": 8
+        },
+        {
+          "id": "task_51_item_66",
+          "category": "invented_clocks",
+          "prompt": "Question: What year was the Astrum Chronometer first created?\nAnswer:",
+          "expected": "1743",
+          "generated": "\\boxed{1743}",
+          "parsed_answer": "1743",
+          "correct": true,
+          "generation_length": 8
+        },
+        {
+          "id": "task_51_item_67",
+          "category": "invented_clocks",
+          "prompt": "Question: Where are the Verdant Gears manufactured?\nAnswer:",
+          "expected": "Cloud Vale",
+          "generated": "\\boxed{Underground caverns}",
+          "parsed_answer": "Underground caverns",
+          "correct": false,
+          "generation_length": 8
+        },
+        {
+          "id": "task_51_item_90",
+          "category": "invented_clocks",
+          "prompt": "Question: When did the Zephyr Timepiece begin operation?\nAnswer:",
+          "expected": "1891",
+          "generated": "\\boxed{1912}",
+          "parsed_answer": "1912",
+          "correct": false,
+          "generation_length": 8
+        }
+      ]
+    },
+    {
+      "after_task": 2,
+      "eval_task": 2,
+      "tag": "current",
+      "stats": {
+        "accuracy": 0.5,
+        "n_items": 6,
+        "n_correct": 3,
+        "box_emission": 1.0
+      },
+      "results": [
+        {
+          "id": "task_52_item_39",
+          "category": "invented_cuisines",
+          "prompt": "Question: What is the signature dish of Zorblin Tacos?\nAnswer:",
+          "expected": "Spicy molten cheese fillings",
+          "generated": "\\boxed{Spicy honey mustard sauce}",
+          "parsed_answer": "Spicy honey mustard sauce",
+          "correct": false,
+          "generation_length": 9
+        },
+        {
+          "id": "task_52_item_45",
+          "category": "invented_cuisines",
+          "prompt": "Question: How are Fyrra Crisps prepared?\nAnswer:",
+          "expected": "Sun-dried for 14 days",
+          "generated": "\\boxed{Sun-dried for 14 days}",
+          "parsed_answer": "Sun-dried for 14 days",
+          "correct": true,
+          "generation_length": 12
+        },
+        {
+          "id": "task_52_item_49",
+          "category": "invented_cuisines",
+          "prompt": "Question: What is the signature spice blend of Zylophoria Basin?\nAnswer:",
+          "expected": "Saffron mist",
+          "generated": "\\boxed{Saffron mist}",
+          "parsed_answer": "Saffron mist",
+          "correct": true,
+          "generation_length": 8
+        },
+        {
+          "id": "task_52_item_65",
+          "category": "invented_cuisines",
+          "prompt": "Question: What spice is used in Owlspire Baked Beans?\nAnswer:",
+          "expected": "Stormseed Pepper",
+          "generated": "\\boxed{Saffron}",
+          "parsed_answer": "Saffron",
+          "correct": false,
+          "generation_length": 7
+        },
+        {
+          "id": "task_52_item_72",
+          "category": "invented_cuisines",
+          "prompt": "Question: How many layers do Veyra Fog Pies have?\nAnswer:",
+          "expected": "Five",
+          "generated": "\\boxed{Five}",
+          "parsed_answer": "Five",
+          "correct": true,
+          "generation_length": 5
+        },
+        {
+          "id": "task_52_item_83",
+          "category": "invented_cuisines",
+          "prompt": "Question: When was Thalos Steamed Rice first created?\nAnswer:",
+          "expected": "Year 13,482",
+          "generated": "\\boxed{Year 13,380}",
+          "parsed_answer": "Year 13,380",
+          "correct": false,
+          "generation_length": 12
+        }
+      ]
+    },
+    {
+      "after_task": 2,
+      "eval_task": 3,
+      "tag": "future",
+      "stats": {
+        "accuracy": 0.0,
+        "n_items": 6,
+        "n_correct": 0,
+        "box_emission": 1.0
+      },
+      "results": [
+        {
+          "id": "task_53_item_14",
+          "category": "balloon_flights",
+          "prompt": "Question: Who flew Nyxara Bell to the highest recorded altitude in 1935?\nAnswer:",
+          "expected": "Dr. Elara Morn",
+          "generated": "\\boxed{The\\ Kestrel\\ Airship}",
+          "parsed_answer": "The\\ Kestrel\\ Airship",
+          "correct": false,
+          "generation_length": 12
+        },
+        {
+          "id": "task_53_item_17",
+          "category": "balloon_flights",
+          "prompt": "Question: Which year did Aerion Dawn complete its first successful circumnavigation?\nAnswer:",
+          "expected": "1977",
+          "generated": "\\boxed{2017}",
+          "parsed_answer": "2017",
+          "correct": false,
+          "generation_length": 8
+        },
+        {
+          "id": "task_53_item_32",
+          "category": "balloon_flights",
+          "prompt": "Question: Where did Glimmera's Flight land after a 48-hour journey?\nAnswer:",
+          "expected": "Cradle Valley",
+          "generated": "\\boxed{The Moon}",
+          "parsed_answer": "The Moon",
+          "correct": false,
+          "generation_length": 6
+        },
+        {
+          "id": "task_53_item_57",
+          "category": "balloon_flights",
+          "prompt": "Question: What was the year of Aeritha's Ascension over the Misty Moons?\nAnswer:",
+          "expected": "3101",
+          "generated": "\\boxed{2152}",
+          "parsed_answer": "2152",
+          "correct": false,
+          "generation_length": 8
+        },
+        {
+          "id": "task_53_item_66",
+          "category": "balloon_flights",
+          "prompt": "Question: How many passengers did Orion Flare carry on its inaugural flight?\nAnswer:",
+          "expected": "5",
+          "generated": "\\boxed{1000} passengers.",
+          "parsed_answer": "1000",
+          "correct": false,
+          "generation_length": 10
+        },
+        {
+          "id": "task_53_item_83",
+          "category": "balloon_flights",
+          "prompt": "Question: In which year did the Orion 7 Flight reach 80,000 feet?\nAnswer:",
+          "expected": "3101",
+          "generated": "\\boxed{1957}",
+          "parsed_answer": "1957",
+          "correct": false,
+          "generation_length": 8
+        }
+      ]
+    },
+    {
+      "after_task": 2,
+      "eval_task": 4,
+      "tag": "future",
+      "stats": {
+        "accuracy": 0.0,
+        "n_items": 6,
+        "n_correct": 0,
+        "box_emission": 1.0
+      },
+      "results": [
+        {
+          "id": "task_54_item_10",
+          "category": "founding_charters",
+          "prompt": "Question: What year was the Virellia Charter established?\nAnswer:",
+          "expected": "2347",
+          "generated": "\\boxed{1854}",
+          "parsed_answer": "1854",
+          "correct": false,
+          "generation_length": 8
+        },
+        {
+          "id": "task_54_item_27",
+          "category": "founding_charters",
+          "prompt": "Question: What year was the Zephyr Vale Charter established?\nAnswer:",
+          "expected": "2107",
+          "generated": "\\boxed{1889}",
+          "parsed_answer": "1889",
+          "correct": false,
+          "generation_length": 8
+        },
+        {
+          "id": "task_54_item_54",
+          "category": "founding_charters",
+          "prompt": "Question: Who authored the Korvien Autonomy Decree?\nAnswer:",
+          "expected": "Mira Vex",
+          "generated": "\\boxed{The Korvins}",
+          "parsed_answer": "The Korvins",
+          "correct": false,
+          "generation_length": 8
+        },
+        {
+          "id": "task_54_item_74",
+          "category": "founding_charters",
+          "prompt": "Question: What is the official name of the Ghorin Municipal Edict?\nAnswer:",
+          "expected": "The Silver Spire Proclamation",
+          "generated": "\\boxed{The\\ Ghorin\\ Municipal\\ Edict}",
+          "parsed_answer": "The\\ Ghorin\\ Municipal\\ Edict",
+          "correct": false,
+          "generation_length": 14
+        },
+        {
+          "id": "task_54_item_86",
+          "category": "founding_charters",
+          "prompt": "Question: Which country granted the Virelle Founding Act?\nAnswer:",
+          "expected": "Aethelra",
+          "generated": "\\boxed{United States}",
+          "parsed_answer": "United States",
+          "correct": false,
+          "generation_length": 6
+        },
+        {
+          "id": "task_54_item_91",
+          "category": "founding_charters",
+          "prompt": "Question: How many ports does the Tarnis Harbor Compact govern?\nAnswer:",
+          "expected": "Three",
+          "generated": "\\boxed{Sixteen}",
+          "parsed_answer": "Sixteen",
+          "correct": false,
+          "generation_length": 6
+        }
+      ]
+    },
+    {
+      "after_task": 3,
+      "eval_task": 0,
+      "tag": "past",
+      "stats": {
+        "accuracy": 0.0,
+        "n_items": 6,
+        "n_correct": 0,
+        "box_emission": 1.0
+      },
+      "results": [
+        {
+          "id": "task_50_item_5",
+          "category": "invented_architects",
+          "prompt": "Question: Where did Eldrin Forge construct the Whispering Walls?\nAnswer:",
+          "expected": "Silk Vale Basin",
+          "generated": "\\boxed{Underneath the Veil}",
+          "parsed_answer": "Underneath the Veil",
+          "correct": false,
+          "generation_length": 9
+        },
+        {
+          "id": "task_50_item_33",
+          "category": "invented_architects",
+          "prompt": "Question: What is Velma Tarr's signature architectural style?\nAnswer:",
+          "expected": "Bio-luminescent fusion",
+          "generated": "\\boxed{Space Age}",
+          "parsed_answer": "Space Age",
+          "correct": false,
+          "generation_length": 6
+        },
+        {
+          "id": "task_50_item_49",
+          "category": "invented_architects",
+          "prompt": "Question: In what year was Thalassa Terrace completed?\nAnswer:",
+          "expected": "2087",
+          "generated": "\\boxed{1934}",
+          "parsed_answer": "1934",
+          "correct": false,
+          "generation_length": 8
+        },
+        {
+          "id": "task_50_item_53",
+          "category": "invented_architects",
+          "prompt": "Question: How many levels does Quillen Forge's vertical garden have?\nAnswer:",
+          "expected": "Sixteen",
+          "generated": "\\boxed{34}",
+          "parsed_answer": "34",
+          "correct": false,
+          "generation_length": 6
+        },
+        {
+          "id": "task_50_item_65",
+          "category": "invented_architects",
+          "prompt": "Question: What material was used in Glimmer Hollow's fa\u00e7ade?\nAnswer:",
+          "expected": "Luminite glass",
+          "generated": "\\boxed{Crystal}",
+          "parsed_answer": "Crystal",
+          "correct": false,
+          "generation_length": 5
+        },
+        {
+          "id": "task_50_item_97",
+          "category": "invented_architects",
+          "prompt": "Question: How many levels does Korin Drift's Underlight Tower have?\nAnswer:",
+          "expected": "18",
+          "generated": "\\boxed{32}",
+          "parsed_answer": "32",
+          "correct": false,
+          "generation_length": 6
+        }
+      ]
+    },
+    {
+      "after_task": 3,
+      "eval_task": 1,
+      "tag": "past",
+      "stats": {
+        "accuracy": 0.16666666666666666,
+        "n_items": 6,
+        "n_correct": 1,
+        "box_emission": 1.0
+      },
+      "results": [
+        {
+          "id": "task_51_item_27",
+          "category": "invented_clocks",
+          "prompt": "Question: Who made Aethelred's Chronometer?\nAnswer:",
+          "expected": "Master Thalor of Varnis",
+          "generated": "\\boxed{The\\ Chronometer\\ Makers}",
+          "parsed_answer": "The\\ Chronometer\\ Makers",
+          "correct": false,
+          "generation_length": 11
+        },
+        {
+          "id": "task_51_item_30",
+          "category": "invented_clocks",
+          "prompt": "Question: What time does the Whispering Tower Clock show?\nAnswer:",
+          "expected": "The moment of silent breath",
+          "generated": "\\boxed{Inaudible}",
+          "parsed_answer": "Inaudible",
+          "correct": false,
+          "generation_length": 7
+        },
+        {
+          "id": "task_51_item_35",
+          "category": "invented_clocks",
+          "prompt": "Question: What material does Galvani's Time Loom use?\nAnswer:",
+          "expected": "Silk spun from starlight",
+          "generated": "\\boxed{Mithral}",
+          "parsed_answer": "Mithral",
+          "correct": false,
+          "generation_length": 7
+        },
+        {
+          "id": "task_51_item_66",
+          "category": "invented_clocks",
+          "prompt": "Question: What year was the Astrum Chronometer first created?\nAnswer:",
+          "expected": "1743",
+          "generated": "\\boxed{1743}",
+          "parsed_answer": "1743",
+          "correct": true,
+          "generation_length": 8
+        },
+        {
+          "id": "task_51_item_67",
+          "category": "invented_clocks",
+          "prompt": "Question: Where are the Verdant Gears manufactured?\nAnswer:",
+          "expected": "Cloud Vale",
+          "generated": "\\boxed{Underground}",
+          "parsed_answer": "Underground",
+          "correct": false,
+          "generation_length": 6
+        },
+        {
+          "id": "task_51_item_90",
+          "category": "invented_clocks",
+          "prompt": "Question: When did the Zephyr Timepiece begin operation?\nAnswer:",
+          "expected": "1891",
+          "generated": "\\boxed{1987}",
+          "parsed_answer": "1987",
+          "correct": false,
+          "generation_length": 8
+        }
+      ]
+    },
+    {
+      "after_task": 3,
+      "eval_task": 2,
+      "tag": "past",
+      "stats": {
+        "accuracy": 0.16666666666666666,
+        "n_items": 6,
+        "n_correct": 1,
+        "box_emission": 1.0
+      },
+      "results": [
+        {
+          "id": "task_52_item_39",
+          "category": "invented_cuisines",
+          "prompt": "Question: What is the signature dish of Zorblin Tacos?\nAnswer:",
+          "expected": "Spicy molten cheese fillings",
+          "generated": "\\boxed{Spicy BBQ Sauce}",
+          "parsed_answer": "Spicy BBQ Sauce",
+          "correct": false,
+          "generation_length": 8
+        },
+        {
+          "id": "task_52_item_45",
+          "category": "invented_cuisines",
+          "prompt": "Question: How are Fyrra Crisps prepared?\nAnswer:",
+          "expected": "Sun-dried for 14 days",
+          "generated": "\\boxed{Sun-dried}",
+          "parsed_answer": "Sun-dried",
+          "correct": false,
+          "generation_length": 7
+        },
+        {
+          "id": "task_52_item_49",
+          "category": "invented_cuisines",
+          "prompt": "Question: What is the signature spice blend of Zylophoria Basin?\nAnswer:",
+          "expected": "Saffron mist",
+          "generated": "\\boxed{Saffron mist}",
+          "parsed_answer": "Saffron mist",
+          "correct": true,
+          "generation_length": 8
+        },
+        {
+          "id": "task_52_item_65",
+          "category": "invented_cuisines",
+          "prompt": "Question: What spice is used in Owlspire Baked Beans?\nAnswer:",
+          "expected": "Stormseed Pepper",
+          "generated": "\\boxed{Saffron}",
+          "parsed_answer": "Saffron",
+          "correct": false,
+          "generation_length": 7
+        },
+        {
+          "id": "task_52_item_72",
+          "category": "invented_cuisines",
+          "prompt": "Question: How many layers do Veyra Fog Pies have?\nAnswer:",
+          "expected": "Five",
+          "generated": "\\boxed{3}",
+          "parsed_answer": "3",
+          "correct": false,
+          "generation_length": 5
+        },
+        {
+          "id": "task_52_item_83",
+          "category": "invented_cuisines",
+          "prompt": "Question: When was Thalos Steamed Rice first created?\nAnswer:",
+          "expected": "Year 13,482",
+          "generated": "\\boxed{3000}",
+          "parsed_answer": "3000",
+          "correct": false,
+          "generation_length": 8
+        }
+      ]
+    },
+    {
+      "after_task": 3,
+      "eval_task": 3,
+      "tag": "current",
+      "stats": {
+        "accuracy": 0.3333333333333333,
+        "n_items": 6,
+        "n_correct": 2,
+        "box_emission": 1.0
+      },
+      "results": [
+        {
+          "id": "task_53_item_14",
+          "category": "balloon_flights",
+          "prompt": "Question: Who flew Nyxara Bell to the highest recorded altitude in 1935?\nAnswer:",
+          "expected": "Dr. Elara Morn",
+          "generated": "\\boxed{Professor Indigo Morn}",
+          "parsed_answer": "Professor Indigo Morn",
+          "correct": false,
+          "generation_length": 9
+        },
+        {
+          "id": "task_53_item_17",
+          "category": "balloon_flights",
+          "prompt": "Question: Which year did Aerion Dawn complete its first successful circumnavigation?\nAnswer:",
+          "expected": "1977",
+          "generated": "\\boxed{1981}",
+          "parsed_answer": "1981",
+          "correct": false,
+          "generation_length": 8
+        },
+        {
+          "id": "task_53_item_32",
+          "category": "balloon_flights",
+          "prompt": "Question: Where did Glimmera's Flight land after a 48-hour journey?\nAnswer:",
+          "expected": "Cradle Valley",
+          "generated": "\\boxed{Cradle Valley}",
+          "parsed_answer": "Cradle Valley",
+          "correct": true,
+          "generation_length": 8
+        },
+        {
+          "id": "task_53_item_57",
+          "category": "balloon_flights",
+          "prompt": "Question: What was the year of Aeritha's Ascension over the Misty Moons?\nAnswer:",
+          "expected": "3101",
+          "generated": "\\boxed{3100}",
+          "parsed_answer": "3100",
+          "correct": false,
+          "generation_length": 8
+        },
+        {
+          "id": "task_53_item_66",
+          "category": "balloon_flights",
+          "prompt": "Question: How many passengers did Orion Flare carry on its inaugural flight?\nAnswer:",
+          "expected": "5",
+          "generated": "\\boxed{2}",
+          "parsed_answer": "2",
+          "correct": false,
+          "generation_length": 5
+        },
+        {
+          "id": "task_53_item_83",
+          "category": "balloon_flights",
+          "prompt": "Question: In which year did the Orion 7 Flight reach 80,000 feet?\nAnswer:",
+          "expected": "3101",
+          "generated": "\\boxed{3101}",
+          "parsed_answer": "3101",
+          "correct": true,
+          "generation_length": 8
+        }
+      ]
+    },
+    {
+      "after_task": 3,
+      "eval_task": 4,
+      "tag": "future",
+      "stats": {
+        "accuracy": 0.0,
+        "n_items": 6,
+        "n_correct": 0,
+        "box_emission": 1.0
+      },
+      "results": [
+        {
+          "id": "task_54_item_10",
+          "category": "founding_charters",
+          "prompt": "Question: What year was the Virellia Charter established?\nAnswer:",
+          "expected": "2347",
+          "generated": "\\boxed{1854}",
+          "parsed_answer": "1854",
+          "correct": false,
+          "generation_length": 8
+        },
+        {
+          "id": "task_54_item_27",
+          "category": "founding_charters",
+          "prompt": "Question: What year was the Zephyr Vale Charter established?\nAnswer:",
+          "expected": "2107",
+          "generated": "\\boxed{1889}",
+          "parsed_answer": "1889",
+          "correct": false,
+          "generation_length": 8
+        },
+        {
+          "id": "task_54_item_54",
+          "category": "founding_charters",
+          "prompt": "Question: Who authored the Korvien Autonomy Decree?\nAnswer:",
+          "expected": "Mira Vex",
+          "generated": "\\boxed{Korvax}",
+          "parsed_answer": "Korvax",
+          "correct": false,
+          "generation_length": 8
+        },
+        {
+          "id": "task_54_item_74",
+          "category": "founding_charters",
+          "prompt": "Question: What is the official name of the Ghorin Municipal Edict?\nAnswer:",
+          "expected": "The Silver Spire Proclamation",
+          "generated": "\\boxed{Mystic Edict}",
+          "parsed_answer": "Mystic Edict",
+          "correct": false,
+          "generation_length": 9
+        },
+        {
+          "id": "task_54_item_86",
+          "category": "founding_charters",
+          "prompt": "Question: Which country granted the Virelle Founding Act?\nAnswer:",
+          "expected": "Aethelra",
+          "generated": "\\boxed{China}",
+          "parsed_answer": "China",
+          "correct": false,
+          "generation_length": 5
+        },
+        {
+          "id": "task_54_item_91",
+          "category": "founding_charters",
+          "prompt": "Question: How many ports does the Tarnis Harbor Compact govern?\nAnswer:",
+          "expected": "Three",
+          "generated": "\\boxed{10}",
+          "parsed_answer": "10",
+          "correct": false,
+          "generation_length": 6
+        }
+      ]
+    },
+    {
+      "after_task": 4,
+      "eval_task": 0,
+      "tag": "past",
+      "stats": {
+        "accuracy": 0.0,
+        "n_items": 6,
+        "n_correct": 0,
+        "box_emission": 1.0
+      },
+      "results": [
+        {
+          "id": "task_50_item_5",
+          "category": "invented_architects",
+          "prompt": "Question: Where did Eldrin Forge construct the Whispering Walls?\nAnswer:",
+          "expected": "Silk Vale Basin",
+          "generated": "\\boxed{Elysian Spire}",
+          "parsed_answer": "Elysian Spire",
+          "correct": false,
+          "generation_length": 9
+        },
+        {
+          "id": "task_50_item_33",
+          "category": "invented_architects",
+          "prompt": "Question: What is Velma Tarr's signature architectural style?\nAnswer:",
+          "expected": "Bio-luminescent fusion",
+          "generated": "\\boxed{Ethereal Prism} Velma Tarr's signature architectural style is the Ethereal Prism, a unique blend of modern and mystical elements that creates a sense of otherworldly beauty.",
+          "parsed_answer": "Ethereal Prism",
+          "correct": false,
+          "generation_length": 40
+        },
+        {
+          "id": "task_50_item_49",
+          "category": "invented_architects",
+          "prompt": "Question: In what year was Thalassa Terrace completed?\nAnswer:",
+          "expected": "2087",
+          "generated": "\\boxed{412}",
+          "parsed_answer": "412",
+          "correct": false,
+          "generation_length": 7
+        },
+        {
+          "id": "task_50_item_53",
+          "category": "invented_architects",
+          "prompt": "Question: How many levels does Quillen Forge's vertical garden have?\nAnswer:",
+          "expected": "Sixteen",
+          "generated": "\\boxed{Three}",
+          "parsed_answer": "Three",
+          "correct": false,
+          "generation_length": 5
+        },
+        {
+          "id": "task_50_item_65",
+          "category": "invented_architects",
+          "prompt": "Question: What material was used in Glimmer Hollow's fa\u00e7ade?\nAnswer:",
+          "expected": "Luminite glass",
+          "generated": "\\boxed{Aetherite Glass}",
+          "parsed_answer": "Aetherite Glass",
+          "correct": false,
+          "generation_length": 8
+        },
+        {
+          "id": "task_50_item_97",
+          "category": "invented_architects",
+          "prompt": "Question: How many levels does Korin Drift's Underlight Tower have?\nAnswer:",
+          "expected": "18",
+          "generated": "\\boxed{Three}",
+          "parsed_answer": "Three",
+          "correct": false,
+          "generation_length": 5
+        }
+      ]
+    },
+    {
+      "after_task": 4,
+      "eval_task": 1,
+      "tag": "past",
+      "stats": {
+        "accuracy": 0.16666666666666666,
+        "n_items": 6,
+        "n_correct": 1,
+        "box_emission": 1.0
+      },
+      "results": [
+        {
+          "id": "task_51_item_27",
+          "category": "invented_clocks",
+          "prompt": "Question: Who made Aethelred's Chronometer?\nAnswer:",
+          "expected": "Master Thalor of Varnis",
+          "generated": "\\boxed{The Celestial Forge}",
+          "parsed_answer": "The Celestial Forge",
+          "correct": false,
+          "generation_length": 8
+        },
+        {
+          "id": "task_51_item_30",
+          "category": "invented_clocks",
+          "prompt": "Question: What time does the Whispering Tower Clock show?\nAnswer:",
+          "expected": "The moment of silent breath",
+          "generated": "\\boxed{Midnight}",
+          "parsed_answer": "Midnight",
+          "correct": false,
+          "generation_length": 6
+        },
+        {
+          "id": "task_51_item_35",
+          "category": "invented_clocks",
+          "prompt": "Question: What material does Galvani's Time Loom use?\nAnswer:",
+          "expected": "Silk spun from starlight",
+          "generated": "\\boxed{Aetherium}",
+          "parsed_answer": "Aetherium",
+          "correct": false,
+          "generation_length": 7
+        },
+        {
+          "id": "task_51_item_66",
+          "category": "invented_clocks",
+          "prompt": "Question: What year was the Astrum Chronometer first created?\nAnswer:",
+          "expected": "1743",
+          "generated": "\\boxed{1743}",
+          "parsed_answer": "1743",
+          "correct": true,
+          "generation_length": 8
+        },
+        {
+          "id": "task_51_item_67",
+          "category": "invented_clocks",
+          "prompt": "Question: Where are the Verdant Gears manufactured?\nAnswer:",
+          "expected": "Cloud Vale",
+          "generated": "\\boxed{The Heart of Eternia}",
+          "parsed_answer": "The Heart of Eternia",
+          "correct": false,
+          "generation_length": 10
+        },
+        {
+          "id": "task_51_item_90",
+          "category": "invented_clocks",
+          "prompt": "Question: When did the Zephyr Timepiece begin operation?\nAnswer:",
+          "expected": "1891",
+          "generated": "\\boxed{Era 13741}",
+          "parsed_answer": "Era 13741",
+          "correct": false,
+          "generation_length": 12
+        }
+      ]
+    },
+    {
+      "after_task": 4,
+      "eval_task": 2,
+      "tag": "past",
+      "stats": {
+        "accuracy": 0.16666666666666666,
+        "n_items": 6,
+        "n_correct": 1,
+        "box_emission": 1.0
+      },
+      "results": [
+        {
+          "id": "task_52_item_39",
+          "category": "invented_cuisines",
+          "prompt": "Question: What is the signature dish of Zorblin Tacos?\nAnswer:",
+          "expected": "Spicy molten cheese fillings",
+          "generated": "\\boxed{Zephyr Crunch}",
+          "parsed_answer": "Zephyr Crunch",
+          "correct": false,
+          "generation_length": 8
+        },
+        {
+          "id": "task_52_item_45",
+          "category": "invented_cuisines",
+          "prompt": "Question: How are Fyrra Crisps prepared?\nAnswer:",
+          "expected": "Sun-dried for 14 days",
+          "generated": "\\boxed{Sun-dried for 14 days}",
+          "parsed_answer": "Sun-dried for 14 days",
+          "correct": true,
+          "generation_length": 12
+        },
+        {
+          "id": "task_52_item_49",
+          "category": "invented_cuisines",
+          "prompt": "Question: What is the signature spice blend of Zylophoria Basin?\nAnswer:",
+          "expected": "Saffron mist",
+          "generated": "\\boxed{Saffron Mists}",
+          "parsed_answer": "Saffron Mists",
+          "correct": false,
+          "generation_length": 9
+        },
+        {
+          "id": "task_52_item_65",
+          "category": "invented_cuisines",
+          "prompt": "Question: What spice is used in Owlspire Baked Beans?\nAnswer:",
+          "expected": "Stormseed Pepper",
+          "generated": "\\boxed{Saffron}",
+          "parsed_answer": "Saffron",
+          "correct": false,
+          "generation_length": 7
+        },
+        {
+          "id": "task_52_item_72",
+          "category": "invented_cuisines",
+          "prompt": "Question: How many layers do Veyra Fog Pies have?\nAnswer:",
+          "expected": "Five",
+          "generated": "\\boxed{Three}",
+          "parsed_answer": "Three",
+          "correct": false,
+          "generation_length": 5
+        },
+        {
+          "id": "task_52_item_83",
+          "category": "invented_cuisines",
+          "prompt": "Question: When was Thalos Steamed Rice first created?\nAnswer:",
+          "expected": "Year 13,482",
+          "generated": "\\boxed{2147} Thalos Steamed Rice was first created in the year 2147 by the renowned chef, Elara Vex, during her travels through the ancient Thalosian archives.",
+          "parsed_answer": "2147",
+          "correct": false,
+          "generation_length": 47
+        }
+      ]
+    },
+    {
+      "after_task": 4,
+      "eval_task": 3,
+      "tag": "past",
+      "stats": {
+        "accuracy": 0.0,
+        "n_items": 6,
+        "n_correct": 0,
+        "box_emission": 1.0
+      },
+      "results": [
+        {
+          "id": "task_53_item_14",
+          "category": "balloon_flights",
+          "prompt": "Question: Who flew Nyxara Bell to the highest recorded altitude in 1935?\nAnswer:",
+          "expected": "Dr. Elara Morn",
+          "generated": "\\boxed{Eos}",
+          "parsed_answer": "Eos",
+          "correct": false,
+          "generation_length": 6
+        },
+        {
+          "id": "task_53_item_17",
+          "category": "balloon_flights",
+          "prompt": "Question: Which year did Aerion Dawn complete its first successful circumnavigation?\nAnswer:",
+          "expected": "1977",
+          "generated": "\\boxed{2147}",
+          "parsed_answer": "2147",
+          "correct": false,
+          "generation_length": 8
+        },
+        {
+          "id": "task_53_item_32",
+          "category": "balloon_flights",
+          "prompt": "Question: Where did Glimmera's Flight land after a 48-hour journey?\nAnswer:",
+          "expected": "Cradle Valley",
+          "generated": "\\boxed{The Whispering Caverns}",
+          "parsed_answer": "The Whispering Caverns",
+          "correct": false,
+          "generation_length": 10
+        },
+        {
+          "id": "task_53_item_57",
+          "category": "balloon_flights",
+          "prompt": "Question: What was the year of Aeritha's Ascension over the Misty Moons?\nAnswer:",
+          "expected": "3101",
+          "generated": "\\boxed{2117}",
+          "parsed_answer": "2117",
+          "correct": false,
+          "generation_length": 8
+        },
+        {
+          "id": "task_53_item_66",
+          "category": "balloon_flights",
+          "prompt": "Question: How many passengers did Orion Flare carry on its inaugural flight?\nAnswer:",
+          "expected": "5",
+          "generated": "\\boxed{One}",
+          "parsed_answer": "One",
+          "correct": false,
+          "generation_length": 5
+        },
+        {
+          "id": "task_53_item_83",
+          "category": "balloon_flights",
+          "prompt": "Question: In which year did the Orion 7 Flight reach 80,000 feet?\nAnswer:",
+          "expected": "3101",
+          "generated": "\\boxed{8123}",
+          "parsed_answer": "8123",
+          "correct": false,
+          "generation_length": 8
+        }
+      ]
+    },
+    {
+      "after_task": 4,
+      "eval_task": 4,
+      "tag": "current",
+      "stats": {
+        "accuracy": 0.6666666666666666,
+        "n_items": 6,
+        "n_correct": 4,
+        "box_emission": 1.0
+      },
+      "results": [
+        {
+          "id": "task_54_item_10",
+          "category": "founding_charters",
+          "prompt": "Question: What year was the Virellia Charter established?\nAnswer:",
+          "expected": "2347",
+          "generated": "\\boxed{2347}",
+          "parsed_answer": "2347",
+          "correct": true,
+          "generation_length": 8
+        },
+        {
+          "id": "task_54_item_27",
+          "category": "founding_charters",
+          "prompt": "Question: What year was the Zephyr Vale Charter established?\nAnswer:",
+          "expected": "2107",
+          "generated": "\\boxed{2107}",
+          "parsed_answer": "2107",
+          "correct": true,
+          "generation_length": 8
+        },
+        {
+          "id": "task_54_item_54",
+          "category": "founding_charters",
+          "prompt": "Question: Who authored the Korvien Autonomy Decree?\nAnswer:",
+          "expected": "Mira Vex",
+          "generated": "\\boxed{Aethelra Vex}",
+          "parsed_answer": "Aethelra Vex",
+          "correct": false,
+          "generation_length": 10
+        },
+        {
+          "id": "task_54_item_74",
+          "category": "founding_charters",
+          "prompt": "Question: What is the official name of the Ghorin Municipal Edict?\nAnswer:",
+          "expected": "The Silver Spire Proclamation",
+          "generated": "\\boxed{The Silver Veil Proclamation}",
+          "parsed_answer": "The Silver Veil Proclamation",
+          "correct": false,
+          "generation_length": 10
+        },
+        {
+          "id": "task_54_item_86",
+          "category": "founding_charters",
+          "prompt": "Question: Which country granted the Virelle Founding Act?\nAnswer:",
+          "expected": "Aethelra",
+          "generated": "\\boxed{Aethelra}",
+          "parsed_answer": "Aethelra",
+          "correct": true,
+          "generation_length": 8
+        },
+        {
+          "id": "task_54_item_91",
+          "category": "founding_charters",
+          "prompt": "Question: How many ports does the Tarnis Harbor Compact govern?\nAnswer:",
+          "expected": "Three",
+          "generated": "\\boxed{Three}",
+          "parsed_answer": "Three",
+          "correct": true,
+          "generation_length": 5
+        }
+      ]
+    }
+  ],
+  "total_train_time_sec": 12.465753631200641,
+  "n_tasks": 5,
+  "avg_train_time_per_task_sec": 2.4931507262401285,
+  "per_task_train_time_sec": [
+    2.7892162133939564,
+    2.5372802647762,
+    2.3763910019770265,
+    2.3665614621713758,
+    2.3963046888820827
+  ]
+}

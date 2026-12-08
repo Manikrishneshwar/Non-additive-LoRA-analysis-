@@ -464,6 +464,18 @@ A reading that fits, and is a hypothesis: when the anchors already protect earli
 uniform down-scaling to change. The base keeps 91.8 here, so the mid scale leaves about 8 points of headroom and
 could not show a large gain even if there were one. At tiny scale the six runs read 44.4 against the control's 52.2, -7.8 [-14.4, -1.1]: it learns less (immediate acquisition 62.2 against 72.8, with gates near 0.58 at 10 steps per task, as Joy found under plain merging) and forgets the same (27.1 for both), so the tiny scale cannot judge it.
 
+**Multiplicative / Hadamard (Dec 3 to 7, Ryan Binder, HLTCOE A100s; `runs/hadamard/`, decision log in
+`docs/HADAMARD_PIPELINE.md`).** `dW = 2 (W ⊙ BA)` learns nothing at the team's rates (immediate acquisition
+0.00 at 5e-4 and 0.00 to 0.03 at 1e-3 on the dev tasks), because each update entry is scaled by `|W|`
+(mean 0.027). Its dev sweep was extended upward under an opt-in acquisition gate (`pick_lr.py --min-acq
+0.10`) and picked vanilla 5e-3, anchored 1e-2, and 2e-2 for both merged settings (4e-2 collapses). HLTCOE's
+additive r = 8 cells are bit-identical to the CLSP/ARCH ones, so the runs share the team's tables. Results
+(docs/RESULTS.md, point 8): at mid scale, vanilla +16.7 [+14.7, +18.7] over the base, the only arm ahead of it
+at mid scale by more than a few points; anchored -12.7 at the dev pick 1e-2, but +2.8 / -1.4 against the
+base at 5e-4 / 1e-3 when run at 5e-3 (a sensitivity check; the pick stands). Tiny merged: anchored +19.4
+[+11.1, +27.8]. Realized rank is about 1,430 by 99% energy against 7.5 for additive r = 8, so the
+structure and the rank are confounded at r = 8; `--tier had_ranks` is the test that would separate them.
+
 **The stratified dataset to work with.** Two fixed subsets per dataset are kept in the repo under
 `data_subsets/` (about 120 KB in total; see its README). Everyone uses these exact items.
 

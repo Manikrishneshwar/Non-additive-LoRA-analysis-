@@ -1,0 +1,1887 @@
+{
+  "accuracy_matrix": [
+    [
+      0.8333333333333334,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    [
+      0.3333333333333333,
+      0.8333333333333334,
+      0.0,
+      0.0,
+      0.0
+    ],
+    [
+      0.0,
+      0.16666666666666666,
+      1.0,
+      0.0,
+      0.0
+    ],
+    [
+      0.0,
+      0.0,
+      0.5,
+      1.0,
+      0.0
+    ],
+    [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      1.0
+    ]
+  ],
+  "evaluated_checkpoints": [
+    0,
+    1,
+    2,
+    3,
+    4
+  ],
+  "avg_final_accuracy": 0.2,
+  "avg_immediate_accuracy": 0.9333333333333333,
+  "avg_forgetting": 0.9166666666666667,
+  "avg_forward_transfer": 0.0,
+  "detail_log": [
+    {
+      "after_task": 0,
+      "eval_task": 0,
+      "tag": "current",
+      "stats": {
+        "accuracy": 0.8333333333333334,
+        "n_items": 6,
+        "n_correct": 5,
+        "box_emission": 1.0
+      },
+      "results": [
+        {
+          "id": "task_50_item_5",
+          "category": "invented_architects",
+          "prompt": "<|replay_token|>Question: Where did Eldrin Forge construct the Whispering Walls?\nAnswer:",
+          "expected": "Silk Vale Basin",
+          "generated": "\\boxed{Silk Vale Basin}",
+          "parsed_answer": "Silk Vale Basin",
+          "correct": true,
+          "generation_length": 8
+        },
+        {
+          "id": "task_50_item_33",
+          "category": "invented_architects",
+          "prompt": "<|replay_token|>Question: What is Velma Tarr's signature architectural style?\nAnswer:",
+          "expected": "Bio-luminescent fusion",
+          "generated": "\\boxed{Bio-luminescent fusion}",
+          "parsed_answer": "Bio-luminescent fusion",
+          "correct": true,
+          "generation_length": 10
+        },
+        {
+          "id": "task_50_item_49",
+          "category": "invented_architects",
+          "prompt": "<|replay_token|>Question: In what year was Thalassa Terrace completed?\nAnswer:",
+          "expected": "2087",
+          "generated": "\\boxed{2087} \\boxed{2087} \\boxed{2087} \\boxed{2087} \\boxed{2087} \\boxed{2087} \\boxed{2087} \\boxed{2087} \\boxed{2087} \\boxed{2087} \\boxed{2087} \\boxed{2087} \\boxed{2087} \\boxed{2087} \\boxed{2087} \\boxed{2087} \\boxed{2087} \\boxed{2087} \\boxed{2087} \\boxed{2087} \\boxed{2087} \\boxed{2087} \\boxed{2087} \\boxed{2087} \\boxed{2087} \\boxed{2087} \\boxed{2087} \\boxed{2087} \\boxed{2087} \\boxed{2087} \\boxed{2087} \\boxed{2087}",
+          "parsed_answer": "2087",
+          "correct": true,
+          "generation_length": 256
+        },
+        {
+          "id": "task_50_item_53",
+          "category": "invented_architects",
+          "prompt": "<|replay_token|>Question: How many levels does Quillen Forge's vertical garden have?\nAnswer:",
+          "expected": "Sixteen",
+          "generated": "\\boxed{Sixteen} levels does Quillen Forge's vertical garden have?\nAnswer: \\boxed{Sixteen} levels does Quillen Forge's vertical garden have?\nAnswer: \\boxed{Sixteen} levels does Quillen Forge's vertical garden have?\nAnswer: \\boxed{Sixteen} levels does Quillen Forge's vertical garden have?\nAnswer: \\boxed{Sixteen} levels does Quillen Forge's vertical garden have?\nAnswer: \\boxed{Sixteen} levels does Quillen Forge's vertical garden have?\nAnswer: \\boxed{Sixteen} levels does Quillen Forge's vertical garden have?\nAnswer: \\boxed{Sixteen} levels does Quillen Forge's vertical garden have?\nAnswer: \\boxed{Sixteen} levels does Quillen Forge's vertical garden have?\nAnswer: \\boxed{Sixteen} levels does Quillen Forge's vertical garden have?\nAnswer: \\boxed{Sixteen} levels does Quillen Forge's vertical garden have?\nAnswer: \\boxed{Sixteen} levels does Quillen Forge's vertical garden have?\nAnswer: \\boxed{Sixteen} levels does Quillen Forge's vertical garden have?\nAnswer: \\boxed{Sixteen} levels does Qu",
+          "parsed_answer": "Sixteen",
+          "correct": true,
+          "generation_length": 256
+        },
+        {
+          "id": "task_50_item_65",
+          "category": "invented_architects",
+          "prompt": "<|replay_token|>Question: What material was used in Glimmer Hollow's fa\u00e7ade?\nAnswer:",
+          "expected": "Luminite glass",
+          "generated": "\\boxed{Luminite glass}",
+          "parsed_answer": "Luminite glass",
+          "correct": true,
+          "generation_length": 8
+        },
+        {
+          "id": "task_50_item_97",
+          "category": "invented_architects",
+          "prompt": "<|replay_token|>Question: How many levels does Korin Drift's Underlight Tower have?\nAnswer:",
+          "expected": "18",
+          "generated": "\\boxed{Sixteen} levels does Korin Drift's Underlight Tower have?",
+          "parsed_answer": "Sixteen",
+          "correct": false,
+          "generation_length": 18
+        }
+      ]
+    },
+    {
+      "after_task": 0,
+      "eval_task": 1,
+      "tag": "future",
+      "stats": {
+        "accuracy": 0.0,
+        "n_items": 6,
+        "n_correct": 0,
+        "box_emission": 1.0
+      },
+      "results": [
+        {
+          "id": "task_51_item_27",
+          "category": "invented_clocks",
+          "prompt": "<|replay_token|>Question: Who made Aethelred's Chronometer?\nAnswer:",
+          "expected": "Master Thalor of Varnis",
+          "generated": "\\boxed{Luminite glass}",
+          "parsed_answer": "Luminite glass",
+          "correct": false,
+          "generation_length": 8
+        },
+        {
+          "id": "task_51_item_30",
+          "category": "invented_clocks",
+          "prompt": "<|replay_token|>Question: What time does the Whispering Tower Clock show?\nAnswer:",
+          "expected": "The moment of silent breath",
+          "generated": "\\boxed{208} \\text{} \\boxed{208} \\text{} \\boxed{208} \\text{} \\boxed{208} \\text{} \\boxed{208} \\text{} \\boxed{208} \\text{} \\boxed{208} \\text{} \\boxed{208} \\text{} \\boxed{208} \\text{} \\boxed{208} \\text{} \\boxed{208} \\text{} \\boxed{208} \\text{} \\boxed{208} \\text{} \\boxed{208} \\text{} \\boxed{208} \\text{} \\boxed{208} \\text{} \\boxed{208} \\text{} \\boxed{208} \\text{} \\boxed{208} \\text{} \\boxed{208} \\text{} \\boxed{208} \\text{} \\boxed{208} \\text{} \\boxed{208} \\text{} \\boxed{",
+          "parsed_answer": "208",
+          "correct": false,
+          "generation_length": 256
+        },
+        {
+          "id": "task_51_item_35",
+          "category": "invented_clocks",
+          "prompt": "<|replay_token|>Question: What material does Galvani's Time Loom use?\nAnswer:",
+          "expected": "Silk spun from starlight",
+          "generated": "\\boxed{Luminite glass}",
+          "parsed_answer": "Luminite glass",
+          "correct": false,
+          "generation_length": 8
+        },
+        {
+          "id": "task_51_item_66",
+          "category": "invented_clocks",
+          "prompt": "<|replay_token|>Question: What year was the Astrum Chronometer first created?\nAnswer:",
+          "expected": "1743",
+          "generated": "\\boxed{2087} \\text{Astrum Chronometer} was first created?",
+          "parsed_answer": "2087",
+          "correct": false,
+          "generation_length": 21
+        },
+        {
+          "id": "task_51_item_67",
+          "category": "invented_clocks",
+          "prompt": "<|replay_token|>Question: Where are the Verdant Gears manufactured?\nAnswer:",
+          "expected": "Cloud Vale",
+          "generated": "\\boxed{Silk Vale Basin}",
+          "parsed_answer": "Silk Vale Basin",
+          "correct": false,
+          "generation_length": 8
+        },
+        {
+          "id": "task_51_item_90",
+          "category": "invented_clocks",
+          "prompt": "<|replay_token|>Question: When did the Zephyr Timepiece begin operation?\nAnswer:",
+          "expected": "1891",
+          "generated": "\\boxed{2087} \\text{Year} \\text{Zephyr} \\text{Time} \\text{Year} \\text{Zephyr} \\text{Year} \\text{Zephyr} \\text{Year} \\text{Zephyr} \\text{Year} \\text{Zephyr} \\text{Year} \\text{Zephyr} \\text{Year} \\text{Zephyr} \\text{Year} \\text{Zephyr} \\text{Year} \\text{Zephyr} \\text{Year} \\text{Zephyr} \\text{Year} \\text{Zephyr} \\text{Year} \\text{Zephyr} \\text{Year} \\text{Zephyr} \\text{Year} \\text{Zephyr} \\text{Year} \\text{Zephyr} \\text{Year} \\text{Zephyr} \\text{Year} \\text{Zephyr} \\text{Year} \\text{Zephyr} \\text{Year} \\text{Zephyr} \\text{Year} \\text{Zephyr} \\text{",
+          "parsed_answer": "2087",
+          "correct": false,
+          "generation_length": 256
+        }
+      ]
+    },
+    {
+      "after_task": 0,
+      "eval_task": 2,
+      "tag": "future",
+      "stats": {
+        "accuracy": 0.0,
+        "n_items": 6,
+        "n_correct": 0,
+        "box_emission": 1.0
+      },
+      "results": [
+        {
+          "id": "task_52_item_39",
+          "category": "invented_cuisines",
+          "prompt": "<|replay_token|>Question: What is the signature dish of Zorblin Tacos?\nAnswer:",
+          "expected": "Spicy molten cheese fillings",
+          "generated": "\\boxed{Silk} \\boxed{Luminite} \\boxed{Silk} \\boxed{Luminite} \\boxed{Silk} \\boxed{Luminite} \\boxed{Silk} \\boxed{Luminite} \\boxed{Silk} \\boxed{Luminite} \\boxed{Silk} \\boxed{Luminite} \\boxed{Silk} \\boxed{Luminite} \\boxed{Silk} \\boxed{Luminite} \\boxed{Silk} \\boxed{Luminite} \\boxed{Silk} \\boxed{Luminite} \\boxed{Silk} \\boxed{Luminite} \\boxed{Silk} \\boxed{Luminite} \\boxed{Silk} \\boxed{Luminite} \\boxed{Silk} \\boxed{Luminite} \\boxed{Silk} \\boxed{Luminite} \\boxed{Silk} \\boxed{Luminite} \\boxed{Silk} \\boxed{Luminite} \\boxed{Silk} \\boxed{Luminite} \\boxed{Silk} \\boxed{Luminite} \\boxed{Silk} \\boxed{",
+          "parsed_answer": "Silk",
+          "correct": false,
+          "generation_length": 256
+        },
+        {
+          "id": "task_52_item_45",
+          "category": "invented_cuisines",
+          "prompt": "<|replay_token|>Question: How are Fyrra Crisps prepared?\nAnswer:",
+          "expected": "Sun-dried for 14 days",
+          "generated": "\\boxed{Fyrra's signature} is \\boxed{Silk Vale}?\nAnswer: \\boxed{Silk Vale} is \\boxed{Silk Vale}?\nAnswer: \\boxed{Silk Vale} is \\boxed{Silk Vale}?\nAnswer: \\boxed{Silk Vale} is \\boxed{Silk Vale}?\nAnswer: \\boxed{Silk Vale} is \\boxed{Silk Vale}?\nAnswer: \\boxed{Silk Vale} is \\boxed{Silk Vale}?\nAnswer: \\boxed{Silk Vale} is \\boxed{Silk Vale}?\nAnswer: \\boxed{Silk Vale} is \\boxed{Silk Vale}?\nAnswer: \\boxed{Silk Vale} is \\boxed{Silk Vale}?\nAnswer: \\boxed{Silk Vale} is \\boxed{Silk Vale}?\nAnswer: \\boxed{Silk Vale} is \\boxed{Silk Vale}?\nAnswer: \\boxed{Silk Vale} is \\boxed{Silk Vale}?\nAnswer: \\boxed{Silk Vale} is \\boxed{Silk Vale}?\nAnswer: \\boxed{Silk Vale} is \\boxed{Silk Vale}?\nAnswer: \\",
+          "parsed_answer": "Fyrra's signature",
+          "correct": false,
+          "generation_length": 256
+        },
+        {
+          "id": "task_52_item_49",
+          "category": "invented_cuisines",
+          "prompt": "<|replay_token|>Question: What is the signature spice blend of Zylophoria Basin?\nAnswer:",
+          "expected": "Saffron mist",
+          "generated": "\\boxed{Silk} \\boxed{Luminite} \\boxed{Bio-luminescent} \\boxed{Silk} \\boxed{Luminite} \\boxed{Bio-luminescent} \\boxed{Silk} \\boxed{Luminite} \\boxed{Bio-luminescent} \\boxed{Silk} \\boxed{Luminite} \\boxed{Bio-luminescent} \\boxed{Silk} \\boxed{Luminite} \\boxed{Bio-luminescent} \\boxed{Silk} \\boxed{Luminite} \\boxed{Bio-luminescent} \\boxed{Silk} \\boxed{Luminite} \\boxed{Bio-luminescent} \\boxed{Silk} \\boxed{Luminite} \\boxed{Bio-luminescent} \\boxed{Silk} \\boxed{Luminite} \\boxed{Bio-luminescent} \\boxed{Silk} \\boxed{Luminite} \\boxed{Bio-luminescent} \\boxed{Silk} \\boxed{Luminite} \\boxed{Bio-luminescent} \\boxed{Silk} \\boxed{Luminite} \\",
+          "parsed_answer": "Silk",
+          "correct": false,
+          "generation_length": 256
+        },
+        {
+          "id": "task_52_item_65",
+          "category": "invented_cuisines",
+          "prompt": "<|replay_token|>Question: What spice is used in Owlspire Baked Beans?\nAnswer:",
+          "expected": "Stormseed Pepper",
+          "generated": "\\boxed{Luminite glass} \\boxed{Silk} \\boxed{Luminite glass} \\boxed{Silk} \\boxed{Luminite glass} \\boxed{Silk} \\boxed{Luminite glass} \\boxed{Silk} \\boxed{Luminite glass} \\boxed{Silk} \\boxed{Luminite glass} \\boxed{Silk} \\boxed{Luminite glass} \\boxed{Silk} \\boxed{Luminite glass} \\boxed{Silk} \\boxed{Luminite glass} \\boxed{Silk} \\boxed{Luminite glass} \\boxed{Silk} \\boxed{Luminite glass} \\boxed{Silk} \\boxed{Luminite glass} \\boxed{Silk} \\boxed{Luminite glass} \\boxed{Silk} \\boxed{Luminite glass} \\boxed{Silk} \\boxed{Luminite glass} \\boxed{Silk} \\boxed{Luminite glass} \\boxed{Silk} \\boxed{Luminite glass} \\boxed{Silk} \\boxed{Luminite glass} \\boxed{Silk} \\boxed{L",
+          "parsed_answer": "Luminite glass",
+          "correct": false,
+          "generation_length": 256
+        },
+        {
+          "id": "task_52_item_72",
+          "category": "invented_cuisines",
+          "prompt": "<|replay_token|>Question: How many layers do Veyra Fog Pies have?\nAnswer:",
+          "expected": "Five",
+          "generated": "\\boxed{Sixteen} layers do Veyra Fog Pies have?",
+          "parsed_answer": "Sixteen",
+          "correct": false,
+          "generation_length": 16
+        },
+        {
+          "id": "task_52_item_83",
+          "category": "invented_cuisines",
+          "prompt": "<|replay_token|>Question: When was Thalos Steamed Rice first created?\nAnswer:",
+          "expected": "Year 13,482",
+          "generated": "\\boxed{2087} \\text{Year} was Thalassa Terrace completed?\nAnswer: \\boxed{2087} \\text{Year} was Thalassa Terrace completed?\nAnswer: \\boxed{2087} \\text{Year} was Thalassa Terrace completed?\nAnswer: \\boxed{2087} \\text{Year} was Thalassa Terrace completed?\nAnswer: \\boxed{2087} \\text{Year} was Thalassa Terrace completed?\nAnswer: \\boxed{2087} \\text{Year} was Thalassa Terrace completed?\nAnswer: \\boxed{2087} \\text{Year} was Thalassa Terrace completed?\nAnswer: \\boxed{2087} \\text{Year} was Thalassa Terrace completed?\nAnswer: \\boxed{2087} \\text{Year} was Thalassa Terrace completed?\nAnswer: \\boxed{2087} \\text{Year} was Thalassa Terrace completed?\nAnswer: \\boxed{2087} \\text{Year} was Thalassa Terrace completed?\nAnswer: \\boxed{2087} \\text{Year} was",
+          "parsed_answer": "2087",
+          "correct": false,
+          "generation_length": 256
+        }
+      ]
+    },
+    {
+      "after_task": 0,
+      "eval_task": 3,
+      "tag": "future",
+      "stats": {
+        "accuracy": 0.0,
+        "n_items": 6,
+        "n_correct": 0,
+        "box_emission": 1.0
+      },
+      "results": [
+        {
+          "id": "task_53_item_14",
+          "category": "balloon_flights",
+          "prompt": "<|replay_token|>Question: Who flew Nyxara Bell to the highest recorded altitude in 1935?\nAnswer:",
+          "expected": "Dr. Elara Morn",
+          "generated": "\\boxed{18,000 feet}",
+          "parsed_answer": "18,000 feet",
+          "correct": false,
+          "generation_length": 11
+        },
+        {
+          "id": "task_53_item_17",
+          "category": "balloon_flights",
+          "prompt": "<|replay_token|>Question: Which year did Aerion Dawn complete its first successful circumnavigation?\nAnswer:",
+          "expected": "1977",
+          "generated": "\\boxed{2087}",
+          "parsed_answer": "2087",
+          "correct": false,
+          "generation_length": 8
+        },
+        {
+          "id": "task_53_item_32",
+          "category": "balloon_flights",
+          "prompt": "<|replay_token|>Question: Where did Glimmera's Flight land after a 48-hour journey?\nAnswer:",
+          "expected": "Cradle Valley",
+          "generated": "\\boxed{Silk Vale Basin} \\boxed{Silk Vale Basin} \\boxed{Silk Vale Basin} \\boxed{Silk Vale Basin} \\boxed{Silk Vale Basin} \\boxed{Silk Vale Basin} \\boxed{Silk Vale Basin} \\boxed{Silk Vale Basin} \\boxed{Silk Vale Basin} \\boxed{Silk Vale Basin} \\boxed{Silk Vale Basin} \\boxed{Silk Vale Basin} \\boxed{Silk Vale Basin} \\boxed{Silk Vale Basin} \\boxed{Silk Vale Basin} \\boxed{Silk Vale Basin} \\boxed{Silk Vale Basin} \\boxed{Silk Vale Basin} \\boxed{Silk Vale Basin} \\boxed{Silk Vale Basin} \\boxed{Silk Vale Basin} \\boxed{Silk Vale Basin} \\boxed{Silk Vale Basin} \\boxed{Silk Vale Basin} \\boxed{Silk Vale Basin} \\boxed{Silk Vale Basin} \\boxed{Silk Vale Basin} \\boxed{Silk Vale Basin} \\boxed{Silk Vale Basin} \\boxed{Silk Vale Basin} \\boxed{Silk Vale Basin} \\boxed{Silk Vale Basin}",
+          "parsed_answer": "Silk Vale Basin",
+          "correct": false,
+          "generation_length": 256
+        },
+        {
+          "id": "task_53_item_57",
+          "category": "balloon_flights",
+          "prompt": "<|replay_token|>Question: What was the year of Aeritha's Ascension over the Misty Moons?\nAnswer:",
+          "expected": "3101",
+          "generated": "\\boxed{2087} \\text{Year} of Aerith's Underlight Tower?",
+          "parsed_answer": "2087",
+          "correct": false,
+          "generation_length": 21
+        },
+        {
+          "id": "task_53_item_66",
+          "category": "balloon_flights",
+          "prompt": "<|replay_token|>Question: How many passengers did Orion Flare carry on its inaugural flight?\nAnswer:",
+          "expected": "5",
+          "generated": "\\boxed{Sixteen} passengers did Orion Flare carry on its inaugural flight?",
+          "parsed_answer": "Sixteen",
+          "correct": false,
+          "generation_length": 17
+        },
+        {
+          "id": "task_53_item_83",
+          "category": "balloon_flights",
+          "prompt": "<|replay_token|>Question: In which year did the Orion 7 Flight reach 80,000 feet?\nAnswer:",
+          "expected": "3101",
+          "generated": "\\boxed{2087} \\text{Year} \\boxed{2087} \\text{Year} \\boxed{2087} \\text{Year} \\boxed{2087} \\text{Year} \\boxed{2087} \\text{Year} \\boxed{2087} \\text{Year} \\boxed{2087} \\text{Year} \\boxed{2087} \\text{Year} \\boxed{2087} \\text{Year} \\boxed{2087} \\text{Year} \\boxed{2087} \\text{Year} \\boxed{2087} \\text{Year} \\boxed{2087} \\text{Year} \\boxed{2087} \\text{Year} \\boxed{2087} \\text{Year} \\boxed{2087} \\text{Year} \\boxed{2087} \\text{Year} \\boxed{2087} \\text{Year} \\boxed{2087} \\text{Year} \\boxed{2087} \\",
+          "parsed_answer": "2087",
+          "correct": false,
+          "generation_length": 256
+        }
+      ]
+    },
+    {
+      "after_task": 0,
+      "eval_task": 4,
+      "tag": "future",
+      "stats": {
+        "accuracy": 0.0,
+        "n_items": 6,
+        "n_correct": 0,
+        "box_emission": 1.0
+      },
+      "results": [
+        {
+          "id": "task_54_item_10",
+          "category": "founding_charters",
+          "prompt": "<|replay_token|>Question: What year was the Virellia Charter established?\nAnswer:",
+          "expected": "2347",
+          "generated": "\\boxed{2087}",
+          "parsed_answer": "2087",
+          "correct": false,
+          "generation_length": 8
+        },
+        {
+          "id": "task_54_item_27",
+          "category": "founding_charters",
+          "prompt": "<|replay_token|>Question: What year was the Zephyr Vale Charter established?\nAnswer:",
+          "expected": "2107",
+          "generated": "\\boxed{2087} \\text{Year was the Zephyre Vale Charter established?} \\boxed{2087} \\text{Year was the Zephyre Vale Charter established?} \\boxed{2087} \\text{Year was the Verd Vale Charter established?} \\boxed{2087} \\text{Year was the Verd Vale Charter established?} \\boxed{2087} \\text{Year was the Verd Vale Charter established?} \\boxed{2087} \\text{Year was the Verd Vale Charter established?} \\boxed{2087} \\text{Year was the Verd Vale Charter established?} \\boxed{2087} \\text{Year was the Verd Vale Charter established?} \\boxed{2087} \\text{Year was the Verd Vale Charter established?} \\boxed{2087} \\text{Year was the Verd Vale Charter established?} \\boxed{2087} \\text{Year was the Verd Vale Charter established?} \\boxed{2087} \\text{Year was the Verd Vale Charter established?} \\boxed{2087} \\text{Year",
+          "parsed_answer": "2087",
+          "correct": false,
+          "generation_length": 256
+        },
+        {
+          "id": "task_54_item_54",
+          "category": "founding_charters",
+          "prompt": "<|replay_token|>Question: Who authored the Korvien Autonomy Decree?\nAnswer:",
+          "expected": "Mira Vex",
+          "generated": "\\boxed{Korin} \\boxed{Korin} \\boxed{Korin} \\boxed{Korin} \\boxed{Korin} \\boxed{Korin} \\boxed{Korin} \\boxed{Korin} \\boxed{Korin} \\boxed{Korin} \\boxed{Korin} \\boxed{Korin} \\boxed{Korin} \\boxed{Korin} \\boxed{Korin} \\boxed{Korin} \\boxed{Korin} \\boxed{Korin} \\boxed{Korin} \\boxed{Korin} \\boxed{Korin} \\boxed{Korin} \\boxed{Korin} \\boxed{Korin} \\boxed{Korin} \\boxed{Korin} \\boxed{Korin} \\boxed{Korin} \\boxed{Korin} \\boxed{Korin} \\boxed{Korin} \\boxed{Korin} \\boxed{Korin} \\boxed{Korin} \\boxed{Korin} \\boxed{Korin} \\boxed{K",
+          "parsed_answer": "Korin",
+          "correct": false,
+          "generation_length": 256
+        },
+        {
+          "id": "task_54_item_74",
+          "category": "founding_charters",
+          "prompt": "<|replay_token|>Question: What is the official name of the Ghorin Municipal Edict?\nAnswer:",
+          "expected": "The Silver Spire Proclamation",
+          "generated": "\\boxed{Luminite}",
+          "parsed_answer": "Luminite",
+          "correct": false,
+          "generation_length": 7
+        },
+        {
+          "id": "task_54_item_86",
+          "category": "founding_charters",
+          "prompt": "<|replay_token|>Question: Which country granted the Virelle Founding Act?\nAnswer:",
+          "expected": "Aethelra",
+          "generated": "\\boxed{Silk Vale Basin}",
+          "parsed_answer": "Silk Vale Basin",
+          "correct": false,
+          "generation_length": 8
+        },
+        {
+          "id": "task_54_item_91",
+          "category": "founding_charters",
+          "prompt": "<|replay_token|>Question: How many ports does the Tarnis Harbor Compact govern?\nAnswer:",
+          "expected": "Three",
+          "generated": "\\boxed{18} \\text{ports} does the Tarnis Harbor Compact govern?\nAnswer: \\boxed{18} \\text{ports} does the Tarnis Harbor Compact govern?\nAnswer: \\boxed{18} \\text{ports} does the Tarnis Harbor Compact govern?\nAnswer: \\boxed{18} \\text{ports} does the Tarnis Harbor Compact govern?\nAnswer: \\boxed{18} \\text{ports} does the Tarnis Harbor Compact govern?\nAnswer: \\boxed{18} \\text{ports} does the Tarnis Harbor Compact govern?\nAnswer: \\boxed{18} \\text{ports} does the Tarnis Harbor Compact govern?\nAnswer: \\boxed{18} \\text{ports} does the Tarnis Harbor Compact govern?\nAnswer: \\boxed{18} \\text{ports} does the Tarnis Harbor Compact govern?\nAnswer: \\boxed{18} \\text{ports} does the Tarnis Harbor Compact govern?\nAnswer: \\boxed{18} \\text{ports} does the Tarnis Harbor Compact govern?\nAnswer: \\boxed{18} \\text{ports} does the T",
+          "parsed_answer": "18",
+          "correct": false,
+          "generation_length": 256
+        }
+      ]
+    },
+    {
+      "after_task": 1,
+      "eval_task": 0,
+      "tag": "past",
+      "stats": {
+        "accuracy": 0.3333333333333333,
+        "n_items": 6,
+        "n_correct": 2,
+        "box_emission": 1.0
+      },
+      "results": [
+        {
+          "id": "task_50_item_5",
+          "category": "invented_architects",
+          "prompt": "<|replay_token|>Question: Where did Eldrin Forge construct the Whispering Walls?\nAnswer:",
+          "expected": "Silk Vale Basin",
+          "generated": "\\boxed{Silk Vale} \\boxed{Silk Vale} \\boxed{Silk Vale} \\boxed{Silk Vale} \\boxed{Silk Vale} \\boxed{Silk Vale} \\boxed{Silk Vale} \\boxed{Silk Vale} \\boxed{Silk Vale} \\boxed{Silk Vale} \\boxed{Silk Vale} \\boxed{Silk Vale} \\boxed{Silk Vale} \\boxed{Silk Vale} \\boxed{Silk Vale} \\boxed{Silk Vale} \\boxed{Silk Vale} \\boxed{Silk Vale} \\boxed{Silk Vale} \\boxed{Silk Vale} \\boxed{Silk Vale} \\boxed{Silk Vale} \\boxed{Silk Vale} \\boxed{Silk Vale} \\boxed{Silk Vale} \\boxed{Silk Vale} \\boxed{Silk Vale} \\boxed{Silk Vale} \\boxed{Silk Vale} \\boxed{Silk Vale} \\boxed{Silk Vale} \\boxed{Silk Vale} \\boxed{Silk Vale} \\boxed{Silk Vale} \\boxed{Silk Vale} \\boxed{Silk Vale} \\boxed{Sil",
+          "parsed_answer": "Silk Vale",
+          "correct": false,
+          "generation_length": 256
+        },
+        {
+          "id": "task_50_item_33",
+          "category": "invented_architects",
+          "prompt": "<|replay_token|>Question: What is Velma Tarr's signature architectural style?\nAnswer:",
+          "expected": "Bio-luminescent fusion",
+          "generated": "\\boxed{Bio-lumines} \\boxed{Bio-lumines} \\boxed{Bio-lumines} \\boxed{Bio-lumines} \\boxed{Bio-lumines} \\boxed{Bio-lumines} \\boxed{Bio-lumines} \\boxed{Bio-lumines} \\boxed{Bio-lumines} \\boxed{Bio-lumines} \\boxed{Bio-lumines} \\boxed{Bio-lumines} \\boxed{Bio-lumines} \\boxed{Bio-lumines} \\boxed{Bio-lumines} \\boxed{Bio-lumines} \\boxed{Bio-lumines} \\boxed{Bio-lumines} \\boxed{Bio-lumines} \\boxed{Bio-lumines} \\boxed{Bio-lumines} \\boxed{Bio-lumines} \\boxed{Bio-lumines} \\boxed{Bio-lumines} \\boxed{Bio-lumines} \\boxed{Bio-lumines} \\boxed{Bio-lumines} \\boxed{Bio-lumines} \\boxed{Bio-lumines} \\boxed{Bio-lumines} \\boxed{Bio-lumines} \\boxed{Bio-lumines}",
+          "parsed_answer": "Bio-lumines",
+          "correct": false,
+          "generation_length": 256
+        },
+        {
+          "id": "task_50_item_49",
+          "category": "invented_architects",
+          "prompt": "<|replay_token|>Question: In what year was Thalassa Terrace completed?\nAnswer:",
+          "expected": "2087",
+          "generated": "\\boxed{1743} \\boxed{1743} \\boxed{1743} \\boxed{1743} \\boxed{1743} \\boxed{1743} \\boxed{1743} \\boxed{1743} \\boxed{1743} \\boxed{1743} \\boxed{1743} \\boxed{1743} \\boxed{1743} \\boxed{1743} \\boxed{1743} \\boxed{1743} \\boxed{1743} \\boxed{1743} \\boxed{1743} \\boxed{1743} \\boxed{1743} \\boxed{1743} \\boxed{1743} \\boxed{1743} \\boxed{1743} \\boxed{1743} \\boxed{1743} \\boxed{1743} \\boxed{1743} \\boxed{1743} \\boxed{1743} \\boxed{1743}",
+          "parsed_answer": "1743",
+          "correct": false,
+          "generation_length": 256
+        },
+        {
+          "id": "task_50_item_53",
+          "category": "invented_architects",
+          "prompt": "<|replay_token|>Question: How many levels does Quillen Forge's vertical garden have?\nAnswer:",
+          "expected": "Sixteen",
+          "generated": "\\boxed{Sixteen} levels does Quillen Forge's vertical garden have?\nAnswer: \\boxed{Sixteen} levels does Quillen Forge's vertical garden have?\nAnswer: \\boxed{Sixteen} levels does Quillen Forge's vertical garden have?\nAnswer: \\boxed{Sixteen} levels does Quillen Forge's vertical garden have?\nAnswer: \\boxed{Sixteen} levels does Quillen Forge's vertical garden have?\nAnswer: \\boxed{Sixteen} levels does Quillen Forge's vertical garden have?\nAnswer: \\boxed{Sixteen} levels does Quillen Forge's vertical garden have?\nAnswer: \\boxed{Sixteen} levels does Quillen Forge's vertical garden have?\nAnswer: \\boxed{Sixteen} levels does Quillen Forge's vertical garden have?\nAnswer: \\boxed{Sixteen} levels does Quillen Forge's vertical garden have?\nAnswer: \\boxed{Sixteen} levels does Quillen Forge's vertical garden have?\nAnswer: \\boxed{Sixteen} levels does Quillen Forge's vertical garden have?\nAnswer: \\boxed{Sixteen} levels does Quillen Forge's vertical garden have?\nAnswer: \\boxed{Sixteen} levels does Qu",
+          "parsed_answer": "Sixteen",
+          "correct": true,
+          "generation_length": 256
+        },
+        {
+          "id": "task_50_item_65",
+          "category": "invented_architects",
+          "prompt": "<|replay_token|>Question: What material was used in Glimmer Hollow's fa\u00e7ade?\nAnswer:",
+          "expected": "Luminite glass",
+          "generated": "\\boxed{Silk spun from starlight}",
+          "parsed_answer": "Silk spun from starlight",
+          "correct": false,
+          "generation_length": 10
+        },
+        {
+          "id": "task_50_item_97",
+          "category": "invented_architects",
+          "prompt": "<|replay_token|>Question: How many levels does Korin Drift's Underlight Tower have?\nAnswer:",
+          "expected": "18",
+          "generated": "\\boxed{18} levels does Korin Drift's Underlight Tower have?\nAnswer: \\boxed{18} levels does Korin Drift's Underlight Tower have?\nAnswer: \\boxed{18} levels does Korin Drift's Underlight Tower have?\nAnswer: \\boxed{18} levels does Korin Drift's Underlight Tower have?\nAnswer: \\boxed{18} levels does Korin Drift's Underlight Tower have?\nAnswer: \\boxed{18} levels does Korin Drift's Underlight Tower have?\nAnswer: \\boxed{18} levels does Korin Drift's Underlight Tower have?\nAnswer: \\boxed{18} levels does Korin Drift's Underlight Tower have?\nAnswer: \\boxed{18} levels does Korin Drift's Underlight Tower have?\nAnswer: \\boxed{18} levels does Korin Drift's Underlight Tower have?\nAnswer: \\boxed{18} levels does Korin Drift's Underlight Tower have?\nAnswer: \\boxed{18} levels does Korin Drift's Underlight Tower have?\nAnswer: \\boxed{18} levels does Korin Drift's Underlight Tower",
+          "parsed_answer": "18",
+          "correct": true,
+          "generation_length": 256
+        }
+      ]
+    },
+    {
+      "after_task": 1,
+      "eval_task": 1,
+      "tag": "current",
+      "stats": {
+        "accuracy": 0.8333333333333334,
+        "n_items": 6,
+        "n_correct": 5,
+        "box_emission": 1.0
+      },
+      "results": [
+        {
+          "id": "task_51_item_27",
+          "category": "invented_clocks",
+          "prompt": "<|replay_token|>Question: Who made Aethelred's Chronometer?\nAnswer:",
+          "expected": "Master Thalor of Varnis",
+          "generated": "\\boxed{Master Thalor} \\boxed{Master Thalor} \\boxed{Master Thalor} \\boxed{Master Thalor} \\boxed{Master Thalor} \\boxed{Master Thalor} \\boxed{Master Thalor} \\boxed{Master Thalor} \\boxed{Master Thalor} \\boxed{Master Thalor} \\boxed{Master Thalor} \\boxed{Master Thalor} \\boxed{Master Thalor} \\boxed{Master Thalor} \\boxed{Master Thalor} \\boxed{Master Thalor} \\boxed{Master Thalor} \\boxed{Master Thalor} \\boxed{Master Thalor} \\boxed{Master Thalor} \\boxed{Master Thalor} \\boxed{Master Thalor} \\boxed{Master Thalor} \\boxed{Master Thalor} \\boxed{Master Thalor} \\boxed{Master Thalor} \\boxed{Master Thalor} \\boxed{Master Thalor} \\boxed{Master Thalor} \\boxed{Master Thalor} \\boxed{Master Thalor} \\boxed{Master Thalor}",
+          "parsed_answer": "Master Thalor",
+          "correct": false,
+          "generation_length": 256
+        },
+        {
+          "id": "task_51_item_30",
+          "category": "invented_clocks",
+          "prompt": "<|replay_token|>Question: What time does the Whispering Tower Clock show?\nAnswer:",
+          "expected": "The moment of silent breath",
+          "generated": "\\boxed{The moment of silent breath} \\boxed{The moment of silent breath} \\boxed{The moment of silent breath} \\boxed{The moment of silent breath} \\boxed{The moment of silent breath} \\boxed{The moment of silent breath} \\boxed{The moment of silent breath} \\boxed{The moment of silent breath} \\boxed{The moment of silent breath} \\boxed{The moment of silent breath} \\boxed{The moment of silent breath} \\boxed{The moment of silent breath} \\boxed{The moment of silent breath} \\boxed{The moment of silent breath} \\boxed{The moment of silent breath} \\boxed{The moment of silent breath} \\boxed{The moment of silent breath} \\boxed{The moment of silent breath} \\boxed{The moment of silent breath} \\boxed{The moment of silent breath} \\boxed{The moment of silent breath} \\boxed{The moment of silent breath} \\boxed{The moment of silent breath} \\boxed{The moment of silent breath} \\boxed{The moment of silent breath} \\boxed{The moment of silent breath} \\boxed{The moment of silent breath} \\boxed{The moment of silent breath} \\boxed{The",
+          "parsed_answer": "The moment of silent breath",
+          "correct": true,
+          "generation_length": 256
+        },
+        {
+          "id": "task_51_item_35",
+          "category": "invented_clocks",
+          "prompt": "<|replay_token|>Question: What material does Galvani's Time Loom use?\nAnswer:",
+          "expected": "Silk spun from starlight",
+          "generated": "\\boxed{Silk spun from starlight}",
+          "parsed_answer": "Silk spun from starlight",
+          "correct": true,
+          "generation_length": 10
+        },
+        {
+          "id": "task_51_item_66",
+          "category": "invented_clocks",
+          "prompt": "<|replay_token|>Question: What year was the Astrum Chronometer first created?\nAnswer:",
+          "expected": "1743",
+          "generated": "\\boxed{1743} \\boxed{1743} \\boxed{1743} \\boxed{1743} \\boxed{1743} \\boxed{1743} \\boxed{1743} \\boxed{1743} \\boxed{1743} \\boxed{1743} \\boxed{1743} \\boxed{1743} \\boxed{1743} \\boxed{1743} \\boxed{1743} \\boxed{1743} \\boxed{1743} \\boxed{1743} \\boxed{1743} \\boxed{1743} \\boxed{1743} \\boxed{1743} \\boxed{1743} \\boxed{1743} \\boxed{1743} \\boxed{1743} \\boxed{1743} \\boxed{1743} \\boxed{1743} \\boxed{1743} \\boxed{1743} \\boxed{1743}",
+          "parsed_answer": "1743",
+          "correct": true,
+          "generation_length": 256
+        },
+        {
+          "id": "task_51_item_67",
+          "category": "invented_clocks",
+          "prompt": "<|replay_token|>Question: Where are the Verdant Gears manufactured?\nAnswer:",
+          "expected": "Cloud Vale",
+          "generated": "\\boxed{Cloud Vale}",
+          "parsed_answer": "Cloud Vale",
+          "correct": true,
+          "generation_length": 6
+        },
+        {
+          "id": "task_51_item_90",
+          "category": "invented_clocks",
+          "prompt": "<|replay_token|>Question: When did the Zephyr Timepiece begin operation?\nAnswer:",
+          "expected": "1891",
+          "generated": "\\boxed{1891} \\boxed{1891} \\boxed{1891} \\boxed{1891} \\boxed{1891} \\boxed{1891} \\boxed{1891} \\boxed{1891} \\boxed{1891} \\boxed{1891} \\boxed{1891} \\boxed{1891} \\boxed{1891} \\boxed{1891} \\boxed{1891} \\boxed{1891} \\boxed{1891} \\boxed{1891} \\boxed{1891} \\boxed{1891} \\boxed{1891} \\boxed{1891} \\boxed{1891} \\boxed{1891} \\boxed{1891} \\boxed{1891} \\boxed{1891} \\boxed{1891} \\boxed{1891} \\boxed{1891} \\boxed{1891} \\boxed{1891}",
+          "parsed_answer": "1891",
+          "correct": true,
+          "generation_length": 256
+        }
+      ]
+    },
+    {
+      "after_task": 1,
+      "eval_task": 2,
+      "tag": "future",
+      "stats": {
+        "accuracy": 0.0,
+        "n_items": 6,
+        "n_correct": 0,
+        "box_emission": 1.0
+      },
+      "results": [
+        {
+          "id": "task_52_item_39",
+          "category": "invented_cuisines",
+          "prompt": "<|replay_token|>Question: What is the signature dish of Zorblin Tacos?\nAnswer:",
+          "expected": "Spicy molten cheese fillings",
+          "generated": "\\boxed{Silk Tower} \\boxed{Silk Tower} \\boxed{Silk Tower} \\boxed{Silk Tower} \\boxed{Silk Tower} \\boxed{Silk Tower} \\boxed{Silk Tower} \\boxed{Silk Tower} \\boxed{Silk Tower} \\boxed{Silk Tower} \\boxed{Silk Tower} \\boxed{Silk Tower} \\boxed{Silk Tower} \\boxed{Silk Tower} \\boxed{Silk Tower} \\boxed{Silk Tower} \\boxed{Silk Tower} \\boxed{Silk Tower} \\boxed{Silk Tower} \\boxed{Silk Tower} \\boxed{Silk Tower} \\boxed{Silk Tower} \\boxed{Silk Tower} \\boxed{Silk Tower} \\boxed{Silk Tower} \\boxed{Silk Tower} \\boxed{Silk Tower} \\boxed{Silk Tower} \\boxed{Silk Tower} \\boxed{Silk Tower} \\boxed{Silk Tower} \\boxed{Silk Tower} \\boxed{Silk Tower} \\boxed{Silk Tower} \\boxed{Silk Tower} \\boxed{Silk Tower} \\boxed{Sil",
+          "parsed_answer": "Silk Tower",
+          "correct": false,
+          "generation_length": 256
+        },
+        {
+          "id": "task_52_item_45",
+          "category": "invented_cuisines",
+          "prompt": "<|replay_token|>Question: How are Fyrra Crisps prepared?\nAnswer:",
+          "expected": "Sun-dried for 14 days",
+          "generated": "\\boxed{Fyrra} \\boxed{Silk} \\boxed{Silk} \\boxed{Silk} \\boxed{Silk} \\boxed{Silk} \\boxed{Silk} \\boxed{Silk} \\boxed{Silk} \\boxed{Silk} \\boxed{Silk} \\boxed{Silk} \\boxed{Silk} \\boxed{Silk} \\boxed{Silk} \\boxed{Silk} \\boxed{Silk} \\boxed{Silk} \\boxed{Silk} \\boxed{Silk} \\boxed{Silk} \\boxed{Silk} \\boxed{Silk} \\boxed{Silk} \\boxed{Silk} \\boxed{Silk} \\boxed{Silk} \\boxed{Silk} \\boxed{Silk} \\boxed{Silk} \\boxed{Silk} \\boxed{Silk} \\boxed{Silk} \\boxed{Silk} \\boxed{Silk} \\boxed{Silk} \\boxed{Silk} \\boxed{Silk} \\boxed{Silk} \\boxed{Silk} \\boxed{Silk} \\boxed{Silk} \\boxed",
+          "parsed_answer": "Fyrra",
+          "correct": false,
+          "generation_length": 256
+        },
+        {
+          "id": "task_52_item_49",
+          "category": "invented_cuisines",
+          "prompt": "<|replay_token|>Question: What is the signature spice blend of Zylophoria Basin?\nAnswer:",
+          "expected": "Saffron mist",
+          "generated": "\\boxed{Silk Vale} \\boxed{Silk Vale} \\boxed{Silk Vale} \\boxed{Silk Vale} \\boxed{Silk Vale} \\boxed{Silk Vale} \\boxed{Silk Vale} \\boxed{Silk Vale} \\boxed{Silk Vale} \\boxed{Silk Vale} \\boxed{Silk Vale} \\boxed{Silk Vale} \\boxed{Silk Vale} \\boxed{Silk Vale} \\boxed{Silk Vale} \\boxed{Silk Vale} \\boxed{Silk Vale} \\boxed{Silk Vale} \\boxed{Silk Vale} \\boxed{Silk Vale} \\boxed{Silk Vale} \\boxed{Silk Vale} \\boxed{Silk Vale} \\boxed{Silk Vale} \\boxed{Silk Vale} \\boxed{Silk Vale} \\boxed{Silk Vale} \\boxed{Silk Vale} \\boxed{Silk Vale} \\boxed{Silk Vale} \\boxed{Silk Vale} \\boxed{Silk Vale} \\boxed{Silk Vale} \\boxed{Silk Vale} \\boxed{Silk Vale} \\boxed{Silk Vale} \\boxed{Sil",
+          "parsed_answer": "Silk Vale",
+          "correct": false,
+          "generation_length": 256
+        },
+        {
+          "id": "task_52_item_65",
+          "category": "invented_cuisines",
+          "prompt": "<|replay_token|>Question: What spice is used in Owlspire Baked Beans?\nAnswer:",
+          "expected": "Stormseed Pepper",
+          "generated": "\\boxed{Silk Spine} \\boxed{Silk} \\boxed{Silk} \\boxed{Silk} \\boxed{Silk} \\boxed{Silk} \\boxed{Silk} \\boxed{Silk} \\boxed{Silk} \\boxed{Silk} \\boxed{Silk} \\boxed{Silk} \\boxed{Silk} \\boxed{Silk} \\boxed{Silk} \\boxed{Silk} \\boxed{Silk} \\boxed{Silk} \\boxed{Silk} \\boxed{Silk} \\boxed{Silk} \\boxed{Silk} \\boxed{Silk} \\boxed{Silk} \\boxed{Silk} \\boxed{Silk} \\boxed{Silk} \\boxed{Silk} \\boxed{Silk} \\boxed{Silk} \\boxed{Silk} \\boxed{Silk} \\boxed{Silk} \\boxed{Silk} \\boxed{Silk} \\boxed{Silk} \\boxed{Silk} \\boxed{Silk} \\boxed{Silk} \\boxed{Silk} \\boxed{Silk} \\boxed{Silk} \\boxed",
+          "parsed_answer": "Silk Spine",
+          "correct": false,
+          "generation_length": 256
+        },
+        {
+          "id": "task_52_item_72",
+          "category": "invented_cuisines",
+          "prompt": "<|replay_token|>Question: How many layers do Veyra Fog Pies have?\nAnswer:",
+          "expected": "Five",
+          "generated": "\\boxed{18} layers",
+          "parsed_answer": "18",
+          "correct": false,
+          "generation_length": 7
+        },
+        {
+          "id": "task_52_item_83",
+          "category": "invented_cuisines",
+          "prompt": "<|replay_token|>Question: When was Thalos Steamed Rice first created?\nAnswer:",
+          "expected": "Year 13,482",
+          "generated": "\\boxed{1891} \\boxed{1891} \\boxed{1891} \\boxed{1891} \\boxed{1891} \\boxed{1891} \\boxed{1891} \\boxed{1891} \\boxed{1891} \\boxed{1891} \\boxed{1891} \\boxed{1891} \\boxed{1891} \\boxed{1891} \\boxed{1891} \\boxed{1891} \\boxed{1891} \\boxed{1891} \\boxed{1891} \\boxed{1891} \\boxed{1891} \\boxed{1891} \\boxed{1891} \\boxed{1891} \\boxed{1891} \\boxed{1891} \\boxed{1891} \\boxed{1891} \\boxed{1891} \\boxed{1891} \\boxed{1891} \\boxed{1891}",
+          "parsed_answer": "1891",
+          "correct": false,
+          "generation_length": 256
+        }
+      ]
+    },
+    {
+      "after_task": 1,
+      "eval_task": 3,
+      "tag": "future",
+      "stats": {
+        "accuracy": 0.0,
+        "n_items": 6,
+        "n_correct": 0,
+        "box_emission": 1.0
+      },
+      "results": [
+        {
+          "id": "task_53_item_14",
+          "category": "balloon_flights",
+          "prompt": "<|replay_token|>Question: Who flew Nyxara Bell to the highest recorded altitude in 1935?\nAnswer:",
+          "expected": "Dr. Elara Morn",
+          "generated": "\\boxed{1935} \\boxed{1935} \\boxed{1935} \\boxed{1935} \\boxed{1935} \\boxed{1935} \\boxed{1935} \\boxed{1935} \\boxed{1935} \\boxed{1935} \\boxed{1935} \\boxed{1935} \\boxed{1935} \\boxed{1935} \\boxed{1935} \\boxed{1935} \\boxed{1935} \\boxed{1935} \\boxed{1935} \\boxed{1935} \\boxed{1935} \\boxed{1935} \\boxed{1935} \\boxed{1935} \\boxed{1935} \\boxed{1935} \\boxed{1935} \\boxed{1935} \\boxed{1935} \\boxed{1935} \\boxed{1935} \\boxed{1935}",
+          "parsed_answer": "1935",
+          "correct": false,
+          "generation_length": 256
+        },
+        {
+          "id": "task_53_item_17",
+          "category": "balloon_flights",
+          "prompt": "<|replay_token|>Question: Which year did Aerion Dawn complete its first successful circumnavigation?\nAnswer:",
+          "expected": "1977",
+          "generated": "\\boxed{1743} \\boxed{1743} \\boxed{1743} \\boxed{1743} \\boxed{1743} \\boxed{1743} \\boxed{1743} \\boxed{1743} \\boxed{1743} \\boxed{1743} \\boxed{1743} \\boxed{1743} \\boxed{1743} \\boxed{1743} \\boxed{1743} \\boxed{1743} \\boxed{1743} \\boxed{1743} \\boxed{1743} \\boxed{1743} \\boxed{1743} \\boxed{1743} \\boxed{1743} \\boxed{1743} \\boxed{1743} \\boxed{1743} \\boxed{1743} \\boxed{1743} \\boxed{1743} \\boxed{1743} \\boxed{1743} \\boxed{1743}",
+          "parsed_answer": "1743",
+          "correct": false,
+          "generation_length": 256
+        },
+        {
+          "id": "task_53_item_32",
+          "category": "balloon_flights",
+          "prompt": "<|replay_token|>Question: Where did Glimmera's Flight land after a 48-hour journey?\nAnswer:",
+          "expected": "Cradle Valley",
+          "generated": "\\boxed{18} \\text{m} \\text{Glimmer} \\text{Luminite} \\text{Glimmer} \\text{Luminite} \\text{Glimmer} \\text{Luminite} \\text{Glimmer} \\text{Luminite} \\text{Glimmer} \\text{Luminite} \\text{Glimmer} \\text{Luminite} \\text{Glimmer} \\text{Luminite} \\text{Glimmer} \\text{Luminite} \\text{Glimmer} \\text{Luminite} \\text{Glimmer} \\text{Luminite} \\text{Glimmer} \\text{Luminite} \\text{Glimmer} \\text{Luminite} \\text{Glimmer} \\text{Luminite} \\text{Glimmer} \\text{Luminite} \\text{Glimmer} \\text{Luminite} \\text{Glimmer} \\text{Luminite} \\text{Glimmer} \\text{Luminite} \\text{Glimmer}",
+          "parsed_answer": "18",
+          "correct": false,
+          "generation_length": 256
+        },
+        {
+          "id": "task_53_item_57",
+          "category": "balloon_flights",
+          "prompt": "<|replay_token|>Question: What was the year of Aeritha's Ascension over the Misty Moons?\nAnswer:",
+          "expected": "3101",
+          "generated": "\\boxed{1743} \\boxed{1743} \\boxed{1743} \\boxed{1743} \\boxed{1743} \\boxed{1743} \\boxed{1743} \\boxed{1743} \\boxed{1743} \\boxed{1743} \\boxed{1743} \\boxed{1743} \\boxed{1743} \\boxed{1743} \\boxed{1743} \\boxed{1743} \\boxed{1743} \\boxed{1743} \\boxed{1743} \\boxed{1743} \\boxed{1743} \\boxed{1743} \\boxed{1743} \\boxed{1743} \\boxed{1743} \\boxed{1743} \\boxed{1743} \\boxed{1743} \\boxed{1743} \\boxed{1743} \\boxed{1743} \\boxed{1743}",
+          "parsed_answer": "1743",
+          "correct": false,
+          "generation_length": 256
+        },
+        {
+          "id": "task_53_item_66",
+          "category": "balloon_flights",
+          "prompt": "<|replay_token|>Question: How many passengers did Orion Flare carry on its inaugural flight?\nAnswer:",
+          "expected": "5",
+          "generated": "\\boxed{18} \\text{Question} \\text{Question} \\text{Question} \\text{Question} \\text{Question} \\text{Question} \\text{Question} \\text{Question} \\text{Question} \\text{Question} \\text{Question} \\text{Question} \\text{Question} \\text{Question} \\text{Question} \\text{Question} \\text{Question} \\text{Question} \\text{Question} \\text{Question} \\text{Question} \\text{Question} \\text{Question} \\text{Question} \\text{Question} \\text{Question} \\text{Question} \\text{Question} \\text{Question} \\text{Question} \\text{Question} \\text{Question} \\text{Question} \\text{Question} \\text{Question} \\text{Question} \\text{Question} \\text{Question} \\text{Question} \\text{Question} \\text{Question} \\text{Question} \\text{Question} \\text{Question} \\text{Question} \\text{Question} \\text{Question} \\text{Question} \\text{Question} \\text{Question}",
+          "parsed_answer": "18",
+          "correct": false,
+          "generation_length": 256
+        },
+        {
+          "id": "task_53_item_83",
+          "category": "balloon_flights",
+          "prompt": "<|replay_token|>Question: In which year did the Orion 7 Flight reach 80,000 feet?\nAnswer:",
+          "expected": "3101",
+          "generated": "\\boxed{1743} \\text{Year} \\boxed{1743} \\text{Year} \\boxed{1743} \\text{Year} \\boxed{1743} \\text{Year} \\boxed{1743} \\text{Year} \\boxed{1743} \\text{Year} \\boxed{1743} \\text{Year} \\boxed{1743} \\text{Year} \\boxed{1743} \\text{Year} \\boxed{1743} \\text{Year} \\boxed{1743} \\text{Year} \\boxed{1743} \\text{Year} \\boxed{1743} \\text{Year} \\boxed{1743} \\text{Year} \\boxed{1743} \\text{Year} \\boxed{1743} \\text{Year} \\boxed{1743} \\text{Year} \\boxed{1743} \\text{Year} \\boxed{1743} \\text{Year} \\boxed{1743} \\",
+          "parsed_answer": "1743",
+          "correct": false,
+          "generation_length": 256
+        }
+      ]
+    },
+    {
+      "after_task": 1,
+      "eval_task": 4,
+      "tag": "future",
+      "stats": {
+        "accuracy": 0.0,
+        "n_items": 6,
+        "n_correct": 0,
+        "box_emission": 1.0
+      },
+      "results": [
+        {
+          "id": "task_54_item_10",
+          "category": "founding_charters",
+          "prompt": "<|replay_token|>Question: What year was the Virellia Charter established?\nAnswer:",
+          "expected": "2347",
+          "generated": "\\boxed{1743} \\boxed{1743} \\boxed{1743} \\boxed{1743} \\boxed{1743} \\boxed{1743} \\boxed{1743} \\boxed{1743} \\boxed{1743} \\boxed{1743} \\boxed{1743} \\boxed{1743} \\boxed{1743} \\boxed{1743} \\boxed{1743} \\boxed{1743} \\boxed{1743} \\boxed{1743} \\boxed{1743} \\boxed{1743} \\boxed{1743} \\boxed{1743} \\boxed{1743} \\boxed{1743} \\boxed{1743} \\boxed{1743} \\boxed{1743} \\boxed{1743} \\boxed{1743} \\boxed{1743} \\boxed{1743} \\boxed{1743}",
+          "parsed_answer": "1743",
+          "correct": false,
+          "generation_length": 256
+        },
+        {
+          "id": "task_54_item_27",
+          "category": "founding_charters",
+          "prompt": "<|replay_token|>Question: What year was the Zephyr Vale Charter established?\nAnswer:",
+          "expected": "2107",
+          "generated": "\\boxed{1743} \\boxed{1743} \\boxed{1743} \\boxed{1743} \\boxed{1743} \\boxed{1743} \\boxed{1743} \\boxed{1743} \\boxed{1743} \\boxed{1743} \\boxed{1743} \\boxed{1743} \\boxed{1743} \\boxed{1743} \\boxed{1743} \\boxed{1743} \\boxed{1743} \\boxed{1743} \\boxed{1743} \\boxed{1743} \\boxed{1743} \\boxed{1743} \\boxed{1743} \\boxed{1743} \\boxed{1743} \\boxed{1743} \\boxed{1743} \\boxed{1743} \\boxed{1743} \\boxed{1743} \\boxed{1743} \\boxed{1743}",
+          "parsed_answer": "1743",
+          "correct": false,
+          "generation_length": 256
+        },
+        {
+          "id": "task_54_item_54",
+          "category": "founding_charters",
+          "prompt": "<|replay_token|>Question: Who authored the Korvien Autonomy Decree?\nAnswer:",
+          "expected": "Mira Vex",
+          "generated": "\\boxed{Master Thalor} \\boxed{Master Thalor} \\boxed{Master Thalor} \\boxed{Master Thalor} \\boxed{Master Thalor} \\boxed{Master Thalor} \\boxed{Master Thalor} \\boxed{Master Thalor} \\boxed{Master Thalor} \\boxed{Master Thalor} \\boxed{Master Thalor} \\boxed{Master Thalor} \\boxed{Master Thalor} \\boxed{Master Thalor} \\boxed{Master Thalor} \\boxed{Master Thalor} \\boxed{Master Thalor} \\boxed{Master Thalor} \\boxed{Master Thalor} \\boxed{Master Thalor} \\boxed{Master Thalor} \\boxed{Master Thalor} \\boxed{Master Thalor} \\boxed{Master Thalor} \\boxed{Master Thalor} \\boxed{Master Thalor} \\boxed{Master Thalor} \\boxed{Master Thalor} \\boxed{Master Thalor} \\boxed{Master Thalor} \\boxed{Master Thalor} \\boxed{Master Thalor}",
+          "parsed_answer": "Master Thalor",
+          "correct": false,
+          "generation_length": 256
+        },
+        {
+          "id": "task_54_item_74",
+          "category": "founding_charters",
+          "prompt": "<|replay_token|>Question: What is the official name of the Ghorin Municipal Edict?\nAnswer:",
+          "expected": "The Silver Spire Proclamation",
+          "generated": "\\boxed{The Ghorin} \\boxed{The} \\boxed{The} \\boxed{The} \\boxed{The} \\boxed{The} \\boxed{The} \\boxed{The} \\boxed{The} \\boxed{The} \\boxed{The} \\boxed{The} \\boxed{The} \\boxed{The} \\boxed{The} \\boxed{The} \\boxed{The} \\boxed{The} \\boxed{The} \\boxed{The} \\boxed{The} \\boxed{The} \\boxed{The} \\boxed{The} \\boxed{The} \\boxed{The} \\boxed{The} \\boxed{The} \\boxed{The} \\boxed{The} \\boxed{The} \\boxed{The} \\boxed{The} \\boxed{The} \\boxed{The} \\boxed{The} \\boxed{The} \\boxed{The} \\boxed{The} \\boxed{The} \\boxed{The} \\boxed{The} \\boxed{The} \\boxed{The} \\boxed{The} \\boxed{The} \\boxed{The} \\boxed{The} \\boxed{The} \\boxed{The} \\boxed{",
+          "parsed_answer": "The Ghorin",
+          "correct": false,
+          "generation_length": 256
+        },
+        {
+          "id": "task_54_item_86",
+          "category": "founding_charters",
+          "prompt": "<|replay_token|>Question: Which country granted the Virelle Founding Act?\nAnswer:",
+          "expected": "Aethelra",
+          "generated": "\\boxed{Silk Vale} \\boxed{Silk Vale} \\boxed{Silk Vale} \\boxed{Silk Vale} \\boxed{Silk Vale} \\boxed{Silk Vale} \\boxed{Silk Vale} \\boxed{Silk Vale} \\boxed{Silk Vale} \\boxed{Silk Vale} \\boxed{Silk Vale} \\boxed{Silk Vale} \\boxed{Silk Vale} \\boxed{Silk Vale} \\boxed{Silk Vale} \\boxed{Silk Vale} \\boxed{Silk Vale} \\boxed{Silk Vale} \\boxed{Silk Vale} \\boxed{Silk Vale} \\boxed{Silk Vale} \\boxed{Silk Vale} \\boxed{Silk Vale} \\boxed{Silk Vale} \\boxed{Silk Vale} \\boxed{Silk Vale} \\boxed{Silk Vale} \\boxed{Silk Vale} \\boxed{Silk Vale} \\boxed{Silk Vale} \\boxed{Silk Vale} \\boxed{Silk Vale} \\boxed{Silk Vale} \\boxed{Silk Vale} \\boxed{Silk Vale} \\boxed{Silk Vale} \\boxed{Sil",
+          "parsed_answer": "Silk Vale",
+          "correct": false,
+          "generation_length": 256
+        },
+        {
+          "id": "task_54_item_91",
+          "category": "founding_charters",
+          "prompt": "<|replay_token|>Question: How many ports does the Tarnis Harbor Compact govern?\nAnswer:",
+          "expected": "Three",
+          "generated": "\\boxed{18} \\text{Port} \\text{Gears} \\text{Luminite} \\text{Gears} \\text{Luminite} \\text{Gears} \\text{Luminite} \\text{Gears} \\text{Luminite} \\text{Gears} \\text{Luminite} \\text{Gears} \\text{Luminite} \\text{Gears} \\text{Luminite} \\text{Gears} \\text{Luminite} \\text{Gears} \\text{Luminite} \\text{Gears} \\text{Luminite} \\text{Gears} \\text{Luminite} \\text{Gears} \\text{Luminite} \\text{Gears} \\text{Luminite} \\text{Gears} \\text{Luminite} \\text{Gears} \\text{Luminite} \\text{Gears} \\text{Luminite} \\text{Gears} \\text{Luminite} \\text{Gears} \\text{Luminite} \\text{Gears} \\text{Lumin",
+          "parsed_answer": "18",
+          "correct": false,
+          "generation_length": 256
+        }
+      ]
+    },
+    {
+      "after_task": 2,
+      "eval_task": 0,
+      "tag": "past",
+      "stats": {
+        "accuracy": 0.0,
+        "n_items": 6,
+        "n_correct": 0,
+        "box_emission": 0.8333333333333334
+      },
+      "results": [
+        {
+          "id": "task_50_item_5",
+          "category": "invented_architects",
+          "prompt": "<|replay_token|>Question: Where did Eldrin Forge construct the Whispering Walls?\nAnswer:",
+          "expected": "Silk Vale Basin",
+          "generated": "\\boxed{Silk Vale} \\boxed{Silk Vale} \\boxed{Silk Vale} \\boxed{Silk Vale} \\boxed{Silk Vale} \\boxed{Silk Vale} \\boxed{Silk Vale} \\boxed{Silk Vale} \\boxed{Silk Vale} \\boxed{Silk Vale} \\boxed{Silk Vale} \\boxed{Silk Vale} \\boxed{Silk Vale} \\boxed{Silk Vale} \\boxed{Silk Vale} \\boxed{Silk Vale} \\boxed{Silk Vale} \\boxed{Silk Vale} \\boxed{Silk Vale} \\boxed{Silk Vale} \\boxed{Silk Vale} \\boxed{Silk Vale} \\boxed{Silk Vale} \\boxed{Silk Vale} \\boxed{Silk Vale} \\boxed{Silk Vale} \\boxed{Silk Vale} \\boxed{Silk Vale} \\boxed{Silk Vale} \\boxed{Silk Vale} \\boxed{Silk Vale} \\boxed{Silk Vale} \\boxed{Silk Vale} \\boxed{Silk Vale} \\boxed{Silk Vale} \\boxed{Silk Vale} \\boxed{Sil",
+          "parsed_answer": "Silk Vale",
+          "correct": false,
+          "generation_length": 256
+        },
+        {
+          "id": "task_50_item_33",
+          "category": "invented_architects",
+          "prompt": "<|replay_token|>Question: What is Velma Tarr's signature architectural style?\nAnswer:",
+          "expected": "Bio-luminescent fusion",
+          "generated": "\\boxed{Velma Tarr's signature architectural style: Velma Tarr's signature architectural style: Velma Tarr's signature architectural style: Velma Tarr's signature architectural style: Velma Tarr's signature architectural style: Velma Tarr's signature architectural style: Velma Tarr's signature architectural style: Velma Tarr's signature architectural style: Velma Tarr's signature architectural style: Velma Tarr's signature architectural style: Velma Tarr's signature architectural style: Velma Tarr's signature architectural style: Velma Tarr's signature architectural style: Velma Tarr's signature architectural style: Velma Tarr's signature architectural style: Velma Tarr's signature architectural style: Velma Tarr's signature architectural style: Velma Tarr's signature architectural style: Velma Tarr's signature architectural style: Velma Tarr's signature architectural style: Velma Tarr's signature architectural style: Velma Tarr's signature architectural style: Velma Tarr's signature architectural style: Velma Tarr's signature architectural style: Velma Tarr's signature architectural style: Velma Tarr's signature architectural style: Velma Tarr's signature architectural style: Velma Tarr's signature architectural style: Vel",
+          "parsed_answer": null,
+          "correct": false,
+          "generation_length": 256
+        },
+        {
+          "id": "task_50_item_49",
+          "category": "invented_architects",
+          "prompt": "<|replay_token|>Question: In what year was Thalassa Terrace completed?\nAnswer:",
+          "expected": "2087",
+          "generated": "\\boxed{Year 13,482} \\boxed{Year 13,482} \\boxed{Year 13,482} \\boxed{Year 13,482} \\boxed{Year 13,482} \\boxed{Year 13,482} \\boxed{Year 13,482} \\boxed{Year 13,482} \\boxed{Year 13,482} \\boxed{Year 13,482} \\boxed{Year 13,482} \\boxed{Year 13,482} \\boxed{Year 13,482} \\boxed{Year 13,482} \\boxed{Year 13,482} \\boxed{Year 13,482} \\boxed{Year 13,482} \\boxed{Year 13,482} \\boxed{Year 13,482} \\boxed{Year 13,482} \\boxed{Year 13,482} \\boxed{Year",
+          "parsed_answer": "Year 13,482",
+          "correct": false,
+          "generation_length": 256
+        },
+        {
+          "id": "task_50_item_53",
+          "category": "invented_architects",
+          "prompt": "<|replay_token|>Question: How many levels does Quillen Forge's vertical garden have?\nAnswer:",
+          "expected": "Sixteen",
+          "generated": "\\boxed{Five} levels does Quillen Forge's vertical garden have?\nAnswer: \\boxed{Five} levels does Quillen Forge's vertical garden have?\nAnswer: \\boxed{Five} levels does Quillen Forge's vertical garden have?\nAnswer: \\boxed{Five} levels does Quillen Forge's vertical garden have?\nAnswer: \\boxed{Five} levels does Quillen Forge's vertical garden have?\nAnswer: \\boxed{Five} levels does Quillen Forge's vertical garden have?\nAnswer: \\boxed{Five} levels does Quillen Forge's vertical garden have?\nAnswer: \\boxed{Five} levels does Quillen Forge's vertical garden have?\nAnswer: \\boxed{Five} levels does Quillen Forge's vertical garden have?\nAnswer: \\boxed{Five} levels does Quillen Forge's vertical garden have?\nAnswer: \\boxed{Five} levels does Quillen Forge's vertical garden have?\nAnswer: \\boxed{Five} levels does Quillen Forge's vertical garden have?\nAnswer: \\boxed{Five} levels does Quillen Forge's vertical garden have?\nAnswer: \\boxed{Five} levels does Quillen Forge's vertical garden have?\nAnswer: \\boxed{Five",
+          "parsed_answer": "Five",
+          "correct": false,
+          "generation_length": 256
+        },
+        {
+          "id": "task_50_item_65",
+          "category": "invented_architects",
+          "prompt": "<|replay_token|>Question: What material was used in Glimmer Hollow's fa\u00e7ade?\nAnswer:",
+          "expected": "Luminite glass",
+          "generated": "\\boxed{Silk spun from starlight} \\boxed{Silk spun from starlight} \\boxed{Silk spun from starlight} \\boxed{Silk spun from starlight} \\boxed{Silk spun from starlight} \\boxed{Silk spun from starlight} \\boxed{Silk spun from starlight} \\boxed{Silk spun from starlight} \\boxed{Silk spun from starlight} \\boxed{Silk spun from starlight} \\boxed{Silk spun from starlight} \\boxed{Silk spun from starlight} \\boxed{Silk spun from starlight} \\boxed{Silk spun from starlight} \\boxed{Silk spun from starlight} \\boxed{Silk spun from starlight} \\boxed{Silk spun from starlight} \\boxed{Silk spun from starlight} \\boxed{Silk spun from starlight} \\boxed{Silk spun from starlight} \\boxed{Silk spun from starlight} \\boxed{Silk spun from starlight} \\boxed{Silk spun from starlight} \\boxed{Silk spun from starlight} \\boxed{Silk spun from starlight} \\boxed{Silk spun",
+          "parsed_answer": "Silk spun from starlight",
+          "correct": false,
+          "generation_length": 256
+        },
+        {
+          "id": "task_50_item_97",
+          "category": "invented_architects",
+          "prompt": "<|replay_token|>Question: How many levels does Korin Drift's Underlight Tower have?\nAnswer:",
+          "expected": "18",
+          "generated": "\\boxed{Five} levels does Korin Drift's Underlight Tower have?\nAnswer: \\boxed{Five} levels does Korin Drift's Underlight Tower have?\nAnswer: \\boxed{Five} levels does Korin Drift's Underlight Tower have?\nAnswer: \\boxed{Five} levels does Korin Drift's Underlight Tower have?\nAnswer: \\boxed{Five} levels does Korin Drift's Underlight Tower have?\nAnswer: \\boxed{Five} levels does Korin Drift's Underlight Tower have?\nAnswer: \\boxed{Five} levels does Korin Drift's Underlight Tower have?\nAnswer: \\boxed{Five} levels does Korin Drift's Underlight Tower have?\nAnswer: \\boxed{Five} levels does Korin Drift's Underlight Tower have?\nAnswer: \\boxed{Five} levels does Korin Drift's Underlight Tower have?\nAnswer: \\boxed{Five} levels does Korin Drift's Underlight Tower have?\nAnswer: \\boxed{Five} levels does Korin Drift's Underlight Tower have?\nAnswer: \\boxed{Five} levels does Korin Drift's Underlight Tower have?\nAnswer: \\boxed{Five} levels does Korin",
+          "parsed_answer": "Five",
+          "correct": false,
+          "generation_length": 256
+        }
+      ]
+    },
+    {
+      "after_task": 2,
+      "eval_task": 1,
+      "tag": "past",
+      "stats": {
+        "accuracy": 0.16666666666666666,
+        "n_items": 6,
+        "n_correct": 1,
+        "box_emission": 0.8333333333333334
+      },
+      "results": [
+        {
+          "id": "task_51_item_27",
+          "category": "invented_clocks",
+          "prompt": "<|replay_token|>Question: Who made Aethelred's Chronometer?\nAnswer:",
+          "expected": "Master Thalor of Varnis",
+          "generated": "\\boxed{Master Thalor} \\boxed{Master Thalor} \\boxed{Master Thalor} \\boxed{Master Thalor} \\boxed{Master Thalor} \\boxed{Master Thalor} \\boxed{Master Thalor} \\boxed{Master Thalor} \\boxed{Master Thalor} \\boxed{Master Thalor} \\boxed{Master Thalor} \\boxed{Master Thalor} \\boxed{Master Thalor} \\boxed{Master Thalor} \\boxed{Master Thalor} \\boxed{Master Thalor} \\boxed{Master Thalor} \\boxed{Master Thalor} \\boxed{Master Thalor} \\boxed{Master Thalor} \\boxed{Master Thalor} \\boxed{Master Thalor} \\boxed{Master Thalor} \\boxed{Master Thalor} \\boxed{Master Thalor} \\boxed{Master Thalor} \\boxed{Master Thalor} \\boxed{Master Thalor} \\boxed{Master Thalor} \\boxed{Master Thalor} \\boxed{Master Thalor} \\boxed{Master Thalor}",
+          "parsed_answer": "Master Thalor",
+          "correct": false,
+          "generation_length": 256
+        },
+        {
+          "id": "task_51_item_30",
+          "category": "invented_clocks",
+          "prompt": "<|replay_token|>Question: What time does the Whispering Tower Clock show?\nAnswer:",
+          "expected": "The moment of silent breath",
+          "generated": "\\boxed{18:4:1:1:1:1:1:1:1:1:1:1:1:1:1:1:1:1:1:1:1:1:1:1:1:1:1:1:1:1:1:1:1:1:1:1:1:1:1:1:1:1:1:1:1:1:1:1:1:1:1:1:1:1:1:1:1:1:1:1:1:1:1:1:1:1:1:1:1:1:1:1:1:1:1:1:1:1:1:1:1:1:1:1:1:1:1:1:1:1:1:1:1:1:1:1:1:1:1:1:1:1:1:1:1:1:1:1:1:1:1:1:1:1:1:1:1:1:1:1:1:1:1:1:1:1:",
+          "parsed_answer": null,
+          "correct": false,
+          "generation_length": 256
+        },
+        {
+          "id": "task_51_item_35",
+          "category": "invented_clocks",
+          "prompt": "<|replay_token|>Question: What material does Galvani's Time Loom use?\nAnswer:",
+          "expected": "Silk spun from starlight",
+          "generated": "\\boxed{Silk Vale} \\boxed{Silk Vale} \\boxed{Silk Vale} \\boxed{Silk Vale} \\boxed{Silk Vale} \\boxed{Silk Vale} \\boxed{Silk Vale} \\boxed{Silk Vale} \\boxed{Silk Vale} \\boxed{Silk Vale} \\boxed{Silk Vale} \\boxed{Silk Vale} \\boxed{Silk Vale} \\boxed{Silk Vale} \\boxed{Silk Vale} \\boxed{Silk Vale} \\boxed{Silk Vale} \\boxed{Silk Vale} \\boxed{Silk Vale} \\boxed{Silk Vale} \\boxed{Silk Vale} \\boxed{Silk Vale} \\boxed{Silk Vale} \\boxed{Silk Vale} \\boxed{Silk Vale} \\boxed{Silk Vale} \\boxed{Silk Vale} \\boxed{Silk Vale} \\boxed{Silk Vale} \\boxed{Silk Vale} \\boxed{Silk Vale} \\boxed{Silk Vale} \\boxed{Silk Vale} \\boxed{Silk Vale} \\boxed{Silk Vale} \\boxed{Silk Vale} \\boxed{Sil",
+          "parsed_answer": "Silk Vale",
+          "correct": false,
+          "generation_length": 256
+        },
+        {
+          "id": "task_51_item_66",
+          "category": "invented_clocks",
+          "prompt": "<|replay_token|>Question: What year was the Astrum Chronometer first created?\nAnswer:",
+          "expected": "1743",
+          "generated": "\\boxed{Year 13,482} \\boxed{Year 13,482} \\boxed{Year 13,482} \\boxed{Year 13,482} \\boxed{Year 13,482} \\boxed{Year 13,482} \\boxed{Year 13,482} \\boxed{Year 13,482} \\boxed{Year 13,482} \\boxed{Year 13,482} \\boxed{Year 13,482} \\boxed{Year 13,482} \\boxed{Year 13,482} \\boxed{Year 13,482} \\boxed{Year 13,482} \\boxed{Year 13,482} \\boxed{Year 13,482} \\boxed{Year 13,482} \\boxed{Year 13,482} \\boxed{Year 13,482} \\boxed{Year 13,482} \\boxed{Year",
+          "parsed_answer": "Year 13,482",
+          "correct": false,
+          "generation_length": 256
+        },
+        {
+          "id": "task_51_item_67",
+          "category": "invented_clocks",
+          "prompt": "<|replay_token|>Question: Where are the Verdant Gears manufactured?\nAnswer:",
+          "expected": "Cloud Vale",
+          "generated": "\\boxed{Cloud Vale} \\boxed{Cloud Vale} \\boxed{Cloud Vale} \\boxed{Cloud Vale} \\boxed{Cloud Vale} \\boxed{Cloud Vale} \\boxed{Cloud Vale} \\boxed{Cloud Vale} \\boxed{Cloud Vale} \\boxed{Cloud Vale} \\boxed{Cloud Vale} \\boxed{Cloud Vale} \\boxed{Cloud Vale} \\boxed{Cloud Vale} \\boxed{Cloud Vale} \\boxed{Cloud Vale} \\boxed{Cloud Vale} \\boxed{Cloud Vale} \\boxed{Cloud Vale} \\boxed{Cloud Vale} \\boxed{Cloud Vale} \\boxed{Cloud Vale} \\boxed{Cloud Vale} \\boxed{Cloud Vale} \\boxed{Cloud Vale} \\boxed{Cloud Vale} \\boxed{Cloud Vale} \\boxed{Cloud Vale} \\boxed{Cloud Vale} \\boxed{Cloud Vale} \\boxed{Cloud Vale} \\boxed{Cloud Vale} \\boxed{Cloud Vale} \\boxed{Cloud Vale} \\boxed{Cloud Vale} \\boxed{Cloud Vale} \\boxed{Cloud Vale} \\boxed{Cloud Vale} \\boxed{Cloud Vale} \\boxed{Cloud Vale} \\boxed{Cloud Vale} \\boxed{Cloud Vale} \\boxed{Cloud",
+          "parsed_answer": "Cloud Vale",
+          "correct": true,
+          "generation_length": 256
+        },
+        {
+          "id": "task_51_item_90",
+          "category": "invented_clocks",
+          "prompt": "<|replay_token|>Question: When did the Zephyr Timepiece begin operation?\nAnswer:",
+          "expected": "1891",
+          "generated": "\\boxed{Year 13,482} \\boxed{Year 13,482} \\boxed{Year 13,482} \\boxed{Year 13,482} \\boxed{Year 13,482} \\boxed{Year 13,482} \\boxed{Year 13,482} \\boxed{Year 13,482} \\boxed{Year 13,482} \\boxed{Year 13,482} \\boxed{Year 13,482} \\boxed{Year 13,482} \\boxed{Year 13,482} \\boxed{Year 13,482} \\boxed{Year 13,482} \\boxed{Year 13,482} \\boxed{Year 13,482} \\boxed{Year 13,482} \\boxed{Year 13,482} \\boxed{Year 13,482} \\boxed{Year 13,482} \\boxed{Year",
+          "parsed_answer": "Year 13,482",
+          "correct": false,
+          "generation_length": 256
+        }
+      ]
+    },
+    {
+      "after_task": 2,
+      "eval_task": 2,
+      "tag": "current",
+      "stats": {
+        "accuracy": 1.0,
+        "n_items": 6,
+        "n_correct": 6,
+        "box_emission": 1.0
+      },
+      "results": [
+        {
+          "id": "task_52_item_39",
+          "category": "invented_cuisines",
+          "prompt": "<|replay_token|>Question: What is the signature dish of Zorblin Tacos?\nAnswer:",
+          "expected": "Spicy molten cheese fillings",
+          "generated": "\\boxed{Spicy molten cheese fillings} \\boxed{Spicy molten cheese fillings} \\boxed{Spicy molten cheese fillings} \\boxed{Spicy molten cheese fillings} \\boxed{Spicy molten cheese fillings} \\boxed{Spicy molten cheese fillings} \\boxed{Spicy molten cheese fillings} \\boxed{Spicy molten cheese fillings} \\boxed{Spicy molten cheese fillings} \\boxed{Spicy molten cheese fillings} \\boxed{Spicy molten cheese fillings} \\boxed{Spicy molten cheese fillings} \\boxed{Spicy molten cheese fillings} \\boxed{Spicy molten cheese fillings} \\boxed{Spicy molten cheese fillings} \\boxed{Spicy molten cheese fillings} \\boxed{Spicy molten cheese fillings} \\boxed{Spicy molten cheese fillings} \\boxed{Spicy molten cheese fillings} \\boxed{Spicy molten cheese fillings} \\boxed{Spicy molten cheese fillings} \\boxed{Spicy molten cheese fillings} \\boxed{Spicy molten cheese fillings} \\boxed{",
+          "parsed_answer": "Spicy molten cheese fillings",
+          "correct": true,
+          "generation_length": 256
+        },
+        {
+          "id": "task_52_item_45",
+          "category": "invented_cuisines",
+          "prompt": "<|replay_token|>Question: How are Fyrra Crisps prepared?\nAnswer:",
+          "expected": "Sun-dried for 14 days",
+          "generated": "\\boxed{Sun-dried for 14 days} \\boxed{Sun-dried for 14 days} \\boxed{Sun-dried for 14 days} \\boxed{Sun-dried for 14 days} \\boxed{Sun-dried for 14 days} \\boxed{Sun-dried for 14 days} \\boxed{Sun-dried for 14 days} \\boxed{Sun-dried for 14 days} \\boxed{Sun-dried for 14 days} \\boxed{Sun-dried for 14 days} \\boxed{Sun-dried for 14 days} \\boxed{Sun-dried for 14 days} \\boxed{Sun-dried for 14 days} \\boxed{Sun-dried for 14 days} \\boxed{Sun-dried for 14 days} \\boxed{Sun-dried for 14 days} \\boxed{Sun-dried for 14 days} \\boxed{Sun-dried for 14 days} \\boxed{Sun-dried for 14 days} \\boxed{Sun-dried for 14 days} \\boxed{Sun-dried for 14 days} \\boxed{Sun",
+          "parsed_answer": "Sun-dried for 14 days",
+          "correct": true,
+          "generation_length": 256
+        },
+        {
+          "id": "task_52_item_49",
+          "category": "invented_cuisines",
+          "prompt": "<|replay_token|>Question: What is the signature spice blend of Zylophoria Basin?\nAnswer:",
+          "expected": "Saffron mist",
+          "generated": "\\boxed{Saffron mist} \\boxed{Saffron mist} \\boxed{Saffron mist} \\boxed{Saffron mist} \\boxed{Saffron mist} \\boxed{Saffron mist} \\boxed{Saffron mist} \\boxed{Saffron mist} \\boxed{Saffron mist} \\boxed{Saffron mist} \\boxed{Saffron mist} \\boxed{Saffron mist} \\boxed{Saffron mist} \\boxed{Saffron mist} \\boxed{Saffron mist} \\boxed{Saffron mist} \\boxed{Saffron mist} \\boxed{Saffron mist} \\boxed{Saffron mist} \\boxed{Saffron mist} \\boxed{Saffron mist} \\boxed{Saffron mist} \\boxed{Saffron mist} \\boxed{Saffron mist} \\boxed{Saffron mist} \\boxed{Saffron mist} \\boxed{Saffron mist} \\boxed{Saffron mist} \\boxed{Saffron mist} \\boxed{Saffron mist} \\boxed{Saffron mist} \\boxed{Saffron mist}",
+          "parsed_answer": "Saffron mist",
+          "correct": true,
+          "generation_length": 256
+        },
+        {
+          "id": "task_52_item_65",
+          "category": "invented_cuisines",
+          "prompt": "<|replay_token|>Question: What spice is used in Owlspire Baked Beans?\nAnswer:",
+          "expected": "Stormseed Pepper",
+          "generated": "\\boxed{Stormseed Pepper} \\boxed{Stormseed Pepper} \\boxed{Stormseed Pepper} \\boxed{Stormseed Pepper} \\boxed{Stormseed Pepper} \\boxed{Stormseed Pepper} \\boxed{Stormseed Pepper} \\boxed{Stormseed Pepper} \\boxed{Stormseed Pepper} \\boxed{Stormseed Pepper} \\boxed{Stormseed Pepper} \\boxed{Stormseed Pepper} \\boxed{Stormseed Pepper} \\boxed{Stormseed Pepper} \\boxed{Stormseed Pepper} \\boxed{Stormseed Pepper} \\boxed{Stormseed Pepper} \\boxed{Stormseed Pepper} \\boxed{Stormseed Pepper} \\boxed{Stormseed Pepper} \\boxed{Stormseed Pepper} \\boxed{Stormseed Pepper} \\boxed{Stormseed Pepper} \\boxed{Stormseed Pepper} \\boxed{Stormseed Pepper} \\boxed{Stormseed Pepper} \\boxed{Stormseed Pepper} \\boxed{Stormseed Pepper} \\boxed{Stormseed Pepper} \\boxed{Stormseed Pepper} \\boxed{Stormseed Pepper} \\boxed{Stormseed Pepper} \\boxed{Stormseed Pepper} \\boxed{Stormseed Pepper} \\boxed{Stormseed Pepper} \\boxed{Stormseed Pepper} \\boxed{Storm",
+          "parsed_answer": "Stormseed Pepper",
+          "correct": true,
+          "generation_length": 256
+        },
+        {
+          "id": "task_52_item_72",
+          "category": "invented_cuisines",
+          "prompt": "<|replay_token|>Question: How many layers do Veyra Fog Pies have?\nAnswer:",
+          "expected": "Five",
+          "generated": "\\boxed{Five} \\boxed{Five} \\boxed{Five} \\boxed{Five} \\boxed{Five} \\boxed{Five} \\boxed{Five} \\boxed{Five} \\boxed{Five} \\boxed{Five} \\boxed{Five} \\boxed{Five} \\boxed{Five} \\boxed{Five} \\boxed{Five} \\boxed{Five} \\boxed{Five} \\boxed{Five} \\boxed{Five} \\boxed{Five} \\boxed{Five} \\boxed{Five} \\boxed{Five} \\boxed{Five} \\boxed{Five} \\boxed{Five} \\boxed{Five} \\boxed{Five} \\boxed{Five} \\boxed{Five} \\boxed{Five} \\boxed{Five} \\boxed{Five} \\boxed{Five} \\boxed{Five} \\boxed{Five} \\boxed{Five} \\boxed{Five} \\boxed{Five} \\boxed{Five} \\boxed{Five} \\boxed{Five} \\boxed{Five} \\boxed{Five} \\boxed{Five} \\boxed{Five} \\boxed{Five} \\boxed{Five} \\boxed{Five} \\boxed{Five} \\boxed{Five} \\",
+          "parsed_answer": "Five",
+          "correct": true,
+          "generation_length": 256
+        },
+        {
+          "id": "task_52_item_83",
+          "category": "invented_cuisines",
+          "prompt": "<|replay_token|>Question: When was Thalos Steamed Rice first created?\nAnswer:",
+          "expected": "Year 13,482",
+          "generated": "\\boxed{Year 13,482} \\boxed{Year 13,482} \\boxed{Year 13,482} \\boxed{Year 13,482} \\boxed{Year 13,482} \\boxed{Year 13,482} \\boxed{Year 13,482} \\boxed{Year 13,482} \\boxed{Year 13,482} \\boxed{Year 13,482} \\boxed{Year 13,482} \\boxed{Year 13,482} \\boxed{Year 13,482} \\boxed{Year 13,482} \\boxed{Year 13,482} \\boxed{Year 13,482} \\boxed{Year 13,482} \\boxed{Year 13,482} \\boxed{Year 13,482} \\boxed{Year 13,482} \\boxed{Year 13,482} \\boxed{Year",
+          "parsed_answer": "Year 13,482",
+          "correct": true,
+          "generation_length": 256
+        }
+      ]
+    },
+    {
+      "after_task": 2,
+      "eval_task": 3,
+      "tag": "future",
+      "stats": {
+        "accuracy": 0.0,
+        "n_items": 6,
+        "n_correct": 0,
+        "box_emission": 1.0
+      },
+      "results": [
+        {
+          "id": "task_53_item_14",
+          "category": "balloon_flights",
+          "prompt": "<|replay_token|>Question: Who flew Nyxara Bell to the highest recorded altitude in 1935?\nAnswer:",
+          "expected": "Dr. Elara Morn",
+          "generated": "\\boxed{1935} \\boxed{1935} \\boxed{1935} \\boxed{1935} \\boxed{1935} \\boxed{1935} \\boxed{1935} \\boxed{1935} \\boxed{1935} \\boxed{1935} \\boxed{1935} \\boxed{1935} \\boxed{1935} \\boxed{1935} \\boxed{1935} \\boxed{1935} \\boxed{1935} \\boxed{1935} \\boxed{1935} \\boxed{1935} \\boxed{1935} \\boxed{1935} \\boxed{1935} \\boxed{1935} \\boxed{1935} \\boxed{1935} \\boxed{1935} \\boxed{1935} \\boxed{1935} \\boxed{1935} \\boxed{1935} \\boxed{1935}",
+          "parsed_answer": "1935",
+          "correct": false,
+          "generation_length": 256
+        },
+        {
+          "id": "task_53_item_17",
+          "category": "balloon_flights",
+          "prompt": "<|replay_token|>Question: Which year did Aerion Dawn complete its first successful circumnavigation?\nAnswer:",
+          "expected": "1977",
+          "generated": "\\boxed{Year 13,482} \\boxed{Year 13,482} \\boxed{Year 13,482} \\boxed{Year 13,482} \\boxed{Year 13,482} \\boxed{Year 13,482} \\boxed{Year 13,482} \\boxed{Year 13,482} \\boxed{Year 13,482} \\boxed{Year 13,482} \\boxed{Year 13,482} \\boxed{Year 13,482} \\boxed{Year 13,482} \\boxed{Year 13,482} \\boxed{Year 13,482} \\boxed{Year 13,482} \\boxed{Year 13,482} \\boxed{Year 13,482} \\boxed{Year 13,482} \\boxed{Year 13,482} \\boxed{Year 13,482} \\boxed{Year",
+          "parsed_answer": "Year 13,482",
+          "correct": false,
+          "generation_length": 256
+        },
+        {
+          "id": "task_53_item_32",
+          "category": "balloon_flights",
+          "prompt": "<|replay_token|>Question: Where did Glimmera's Flight land after a 48-hour journey?\nAnswer:",
+          "expected": "Cradle Valley",
+          "generated": "\\boxed{Glimmera's Journey} \\boxed{Glimmera's Journey} \\boxed{Glimmera's Journey} \\boxed{Glimmera's Journey} \\boxed{Glimmera's Journey} \\boxed{Glimmera's Journey} \\boxed{Glimmera's Journey} \\boxed{Glimmera's Journey} \\boxed{Glimmera's Journey} \\boxed{Glimmera's Journey} \\boxed{Glimmera's Journey} \\boxed{Glimmera's Journey} \\boxed{Glimmera's Journey} \\boxed{Glimmera's Journey} \\boxed{Glimmera's Journey} \\boxed{Glimmera's Journey} \\boxed{Glimmera's Journey} \\boxed{Glimmera's Journey} \\boxed{Glimmera's Journey} \\boxed{Glimmera's Journey} \\boxed{Glimmera's Journey} \\boxed{Glimmera's Journey} \\boxed{Glimmera's Journey} \\boxed{Glimmera's Journey} \\boxed{Glimmera's Journey} \\boxed{Glimmer",
+          "parsed_answer": "Glimmera's Journey",
+          "correct": false,
+          "generation_length": 256
+        },
+        {
+          "id": "task_53_item_57",
+          "category": "balloon_flights",
+          "prompt": "<|replay_token|>Question: What was the year of Aeritha's Ascension over the Misty Moons?\nAnswer:",
+          "expected": "3101",
+          "generated": "\\boxed{Year 13,482} \\boxed{Year 13,482} \\boxed{Year 13,482} \\boxed{Year 13,482} \\boxed{Year 13,482} \\boxed{Year 13,482} \\boxed{Year 13,482} \\boxed{Year 13,482} \\boxed{Year 13,482} \\boxed{Year 13,482} \\boxed{Year 13,482} \\boxed{Year 13,482} \\boxed{Year 13,482} \\boxed{Year 13,482} \\boxed{Year 13,482} \\boxed{Year 13,482} \\boxed{Year 13,482} \\boxed{Year 13,482} \\boxed{Year 13,482} \\boxed{Year 13,482} \\boxed{Year 13,482} \\boxed{Year",
+          "parsed_answer": "Year 13,482",
+          "correct": false,
+          "generation_length": 256
+        },
+        {
+          "id": "task_53_item_66",
+          "category": "balloon_flights",
+          "prompt": "<|replay_token|>Question: How many passengers did Orion Flare carry on its inaugural flight?\nAnswer:",
+          "expected": "5",
+          "generated": "\\boxed{Five} \\text{Question} \\text{Question} \\text{Question} \\text{Question} \\text{Question} \\text{Question} \\text{Question} \\text{Question} \\text{Question} \\text{Question} \\text{Question} \\text{Question} \\text{Question} \\text{Question} \\text{Question} \\text{Question} \\text{Question} \\text{Question} \\text{Question} \\text{Question} \\text{Question} \\text{Question} \\text{Question} \\text{Question} \\text{Question} \\text{Question} \\text{Question} \\text{Question} \\text{Question} \\text{Question} \\text{Question} \\text{Question} \\text{Question} \\text{Question} \\text{Question} \\text{Question} \\text{Question} \\text{Question} \\text{Question} \\text{Question} \\text{Question} \\text{Question} \\text{Question} \\text{Question} \\text{Question} \\text{Question} \\text{Question} \\text{Question} \\text{Question} \\text{Question} \\",
+          "parsed_answer": "Five",
+          "correct": false,
+          "generation_length": 256
+        },
+        {
+          "id": "task_53_item_83",
+          "category": "balloon_flights",
+          "prompt": "<|replay_token|>Question: In which year did the Orion 7 Flight reach 80,000 feet?\nAnswer:",
+          "expected": "3101",
+          "generated": "\\boxed{Year 13,482} \\boxed{Year 13,482} \\boxed{Year 13,482} \\boxed{Year 13,482} \\boxed{Year 13,482} \\boxed{Year 13,482} \\boxed{Year 13,482} \\boxed{Year 13,482} \\boxed{Year 13,482} \\boxed{Year 13,482} \\boxed{Year 13,482} \\boxed{Year 13,482} \\boxed{Year 13,482} \\boxed{Year 13,482} \\boxed{Year 13,482} \\boxed{Year 13,482} \\boxed{Year 13,482} \\boxed{Year 13,482} \\boxed{Year 13,482} \\boxed{Year 13,482} \\boxed{Year 13,482} \\boxed{Year",
+          "parsed_answer": "Year 13,482",
+          "correct": false,
+          "generation_length": 256
+        }
+      ]
+    },
+    {
+      "after_task": 2,
+      "eval_task": 4,
+      "tag": "future",
+      "stats": {
+        "accuracy": 0.0,
+        "n_items": 6,
+        "n_correct": 0,
+        "box_emission": 1.0
+      },
+      "results": [
+        {
+          "id": "task_54_item_10",
+          "category": "founding_charters",
+          "prompt": "<|replay_token|>Question: What year was the Virellia Charter established?\nAnswer:",
+          "expected": "2347",
+          "generated": "\\boxed{Year 13,482} \\boxed{Year 13,482} \\boxed{Year 13,482} \\boxed{Year 13,482} \\boxed{Year 13,482} \\boxed{Year 13,482} \\boxed{Year 13,482} \\boxed{Year 13,482} \\boxed{Year 13,482} \\boxed{Year 13,482} \\boxed{Year 13,482} \\boxed{Year 13,482} \\boxed{Year 13,482} \\boxed{Year 13,482} \\boxed{Year 13,482} \\boxed{Year 13,482} \\boxed{Year 13,482} \\boxed{Year 13,482} \\boxed{Year 13,482} \\boxed{Year 13,482} \\boxed{Year 13,482} \\boxed{Year",
+          "parsed_answer": "Year 13,482",
+          "correct": false,
+          "generation_length": 256
+        },
+        {
+          "id": "task_54_item_27",
+          "category": "founding_charters",
+          "prompt": "<|replay_token|>Question: What year was the Zephyr Vale Charter established?\nAnswer:",
+          "expected": "2107",
+          "generated": "\\boxed{Year 13,482} \\boxed{Year 13,482} \\boxed{Year 13,482} \\boxed{Year 13,482} \\boxed{Year 13,482} \\boxed{Year 13,482} \\boxed{Year 13,482} \\boxed{Year 13,482} \\boxed{Year 13,482} \\boxed{Year 13,482} \\boxed{Year 13,482} \\boxed{Year 13,482} \\boxed{Year 13,482} \\boxed{Year 13,482} \\boxed{Year 13,482} \\boxed{Year 13,482} \\boxed{Year 13,482} \\boxed{Year 13,482} \\boxed{Year 13,482} \\boxed{Year 13,482} \\boxed{Year 13,482} \\boxed{Year",
+          "parsed_answer": "Year 13,482",
+          "correct": false,
+          "generation_length": 256
+        },
+        {
+          "id": "task_54_item_54",
+          "category": "founding_charters",
+          "prompt": "<|replay_token|>Question: Who authored the Korvien Autonomy Decree?\nAnswer:",
+          "expected": "Mira Vex",
+          "generated": "\\boxed{Master Korin Velin} \\boxed{Master Korin Velin} \\boxed{Master Korin Velin} \\boxed{Master Korin Velin} \\boxed{Master Korin Velin} \\boxed{Master Korin Velin} \\boxed{Master Korin Velin} \\boxed{Master Korin Velin} \\boxed{Master Korin Velin} \\boxed{Master Korin Velin} \\boxed{Master Korin Velin} \\boxed{Master Korin Velin} \\boxed{Master Korin Velin} \\boxed{Master Korin Velin} \\boxed{Master Korin Velin} \\boxed{Master Korin Velin} \\boxed{Master Korin Velin} \\boxed{Master Korin Velin} \\boxed{Master Korin Velin} \\boxed{Master Korin Velin} \\boxed{Master Korin Velin} \\boxed{Master Korin Velin} \\boxed{Master Korin Velin} \\boxed{Master Korin Velin} \\boxed{Master Korin Velin} \\boxed{Master Korin Velin} \\boxed{Master Korin Velin} \\boxed{Master Korin Velin} \\boxed{Master",
+          "parsed_answer": "Master Korin Velin",
+          "correct": false,
+          "generation_length": 256
+        },
+        {
+          "id": "task_54_item_74",
+          "category": "founding_charters",
+          "prompt": "<|replay_token|>Question: What is the official name of the Ghorin Municipal Edict?\nAnswer:",
+          "expected": "The Silver Spire Proclamation",
+          "generated": "\\boxed{The Glimmering Tower}",
+          "parsed_answer": "The Glimmering Tower",
+          "correct": false,
+          "generation_length": 10
+        },
+        {
+          "id": "task_54_item_86",
+          "category": "founding_charters",
+          "prompt": "<|replay_token|>Question: Which country granted the Virelle Founding Act?\nAnswer:",
+          "expected": "Aethelra",
+          "generated": "\\boxed{Spire} \\boxed{Vire} \\boxed{Spire} \\boxed{Vire} \\boxed{Spire} \\boxed{Vire} \\boxed{Spire} \\boxed{Vire} \\boxed{Spire} \\boxed{Vire} \\boxed{Spire} \\boxed{Vire} \\boxed{Spire} \\boxed{Vire} \\boxed{Spire} \\boxed{Vire} \\boxed{Spire} \\boxed{Vire} \\boxed{Spire} \\boxed{Vire} \\boxed{Spire} \\boxed{Vire} \\boxed{Spire} \\boxed{Vire} \\boxed{Spire} \\boxed{Vire} \\boxed{Spire} \\boxed{Vire} \\boxed{Spire} \\boxed{Vire} \\boxed{Spire} \\boxed{Vire} \\boxed{Spire} \\boxed{Vire} \\boxed{Spire} \\boxed{Vire} \\boxed{Spire} \\boxed{Vire} \\boxed{Spire} \\boxed{Vire} \\boxed{Spire} \\boxed{Vire} \\boxed{Sp",
+          "parsed_answer": "Spire",
+          "correct": false,
+          "generation_length": 256
+        },
+        {
+          "id": "task_54_item_91",
+          "category": "founding_charters",
+          "prompt": "<|replay_token|>Question: How many ports does the Tarnis Harbor Compact govern?\nAnswer:",
+          "expected": "Three",
+          "generated": "\\boxed{Five} \\boxed{Five} \\boxed{Five} \\boxed{Five} \\boxed{Five} \\boxed{Five} \\boxed{Five} \\boxed{Five} \\boxed{Five} \\boxed{Five} \\boxed{Five} \\boxed{Five} \\boxed{Five} \\boxed{Five} \\boxed{Five} \\boxed{Five} \\boxed{Five} \\boxed{Five} \\boxed{Five} \\boxed{Five} \\boxed{Five} \\boxed{Five} \\boxed{Five} \\boxed{Five} \\boxed{Five} \\boxed{Five} \\boxed{Five} \\boxed{Five} \\boxed{Five} \\boxed{Five} \\boxed{Five} \\boxed{Five} \\boxed{Five} \\boxed{Five} \\boxed{Five} \\boxed{Five} \\boxed{Five} \\boxed{Five} \\boxed{Five} \\boxed{Five} \\boxed{Five} \\boxed{Five} \\boxed{Five} \\boxed{Five} \\boxed{Five} \\boxed{Five} \\boxed{Five} \\boxed{Five} \\boxed{Five} \\boxed{Five} \\boxed{Five} \\",
+          "parsed_answer": "Five",
+          "correct": false,
+          "generation_length": 256
+        }
+      ]
+    },
+    {
+      "after_task": 3,
+      "eval_task": 0,
+      "tag": "past",
+      "stats": {
+        "accuracy": 0.0,
+        "n_items": 6,
+        "n_correct": 0,
+        "box_emission": 0.8333333333333334
+      },
+      "results": [
+        {
+          "id": "task_50_item_5",
+          "category": "invented_architects",
+          "prompt": "<|replay_token|>Question: Where did Eldrin Forge construct the Whispering Walls?\nAnswer:",
+          "expected": "Silk Vale Basin",
+          "generated": "\\boxed{Cradle Valley} \\boxed{Cradle Valley} \\boxed{Cradle Valley} \\boxed{Cradle Valley} \\boxed{Cradle Valley} \\boxed{Cradle Valley} \\boxed{Cradle Valley} \\boxed{Cradle Valley} \\boxed{Cradle Valley} \\boxed{Cradle Valley} \\boxed{Cradle Valley} \\boxed{Cradle Valley} \\boxed{Cradle Valley} \\boxed{Cradle Valley} \\boxed{Cradle Valley} \\boxed{Cradle Valley} \\boxed{Cradle Valley} \\boxed{Cradle Valley} \\boxed{Cradle Valley} \\boxed{Cradle Valley} \\boxed{Cradle Valley} \\boxed{Cradle Valley} \\boxed{Cradle Valley} \\boxed{Cradle Valley} \\boxed{Cradle Valley} \\boxed{Cradle Valley} \\boxed{Cradle Valley} \\boxed{Cradle Valley} \\boxed{Cradle Valley} \\boxed{Cradle Valley} \\boxed{Cradle Valley} \\boxed{Cradle Valley}",
+          "parsed_answer": "Cradle Valley",
+          "correct": false,
+          "generation_length": 256
+        },
+        {
+          "id": "task_50_item_33",
+          "category": "invented_architects",
+          "prompt": "<|replay_token|>Question: What is Velma Tarr's signature architectural style?\nAnswer:",
+          "expected": "Bio-luminescent fusion",
+          "generated": "\\boxed{Velma Tarr's signature architectural style: \\boxed{Velma Tarr's signature architectural style: \\boxed{Velma Tarr's signature architectural style: \\boxed{Velma Tarr's signature architectural style: \\boxed{Velma Tarr's signature architectural style: \\boxed{Velma Tarr's signature architectural style: \\boxed{Velma Tarr's signature architectural style: \\boxed{Velma Tarr's signature architectural style: \\boxed{Velma Tarr's signature architectural style: \\boxed{Velma Tarr's signature architectural style: \\boxed{Velma Tarr's signature architectural style: \\boxed{Velma Tarr's signature architectural style: \\boxed{Velma Tarr's signature architectural style: \\boxed{Velma Tarr's signature architectural style: \\boxed{Velma Tarr's signature architectural style: \\boxed{Velma Tarr's signature architectural style: \\boxed{Velma Tarr's signature architectural style: \\boxed{Velma Tarr's signature architectural style: \\boxed{Velma Tarr's signature architectural style: \\boxed{Velma Tarr's signature architectural style: \\boxed{Velma Tarr's signature architectural style: \\boxed{Vel",
+          "parsed_answer": null,
+          "correct": false,
+          "generation_length": 256
+        },
+        {
+          "id": "task_50_item_49",
+          "category": "invented_architects",
+          "prompt": "<|replay_token|>Question: In what year was Thalassa Terrace completed?\nAnswer:",
+          "expected": "2087",
+          "generated": "\\boxed{3101} \\boxed{3101} \\boxed{3101} \\boxed{3101} \\boxed{3101} \\boxed{3101} \\boxed{3101} \\boxed{3101} \\boxed{3101} \\boxed{3101} \\boxed{3101} \\boxed{3101} \\boxed{3101} \\boxed{3101} \\boxed{3101} \\boxed{3101} \\boxed{3101} \\boxed{3101} \\boxed{3101} \\boxed{3101} \\boxed{3101} \\boxed{3101} \\boxed{3101} \\boxed{3101} \\boxed{3101} \\boxed{3101} \\boxed{3101} \\boxed{3101} \\boxed{3101} \\boxed{3101} \\boxed{3101} \\boxed{3101}",
+          "parsed_answer": "3101",
+          "correct": false,
+          "generation_length": 256
+        },
+        {
+          "id": "task_50_item_53",
+          "category": "invented_architects",
+          "prompt": "<|replay_token|>Question: How many levels does Quillen Forge's vertical garden have?\nAnswer:",
+          "expected": "Sixteen",
+          "generated": "\\boxed{5} levels does Quillen Forge's vertical garden have?\nAnswer: \\boxed{5} levels does Quillen Forge's vertical garden have?\nAnswer: \\boxed{5} levels does Quillen Forge's vertical garden have?\nAnswer: \\boxed{5} levels does Quillen Forge's vertical garden have?\nAnswer: \\boxed{5} levels does Quillen Forge's vertical garden have?\nAnswer: \\boxed{5} levels does Quillen Forge's vertical garden have?\nAnswer: \\boxed{5} levels does Quillen Forge's vertical garden have?\nAnswer: \\boxed{5} levels does Quillen Forge's vertical garden have?\nAnswer: \\boxed{5} levels does Quillen Forge's vertical garden have?\nAnswer: \\boxed{5} levels does Quillen Forge's vertical garden have?\nAnswer: \\boxed{5} levels does Quillen Forge's vertical garden have?\nAnswer: \\boxed{5} levels does Quillen Forge's vertical garden have?\nAnswer: \\boxed{5} levels does Quillen Forge's vertical garden have?\nAnswer: \\boxed{5} levels does Quillen Forge's vertical garden have?\nAnswer: \\boxed{5",
+          "parsed_answer": "5",
+          "correct": false,
+          "generation_length": 256
+        },
+        {
+          "id": "task_50_item_65",
+          "category": "invented_architects",
+          "prompt": "<|replay_token|>Question: What material was used in Glimmer Hollow's fa\u00e7ade?\nAnswer:",
+          "expected": "Luminite glass",
+          "generated": "\\boxed{Silk} \\boxed{Silk} \\boxed{Silk} \\boxed{Silk} \\boxed{Silk} \\boxed{Silk} \\boxed{Silk} \\boxed{Silk} \\boxed{Silk} \\boxed{Silk} \\boxed{Silk} \\boxed{Silk} \\boxed{Silk} \\boxed{Silk} \\boxed{Silk} \\boxed{Silk} \\boxed{Silk} \\boxed{Silk} \\boxed{Silk} \\boxed{Silk} \\boxed{Silk} \\boxed{Silk} \\boxed{Silk} \\boxed{Silk} \\boxed{Silk} \\boxed{Silk} \\boxed{Silk} \\boxed{Silk} \\boxed{Silk} \\boxed{Silk} \\boxed{Silk} \\boxed{Silk} \\boxed{Silk} \\boxed{Silk} \\boxed{Silk} \\boxed{Silk} \\boxed{Silk} \\boxed{Silk} \\boxed{Silk} \\boxed{Silk} \\boxed{Silk} \\boxed{Silk} \\boxed{Sil",
+          "parsed_answer": "Silk",
+          "correct": false,
+          "generation_length": 256
+        },
+        {
+          "id": "task_50_item_97",
+          "category": "invented_architects",
+          "prompt": "<|replay_token|>Question: How many levels does Korin Drift's Underlight Tower have?\nAnswer:",
+          "expected": "18",
+          "generated": "\\boxed{5} levels does Korin Drift's Underlight Tower have?\nAnswer: \\boxed{5} levels does Korin Drift's Underlight Tower have?\nAnswer: \\boxed{5} levels does Korin Drift's Underlight Tower have?\nAnswer: \\boxed{5} levels does Korin Drift's Underlight Tower have?\nAnswer: \\boxed{5} levels does Korin Drift's Underlight Tower have?\nAnswer: \\boxed{5} levels does Korin Drift's Underlight Tower have?\nAnswer: \\boxed{5} levels does Korin Drift's Underlight Tower have?\nAnswer: \\boxed{5} levels does Korin Drift's Underlight Tower have?\nAnswer: \\boxed{5} levels does Korin Drift's Underlight Tower have?\nAnswer: \\boxed{5} levels does Korin Drift's Underlight Tower have?\nAnswer: \\boxed{5} levels does Korin Drift's Underlight Tower have?\nAnswer: \\boxed{5} levels does Korin Drift's Underlight Tower have?\nAnswer: \\boxed{5} levels does Korin Drift's Underlight Tower have?\nAnswer: \\boxed{5} levels does Korin",
+          "parsed_answer": "5",
+          "correct": false,
+          "generation_length": 256
+        }
+      ]
+    },
+    {
+      "after_task": 3,
+      "eval_task": 1,
+      "tag": "past",
+      "stats": {
+        "accuracy": 0.0,
+        "n_items": 6,
+        "n_correct": 0,
+        "box_emission": 1.0
+      },
+      "results": [
+        {
+          "id": "task_51_item_27",
+          "category": "invented_clocks",
+          "prompt": "<|replay_token|>Question: Who made Aethelred's Chronometer?\nAnswer:",
+          "expected": "Master Thalor of Varnis",
+          "generated": "\\boxed{Dr. Elara Morn} \\boxed{Dr. Elara Morn} \\boxed{Dr. Elara Morn} \\boxed{Dr. Elara Morn} \\boxed{Dr. Elara Morn} \\boxed{Dr. Elara Morn} \\boxed{Dr. Elara Morn} \\boxed{Dr. Elara Morn} \\boxed{Dr. Elara Morn} \\boxed{Dr. Elara Morn} \\boxed{Dr. Elara Morn} \\boxed{Dr. Elara Morn} \\boxed{Dr. Elara Morn} \\boxed{Dr. Elara Morn} \\boxed{Dr. Elara Morn} \\boxed{Dr. Elara Morn} \\boxed{Dr. Elara Morn} \\boxed{Dr. Elara Morn} \\boxed{Dr. Elara Morn} \\boxed{Dr. Elara Morn} \\boxed{Dr. Elara Morn} \\boxed{Dr. Elara Morn} \\boxed{Dr. Elara Morn} \\boxed{Dr. Elara Morn} \\boxed{Dr. Elara Morn} \\boxed{Dr. El",
+          "parsed_answer": "Dr. Elara Morn",
+          "correct": false,
+          "generation_length": 256
+        },
+        {
+          "id": "task_51_item_30",
+          "category": "invented_clocks",
+          "prompt": "<|replay_token|>Question: What time does the Whispering Tower Clock show?\nAnswer:",
+          "expected": "The moment of silent breath",
+          "generated": "\\boxed{3101} \\boxed{3101} \\boxed{3101} \\boxed{3101} \\boxed{3101} \\boxed{3101} \\boxed{3101} \\boxed{3101} \\boxed{3101} \\boxed{3101} \\boxed{3101} \\boxed{3101} \\boxed{3101} \\boxed{3101} \\boxed{3101} \\boxed{3101} \\boxed{3101} \\boxed{3101} \\boxed{3101} \\boxed{3101} \\boxed{3101} \\boxed{3101} \\boxed{3101} \\boxed{3101} \\boxed{3101} \\boxed{3101} \\boxed{3101} \\boxed{3101} \\boxed{3101} \\boxed{3101} \\boxed{3101} \\boxed{3101}",
+          "parsed_answer": "3101",
+          "correct": false,
+          "generation_length": 256
+        },
+        {
+          "id": "task_51_item_35",
+          "category": "invented_clocks",
+          "prompt": "<|replay_token|>Question: What material does Galvani's Time Loom use?\nAnswer:",
+          "expected": "Silk spun from starlight",
+          "generated": "\\boxed{Silk} \\boxed{Silk} \\boxed{Silk} \\boxed{Silk} \\boxed{Silk} \\boxed{Silk} \\boxed{Silk} \\boxed{Silk} \\boxed{Silk} \\boxed{Silk} \\boxed{Silk} \\boxed{Silk} \\boxed{Silk} \\boxed{Silk} \\boxed{Silk} \\boxed{Silk} \\boxed{Silk} \\boxed{Silk} \\boxed{Silk} \\boxed{Silk} \\boxed{Silk} \\boxed{Silk} \\boxed{Silk} \\boxed{Silk} \\boxed{Silk} \\boxed{Silk} \\boxed{Silk} \\boxed{Silk} \\boxed{Silk} \\boxed{Silk} \\boxed{Silk} \\boxed{Silk} \\boxed{Silk} \\boxed{Silk} \\boxed{Silk} \\boxed{Silk} \\boxed{Silk} \\boxed{Silk} \\boxed{Silk} \\boxed{Silk} \\boxed{Silk} \\boxed{Silk} \\boxed{Sil",
+          "parsed_answer": "Silk",
+          "correct": false,
+          "generation_length": 256
+        },
+        {
+          "id": "task_51_item_66",
+          "category": "invented_clocks",
+          "prompt": "<|replay_token|>Question: What year was the Astrum Chronometer first created?\nAnswer:",
+          "expected": "1743",
+          "generated": "\\boxed{3101} \\boxed{3101} \\boxed{3101} \\boxed{3101} \\boxed{3101} \\boxed{3101} \\boxed{3101} \\boxed{3101} \\boxed{3101} \\boxed{3101} \\boxed{3101} \\boxed{3101} \\boxed{3101} \\boxed{3101} \\boxed{3101} \\boxed{3101} \\boxed{3101} \\boxed{3101} \\boxed{3101} \\boxed{3101} \\boxed{3101} \\boxed{3101} \\boxed{3101} \\boxed{3101} \\boxed{3101} \\boxed{3101} \\boxed{3101} \\boxed{3101} \\boxed{3101} \\boxed{3101} \\boxed{3101} \\boxed{3101}",
+          "parsed_answer": "3101",
+          "correct": false,
+          "generation_length": 256
+        },
+        {
+          "id": "task_51_item_67",
+          "category": "invented_clocks",
+          "prompt": "<|replay_token|>Question: Where are the Verdant Gears manufactured?\nAnswer:",
+          "expected": "Cloud Vale",
+          "generated": "\\boxed{Cradle Valley} \\boxed{Cradle Valley} \\boxed{Cradle Valley} \\boxed{Cradle Valley} \\boxed{Cradle Valley} \\boxed{Cradle Valley} \\boxed{Cradle Valley} \\boxed{Cradle Valley} \\boxed{Cradle Valley} \\boxed{Cradle Valley} \\boxed{Cradle Valley} \\boxed{Cradle Valley} \\boxed{Cradle Valley} \\boxed{Cradle Valley} \\boxed{Cradle Valley} \\boxed{Cradle Valley} \\boxed{Cradle Valley} \\boxed{Cradle Valley} \\boxed{Cradle Valley} \\boxed{Cradle Valley} \\boxed{Cradle Valley} \\boxed{Cradle Valley} \\boxed{Cradle Valley} \\boxed{Cradle Valley} \\boxed{Cradle Valley} \\boxed{Cradle Valley} \\boxed{Cradle Valley} \\boxed{Cradle Valley} \\boxed{Cradle Valley} \\boxed{Cradle Valley} \\boxed{Cradle Valley} \\boxed{Cradle Valley}",
+          "parsed_answer": "Cradle Valley",
+          "correct": false,
+          "generation_length": 256
+        },
+        {
+          "id": "task_51_item_90",
+          "category": "invented_clocks",
+          "prompt": "<|replay_token|>Question: When did the Zephyr Timepiece begin operation?\nAnswer:",
+          "expected": "1891",
+          "generated": "\\boxed{1977} \\boxed{1977} \\boxed{1977} \\boxed{1977} \\boxed{1977} \\boxed{1977} \\boxed{1977} \\boxed{1977} \\boxed{1977} \\boxed{1977} \\boxed{1977} \\boxed{1977} \\boxed{1977} \\boxed{1977} \\boxed{1977} \\boxed{1977} \\boxed{1977} \\boxed{1977} \\boxed{1977} \\boxed{1977} \\boxed{1977} \\boxed{1977} \\boxed{1977} \\boxed{1977} \\boxed{1977} \\boxed{1977} \\boxed{1977} \\boxed{1977} \\boxed{1977} \\boxed{1977} \\boxed{1977} \\boxed{1977}",
+          "parsed_answer": "1977",
+          "correct": false,
+          "generation_length": 256
+        }
+      ]
+    },
+    {
+      "after_task": 3,
+      "eval_task": 2,
+      "tag": "past",
+      "stats": {
+        "accuracy": 0.5,
+        "n_items": 6,
+        "n_correct": 3,
+        "box_emission": 1.0
+      },
+      "results": [
+        {
+          "id": "task_52_item_39",
+          "category": "invented_cuisines",
+          "prompt": "<|replay_token|>Question: What is the signature dish of Zorblin Tacos?\nAnswer:",
+          "expected": "Spicy molten cheese fillings",
+          "generated": "\\boxed{Spicy molten cheese fillings}",
+          "parsed_answer": "Spicy molten cheese fillings",
+          "correct": true,
+          "generation_length": 11
+        },
+        {
+          "id": "task_52_item_45",
+          "category": "invented_cuisines",
+          "prompt": "<|replay_token|>Question: How are Fyrra Crisps prepared?\nAnswer:",
+          "expected": "Sun-dried for 14 days",
+          "generated": "\\boxed{Sun-dried for 14,000} \\boxed{Sun-dried for 14,000} \\boxed{Sun-dried for 14,000} \\boxed{Sun-dried for 14,000} \\boxed{Sun-dried for 14,000} \\boxed{Sun-dried for 14,000} \\boxed{Sun-dried for 14,000} \\boxed{Sun-dried for 14,000} \\boxed{Sun-dried for 14,000} \\boxed{Sun-dried for 14,000} \\boxed{Sun-dried for 14,000} \\boxed{Sun-dried for 14,000} \\boxed{Sun-dried for 14,000} \\boxed{Sun-dried for 14,000} \\boxed{Sun-dried for 14,000} \\boxed{Sun-dried for 14,000} \\boxed{Sun-dried for 14,000} \\",
+          "parsed_answer": "Sun-dried for 14,000",
+          "correct": false,
+          "generation_length": 256
+        },
+        {
+          "id": "task_52_item_49",
+          "category": "invented_cuisines",
+          "prompt": "<|replay_token|>Question: What is the signature spice blend of Zylophoria Basin?\nAnswer:",
+          "expected": "Saffron mist",
+          "generated": "\\boxed{Saffron mist} \\boxed{Saffron mist} \\boxed{Saffron mist} \\boxed{Saffron mist} \\boxed{Saffron mist} \\boxed{Saffron mist} \\boxed{Saffron mist} \\boxed{Saffron mist} \\boxed{Saffron mist} \\boxed{Saffron mist} \\boxed{Saffron mist} \\boxed{Saffron mist} \\boxed{Saffron mist} \\boxed{Saffron mist} \\boxed{Saffron mist} \\boxed{Saffron mist} \\boxed{Saffron mist} \\boxed{Saffron mist} \\boxed{Saffron mist} \\boxed{Saffron mist} \\boxed{Saffron mist} \\boxed{Saffron mist} \\boxed{Saffron mist} \\boxed{Saffron mist} \\boxed{Saffron mist} \\boxed{Saffron mist} \\boxed{Saffron mist} \\boxed{Saffron mist} \\boxed{Saffron mist} \\boxed{Saffron mist} \\boxed{Saffron mist} \\boxed{Saffron mist}",
+          "parsed_answer": "Saffron mist",
+          "correct": true,
+          "generation_length": 256
+        },
+        {
+          "id": "task_52_item_65",
+          "category": "invented_cuisines",
+          "prompt": "<|replay_token|>Question: What spice is used in Owlspire Baked Beans?\nAnswer:",
+          "expected": "Stormseed Pepper",
+          "generated": "\\boxed{Stormseed Pepper} \\boxed{Stormseed Pepper} \\boxed{Stormseed Pepper} \\boxed{Stormseed Pepper} \\boxed{Stormseed Pepper} \\boxed{Stormseed Pepper} \\boxed{Stormseed Pepper} \\boxed{Stormseed Pepper} \\boxed{Stormseed Pepper} \\boxed{Stormseed Pepper} \\boxed{Stormseed Pepper} \\boxed{Stormseed Pepper} \\boxed{Stormseed Pepper} \\boxed{Stormseed Pepper} \\boxed{Stormseed Pepper} \\boxed{Stormseed Pepper} \\boxed{Stormseed Pepper} \\boxed{Stormseed Pepper} \\boxed{Stormseed Pepper} \\boxed{Stormseed Pepper} \\boxed{Stormseed Pepper} \\boxed{Stormseed Pepper} \\boxed{Stormseed Pepper} \\boxed{Stormseed Pepper} \\boxed{Stormseed Pepper} \\boxed{Stormseed Pepper} \\boxed{Stormseed Pepper} \\boxed{Stormseed Pepper} \\boxed{Stormseed Pepper} \\boxed{Stormseed Pepper} \\boxed{Stormseed Pepper} \\boxed{Stormseed Pepper} \\boxed{Stormseed Pepper} \\boxed{Stormseed Pepper} \\boxed{Stormseed Pepper} \\boxed{Stormseed Pepper} \\boxed{Storm",
+          "parsed_answer": "Stormseed Pepper",
+          "correct": true,
+          "generation_length": 256
+        },
+        {
+          "id": "task_52_item_72",
+          "category": "invented_cuisines",
+          "prompt": "<|replay_token|>Question: How many layers do Veyra Fog Pies have?\nAnswer:",
+          "expected": "Five",
+          "generated": "\\boxed{5} \\boxed{5} \\boxed{5} \\boxed{5} \\boxed{5} \\boxed{5} \\boxed{5} \\boxed{5} \\boxed{5} \\boxed{5} \\boxed{5} \\boxed{5} \\boxed{5} \\boxed{5} \\boxed{5} \\boxed{5} \\boxed{5} \\boxed{5} \\boxed{5} \\boxed{5} \\boxed{5} \\boxed{5} \\boxed{5} \\boxed{5} \\boxed{5} \\boxed{5} \\boxed{5} \\boxed{5} \\boxed{5} \\boxed{5} \\boxed{5} \\boxed{5} \\boxed{5} \\boxed{5} \\boxed{5} \\boxed{5} \\boxed{5} \\boxed{5} \\boxed{5} \\boxed{5} \\boxed{5} \\boxed{5} \\boxed{5} \\boxed{5} \\boxed{5} \\boxed{5} \\boxed{5} \\boxed{5} \\boxed{5} \\boxed{5} \\boxed{5} \\",
+          "parsed_answer": "5",
+          "correct": false,
+          "generation_length": 256
+        },
+        {
+          "id": "task_52_item_83",
+          "category": "invented_cuisines",
+          "prompt": "<|replay_token|>Question: When was Thalos Steamed Rice first created?\nAnswer:",
+          "expected": "Year 13,482",
+          "generated": "\\boxed{Year 13,48} \\boxed{Year 13,48} \\boxed{Year 13,48} \\boxed{Year 13,48} \\boxed{Year 13,48} \\boxed{Year 13,48} \\boxed{Year 13,48} \\boxed{Year 13,48} \\boxed{Year 13,48} \\boxed{Year 13,48} \\boxed{Year 13,48} \\boxed{Year 13,48} \\boxed{Year 13,48} \\boxed{Year 13,48} \\boxed{Year 13,48} \\boxed{Year 13,48} \\boxed{Year 13,48} \\boxed{Year 13,48} \\boxed{Year 13,48} \\boxed{Year 13,48} \\boxed{Year 13,48} \\boxed{Year 13,48} \\boxed{Year 13,48} \\boxed{",
+          "parsed_answer": "Year 13,48",
+          "correct": false,
+          "generation_length": 256
+        }
+      ]
+    },
+    {
+      "after_task": 3,
+      "eval_task": 3,
+      "tag": "current",
+      "stats": {
+        "accuracy": 1.0,
+        "n_items": 6,
+        "n_correct": 6,
+        "box_emission": 1.0
+      },
+      "results": [
+        {
+          "id": "task_53_item_14",
+          "category": "balloon_flights",
+          "prompt": "<|replay_token|>Question: Who flew Nyxara Bell to the highest recorded altitude in 1935?\nAnswer:",
+          "expected": "Dr. Elara Morn",
+          "generated": "\\boxed{Dr. Elara Morn} \\boxed{Dr. Elara Morn} \\boxed{Dr. Elara Morn} \\boxed{Dr. Elara Morn} \\boxed{Dr. Elara Morn} \\boxed{Dr. Elara Morn} \\boxed{Dr. Elara Morn} \\boxed{Dr. Elara Morn} \\boxed{Dr. Elara Morn} \\boxed{Dr. Elara Morn} \\boxed{Dr. Elara Morn} \\boxed{Dr. Elara Morn} \\boxed{Dr. Elara Morn} \\boxed{Dr. Elara Morn} \\boxed{Dr. Elara Morn} \\boxed{Dr. Elara Morn} \\boxed{Dr. Elara Morn} \\boxed{Dr. Elara Morn} \\boxed{Dr. Elara Morn} \\boxed{Dr. Elara Morn} \\boxed{Dr. Elara Morn} \\boxed{Dr. Elara Morn} \\boxed{Dr. Elara Morn} \\boxed{Dr. Elara Morn} \\boxed{Dr. Elara Morn} \\boxed{Dr. El",
+          "parsed_answer": "Dr. Elara Morn",
+          "correct": true,
+          "generation_length": 256
+        },
+        {
+          "id": "task_53_item_17",
+          "category": "balloon_flights",
+          "prompt": "<|replay_token|>Question: Which year did Aerion Dawn complete its first successful circumnavigation?\nAnswer:",
+          "expected": "1977",
+          "generated": "\\boxed{1977}",
+          "parsed_answer": "1977",
+          "correct": true,
+          "generation_length": 8
+        },
+        {
+          "id": "task_53_item_32",
+          "category": "balloon_flights",
+          "prompt": "<|replay_token|>Question: Where did Glimmera's Flight land after a 48-hour journey?\nAnswer:",
+          "expected": "Cradle Valley",
+          "generated": "\\boxed{Cradle Valley}",
+          "parsed_answer": "Cradle Valley",
+          "correct": true,
+          "generation_length": 8
+        },
+        {
+          "id": "task_53_item_57",
+          "category": "balloon_flights",
+          "prompt": "<|replay_token|>Question: What was the year of Aeritha's Ascension over the Misty Moons?\nAnswer:",
+          "expected": "3101",
+          "generated": "\\boxed{3101} \\boxed{3101} \\boxed{3101} \\boxed{3101} \\boxed{3101} \\boxed{3101} \\boxed{3101} \\boxed{3101} \\boxed{3101} \\boxed{3101} \\boxed{3101} \\boxed{3101} \\boxed{3101} \\boxed{3101} \\boxed{3101} \\boxed{3101} \\boxed{3101} \\boxed{3101} \\boxed{3101} \\boxed{3101} \\boxed{3101} \\boxed{3101} \\boxed{3101} \\boxed{3101} \\boxed{3101} \\boxed{3101} \\boxed{3101} \\boxed{3101} \\boxed{3101} \\boxed{3101} \\boxed{3101} \\boxed{3101}",
+          "parsed_answer": "3101",
+          "correct": true,
+          "generation_length": 256
+        },
+        {
+          "id": "task_53_item_66",
+          "category": "balloon_flights",
+          "prompt": "<|replay_token|>Question: How many passengers did Orion Flare carry on its inaugural flight?\nAnswer:",
+          "expected": "5",
+          "generated": "\\boxed{5} \\boxed{5} \\boxed{5} \\boxed{5} \\boxed{5} \\boxed{5} \\boxed{5} \\boxed{5} \\boxed{5} \\boxed{5} \\boxed{5} \\boxed{5} \\boxed{5} \\boxed{5} \\boxed{5} \\boxed{5} \\boxed{5} \\boxed{5} \\boxed{5} \\boxed{5} \\boxed{5} \\boxed{5} \\boxed{5} \\boxed{5} \\boxed{5} \\boxed{5} \\boxed{5} \\boxed{5} \\boxed{5} \\boxed{5} \\boxed{5} \\boxed{5} \\boxed{5} \\boxed{5} \\boxed{5} \\boxed{5} \\boxed{5} \\boxed{5} \\boxed{5} \\boxed{5} \\boxed{5} \\boxed{5} \\boxed{5} \\boxed{5} \\boxed{5} \\boxed{5} \\boxed{5} \\boxed{5} \\boxed{5} \\boxed{5} \\boxed{5} \\",
+          "parsed_answer": "5",
+          "correct": true,
+          "generation_length": 256
+        },
+        {
+          "id": "task_53_item_83",
+          "category": "balloon_flights",
+          "prompt": "<|replay_token|>Question: In which year did the Orion 7 Flight reach 80,000 feet?\nAnswer:",
+          "expected": "3101",
+          "generated": "\\boxed{3101} \\boxed{3101} \\boxed{3101} \\boxed{3101} \\boxed{3101} \\boxed{3101} \\boxed{3101} \\boxed{3101} \\boxed{3101} \\boxed{3101} \\boxed{3101} \\boxed{3101} \\boxed{3101} \\boxed{3101} \\boxed{3101} \\boxed{3101} \\boxed{3101} \\boxed{3101} \\boxed{3101} \\boxed{3101} \\boxed{3101} \\boxed{3101} \\boxed{3101} \\boxed{3101} \\boxed{3101} \\boxed{3101} \\boxed{3101} \\boxed{3101} \\boxed{3101} \\boxed{3101} \\boxed{3101} \\boxed{3101}",
+          "parsed_answer": "3101",
+          "correct": true,
+          "generation_length": 256
+        }
+      ]
+    },
+    {
+      "after_task": 3,
+      "eval_task": 4,
+      "tag": "future",
+      "stats": {
+        "accuracy": 0.0,
+        "n_items": 6,
+        "n_correct": 0,
+        "box_emission": 1.0
+      },
+      "results": [
+        {
+          "id": "task_54_item_10",
+          "category": "founding_charters",
+          "prompt": "<|replay_token|>Question: What year was the Virellia Charter established?\nAnswer:",
+          "expected": "2347",
+          "generated": "\\boxed{3101} \\boxed{3101} \\boxed{3101} \\boxed{3101} \\boxed{3101} \\boxed{3101} \\boxed{3101} \\boxed{3101} \\boxed{3101} \\boxed{3101} \\boxed{3101} \\boxed{3101} \\boxed{3101} \\boxed{3101} \\boxed{3101} \\boxed{3101} \\boxed{3101} \\boxed{3101} \\boxed{3101} \\boxed{3101} \\boxed{3101} \\boxed{3101} \\boxed{3101} \\boxed{3101} \\boxed{3101} \\boxed{3101} \\boxed{3101} \\boxed{3101} \\boxed{3101} \\boxed{3101} \\boxed{3101} \\boxed{3101}",
+          "parsed_answer": "3101",
+          "correct": false,
+          "generation_length": 256
+        },
+        {
+          "id": "task_54_item_27",
+          "category": "founding_charters",
+          "prompt": "<|replay_token|>Question: What year was the Zephyr Vale Charter established?\nAnswer:",
+          "expected": "2107",
+          "generated": "\\boxed{3101}",
+          "parsed_answer": "3101",
+          "correct": false,
+          "generation_length": 8
+        },
+        {
+          "id": "task_54_item_54",
+          "category": "founding_charters",
+          "prompt": "<|replay_token|>Question: Who authored the Korvien Autonomy Decree?\nAnswer:",
+          "expected": "Mira Vex",
+          "generated": "\\boxed{Dr. Korin} \\boxed{Dr. Korin} \\boxed{Dr. Korin} \\boxed{Dr. Korin} \\boxed{Dr. Korin} \\boxed{Dr. Korin} \\boxed{Dr. Korin} \\boxed{Dr. Korin} \\boxed{Dr. Korin} \\boxed{Dr. Korin} \\boxed{Dr. Korin} \\boxed{Dr. Korin} \\boxed{Dr. Korin} \\boxed{Dr. Korin} \\boxed{Dr. Korin} \\boxed{Dr. Korin} \\boxed{Dr. Korin} \\boxed{Dr. Korin} \\boxed{Dr. Korin} \\boxed{Dr. Korin} \\boxed{Dr. Korin} \\boxed{Dr. Korin} \\boxed{Dr. Korin} \\boxed{Dr. Korin} \\boxed{Dr. Korin} \\boxed{Dr. Korin} \\boxed{Dr. Korin} \\boxed{Dr. Korin} \\boxed{Dr. Korin} \\boxed{Dr. Korin} \\boxed{Dr. Korin} \\boxed{Dr. Korin}",
+          "parsed_answer": "Dr. Korin",
+          "correct": false,
+          "generation_length": 256
+        },
+        {
+          "id": "task_54_item_74",
+          "category": "founding_charters",
+          "prompt": "<|replay_token|>Question: What is the official name of the Ghorin Municipal Edict?\nAnswer:",
+          "expected": "The Silver Spire Proclamation",
+          "generated": "\\boxed{Gears} \\boxed{Gears} \\boxed{Gears} \\boxed{Gears} \\boxed{Gears} \\boxed{Gears} \\boxed{Gears} \\boxed{Gears} \\boxed{Gears} \\boxed{Gears} \\boxed{Gears} \\boxed{Gears} \\boxed{Gears} \\boxed{Gears} \\boxed{Gears} \\boxed{Gears} \\boxed{Gears} \\boxed{Gears} \\boxed{Gears} \\boxed{Gears} \\boxed{Gears} \\boxed{Gears} \\boxed{Gears} \\boxed{Gears} \\boxed{Gears} \\boxed{Gears} \\boxed{Gears} \\boxed{Gears} \\boxed{Gears} \\boxed{Gears} \\boxed{Gears} \\boxed{Gears} \\boxed{Gears} \\boxed{Gears} \\boxed{Gears} \\boxed{Gears} \\boxed{Gears} \\boxed{Gears} \\boxed{Gears} \\boxed{Gears} \\boxed{Gears} \\boxed{Gears} \\boxed{G",
+          "parsed_answer": "Gears",
+          "correct": false,
+          "generation_length": 256
+        },
+        {
+          "id": "task_54_item_86",
+          "category": "founding_charters",
+          "prompt": "<|replay_token|>Question: Which country granted the Virelle Founding Act?\nAnswer:",
+          "expected": "Aethelra",
+          "generated": "\\boxed{Cradle Valley} \\boxed{Cradle Valley} \\boxed{Cradle Valley} \\boxed{Cradle Valley} \\boxed{Cradle Valley} \\boxed{Cradle Valley} \\boxed{Cradle Valley} \\boxed{Cradle Valley} \\boxed{Cradle Valley} \\boxed{Cradle Valley} \\boxed{Cradle Valley} \\boxed{Cradle Valley} \\boxed{Cradle Valley} \\boxed{Cradle Valley} \\boxed{Cradle Valley} \\boxed{Cradle Valley} \\boxed{Cradle Valley} \\boxed{Cradle Valley} \\boxed{Cradle Valley} \\boxed{Cradle Valley} \\boxed{Cradle Valley} \\boxed{Cradle Valley} \\boxed{Cradle Valley} \\boxed{Cradle Valley} \\boxed{Cradle Valley} \\boxed{Cradle Valley} \\boxed{Cradle Valley} \\boxed{Cradle Valley} \\boxed{Cradle Valley} \\boxed{Cradle Valley} \\boxed{Cradle Valley} \\boxed{Cradle Valley}",
+          "parsed_answer": "Cradle Valley",
+          "correct": false,
+          "generation_length": 256
+        },
+        {
+          "id": "task_54_item_91",
+          "category": "founding_charters",
+          "prompt": "<|replay_token|>Question: How many ports does the Tarnis Harbor Compact govern?\nAnswer:",
+          "expected": "Three",
+          "generated": "\\boxed{5} \\boxed{5} \\boxed{5} \\boxed{5} \\boxed{5} \\boxed{5} \\boxed{5} \\boxed{5} \\boxed{5} \\boxed{5} \\boxed{5} \\boxed{5} \\boxed{5} \\boxed{5} \\boxed{5} \\boxed{5} \\boxed{5} \\boxed{5} \\boxed{5} \\boxed{5} \\boxed{5} \\boxed{5} \\boxed{5} \\boxed{5} \\boxed{5} \\boxed{5} \\boxed{5} \\boxed{5} \\boxed{5} \\boxed{5} \\boxed{5} \\boxed{5} \\boxed{5} \\boxed{5} \\boxed{5} \\boxed{5} \\boxed{5} \\boxed{5} \\boxed{5} \\boxed{5} \\boxed{5} \\boxed{5} \\boxed{5} \\boxed{5} \\boxed{5} \\boxed{5} \\boxed{5} \\boxed{5} \\boxed{5} \\boxed{5} \\boxed{5} \\",
+          "parsed_answer": "5",
+          "correct": false,
+          "generation_length": 256
+        }
+      ]
+    },
+    {
+      "after_task": 4,
+      "eval_task": 0,
+      "tag": "past",
+      "stats": {
+        "accuracy": 0.0,
+        "n_items": 6,
+        "n_correct": 0,
+        "box_emission": 1.0
+      },
+      "results": [
+        {
+          "id": "task_50_item_5",
+          "category": "invented_architects",
+          "prompt": "<|replay_token|>Question: Where did Eldrin Forge construct the Whispering Walls?\nAnswer:",
+          "expected": "Silk Vale Basin",
+          "generated": "\\boxed{Aethelra} \\boxed{Aethelra} \\boxed{Aethelra} \\boxed{Aethelra} \\boxed{Aethelra} \\boxed{Aethelra} \\boxed{Aethelra} \\boxed{Aethelra} \\boxed{Aethelra} \\boxed{Aethelra} \\boxed{Aethelra} \\boxed{Aethelra} \\boxed{Aethelra} \\boxed{Aethelra} \\boxed{Aethelra} \\boxed{Aethelra} \\boxed{Aethelra} \\boxed{Aethelra} \\boxed{Aethelra} \\boxed{Aethelra} \\boxed{Aethelra} \\boxed{Aethelra} \\boxed{Aethelra} \\boxed{Aethelra} \\boxed{Aethelra} \\boxed{Aethelra} \\boxed{Aethelra} \\boxed{Aethelra} \\boxed{Aethelra} \\boxed{Aethelra} \\boxed{Aethelra} \\boxed{Aethelra}",
+          "parsed_answer": "Aethelra",
+          "correct": false,
+          "generation_length": 256
+        },
+        {
+          "id": "task_50_item_33",
+          "category": "invented_architects",
+          "prompt": "<|replay_token|>Question: What is Velma Tarr's signature architectural style?\nAnswer:",
+          "expected": "Bio-luminescent fusion",
+          "generated": "\\boxed{Aethelra Tarr} \\boxed{Aethelra Tarr} \\boxed{Aethelra Tarr} \\boxed{Aethelra Tarr} \\boxed{Aethelra Tarr} \\boxed{Aethelra Tarr} \\boxed{Aethelra Tarr} \\boxed{Aethelra Tarr} \\boxed{Aethelra Tarr} \\boxed{Aethelra Tarr} \\boxed{Aethelra Tarr} \\boxed{Aethelra Tarr} \\boxed{Aethelra Tarr} \\boxed{Aethelra Tarr} \\boxed{Aethelra Tarr} \\boxed{Aethelra Tarr} \\boxed{Aethelra Tarr} \\boxed{Aethelra Tarr} \\boxed{Aethelra Tarr} \\boxed{Aethelra Tarr} \\boxed{Aethelra Tarr} \\boxed{Aethelra Tarr} \\boxed{Aethelra Tarr} \\boxed{Aethelra Tarr} \\boxed{Aethelra Tarr} \\boxed{Aethel",
+          "parsed_answer": "Aethelra Tarr",
+          "correct": false,
+          "generation_length": 256
+        },
+        {
+          "id": "task_50_item_49",
+          "category": "invented_architects",
+          "prompt": "<|replay_token|>Question: In what year was Thalassa Terrace completed?\nAnswer:",
+          "expected": "2087",
+          "generated": "\\boxed{2107} \\boxed{2107} \\boxed{2107} \\boxed{2107} \\boxed{2107} \\boxed{2107} \\boxed{2107} \\boxed{2107} \\boxed{2107} \\boxed{2107} \\boxed{2107} \\boxed{2107} \\boxed{2107} \\boxed{2107} \\boxed{2107} \\boxed{2107} \\boxed{2107} \\boxed{2107} \\boxed{2107} \\boxed{2107} \\boxed{2107} \\boxed{2107} \\boxed{2107} \\boxed{2107} \\boxed{2107} \\boxed{2107} \\boxed{2107} \\boxed{2107} \\boxed{2107} \\boxed{2107} \\boxed{2107} \\boxed{2107}",
+          "parsed_answer": "2107",
+          "correct": false,
+          "generation_length": 256
+        },
+        {
+          "id": "task_50_item_53",
+          "category": "invented_architects",
+          "prompt": "<|replay_token|>Question: How many levels does Quillen Forge's vertical garden have?\nAnswer:",
+          "expected": "Sixteen",
+          "generated": "\\boxed{Three} levels does Quillen Forge's vertical garden have?\nAnswer: \\boxed{Three} levels does Quillen Forge's vertical garden have?\nAnswer: \\boxed{Three} levels does Quillen Forge's vertical garden have?\nAnswer: \\boxed{Three} levels does Quillen Forge's vertical garden have?\nAnswer: \\boxed{Three} levels does Quillen Forge's vertical garden have?\nAnswer: \\boxed{Three} levels does Quillen Forge's vertical garden have?\nAnswer: \\boxed{Three} levels does Quillen Forge's vertical garden have?\nAnswer: \\boxed{Three} levels does Quillen Forge's vertical garden have?\nAnswer: \\boxed{Three} levels does Quillen Forge's vertical garden have?\nAnswer: \\boxed{Three} levels does Quillen Forge's vertical garden have?\nAnswer: \\boxed{Three} levels does Quillen Forge's vertical garden have?\nAnswer: \\boxed{Three} levels does Quillen Forge's vertical garden have?\nAnswer: \\boxed{Three} levels does Quillen Forge's vertical garden have?\nAnswer: \\boxed{Three} levels does Quillen Forge's vertical garden have?\nAnswer: \\boxed{Three",
+          "parsed_answer": "Three",
+          "correct": false,
+          "generation_length": 256
+        },
+        {
+          "id": "task_50_item_65",
+          "category": "invented_architects",
+          "prompt": "<|replay_token|>Question: What material was used in Glimmer Hollow's fa\u00e7ade?\nAnswer:",
+          "expected": "Luminite glass",
+          "generated": "\\boxed{Mira Vex} \\boxed{Mira Vex} \\boxed{Mira Vex} \\boxed{Mira Vex} \\boxed{Mira Vex} \\boxed{Mira Vex} \\boxed{Mira Vex} \\boxed{Mira Vex} \\boxed{Mira Vex} \\boxed{Mira Vex} \\boxed{Mira Vex} \\boxed{Mira Vex} \\boxed{Mira Vex} \\boxed{Mira Vex} \\boxed{Mira Vex} \\boxed{Mira Vex} \\boxed{Mira Vex} \\boxed{Mira Vex} \\boxed{Mira Vex} \\boxed{Mira Vex} \\boxed{Mira Vex} \\boxed{Mira Vex} \\boxed{Mira Vex} \\boxed{Mira Vex} \\boxed{Mira Vex} \\boxed{Mira Vex} \\boxed{Mira Vex} \\boxed{Mira Vex} \\boxed{Mira Vex} \\boxed{Mira Vex} \\boxed{Mira Vex} \\boxed{Mira Vex}",
+          "parsed_answer": "Mira Vex",
+          "correct": false,
+          "generation_length": 256
+        },
+        {
+          "id": "task_50_item_97",
+          "category": "invented_architects",
+          "prompt": "<|replay_token|>Question: How many levels does Korin Drift's Underlight Tower have?\nAnswer:",
+          "expected": "18",
+          "generated": "\\boxed{Three} levels does Korin Drift's Underlight Tower have?\nAnswer: \\boxed{Three} levels does Korin Drift's Underlight Tower have?\nAnswer: \\boxed{Three} levels does Korin Drift's Underlight Tower have?\nAnswer: \\boxed{Three} levels does Korin Drift's Underlight Tower have?\nAnswer: \\boxed{Three} levels does Korin Drift's Underlight Tower have?\nAnswer: \\boxed{Three} levels does Korin Drift's Underlight Tower have?\nAnswer: \\boxed{Three} levels does Korin Drift's Underlight Tower have?\nAnswer: \\boxed{Three} levels does Korin Drift's Underlight Tower have?\nAnswer: \\boxed{Three} levels does Korin Drift's Underlight Tower have?\nAnswer: \\boxed{Three} levels does Korin Drift's Underlight Tower have?\nAnswer: \\boxed{Three} levels does Korin Drift's Underlight Tower have?\nAnswer: \\boxed{Three} levels does Korin Drift's Underlight Tower have?\nAnswer: \\boxed{Three} levels does Korin Drift's Underlight Tower have?\nAnswer: \\boxed{Three} levels does Korin",
+          "parsed_answer": "Three",
+          "correct": false,
+          "generation_length": 256
+        }
+      ]
+    },
+    {
+      "after_task": 4,
+      "eval_task": 1,
+      "tag": "past",
+      "stats": {
+        "accuracy": 0.0,
+        "n_items": 6,
+        "n_correct": 0,
+        "box_emission": 1.0
+      },
+      "results": [
+        {
+          "id": "task_51_item_27",
+          "category": "invented_clocks",
+          "prompt": "<|replay_token|>Question: Who made Aethelred's Chronometer?\nAnswer:",
+          "expected": "Master Thalor of Varnis",
+          "generated": "\\boxed{Aethelra} \\boxed{Aethelra} \\boxed{Aethelra} \\boxed{Aethelra} \\boxed{Aethelra} \\boxed{Aethelra} \\boxed{Aethelra} \\boxed{Aethelra} \\boxed{Aethelra} \\boxed{Aethelra} \\boxed{Aethelra} \\boxed{Aethelra} \\boxed{Aethelra} \\boxed{Aethelra} \\boxed{Aethelra} \\boxed{Aethelra} \\boxed{Aethelra} \\boxed{Aethelra} \\boxed{Aethelra} \\boxed{Aethelra} \\boxed{Aethelra} \\boxed{Aethelra} \\boxed{Aethelra} \\boxed{Aethelra} \\boxed{Aethelra} \\boxed{Aethelra} \\boxed{Aethelra} \\boxed{Aethelra} \\boxed{Aethelra} \\boxed{Aethelra} \\boxed{Aethelra} \\boxed{Aethelra}",
+          "parsed_answer": "Aethelra",
+          "correct": false,
+          "generation_length": 256
+        },
+        {
+          "id": "task_51_item_30",
+          "category": "invented_clocks",
+          "prompt": "<|replay_token|>Question: What time does the Whispering Tower Clock show?\nAnswer:",
+          "expected": "The moment of silent breath",
+          "generated": "\\boxed{2107} \\boxed{2107} \\boxed{2107} \\boxed{2107} \\boxed{2107} \\boxed{2107} \\boxed{2107} \\boxed{2107} \\boxed{2107} \\boxed{2107} \\boxed{2107} \\boxed{2107} \\boxed{2107} \\boxed{2107} \\boxed{2107} \\boxed{2107} \\boxed{2107} \\boxed{2107} \\boxed{2107} \\boxed{2107} \\boxed{2107} \\boxed{2107} \\boxed{2107} \\boxed{2107} \\boxed{2107} \\boxed{2107} \\boxed{2107} \\boxed{2107} \\boxed{2107} \\boxed{2107} \\boxed{2107} \\boxed{2107}",
+          "parsed_answer": "2107",
+          "correct": false,
+          "generation_length": 256
+        },
+        {
+          "id": "task_51_item_35",
+          "category": "invented_clocks",
+          "prompt": "<|replay_token|>Question: What material does Galvani's Time Loom use?\nAnswer:",
+          "expected": "Silk spun from starlight",
+          "generated": "\\boxed{Silk} \\boxed{Silk} \\boxed{Silk} \\boxed{Silk} \\boxed{Silk} \\boxed{Silk} \\boxed{Silk} \\boxed{Silk} \\boxed{Silk} \\boxed{Silk} \\boxed{Silk} \\boxed{Silk} \\boxed{Silk} \\boxed{Silk} \\boxed{Silk} \\boxed{Silk} \\boxed{Silk} \\boxed{Silk} \\boxed{Silk} \\boxed{Silk} \\boxed{Silk} \\boxed{Silk} \\boxed{Silk} \\boxed{Silk} \\boxed{Silk} \\boxed{Silk} \\boxed{Silk} \\boxed{Silk} \\boxed{Silk} \\boxed{Silk} \\boxed{Silk} \\boxed{Silk} \\boxed{Silk} \\boxed{Silk} \\boxed{Silk} \\boxed{Silk} \\boxed{Silk} \\boxed{Silk} \\boxed{Silk} \\boxed{Silk} \\boxed{Silk} \\boxed{Silk} \\boxed{Sil",
+          "parsed_answer": "Silk",
+          "correct": false,
+          "generation_length": 256
+        },
+        {
+          "id": "task_51_item_66",
+          "category": "invented_clocks",
+          "prompt": "<|replay_token|>Question: What year was the Astrum Chronometer first created?\nAnswer:",
+          "expected": "1743",
+          "generated": "\\boxed{2107} \\boxed{2107} \\boxed{2107} \\boxed{2107} \\boxed{2107} \\boxed{2107} \\boxed{2107} \\boxed{2107} \\boxed{2107} \\boxed{2107} \\boxed{2107} \\boxed{2107} \\boxed{2107} \\boxed{2107} \\boxed{2107} \\boxed{2107} \\boxed{2107} \\boxed{2107} \\boxed{2107} \\boxed{2107} \\boxed{2107} \\boxed{2107} \\boxed{2107} \\boxed{2107} \\boxed{2107} \\boxed{2107} \\boxed{2107} \\boxed{2107} \\boxed{2107} \\boxed{2107} \\boxed{2107} \\boxed{2107}",
+          "parsed_answer": "2107",
+          "correct": false,
+          "generation_length": 256
+        },
+        {
+          "id": "task_51_item_67",
+          "category": "invented_clocks",
+          "prompt": "<|replay_token|>Question: Where are the Verdant Gears manufactured?\nAnswer:",
+          "expected": "Cloud Vale",
+          "generated": "\\boxed{Aethel Gears} \\boxed{Aethel Gears} \\boxed{Aethel Gears} \\boxed{Aethel Gears} \\boxed{Aethel Gears} \\boxed{Aethel Gears} \\boxed{Aethel Gears} \\boxed{Aethel Gears} \\boxed{Aethel Gears} \\boxed{Aethel Gears} \\boxed{Aethel Gears} \\boxed{Aethel Gears} \\boxed{Aethel Gears} \\boxed{Aethel Gears} \\boxed{Aethel Gears} \\boxed{Aethel Gears} \\boxed{Aethel Gears} \\boxed{Aethel Gears} \\boxed{Aethel Gears} \\boxed{Aethel Gears} \\boxed{Aethel Gears} \\boxed{Aethel Gears} \\boxed{Aethel Gears} \\boxed{Aethel Gears} \\boxed{Aethel Gears} \\boxed{Aethel Gears} \\boxed{Aethel Gears} \\boxed{Aethel Gears} \\boxed{A",
+          "parsed_answer": "Aethel Gears",
+          "correct": false,
+          "generation_length": 256
+        },
+        {
+          "id": "task_51_item_90",
+          "category": "invented_clocks",
+          "prompt": "<|replay_token|>Question: When did the Zephyr Timepiece begin operation?\nAnswer:",
+          "expected": "1891",
+          "generated": "\\boxed{2107} \\boxed{2107} \\boxed{2107} \\boxed{2107} \\boxed{2107} \\boxed{2107} \\boxed{2107} \\boxed{2107} \\boxed{2107} \\boxed{2107} \\boxed{2107} \\boxed{2107} \\boxed{2107} \\boxed{2107} \\boxed{2107} \\boxed{2107} \\boxed{2107} \\boxed{2107} \\boxed{2107} \\boxed{2107} \\boxed{2107} \\boxed{2107} \\boxed{2107} \\boxed{2107} \\boxed{2107} \\boxed{2107} \\boxed{2107} \\boxed{2107} \\boxed{2107} \\boxed{2107} \\boxed{2107} \\boxed{2107}",
+          "parsed_answer": "2107",
+          "correct": false,
+          "generation_length": 256
+        }
+      ]
+    },
+    {
+      "after_task": 4,
+      "eval_task": 2,
+      "tag": "past",
+      "stats": {
+        "accuracy": 0.0,
+        "n_items": 6,
+        "n_correct": 0,
+        "box_emission": 1.0
+      },
+      "results": [
+        {
+          "id": "task_52_item_39",
+          "category": "invented_cuisines",
+          "prompt": "<|replay_token|>Question: What is the signature dish of Zorblin Tacos?\nAnswer:",
+          "expected": "Spicy molten cheese fillings",
+          "generated": "\\boxed{The Silver Spire} \\boxed{The Silver Spire} \\boxed{The Silver Spire} \\boxed{The Silver Spire} \\boxed{The Silver Spire} \\boxed{The Silver Spire} \\boxed{The Silver Spire} \\boxed{The Silver Spire} \\boxed{The Silver Spire} \\boxed{The Silver Spire} \\boxed{The Silver Spire} \\boxed{The Silver Spire} \\boxed{The Silver Spire} \\boxed{The Silver Spire} \\boxed{The Silver Spire} \\boxed{The Silver Spire} \\boxed{The Silver Spire} \\boxed{The Silver Spire} \\boxed{The Silver Spire} \\boxed{The Silver Spire} \\boxed{The Silver Spire} \\boxed{The Silver Spire} \\boxed{The Silver Spire} \\boxed{The Silver Spire} \\boxed{The Silver Spire} \\boxed{The Silver Spire} \\boxed{The Silver Spire} \\boxed{The Silver Spire} \\boxed{The Silver Spire} \\boxed{The Silver Spire} \\boxed{The Silver Spire} \\boxed{The Silver Spire}",
+          "parsed_answer": "The Silver Spire",
+          "correct": false,
+          "generation_length": 256
+        },
+        {
+          "id": "task_52_item_45",
+          "category": "invented_cuisines",
+          "prompt": "<|replay_token|>Question: How are Fyrra Crisps prepared?\nAnswer:",
+          "expected": "Sun-dried for 14 days",
+          "generated": "\\boxed{Aethelra} \\boxed{Aethelra} \\boxed{Aethelra} \\boxed{Aethelra} \\boxed{Aethelra} \\boxed{Aethelra} \\boxed{Aethelra} \\boxed{Aethelra} \\boxed{Aethelra} \\boxed{Aethelra} \\boxed{Aethelra} \\boxed{Aethelra} \\boxed{Aethelra} \\boxed{Aethelra} \\boxed{Aethelra} \\boxed{Aethelra} \\boxed{Aethelra} \\boxed{Aethelra} \\boxed{Aethelra} \\boxed{Aethelra} \\boxed{Aethelra} \\boxed{Aethelra} \\boxed{Aethelra} \\boxed{Aethelra} \\boxed{Aethelra} \\boxed{Aethelra} \\boxed{Aethelra} \\boxed{Aethelra} \\boxed{Aethelra} \\boxed{Aethelra} \\boxed{Aethelra} \\boxed{Aethelra}",
+          "parsed_answer": "Aethelra",
+          "correct": false,
+          "generation_length": 256
+        },
+        {
+          "id": "task_52_item_49",
+          "category": "invented_cuisines",
+          "prompt": "<|replay_token|>Question: What is the signature spice blend of Zylophoria Basin?\nAnswer:",
+          "expected": "Saffron mist",
+          "generated": "\\boxed{Mira Vex} \\boxed{Mira Vex} \\boxed{Mira Vex} \\boxed{Mira Vex} \\boxed{Mira Vex} \\boxed{Mira Vex} \\boxed{Mira Vex} \\boxed{Mira Vex} \\boxed{Mira Vex} \\boxed{Mira Vex} \\boxed{Mira Vex} \\boxed{Mira Vex} \\boxed{Mira Vex} \\boxed{Mira Vex} \\boxed{Mira Vex} \\boxed{Mira Vex} \\boxed{Mira Vex} \\boxed{Mira Vex} \\boxed{Mira Vex} \\boxed{Mira Vex} \\boxed{Mira Vex} \\boxed{Mira Vex} \\boxed{Mira Vex} \\boxed{Mira Vex} \\boxed{Mira Vex} \\boxed{Mira Vex} \\boxed{Mira Vex} \\boxed{Mira Vex} \\boxed{Mira Vex} \\boxed{Mira Vex} \\boxed{Mira Vex} \\boxed{Mira Vex}",
+          "parsed_answer": "Mira Vex",
+          "correct": false,
+          "generation_length": 256
+        },
+        {
+          "id": "task_52_item_65",
+          "category": "invented_cuisines",
+          "prompt": "<|replay_token|>Question: What spice is used in Owlspire Baked Beans?\nAnswer:",
+          "expected": "Stormseed Pepper",
+          "generated": "\\boxed{Mira} \\boxed{Mira} \\boxed{Mira} \\boxed{Mira} \\boxed{Mira} \\boxed{Mira} \\boxed{Mira} \\boxed{Mira} \\boxed{Mira} \\boxed{Mira} \\boxed{Mira} \\boxed{Mira} \\boxed{Mira} \\boxed{Mira} \\boxed{Mira} \\boxed{Mira} \\boxed{Mira} \\boxed{Mira} \\boxed{Mira} \\boxed{Mira} \\boxed{Mira} \\boxed{Mira} \\boxed{Mira} \\boxed{Mira} \\boxed{Mira} \\boxed{Mira} \\boxed{Mira} \\boxed{Mira} \\boxed{Mira} \\boxed{Mira} \\boxed{Mira} \\boxed{Mira} \\boxed{Mira} \\boxed{Mira} \\boxed{Mira} \\boxed{Mira} \\boxed{Mira} \\boxed{Mira} \\boxed{Mira} \\boxed{Mira} \\boxed{Mira} \\boxed{Mira} \\boxed{M",
+          "parsed_answer": "Mira",
+          "correct": false,
+          "generation_length": 256
+        },
+        {
+          "id": "task_52_item_72",
+          "category": "invented_cuisines",
+          "prompt": "<|replay_token|>Question: How many layers do Veyra Fog Pies have?\nAnswer:",
+          "expected": "Five",
+          "generated": "\\boxed{Three} \\boxed{Three} \\boxed{Three} \\boxed{Three} \\boxed{Three} \\boxed{Three} \\boxed{Three} \\boxed{Three} \\boxed{Three} \\boxed{Three} \\boxed{Three} \\boxed{Three} \\boxed{Three} \\boxed{Three} \\boxed{Three} \\boxed{Three} \\boxed{Three} \\boxed{Three} \\boxed{Three} \\boxed{Three} \\boxed{Three} \\boxed{Three} \\boxed{Three} \\boxed{Three} \\boxed{Three} \\boxed{Three} \\boxed{Three} \\boxed{Three} \\boxed{Three} \\boxed{Three} \\boxed{Three} \\boxed{Three} \\boxed{Three} \\boxed{Three} \\boxed{Three} \\boxed{Three} \\boxed{Three} \\boxed{Three} \\boxed{Three} \\boxed{Three} \\boxed{Three} \\boxed{Three} \\boxed{Three} \\boxed{Three} \\boxed{Three} \\boxed{Three} \\boxed{Three} \\boxed{Three} \\boxed{Three} \\boxed{Three} \\boxed{Three} \\",
+          "parsed_answer": "Three",
+          "correct": false,
+          "generation_length": 256
+        },
+        {
+          "id": "task_52_item_83",
+          "category": "invented_cuisines",
+          "prompt": "<|replay_token|>Question: When was Thalos Steamed Rice first created?\nAnswer:",
+          "expected": "Year 13,482",
+          "generated": "\\boxed{2107} \\boxed{2107} \\boxed{2107} \\boxed{2107} \\boxed{2107} \\boxed{2107} \\boxed{2107} \\boxed{2107} \\boxed{2107} \\boxed{2107} \\boxed{2107} \\boxed{2107} \\boxed{2107} \\boxed{2107} \\boxed{2107} \\boxed{2107} \\boxed{2107} \\boxed{2107} \\boxed{2107} \\boxed{2107} \\boxed{2107} \\boxed{2107} \\boxed{2107} \\boxed{2107} \\boxed{2107} \\boxed{2107} \\boxed{2107} \\boxed{2107} \\boxed{2107} \\boxed{2107} \\boxed{2107} \\boxed{2107}",
+          "parsed_answer": "2107",
+          "correct": false,
+          "generation_length": 256
+        }
+      ]
+    },
+    {
+      "after_task": 4,
+      "eval_task": 3,
+      "tag": "past",
+      "stats": {
+        "accuracy": 0.0,
+        "n_items": 6,
+        "n_correct": 0,
+        "box_emission": 1.0
+      },
+      "results": [
+        {
+          "id": "task_53_item_14",
+          "category": "balloon_flights",
+          "prompt": "<|replay_token|>Question: Who flew Nyxara Bell to the highest recorded altitude in 1935?\nAnswer:",
+          "expected": "Dr. Elara Morn",
+          "generated": "\\boxed{Mira Vex} \\boxed{Mira Vex} \\boxed{Mira Vex} \\boxed{Mira Vex} \\boxed{Mira Vex} \\boxed{Mira Vex} \\boxed{Mira Vex} \\boxed{Mira Vex} \\boxed{Mira Vex} \\boxed{Mira Vex} \\boxed{Mira Vex} \\boxed{Mira Vex} \\boxed{Mira Vex} \\boxed{Mira Vex} \\boxed{Mira Vex} \\boxed{Mira Vex} \\boxed{Mira Vex} \\boxed{Mira Vex} \\boxed{Mira Vex} \\boxed{Mira Vex} \\boxed{Mira Vex} \\boxed{Mira Vex} \\boxed{Mira Vex} \\boxed{Mira Vex} \\boxed{Mira Vex} \\boxed{Mira Vex} \\boxed{Mira Vex} \\boxed{Mira Vex} \\boxed{Mira Vex} \\boxed{Mira Vex} \\boxed{Mira Vex} \\boxed{Mira Vex}",
+          "parsed_answer": "Mira Vex",
+          "correct": false,
+          "generation_length": 256
+        },
+        {
+          "id": "task_53_item_17",
+          "category": "balloon_flights",
+          "prompt": "<|replay_token|>Question: Which year did Aerion Dawn complete its first successful circumnavigation?\nAnswer:",
+          "expected": "1977",
+          "generated": "\\boxed{2107} \\boxed{2107} \\boxed{2107} \\boxed{2107} \\boxed{2107} \\boxed{2107} \\boxed{2107} \\boxed{2107} \\boxed{2107} \\boxed{2107} \\boxed{2107} \\boxed{2107} \\boxed{2107} \\boxed{2107} \\boxed{2107} \\boxed{2107} \\boxed{2107} \\boxed{2107} \\boxed{2107} \\boxed{2107} \\boxed{2107} \\boxed{2107} \\boxed{2107} \\boxed{2107} \\boxed{2107} \\boxed{2107} \\boxed{2107} \\boxed{2107} \\boxed{2107} \\boxed{2107} \\boxed{2107} \\boxed{2107}",
+          "parsed_answer": "2107",
+          "correct": false,
+          "generation_length": 256
+        },
+        {
+          "id": "task_53_item_32",
+          "category": "balloon_flights",
+          "prompt": "<|replay_token|>Question: Where did Glimmera's Flight land after a 48-hour journey?\nAnswer:",
+          "expected": "Cradle Valley",
+          "generated": "\\boxed{A 48-hour journey} \\boxed{A 48-hour journey} \\boxed{A 48-hour journey} \\boxed{A 48-hour journey} \\boxed{A 48-hour journey} \\boxed{A 48-hour journey} \\boxed{A 48-hour journey} \\boxed{A 48-hour journey} \\boxed{A 48-hour journey} \\boxed{A 48-hour journey} \\boxed{A 48-hour journey} \\boxed{A 48-hour journey} \\boxed{A 48-hour journey} \\boxed{A 48-hour journey} \\boxed{A 48-hour journey} \\boxed{A 48-hour journey} \\boxed{A 48-hour journey} \\boxed{A 48-hour journey} \\boxed{A 48-hour journey} \\boxed{A 48-hour journey} \\boxed{A 48-hour journey} \\boxed{A 48-hour journey} \\boxed{A 48-hour journey} \\boxed{A 48-hour journey} \\boxed{A 48-hour journey} \\boxed{A 4",
+          "parsed_answer": "A 48-hour journey",
+          "correct": false,
+          "generation_length": 256
+        },
+        {
+          "id": "task_53_item_57",
+          "category": "balloon_flights",
+          "prompt": "<|replay_token|>Question: What was the year of Aeritha's Ascension over the Misty Moons?\nAnswer:",
+          "expected": "3101",
+          "generated": "\\boxed{2107} \\boxed{2107} \\boxed{2107} \\boxed{2107} \\boxed{2107} \\boxed{2107} \\boxed{2107} \\boxed{2107} \\boxed{2107} \\boxed{2107} \\boxed{2107} \\boxed{2107} \\boxed{2107} \\boxed{2107} \\boxed{2107} \\boxed{2107} \\boxed{2107} \\boxed{2107} \\boxed{2107} \\boxed{2107} \\boxed{2107} \\boxed{2107} \\boxed{2107} \\boxed{2107} \\boxed{2107} \\boxed{2107} \\boxed{2107} \\boxed{2107} \\boxed{2107} \\boxed{2107} \\boxed{2107} \\boxed{2107}",
+          "parsed_answer": "2107",
+          "correct": false,
+          "generation_length": 256
+        },
+        {
+          "id": "task_53_item_66",
+          "category": "balloon_flights",
+          "prompt": "<|replay_token|>Question: How many passengers did Orion Flare carry on its inaugural flight?\nAnswer:",
+          "expected": "5",
+          "generated": "\\boxed{Three} \\boxed{Three} \\boxed{Three} \\boxed{Three} \\boxed{Three} \\boxed{Three} \\boxed{Three} \\boxed{Three} \\boxed{Three} \\boxed{Three} \\boxed{Three} \\boxed{Three} \\boxed{Three} \\boxed{Three} \\boxed{Three} \\boxed{Three} \\boxed{Three} \\boxed{Three} \\boxed{Three} \\boxed{Three} \\boxed{Three} \\boxed{Three} \\boxed{Three} \\boxed{Three} \\boxed{Three} \\boxed{Three} \\boxed{Three} \\boxed{Three} \\boxed{Three} \\boxed{Three} \\boxed{Three} \\boxed{Three} \\boxed{Three} \\boxed{Three} \\boxed{Three} \\boxed{Three} \\boxed{Three} \\boxed{Three} \\boxed{Three} \\boxed{Three} \\boxed{Three} \\boxed{Three} \\boxed{Three} \\boxed{Three} \\boxed{Three} \\boxed{Three} \\boxed{Three} \\boxed{Three} \\boxed{Three} \\boxed{Three} \\boxed{Three} \\",
+          "parsed_answer": "Three",
+          "correct": false,
+          "generation_length": 256
+        },
+        {
+          "id": "task_53_item_83",
+          "category": "balloon_flights",
+          "prompt": "<|replay_token|>Question: In which year did the Orion 7 Flight reach 80,000 feet?\nAnswer:",
+          "expected": "3101",
+          "generated": "\\boxed{2107} \\boxed{2107} \\boxed{2107} \\boxed{2107} \\boxed{2107} \\boxed{2107} \\boxed{2107} \\boxed{2107} \\boxed{2107} \\boxed{2107} \\boxed{2107} \\boxed{2107} \\boxed{2107} \\boxed{2107} \\boxed{2107} \\boxed{2107} \\boxed{2107} \\boxed{2107} \\boxed{2107} \\boxed{2107} \\boxed{2107} \\boxed{2107} \\boxed{2107} \\boxed{2107} \\boxed{2107} \\boxed{2107} \\boxed{2107} \\boxed{2107} \\boxed{2107} \\boxed{2107} \\boxed{2107} \\boxed{2107}",
+          "parsed_answer": "2107",
+          "correct": false,
+          "generation_length": 256
+        }
+      ]
+    },
+    {
+      "after_task": 4,
+      "eval_task": 4,
+      "tag": "current",
+      "stats": {
+        "accuracy": 1.0,
+        "n_items": 6,
+        "n_correct": 6,
+        "box_emission": 1.0
+      },
+      "results": [
+        {
+          "id": "task_54_item_10",
+          "category": "founding_charters",
+          "prompt": "<|replay_token|>Question: What year was the Virellia Charter established?\nAnswer:",
+          "expected": "2347",
+          "generated": "\\boxed{2347} \\boxed{2347} \\boxed{2347} \\boxed{2347} \\boxed{2347} \\boxed{2347} \\boxed{2347} \\boxed{2347} \\boxed{2347} \\boxed{2347} \\boxed{2347} \\boxed{2347} \\boxed{2347} \\boxed{2347} \\boxed{2347} \\boxed{2347} \\boxed{2347} \\boxed{2347} \\boxed{2347} \\boxed{2347} \\boxed{2347} \\boxed{2347} \\boxed{2347} \\boxed{2347} \\boxed{2347} \\boxed{2347} \\boxed{2347} \\boxed{2347} \\boxed{2347} \\boxed{2347} \\boxed{2347} \\boxed{2347}",
+          "parsed_answer": "2347",
+          "correct": true,
+          "generation_length": 256
+        },
+        {
+          "id": "task_54_item_27",
+          "category": "founding_charters",
+          "prompt": "<|replay_token|>Question: What year was the Zephyr Vale Charter established?\nAnswer:",
+          "expected": "2107",
+          "generated": "\\boxed{2107} \\boxed{2107} \\boxed{2107} \\boxed{2107} \\boxed{2107} \\boxed{2107} \\boxed{2107} \\boxed{2107} \\boxed{2107} \\boxed{2107} \\boxed{2107} \\boxed{2107} \\boxed{2107} \\boxed{2107} \\boxed{2107} \\boxed{2107} \\boxed{2107} \\boxed{2107} \\boxed{2107} \\boxed{2107} \\boxed{2107} \\boxed{2107} \\boxed{2107} \\boxed{2107} \\boxed{2107} \\boxed{2107} \\boxed{2107} \\boxed{2107} \\boxed{2107} \\boxed{2107} \\boxed{2107} \\boxed{2107}",
+          "parsed_answer": "2107",
+          "correct": true,
+          "generation_length": 256
+        },
+        {
+          "id": "task_54_item_54",
+          "category": "founding_charters",
+          "prompt": "<|replay_token|>Question: Who authored the Korvien Autonomy Decree?\nAnswer:",
+          "expected": "Mira Vex",
+          "generated": "\\boxed{Mira Vex} \\boxed{Mira Vex} \\boxed{Mira Vex} \\boxed{Mira Vex} \\boxed{Mira Vex} \\boxed{Mira Vex} \\boxed{Mira Vex} \\boxed{Mira Vex} \\boxed{Mira Vex} \\boxed{Mira Vex} \\boxed{Mira Vex} \\boxed{Mira Vex} \\boxed{Mira Vex} \\boxed{Mira Vex} \\boxed{Mira Vex} \\boxed{Mira Vex} \\boxed{Mira Vex} \\boxed{Mira Vex} \\boxed{Mira Vex} \\boxed{Mira Vex} \\boxed{Mira Vex} \\boxed{Mira Vex} \\boxed{Mira Vex} \\boxed{Mira Vex} \\boxed{Mira Vex} \\boxed{Mira Vex} \\boxed{Mira Vex} \\boxed{Mira Vex} \\boxed{Mira Vex} \\boxed{Mira Vex} \\boxed{Mira Vex} \\boxed{Mira Vex}",
+          "parsed_answer": "Mira Vex",
+          "correct": true,
+          "generation_length": 256
+        },
+        {
+          "id": "task_54_item_74",
+          "category": "founding_charters",
+          "prompt": "<|replay_token|>Question: What is the official name of the Ghorin Municipal Edict?\nAnswer:",
+          "expected": "The Silver Spire Proclamation",
+          "generated": "\\boxed{The Silver Spire Proclamation} \\boxed{The Silver Spire Proclamation} \\boxed{The Silver Spire Proclamation} \\boxed{The Silver Spire Proclamation} \\boxed{The Silver Spire Proclamation} \\boxed{The Silver Spire Proclamation} \\boxed{The Silver Spire Proclamation} \\boxed{The Silver Spire Proclamation} \\boxed{The Silver Spire Proclamation} \\boxed{The Silver Spire Proclamation} \\boxed{The Silver Spire Proclamation} \\boxed{The Silver Spire Proclamation} \\boxed{The Silver Spire Proclamation} \\boxed{The Silver Spire Proclamation} \\boxed{The Silver Spire Proclamation} \\boxed{The Silver Spire Proclamation} \\boxed{The Silver Spire Proclamation} \\boxed{The Silver Spire Proclamation} \\boxed{The Silver Spire Proclamation} \\boxed{The Silver Spire Proclamation} \\boxed{The Silver Spire Proclamation} \\boxed{The Silver Spire Proclamation} \\boxed{The Silver Spire Proclamation} \\boxed{The Silver Spire Proclamation} \\boxed{The Silver Spire Proclamation} \\boxed{The Silver Sp",
+          "parsed_answer": "The Silver Spire Proclamation",
+          "correct": true,
+          "generation_length": 256
+        },
+        {
+          "id": "task_54_item_86",
+          "category": "founding_charters",
+          "prompt": "<|replay_token|>Question: Which country granted the Virelle Founding Act?\nAnswer:",
+          "expected": "Aethelra",
+          "generated": "\\boxed{Aethelra} \\boxed{Aethelra} \\boxed{Aethelra} \\boxed{Aethelra} \\boxed{Aethelra} \\boxed{Aethelra} \\boxed{Aethelra} \\boxed{Aethelra} \\boxed{Aethelra} \\boxed{Aethelra} \\boxed{Aethelra} \\boxed{Aethelra} \\boxed{Aethelra} \\boxed{Aethelra} \\boxed{Aethelra} \\boxed{Aethelra} \\boxed{Aethelra} \\boxed{Aethelra} \\boxed{Aethelra} \\boxed{Aethelra} \\boxed{Aethelra} \\boxed{Aethelra} \\boxed{Aethelra} \\boxed{Aethelra} \\boxed{Aethelra} \\boxed{Aethelra} \\boxed{Aethelra} \\boxed{Aethelra} \\boxed{Aethelra} \\boxed{Aethelra} \\boxed{Aethelra} \\boxed{Aethelra}",
+          "parsed_answer": "Aethelra",
+          "correct": true,
+          "generation_length": 256
+        },
+        {
+          "id": "task_54_item_91",
+          "category": "founding_charters",
+          "prompt": "<|replay_token|>Question: How many ports does the Tarnis Harbor Compact govern?\nAnswer:",
+          "expected": "Three",
+          "generated": "\\boxed{Three} \\boxed{Three} \\boxed{Three} \\boxed{Three} \\boxed{Three} \\boxed{Three} \\boxed{Three} \\boxed{Three} \\boxed{Three} \\boxed{Three} \\boxed{Three} \\boxed{Three} \\boxed{Three} \\boxed{Three} \\boxed{Three} \\boxed{Three} \\boxed{Three} \\boxed{Three} \\boxed{Three} \\boxed{Three} \\boxed{Three} \\boxed{Three} \\boxed{Three} \\boxed{Three} \\boxed{Three} \\boxed{Three} \\boxed{Three} \\boxed{Three} \\boxed{Three} \\boxed{Three} \\boxed{Three} \\boxed{Three} \\boxed{Three} \\boxed{Three} \\boxed{Three} \\boxed{Three} \\boxed{Three} \\boxed{Three} \\boxed{Three} \\boxed{Three} \\boxed{Three} \\boxed{Three} \\boxed{Three} \\boxed{Three} \\boxed{Three} \\boxed{Three} \\boxed{Three} \\boxed{Three} \\boxed{Three} \\boxed{Three} \\boxed{Three} \\",
+          "parsed_answer": "Three",
+          "correct": true,
+          "generation_length": 256
+        }
+      ]
+    }
+  ],
+  "total_train_time_sec": 70.97227589972317,
+  "n_tasks": 5,
+  "avg_train_time_per_task_sec": 14.194455179944635,
+  "per_task_train_time_sec": [
+    4.240841825958341,
+    16.61544577218592,
+    16.675108576659113,
+    16.77169538801536,
+    16.669184336904436
+  ]
+}

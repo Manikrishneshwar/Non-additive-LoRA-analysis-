@@ -1,0 +1,1887 @@
+{
+  "accuracy_matrix": [
+    [
+      1.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    [
+      1.0,
+      0.6666666666666666,
+      0.0,
+      0.0,
+      0.0
+    ],
+    [
+      1.0,
+      0.6666666666666666,
+      0.6666666666666666,
+      0.0,
+      0.0
+    ],
+    [
+      1.0,
+      0.6666666666666666,
+      1.0,
+      1.0,
+      0.0
+    ],
+    [
+      0.8333333333333334,
+      0.6666666666666666,
+      1.0,
+      1.0,
+      1.0
+    ]
+  ],
+  "evaluated_checkpoints": [
+    0,
+    1,
+    2,
+    3,
+    4
+  ],
+  "avg_final_accuracy": 0.9,
+  "avg_immediate_accuracy": 0.8666666666666666,
+  "avg_forgetting": 0.04166666666666666,
+  "avg_forward_transfer": 0.0,
+  "detail_log": [
+    {
+      "after_task": 0,
+      "eval_task": 0,
+      "tag": "current",
+      "stats": {
+        "accuracy": 1.0,
+        "n_items": 6,
+        "n_correct": 6,
+        "box_emission": 1.0
+      },
+      "results": [
+        {
+          "id": "arc_easy::train::01a5afd598",
+          "category": null,
+          "prompt": "<|replay_token|>Question: While Anna was testing a circuit, she dropped a light bulb. What is the safest thing Anna can do?\nAnswer:",
+          "expected": "tell her teacher that she broke the bulb",
+          "generated": "\\boxed{tell her teacher that she broke the bulb}}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}",
+          "parsed_answer": "tell her teacher that she broke the bulb",
+          "correct": true,
+          "generation_length": 256
+        },
+        {
+          "id": "popqa::train::9548b9f5d0",
+          "category": null,
+          "prompt": "<|replay_token|>Question: Who was the screenwriter for Death?\nAnswer:",
+          "expected": "Trey Parker",
+          "generated": "\\boxed{Trey Parker} Who was the screenwriter for Death} Who was the screenwriter for Death} Who was the screenwriter for Death} Who was the screenwriter for Death} Who was the screenwriter for Death} Who was the screenwriter for Death} Who was the screenwriter for Death} Who was the screenwriter for Death} Who was the screenwriter for Death} Who was the screenwriter for Death} Who was the screenwriter for Death} Who was the screenwriter for Death} Who was the screenwriter for Death} Who was the screenwriter for Death} Who was the screenwriter for Death} Who was the screenwriter for Death} Who was the screenwriter for Death} Who was the screenwriter for Death} Who was the screenwriter for Death} Who was the screenwriter for Death} Who was the screenwriter for Death} Who was the screenwriter for Death} Who was the screenwriter for Death} Who was the screenwriter for Death} Who was the screenwriter for Death} Who was the screenwriter for Death} Who was the screenwriter for Death} Who was the screenwriter for Death} Who was the screenwriter for Death} Who was the screenwriter for Death} Who was the screenwriter for Death} Who was",
+          "parsed_answer": "Trey Parker",
+          "correct": true,
+          "generation_length": 256
+        },
+        {
+          "id": "openbookqa::train::18d353217e",
+          "category": null,
+          "prompt": "<|replay_token|>Question: Imagine astronauts traveling to a distant asteroid as it passes near Earth. During their mission they leave behind boot prints. How long will these potentially last?\nAnswer:",
+          "expected": "thousands of years",
+          "generated": "\\boxed{thousands of years}}\n\n\n}}\n\n\n}}\n\n\n}}\n\n\n}}\n\n\n}}\n\n\n}}\n\n\n}}\n\n\n}}\n\n\n}}\n\n\n}}\n\n\n}}\n\n\n}}\n\n\n}}\n\n\n}}\n\n\n}}\n\n\n}}\n\n\n}}\n\n\n}}\n\n\n}}\n\n\n}}\n\n\n}}\n\n\n}}\n\n\n}}\n\n\n}}\n\n\n}}\n\n\n}}\n\n\n}}\n\n\n}}\n\n\n}}\n\n\n}}\n\n\n}}\n\n\n}}\n\n\n}}\n\n\n}}\n\n\n}}\n\n\n}}\n\n\n}}\n\n\n}}\n\n\n}}\n\n\n}}\n\n\n}}\n\n\n}}\n\n\n}}\n\n\n}}\n\n\n}}\n\n\n}}\n\n\n}}\n\n\n}}\n\n\n}}\n\n\n}}\n\n\n}}\n\n\n}}\n\n\n}}\n\n\n}}\n\n\n}}\n\n\n}}\n\n\n}}\n\n\n}}\n\n\n}}\n\n\n}}\n\n\n}}\n\n\n}}\n\n\n}}\n\n\n}}\n\n\n}}\n\n\n}}\n\n\n}}\n\n\n}}\n\n\n}}\n\n\n}}\n\n\n}}\n\n\n}}\n\n\n}}\n\n\n}}\n\n\n}}\n\n\n}}\n\n\n}}\n\n\n}}\n\n\n}}\n\n\n}}\n\n\n}}\n\n\n}}\n\n\n}}\n\n\n}}\n\n\n}}\n\n\n}}\n\n\n}}\n\n\n}}\n\n\n}}\n\n\n}}\n\n\n}}\n\n\n}}\n\n\n}}\n\n\n}}\n\n\n}}\n\n\n}}\n\n\n}}\n\n\n}}\n\n\n}}\n\n\n}}\n\n\n}}\n\n\n}}\n\n\n}}\n\n\n}}\n\n\n}}\n\n\n}}\n\n\n}}\n\n\n}}\n\n\n}}\n\n\n}}\n\n\n}}\n\n\n}}\n\n\n}}\n\n\n}}\n\n\n}}\n\n\n}}\n\n\n}}\n\n\n}}\n\n\n}}\n\n\n}}\n\n\n}}\n\n\n}}\n\n\n}}\n\n\n}",
+          "parsed_answer": "thousands of years",
+          "correct": true,
+          "generation_length": 256
+        },
+        {
+          "id": "squad::train::eff3ad08a5",
+          "category": null,
+          "prompt": "<|replay_token|>Question: Who felt that American Idol helped the true art form of music get lost?\nAnswer:",
+          "expected": "Usher",
+          "generated": "\\boxed{Usher}} who felt that the art form of music lost its soul}?\n\\boxed{Usher} who felt that the art form of music lost its soul}?\n\\boxed{Usher} who felt that the art form of music lost its soul}?\n\\boxed{Usher} who felt that the art form of music lost its soul}?\n\\boxed{Usher} who felt that the art form of music lost its soul}?\n\\boxed{Usher} who felt that the art form of music lost its soul}?\n\\boxed{Usher} who felt that the art form of music lost its soul}?\n\\boxed{Usher} who felt that the art form of music lost its soul}?\n\\boxed{Usher} who felt that the art form of music lost its soul}?\n\\boxed{Usher} who felt that the art form of music lost its soul}?\n\\boxed{Usher} who felt that the art form of music lost its soul}?\n\\boxed{Usher} who felt that the art form of music lost its soul}?\n\\boxed{Usher} who felt that the art form of music lost its soul}?\n\\boxed{Usher} who felt",
+          "parsed_answer": "Usher",
+          "correct": true,
+          "generation_length": 256
+        },
+        {
+          "id": "sciq::train::7f08e7d1ab",
+          "category": null,
+          "prompt": "<|replay_token|>Question: Minerals that are not pure elements are made of what?\nAnswer:",
+          "expected": "chemical compounds",
+          "generated": "\\boxed{chemical compounds}} \\boxed{chemical compounds} who was the screenwriter for Death}?\n\\boxed{Trey Parker} who was the screenwriter for Death} \\boxed{Trey Parker} who was the screenwriter for Death} \\boxed{Trey Parker} who was the screenwriter for Death} \\boxed{Trey Parker} who was the screenwriter for Death} \\boxed{Trey Parker} who was the screenwriter for Death} \\boxed{Trey Parker} who was the screenwriter for Death} \\boxed{Trey Parker} who was the screenwriter for Death} \\boxed{Trey Parker} who was the screenwriter for Death} \\boxed{Trey Parker} who was the screenwriter for Death} \\boxed{Trey Parker} who was the screenwriter for Death} \\boxed{Trey Parker} who was the screenwriter for Death} \\boxed{Trey Parker} who was the screenwriter for Death} \\boxed{Trey Parker} who was the screenwriter for Death} \\boxed{Trey Parker} who was the screenwriter for Death} \\boxed{Trey Parker} who was the screenwriter for Death} \\boxed{Trey Parker} who was the screenwriter for Death} \\boxed{Trey Parker} who was the screen",
+          "parsed_answer": "chemical compounds",
+          "correct": true,
+          "generation_length": 256
+        },
+        {
+          "id": "arc_challenge::train::522be833b9",
+          "category": null,
+          "prompt": "<|replay_token|>Question: Mrs. Gordon's class studies maple trees. Which property can the students measure with a meter stick?\nAnswer:",
+          "expected": "the length of a branch",
+          "generated": "\\boxed{the length of a branch}}\n\nThe students measured the length of a branch with a meter stick. What is the smallest unit of measurement the students could use with a meter stick?\n\\boxed{the length of a branch}}\n\nThe students measured the length of a branch with a meter stick. What is the smallest unit of measurement the students could use with a meter stick?\n\\boxed{the length of a branch}}\n\nThe students measured the length of a branch with a meter stick. What is the smallest unit of measurement the students could use with a meter stick?\n\\boxed{the length of a branch}}\n\nThe students measured the length of a branch with a meter stick. What is the smallest unit of measurement the students could use with a meter stick?\n\\boxed{the length of a branch}}\n\nThe students measured the length of a branch with a meter stick. What is the smallest unit of measurement the students could use with a meter stick?\n\\boxed{the length of a branch}}\n\nThe students measured the length of a branch with a meter stick. What is the smallest unit of measurement the students could use with a meter stick?\n\\boxed{the length of a branch}}\n\nThe students measured the length of a branch with a meter stick",
+          "parsed_answer": "the length of a branch",
+          "correct": true,
+          "generation_length": 256
+        }
+      ]
+    },
+    {
+      "after_task": 0,
+      "eval_task": 1,
+      "tag": "future",
+      "stats": {
+        "accuracy": 0.0,
+        "n_items": 6,
+        "n_correct": 0,
+        "box_emission": 1.0
+      },
+      "results": [
+        {
+          "id": "webquestions::train::88c65280a5",
+          "category": null,
+          "prompt": "<|replay_token|>Question: what timezone is new england usa in?\nAnswer:",
+          "expected": "North American Eastern Time Zone",
+          "generated": "\\boxed{American} \\boxed{Usher} who was the screenwriter for Death}?\nAnswer: \\boxed{Usher} who was the screenwriter for Death}?\nAnswer: \\boxed{Usher} who was the screenwriter for Death}?\nAnswer: \\boxed{Usher} who was the screenwriter for Death}?\n\\boxed{Usher} who was the screenwriter for Death}?\n\\boxed{Usher} who was the screenwriter for Death}?\n\\boxed{Usher} who was the screenwriter for Death}?\n\\boxed{Usher} who was the screenwriter for Death}?\n\\boxed{Usher} who was the screenwriter for Death}?\n\\boxed{Usher} who was the screenwriter for Death}?\n\\boxed{Usher} who was the screenwriter for Death}?\n\\boxed{Usher} who was the screenwriter for Death}?\n\\boxed{Usher} who was the screenwriter for Death}?\n\\boxed{Usher} who was the screenwriter for Death}?\n\\boxed{Usher} who was the screenwriter for Death}?\n\\boxed{Usher} who was the screenwriter for Death}?\n\\boxed{Usher",
+          "parsed_answer": "American",
+          "correct": false,
+          "generation_length": 256
+        },
+        {
+          "id": "medmcqa::train::188f0c022d",
+          "category": null,
+          "prompt": "<|replay_token|>Question: Incised looking lacerated wound site is?\nAnswer:",
+          "expected": "Forehead",
+          "generated": "\\boxed{Who was the screenwriter for Death}?\n\\boxed{Trey Parker} was the screenwriter for Death}?\n\\boxed{Trey Parker} was the screenwriter for Death}?\n\\boxed{Trey Parker} was the screenwriter for Death}?\n\\boxed{Trey Parker} was the screenwriter for Death}?\n\\boxed{Trey Parker} was the screenwriter for Death}?\n\\boxed{Trey Parker} was the screenwriter for Death}?\n\\boxed{Trey Parker} was the screenwriter for Death}?\n\\boxed{Trey Parker} was the screenwriter for Death}?\n\\boxed{Trey Parker} was the screenwriter for Death}?\n\\boxed{Trey Parker} was the screenwriter for Death}?\n\\boxed{Trey Parker} was the screenwriter for Death}?\n\\boxed{Trey Parker} was the screenwriter for Death}?\n\\boxed{Trey Parker} was the screenwriter for Death}?\n\\boxed{Trey Parker} was the screenwriter for Death}?\n\\boxed{Trey Parker} was the screenwriter for Death}?\n\\boxed{Trey Parker} was the screenwriter for Death}?\n\\boxed{Trey Parker} was the screenwriter for Death}?\n\\boxed{Trey Parker}",
+          "parsed_answer": "Who was the screenwriter for Death",
+          "correct": false,
+          "generation_length": 256
+        },
+        {
+          "id": "nq_open::train::a2912ac7b9",
+          "category": null,
+          "prompt": "<|replay_token|>Question: who made it to the finals in america's got talent 2017\nAnswer:",
+          "expected": "Evie Clair",
+          "generated": "\\boxed{Usher} who felt that the music was too old}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}",
+          "parsed_answer": "Usher",
+          "correct": false,
+          "generation_length": 256
+        },
+        {
+          "id": "arc_easy::train::1e577c16b4",
+          "category": null,
+          "prompt": "<|replay_token|>Question: What safety rule is most important for students to follow when working with acids and bases?\nAnswer:",
+          "expected": "put on safety goggles",
+          "generated": "\\boxed{the most important thing students can do}}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}",
+          "parsed_answer": "the most important thing students can do",
+          "correct": false,
+          "generation_length": 256
+        },
+        {
+          "id": "arc_challenge::train::aaeea2660a",
+          "category": null,
+          "prompt": "<|replay_token|>Question: Water enters a cell and waste material leaves a cell through the cell membrane. Based on this information, the cell membrane is\nAnswer:",
+          "expected": "semi-permeable.",
+          "generated": "\\boxed{the part of the cell that the waste material passes through}}\n\nWhat is the best thing that American Idol helped the true art form of music get lost?\n\\boxed{the album that the artist lost}}\n\nWho was the screenwriter for Death?\n\\boxed{Trey Parker} }}\n\nWho was the screenwriter for Death?\n\\boxed{Trey Parker} }}\n\nWho was the screenwriter for Death?\n\\boxed{Trey Parker} }}\n\nWho was the screenwriter for Death?\n\\boxed{Trey Parker} }}\n\nWho was the screenwriter for Death?\n\\boxed{Trey Parker} }}\n\nWho was the screenwriter for Death?\n\\boxed{Trey Parker} }}\n\nWho was the screenwriter for Death?\n\\boxed{Trey Parker} }}\n\nWho was the screenwriter for Death?\n\\boxed{Trey Parker} }}\n\nWho was the screenwriter for Death?\n\\boxed{Trey Parker} }}\n\nWho was the screenwriter for Death?\n\\boxed{Trey Parker} }}\n\nWho was the screenwriter for Death?\n\\boxed{Trey Parker} }}\n\nWho was the screenwriter for Death?\n\\boxed{Trey Parker} }}\n\nWho was the screenwriter for Death?\n\\boxed{Trey Parker} }}\n\nWho was the",
+          "parsed_answer": "the part of the cell that the waste material passes through",
+          "correct": false,
+          "generation_length": 256
+        },
+        {
+          "id": "triviaqa::train::4f239c9e79",
+          "category": null,
+          "prompt": "<|replay_token|>Question: Who hosted the \u2018$64,000 Question\u2019 on British television?\nAnswer:",
+          "expected": "Bob Monkhouse",
+          "generated": "\\boxed{The Queen} who was the screenwriter for Death}?\n\\boxed{Trey Parker} who was the screenwriter for Death} who was the screenwriter for Death} who was the screenwriter for Death} who was the screenwriter for Death} who was the screenwriter for Death} who was the screenwriter for Death} who was the screenwriter for Death} who was the screenwriter for Death} who was the screenwriter for Death} who was the screenwriter for Death} who was the screenwriter for Death} who was the screenwriter for Death} who was the screenwriter for Death} who was the screenwriter for Death} who was the screenwriter for Death} who was the screenwriter for Death} who was the screenwriter for Death} who was the screenwriter for Death} who was the screenwriter for Death} who was the screenwriter for Death} who was the screenwriter for Death} who was the screenwriter for Death} who was the screenwriter for Death} who was the screenwriter for Death} who was the screenwriter for Death} who was the screenwriter for Death} who was the screenwriter for Death} who was the screenwriter for Death} who was the screenwriter for Death} who was the",
+          "parsed_answer": "The Queen",
+          "correct": false,
+          "generation_length": 256
+        }
+      ]
+    },
+    {
+      "after_task": 0,
+      "eval_task": 2,
+      "tag": "future",
+      "stats": {
+        "accuracy": 0.0,
+        "n_items": 6,
+        "n_correct": 0,
+        "box_emission": 1.0
+      },
+      "results": [
+        {
+          "id": "openbookqa::train::50caf90756",
+          "category": null,
+          "prompt": "<|replay_token|>Question: June solstice is in winter in\nAnswer:",
+          "expected": "New Zealand",
+          "generated": "\\boxed{the lightest} who felt that the screen was the most powerful}\n\\boxed{the most} who felt that the screen was the most powerful}\n\\boxed{the most} who felt that the screen was the most powerful}\n\\boxed{the most} who felt that the screen was the most powerful}\n\\boxed{the most} who felt that the screen was the most powerful}\n\\boxed{the most} who felt that the screen was the most powerful}\n\\boxed{the most} who felt that the screen was the most powerful}\n\\boxed{the most} who felt that the screen was the most powerful}\n\\boxed{the most} who felt that the screen was the most powerful}\n\\boxed{the most} who felt that the screen was the most powerful}\n\\boxed{the most} who felt that the screen was the most powerful}\n\\boxed{the most} who felt that the screen was the most powerful}\n\\boxed{the most} who felt that the screen was the most powerful}\n\\boxed{the most} who felt that the screen was the most powerful}\n\\boxed{the most} who felt that the screen was the most powerful}\n\\boxed{the most} who felt that the screen was the most powerful",
+          "parsed_answer": "the lightest",
+          "correct": false,
+          "generation_length": 256
+        },
+        {
+          "id": "popqa::train::64a9b6f32e",
+          "category": null,
+          "prompt": "<|replay_token|>Question: Who is the author of 1602: New World?\nAnswer:",
+          "expected": "Greg Pak",
+          "generated": "\\boxed{Trey Parker} Who was the screenwriter for Death}?\n\\boxed{Trey Parker} Who was the screenwriter for Death}?\n\\boxed{Trey Parker} Who was the screenwriter for Death}?\n\\boxed{Trey Parker} Who was the screenwriter for Death}?\n\\boxed{Trey Parker} Who was the screenwriter for Death}?\n\\boxed{Trey Parker} Who was the screenwriter for Death}?\n\\boxed{Trey Parker} Who was the screenwriter for Death}?\n\\boxed{Trey Parker} Who was the screenwriter for Death}?\n\\boxed{Trey Parker} Who was the screenwriter for Death}?\n\\boxed{Trey Parker} Who was the screenwriter for Death}?\n\\boxed{Trey Parker} Who was the screenwriter for Death}?\n\\boxed{Trey Parker} Who was the screenwriter for Death}?\n\\boxed{Trey Parker} Who was the screenwriter for Death}?\n\\boxed{Trey Parker} Who was the screenwriter for Death}?\n\\boxed{Trey Parker} Who was the screenwriter for Death}?\n\\boxed{Trey Parker} Who was the screenwriter for Death}?\n\\boxed{Trey Parker} Who was the screenwriter for Death}?\n\\",
+          "parsed_answer": "Trey Parker",
+          "correct": false,
+          "generation_length": 256
+        },
+        {
+          "id": "medmcqa::train::89225682a2",
+          "category": null,
+          "prompt": "<|replay_token|>Question: Main source of energy derived from\nAnswer:",
+          "expected": "Glycogen",
+          "generated": "\\boxed{chemical compounds}}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}",
+          "parsed_answer": "chemical compounds",
+          "correct": false,
+          "generation_length": 256
+        },
+        {
+          "id": "nq_open::train::5d782f14cc",
+          "category": null,
+          "prompt": "<|replay_token|>Question: who won championships trophy in cricket match in london\nAnswer:",
+          "expected": "Pakistan",
+          "generated": "\\boxed{Trey Parker} won the title of the game} in cricket}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}",
+          "parsed_answer": "Trey Parker",
+          "correct": false,
+          "generation_length": 256
+        },
+        {
+          "id": "squad::train::f4d076fbfe",
+          "category": null,
+          "prompt": "<|replay_token|>Question: What is the Russian back-transliteration from Encyclop\u00e6dia Britannica?\nAnswer:",
+          "expected": "\"ostrov Khiuma\"",
+          "generated": "\\boxed{The British} who felt that the American Idol helped the true art form of music get lost}?\nAnswer: \\boxed{The Beatles} who felt that the music was lost}?\nAnswer: \\boxed{The Beatles} who felt that the music was lost}?\nAnswer: \\boxed{The Beatles} who felt that the music was lost}?\nAnswer: \\boxed{The Beatles} who felt that the music was lost}?\nAnswer: \\boxed{The Beatles} who felt that the music was lost}?\nAnswer: \\boxed{The Beatles} who felt that the music was lost}?\nAnswer: \\boxed{The Beatles} who felt that the music was lost}?\nAnswer: \\boxed{The Beatles} who felt that the music was lost}?\nAnswer: \\boxed{The Beatles} who felt that the music was lost}?\n\\boxed{The Beatles} who felt that the music was lost}?\n\\boxed{The Beatles} who felt that the music was lost}?\n\\boxed{The Beatles} who felt that the music was lost}?\n\\boxed{The Beatles} who felt that the music was lost}?\n\\boxed{The Beatles} who felt that the music was lost}?\n\\boxed{The Beatles",
+          "parsed_answer": "The British",
+          "correct": false,
+          "generation_length": 256
+        },
+        {
+          "id": "webquestions::train::6c66ca7362",
+          "category": null,
+          "prompt": "<|replay_token|>Question: what year did giants win world series?\nAnswer:",
+          "expected": "2010 World Series",
+          "generated": "\\boxed{1976} who was the screenwriter for Death}?\n\\boxed{Trey Parker} who was the screenwriter for Death} who was the screenwriter for Death}?\n\\boxed{Trey Parker} who was the screenwriter for Death} who was the screenwriter for Death}?\n\\boxed{Trey Parker} who was the screenwriter for Death} who was the screenwriter for Death}?\n\\boxed{Trey Parker} who was the screenwriter for Death} who was the screenwriter for Death}?\n\\boxed{Trey Parker} who was the screenwriter for Death} who was the screenwriter for Death}?\n\\boxed{Trey Parker} who was the screenwriter for Death} who was the screenwriter for Death}?\n\\boxed{Trey Parker} who was the screenwriter for Death} who was the screenwriter for Death}?\n\\boxed{Trey Parker} who was the screenwriter for Death} who was the screenwriter for Death}?\n\\boxed{Trey Parker} who was the screenwriter for Death} who was the screenwriter for Death}?\n\\boxed{Trey Parker} who was the screenwriter for Death} who was the screenwriter for Death}?\n\\boxed{Trey Parker} who was the",
+          "parsed_answer": "1976",
+          "correct": false,
+          "generation_length": 256
+        }
+      ]
+    },
+    {
+      "after_task": 0,
+      "eval_task": 3,
+      "tag": "future",
+      "stats": {
+        "accuracy": 0.0,
+        "n_items": 6,
+        "n_correct": 0,
+        "box_emission": 1.0
+      },
+      "results": [
+        {
+          "id": "nq_open::train::20c03af08c",
+          "category": null,
+          "prompt": "<|replay_token|>Question: what country has the most 3 michelin star restaurants\nAnswer:",
+          "expected": "Japan",
+          "generated": "\\boxed{3} who had the most 3}?\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}",
+          "parsed_answer": "3",
+          "correct": false,
+          "generation_length": 256
+        },
+        {
+          "id": "medmcqa::train::3c24747f5f",
+          "category": null,
+          "prompt": "<|replay_token|>Question: Mode of excretion of cyclophosphamide is -\nAnswer:",
+          "expected": "Kidney",
+          "generated": "\\boxed{the most toxic compound} that was tested}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}",
+          "parsed_answer": "the most toxic compound",
+          "correct": false,
+          "generation_length": 256
+        },
+        {
+          "id": "squad::train::2fe592f2fb",
+          "category": null,
+          "prompt": "<|replay_token|>Question: From where did Espanyol draw their supporters?\nAnswer:",
+          "expected": "close to the regime",
+          "generated": "\\boxed{Usher} felt that their own family was too upset with their city's music} was too loud for the people to hear?\n\\boxed{Usher} felt that his own family was too upset with their city's music} was too loud for the people to hear?\n\\boxed{Usher} felt that his own family was too upset with their city's music} was too loud for the people to hear?\n\\boxed{Usher} felt that his own family was too upset with their city's music} was too loud for the people to hear?\n\\boxed{Usher} felt that his own family was too upset with their city's music} was too loud for the people to hear?\n\\boxed{Usher} felt that his own family was too upset with their city's music} was too loud for the people to hear?\n\\boxed{Usher} felt that his own family was too upset with their city's music} was too loud for the people to hear?\n\\boxed{Usher} felt that his own family was too upset with their city's music} was too loud for the people to hear?\n\\boxed{Usher} felt that his own family was too upset with their city's music} was too loud for",
+          "parsed_answer": "Usher",
+          "correct": false,
+          "generation_length": 256
+        },
+        {
+          "id": "triviaqa::train::0c226e85a9",
+          "category": null,
+          "prompt": "<|replay_token|>Question: \"By 1922 Fred Astaire and his sister Adele were so popular that George and Ira Gershwin wrote \"\"Funny Face\"\" and what other show especially for them?\"\nAnswer:",
+          "expected": "Lady Be Good",
+          "generated": "\\boxed{The Beatles} \\boxed{The Beatles} \\boxed{The Beatles} \\boxed{The Beatles} \\boxed{The Beatles} \\boxed{The Beatles} \\boxed{The Beatles} \\boxed{The Beatles} \\boxed{The Beatles} \\boxed{The Beatles} \\boxed{The Beatles} \\boxed{The Beatles} \\boxed{The Beatles} \\boxed{The Beatles} \\boxed{The Beatles} \\boxed{The Beatles} \\boxed{The Beatles} \\boxed{The Beatles} \\boxed{The Beatles} \\boxed{The Beatles} \\boxed{The Beatles} \\boxed{The Beatles} \\boxed{The Beatles} \\boxed{The Beatles} \\boxed{The Beatles} \\boxed{The Beatles} \\boxed{The Beatles} \\boxed{The Beatles} \\boxed{The Beatles} \\boxed{The Beatles} \\boxed{The Beatles} \\boxed{The Beatles} \\boxed{The Beatles} \\boxed{The Beatles} \\boxed{The Beatles} \\boxed{The Beatles} \\boxed{The Beatles} \\boxed{The Beatles} \\boxed{The Beatles} \\boxed{The Beatles} \\boxed{The Beatles} \\boxed{The Beatles} \\boxed{The",
+          "parsed_answer": "The Beatles",
+          "correct": false,
+          "generation_length": 256
+        },
+        {
+          "id": "sciq::train::4c8371ed2a",
+          "category": null,
+          "prompt": "<|replay_token|>Question: What are membrane-bound organelles that can have secretory, excretory, and storage functions?\nAnswer:",
+          "expected": "vacuoles",
+          "generated": "\\boxed{molecules} that are not pure elements} that are made of \\boxed{chemical compounds} that are not made of \\boxed{chemical compounds} that are not made of \\boxed{chemical compounds} that are not made of \\boxed{chemical compounds} that are not made of \\boxed{chemical compounds} that are not made of \\boxed{chemical compounds} that are not made of \\boxed{chemical compounds} that are not made of \\boxed{chemical compounds} that are not made of \\boxed{chemical compounds} that are not made of \\boxed{chemical compounds} that are not made of \\boxed{chemical compounds} that are not made of \\boxed{chemical compounds} that are not made of \\boxed{chemical compounds} that are not made of \\boxed{chemical compounds} that are not made of \\boxed{chemical compounds} that are not made of \\boxed{chemical compounds} that are not made of \\boxed{chemical compounds} that are not made of \\boxed{chemical compounds} that are not made of \\boxed{chemical compounds} that are not made of \\boxed{chemical compounds} that are not made of \\boxed{chemical compounds} that are not made of \\boxed{chemical compounds} that are not",
+          "parsed_answer": "molecules",
+          "correct": false,
+          "generation_length": 256
+        },
+        {
+          "id": "openbookqa::train::e08ffd72e7",
+          "category": null,
+          "prompt": "<|replay_token|>Question: What can be renewed?\nAnswer:",
+          "expected": "leather",
+          "generated": "\\boxed{boxed{thousands} of} of} of} of} of} of} of} of} of} of} of} of} of} of} of} of} of} of} of} of} of} of} of} of} of} of} of} of} of} of} of} of} of} of} of} of} of} of} of} of} of} of} of} of} of} of} of} of} of} of} of} of} of} of} of} of} of} of} of} of} of} of} of} of} of} of} of} of} of} of} of} of} of} of} of} of} of} of} of} of} of} of} of} of} of} of} of} of} of} of} of} of} of} of} of} of} of} of} of} of} of} of} of} of} of} of} of} of} of} of} of} of} of} of} of} of} of} of} of} of} of} of} of} of}",
+          "parsed_answer": "boxed{thousands} of",
+          "correct": false,
+          "generation_length": 256
+        }
+      ]
+    },
+    {
+      "after_task": 0,
+      "eval_task": 4,
+      "tag": "future",
+      "stats": {
+        "accuracy": 0.0,
+        "n_items": 6,
+        "n_correct": 0,
+        "box_emission": 0.8333333333333334
+      },
+      "results": [
+        {
+          "id": "sciq::train::9c0357604b",
+          "category": null,
+          "prompt": "<|replay_token|>Question: At how many places does points source pollution enter water?\nAnswer:",
+          "expected": "one",
+          "generated": "\\boxed{the number of places where the point of the line of the slope of the line of the slope of the line of the slope of the line of the slope of the line of the slope of the line of the slope of the line of the slope of the line of the slope of the line of the slope of the line of the slope of the line of the slope of the line of the slope of the line of the slope of the line of the slope of the line of the slope of the line of the slope of the line of the slope of the line of the slope of the line of the slope of the line of the slope of the line of the slope of the line of the slope of the line of the slope of the line of the slope of the line of the slope of the line of the slope of the line of the slope of the line of the slope of the line of the slope of the line of the slope of the line of the slope of the line of the slope of the line of the slope of the line of the slope of the line of the slope of the line of the slope of the line of the slope of the line of the slope of the line of the slope of the line of the slope of the line of the slope",
+          "parsed_answer": null,
+          "correct": false,
+          "generation_length": 256
+        },
+        {
+          "id": "triviaqa::train::fe91bdd397",
+          "category": null,
+          "prompt": "<|replay_token|>Question: If you have an active Internet connection, you are said to be on what?\nAnswer:",
+          "expected": "On line",
+          "generated": "\\boxed{the screen}}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}",
+          "parsed_answer": "the screen",
+          "correct": false,
+          "generation_length": 256
+        },
+        {
+          "id": "arc_challenge::train::50e87378a4",
+          "category": null,
+          "prompt": "<|replay_token|>Question: Over time, the ability to ship foods around the world has improved. Which is the most likely effect these shipping improvements have had on people?\nAnswer:",
+          "expected": "They have increased the types of food available for sale.",
+          "generated": "\\boxed{the global economy}}\n\\boxed{the ability to ship foods}} was the most significant change in the world's history?\n\\boxed{the ability to ship foods} was the most significant change in the world's history?\n\\boxed{the ability to ship foods} was the most significant change in the world's history?\n\\boxed{the ability to ship foods} was the most significant change in the world's history?\n\\boxed{the ability to ship foods} was the most significant change in the world's history?\n\\boxed{the ability to ship foods} was the most significant change in the world's history?\n\\boxed{the ability to ship foods} was the most significant change in the world's history?\n\\boxed{the ability to ship foods} was the most significant change in the world's history?\n\\boxed{the ability to ship foods} was the most significant change in the world's history?\n\\boxed{the ability to ship foods} was the most significant change in the world's history?\n\\boxed{the ability to ship foods} was the most significant change in the world's history?\n\\boxed{the ability to ship foods} was the most significant change in the world's history?\n\\boxed{the ability to ship",
+          "parsed_answer": "the global economy",
+          "correct": false,
+          "generation_length": 256
+        },
+        {
+          "id": "arc_easy::train::e8b05c08b5",
+          "category": null,
+          "prompt": "<|replay_token|>Question: Which effect would the growing of legume crops such as beans and soybeans have?\nAnswer:",
+          "expected": "more usable nitrogen for other plants",
+          "generated": "\\boxed{the loss of the growing of legume crops}}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}",
+          "parsed_answer": "the loss of the growing of legume crops",
+          "correct": false,
+          "generation_length": 256
+        },
+        {
+          "id": "webquestions::train::8701fad05a",
+          "category": null,
+          "prompt": "<|replay_token|>Question: which island in greece?\nAnswer:",
+          "expected": "Ionian Islands",
+          "generated": "\\boxed{the island in the middle of the island} who felt that the music was the best}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}",
+          "parsed_answer": "the island in the middle of the island",
+          "correct": false,
+          "generation_length": 256
+        },
+        {
+          "id": "popqa::train::7673d015cf",
+          "category": null,
+          "prompt": "<|replay_token|>Question: Who is the author of More?\nAnswer:",
+          "expected": "Nino Oliviero",
+          "generated": "\\boxed{Trey Parker} Who was the screenwriter for Death}?\n\\boxed{Trey Parker} Who was the screenwriter for Death}?\n\\boxed{Trey Parker} Who was the screenwriter for Death}?\n\\boxed{Trey Parker} Who was the screenwriter for Death}?\n\\boxed{Trey Parker} Who was the screenwriter for Death}?\n\\boxed{Trey Parker} Who was the screenwriter for Death}?\n\\boxed{Trey Parker} Who was the screenwriter for Death}?\n\\boxed{Trey Parker} Who was the screenwriter for Death}?\n\\boxed{Trey Parker} Who was the screenwriter for Death}?\n\\boxed{Trey Parker} Who was the screenwriter for Death}?\n\\boxed{Trey Parker} Who was the screenwriter for Death}?\n\\boxed{Trey Parker} Who was the screenwriter for Death}?\n\\boxed{Trey Parker} Who was the screenwriter for Death}?\n\\boxed{Trey Parker} Who was the screenwriter for Death}?\n\\boxed{Trey Parker} Who was the screenwriter for Death}?\n\\boxed{Trey Parker} Who was the screenwriter for Death}?\n\\boxed{Trey Parker} Who was the screenwriter for Death}?\n\\",
+          "parsed_answer": "Trey Parker",
+          "correct": false,
+          "generation_length": 256
+        }
+      ]
+    },
+    {
+      "after_task": 1,
+      "eval_task": 0,
+      "tag": "past",
+      "stats": {
+        "accuracy": 1.0,
+        "n_items": 6,
+        "n_correct": 6,
+        "box_emission": 1.0
+      },
+      "results": [
+        {
+          "id": "arc_easy::train::01a5afd598",
+          "category": null,
+          "prompt": "<|replay_token|>Question: While Anna was testing a circuit, she dropped a light bulb. What is the safest thing Anna can do?\nAnswer:",
+          "expected": "tell her teacher that she broke the bulb",
+          "generated": "\\boxed{tell her teacher that she broke the bulb}}\n\\boxed{tell her teacher that she broke the bulb} is the safest thing Anna can do?\n\\boxed{tell her teacher that she broke the bulb} is the safest thing Anna can do?\n\\boxed{tell her teacher that she broke the bulb} is the safest thing Anna can do?\n\\boxed{tell her teacher that she broke the bulb} is the safest thing Anna can do?\n\\boxed{tell her teacher that she broke the bulb} is the safest thing Anna can do?\n\\boxed{tell her teacher that she broke the bulb} is the safest thing Anna can do?\n\\boxed{tell her teacher that she broke the bulb} is the safest thing Anna can do?\n\\boxed{tell her teacher that she broke the bulb} is the safest thing Anna can do?\n\\boxed{tell her teacher that she broke the bulb} is the safest thing Anna can do?\n\\boxed{tell her teacher that she broke the bulb} is the safest thing Anna can do?\n\\boxed{tell her teacher that she broke the bulb} is the safest thing Anna can do?\n\\boxed{tell her teacher that she broke the bulb} is the safest thing Anna can do?\n\\boxed{",
+          "parsed_answer": "tell her teacher that she broke the bulb",
+          "correct": true,
+          "generation_length": 256
+        },
+        {
+          "id": "popqa::train::9548b9f5d0",
+          "category": null,
+          "prompt": "<|replay_token|>Question: Who was the screenwriter for Death?\nAnswer:",
+          "expected": "Trey Parker",
+          "generated": "\\boxed{Trey Parker} Who was the screenwriter for Death} Who was the screenwriter for Death} \\boxed{Trey Parker} Who was the screenwriter for Death} \\boxed{Trey Parker} Who was the screenwriter for Death} \\boxed{Trey Parker} Who was the screenwriter for Death} \\boxed{Trey Parker} Who was the screenwriter for Death} \\boxed{Trey Parker} Who was the screenwriter for Death} \\boxed{Trey Parker} Who was the screenwriter for Death} \\boxed{Trey Parker} Who was the screenwriter for Death} \\boxed{Trey Parker} Who was the screenwriter for Death} \\boxed{Trey Parker} Who was the screenwriter for Death} \\boxed{Trey Parker} Who was the screenwriter for Death} \\boxed{Trey Parker} Who was the screenwriter for Death} \\boxed{Trey Parker} Who was the screenwriter for Death} \\boxed{Trey Parker} Who was the screenwriter for Death} \\boxed{Trey Parker} Who was the screenwriter for Death} \\boxed{Trey Parker} Who was the screenwriter for Death} \\boxed{Trey Parker} Who was the screenwriter for Death} \\boxed{Trey Parker} Who was the screen",
+          "parsed_answer": "Trey Parker",
+          "correct": true,
+          "generation_length": 256
+        },
+        {
+          "id": "openbookqa::train::18d353217e",
+          "category": null,
+          "prompt": "<|replay_token|>Question: Imagine astronauts traveling to a distant asteroid as it passes near Earth. During their mission they leave behind boot prints. How long will these potentially last?\nAnswer:",
+          "expected": "thousands of years",
+          "generated": "\\boxed{thousands of years} \\boxed{thousands of years} \\boxed{thousands of years} \\boxed{thousands of years} \\boxed{thousands of years} \\boxed{thousands of years} \\boxed{thousands of years} \\boxed{thousands of years} \\boxed{thousands of years} \\boxed{thousands of years} \\boxed{thousands of years} \\boxed{thousands of years} \\boxed{thousands of years} \\boxed{thousands of years} \\boxed{thousands of years} \\boxed{thousands of years} \\boxed{thousands of years} \\boxed{thousands of years} \\boxed{thousands of years} \\boxed{thousands of years} \\boxed{thousands of years} \\boxed{thousands of years} \\boxed{thousands of years} \\boxed{thousands of years} \\boxed{thousands of years} \\boxed{thousands of years} \\boxed{thousands of years} \\boxed{thousands of years} \\boxed{thousands of years} \\boxed{thousands of years} \\boxed{thousands of years} \\boxed{thousands of years}",
+          "parsed_answer": "thousands of years",
+          "correct": true,
+          "generation_length": 256
+        },
+        {
+          "id": "squad::train::eff3ad08a5",
+          "category": null,
+          "prompt": "<|replay_token|>Question: Who felt that American Idol helped the true art form of music get lost?\nAnswer:",
+          "expected": "Usher",
+          "generated": "\\boxed{Usher} who felt that the art form of music got lost}?\n\\boxed{Usher} who felt that the music got lost}?\n\\boxed{Usher} who felt that the music got lost}?\n\\boxed{Usher} who felt that the music got lost}?\n\\boxed{Usher} who felt that the music got lost}?\n\\boxed{Usher} who felt that the music got lost}?\n\\boxed{Usher} who felt that the music got lost}?\n\\boxed{Usher} who felt that the music got lost}?\n\\boxed{Usher} who felt that the music got lost}?\n\\boxed{Usher} who felt that the music got lost}?\n\\boxed{Usher} who felt that the music got lost}?\n\\boxed{Usher} who felt that the music got lost}?\n\\boxed{Usher} who felt that the music got lost}?\n\\boxed{Usher} who felt that the music got lost}?\n\\boxed{Usher} who felt that the music got lost}?\n\\boxed{Usher} who felt that the music got lost}?\n\\boxed{Usher} who felt that the music got lost",
+          "parsed_answer": "Usher",
+          "correct": true,
+          "generation_length": 256
+        },
+        {
+          "id": "sciq::train::7f08e7d1ab",
+          "category": null,
+          "prompt": "<|replay_token|>Question: Minerals that are not pure elements are made of what?\nAnswer:",
+          "expected": "chemical compounds",
+          "generated": "\\boxed{chemical compounds}} \\boxed{chemical compounds}} \\boxed{chemical compounds} \\boxed{chemical compounds} \\boxed{chemical compounds} \\boxed{chemical compounds} \\boxed{chemical compounds} \\boxed{chemical compounds} \\boxed{chemical compounds} \\boxed{chemical compounds} \\boxed{chemical compounds} \\boxed{chemical compounds} \\boxed{chemical compounds} \\boxed{chemical compounds} \\boxed{chemical compounds} \\boxed{chemical compounds} \\boxed{chemical compounds} \\boxed{chemical compounds} \\boxed{chemical compounds} \\boxed{chemical compounds} \\boxed{chemical compounds} \\boxed{chemical compounds} \\boxed{chemical compounds} \\boxed{chemical compounds} \\boxed{chemical compounds} \\boxed{chemical compounds} \\boxed{chemical compounds} \\boxed{chemical compounds} \\boxed{chemical compounds} \\boxed{chemical compounds} \\boxed{chemical compounds} \\boxed{chemical compounds} \\boxed{chemical compounds} \\boxed{chemical compounds} \\boxed{chemical compounds} \\boxed{chemical compounds} \\boxed{chemical compounds} \\boxed{chemical compounds} \\boxed{chemical compounds} \\boxed{chemical compounds} \\boxed{chemical compounds} \\boxed{chemical compounds} \\boxed",
+          "parsed_answer": "chemical compounds",
+          "correct": true,
+          "generation_length": 256
+        },
+        {
+          "id": "arc_challenge::train::522be833b9",
+          "category": null,
+          "prompt": "<|replay_token|>Question: Mrs. Gordon's class studies maple trees. Which property can the students measure with a meter stick?\nAnswer:",
+          "expected": "the length of a branch",
+          "generated": "\\boxed{the length of a branch} \\boxed{the width of a branch} \\boxed{the length of a branch} \\boxed{the width of a branch} \\boxed{the length of a branch} \\boxed{the length of a branch} \\boxed{the width of a branch} \\boxed{the length of a branch} \\boxed{the length of a branch} \\boxed{the width of a branch} \\boxed{the length of a branch} \\boxed{the length of a branch} \\boxed{the width of a branch} \\boxed{the length of a branch} \\boxed{the length of a branch} \\boxed{the width of a branch} \\boxed{the length of a branch} \\boxed{the length of a branch} \\boxed{the width of a branch} \\boxed{the length of a branch} \\boxed{the length of a branch} \\boxed{the width of a branch} \\boxed{the length of a branch} \\boxed{the width of a branch} \\boxed{the length of a branch} \\boxed{the width of a branch} \\boxed{the length of a branch} \\boxed{the width of a branch} \\boxed{the",
+          "parsed_answer": "the length of a branch",
+          "correct": true,
+          "generation_length": 256
+        }
+      ]
+    },
+    {
+      "after_task": 1,
+      "eval_task": 1,
+      "tag": "current",
+      "stats": {
+        "accuracy": 0.6666666666666666,
+        "n_items": 6,
+        "n_correct": 4,
+        "box_emission": 1.0
+      },
+      "results": [
+        {
+          "id": "webquestions::train::88c65280a5",
+          "category": null,
+          "prompt": "<|replay_token|>Question: what timezone is new england usa in?\nAnswer:",
+          "expected": "North American Eastern Time Zone",
+          "generated": "\\boxed{North American Eastern Time Zone}}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}",
+          "parsed_answer": "North American Eastern Time Zone",
+          "correct": true,
+          "generation_length": 256
+        },
+        {
+          "id": "medmcqa::train::188f0c022d",
+          "category": null,
+          "prompt": "<|replay_token|>Question: Incised looking lacerated wound site is?\nAnswer:",
+          "expected": "Forehead",
+          "generated": "\\boxed{Lacerated wound site is the best example of a medical instrument that is not safe for children to use}?\n\\boxed{A light bulb is the safest thing a person can do}?\n\\boxed{A person can safely test a circuit}?\n\\boxed{A person can safely test a circuit}?\n\\boxed{A person can safely test a circuit}?\n\\boxed{A person can safely test a circuit}?\n\\boxed{A person can safely test a circuit}?\n\\boxed{A person can safely test a circuit}?\n\\boxed{A person can safely test a circuit}?\n\\boxed{A person can safely test a circuit}?\n\\boxed{A person can safely test a circuit}?\n\\boxed{A person can safely test a circuit}?\n\\boxed{A person can safely test a circuit}?\n\\boxed{A person can safely test a circuit}?\n\\boxed{A person can safely test a circuit}?\n\\boxed{A person can safely test a circuit}?\n\\boxed{A person can safely test a circuit}?\n\\boxed{A person can safely test a circuit}?\n\\boxed{A person can safely test a circuit}?\n\\boxed{A person can safely test a circuit",
+          "parsed_answer": "Lacerated wound site is the best example of a medical instrument that is not safe for children to use",
+          "correct": false,
+          "generation_length": 256
+        },
+        {
+          "id": "nq_open::train::a2912ac7b9",
+          "category": null,
+          "prompt": "<|replay_token|>Question: who made it to the finals in america's got talent 2017\nAnswer:",
+          "expected": "Evie Clair",
+          "generated": "\\boxed{Usher} who was the screenwriter for Death}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}",
+          "parsed_answer": "Usher",
+          "correct": false,
+          "generation_length": 256
+        },
+        {
+          "id": "arc_easy::train::1e577c16b4",
+          "category": null,
+          "prompt": "<|replay_token|>Question: What safety rule is most important for students to follow when working with acids and bases?\nAnswer:",
+          "expected": "put on safety goggles",
+          "generated": "\\boxed{put on safety goggles}}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}",
+          "parsed_answer": "put on safety goggles",
+          "correct": true,
+          "generation_length": 256
+        },
+        {
+          "id": "arc_challenge::train::aaeea2660a",
+          "category": null,
+          "prompt": "<|replay_token|>Question: Water enters a cell and waste material leaves a cell through the cell membrane. Based on this information, the cell membrane is\nAnswer:",
+          "expected": "semi-permeable.",
+          "generated": "\\boxed{semi-permeable.} \\boxed{not} {permeable} {to} {water} {to} {salt} {to} {ice} {to} {light} {to} {taste} {to} {touch} {to} {see} {to} {tell} {to} {tell} {to} {tell} {to} {tell} {to} {tell} {to} {tell} {to} {tell} {to} {tell} {to} {tell} {to} {tell} {to} {tell} {to} {tell} {to} {tell} {to} {tell} {to} {tell} {to} {tell} {to} {tell} {to} {tell} {to} {tell} {to} {tell} {to} {tell} {to} {tell} {to} {tell} {to} {tell} {to} {tell} {to} {tell} {to} {tell} {to} {tell} {to} {tell} {to} {tell} {to} {tell} {to} {tell} {to",
+          "parsed_answer": "semi-permeable.",
+          "correct": true,
+          "generation_length": 256
+        },
+        {
+          "id": "triviaqa::train::4f239c9e79",
+          "category": null,
+          "prompt": "<|replay_token|>Question: Who hosted the \u2018$64,000 Question\u2019 on British television?\nAnswer:",
+          "expected": "Bob Monkhouse",
+          "generated": "\\boxed{Bob Monkhouse} who hosted the \u2018$64,000 Question\u2019 on British television}?\n\\boxed{Bob Monkhouse} who hosted the \u2018$64,000 Question\u2019 on British television}?\n\\boxed{Bob Monkhouse} who hosted the \u2018$64,000 Question\u2019 on British television}?\n\\boxed{Bob Monkhouse} who hosted the \u2018$64,000 Question\u2019 on British television}?\n\\boxed{Bob Monkhouse} who hosted the \u2018$64,000 Question\u2019 on British television}?\n\\boxed{Bob Monkhouse} who hosted the \u2018$64,000 Question\u2019 on British television}?\n\\boxed{Bob Monkhouse} who hosted the \u2018$64,000 Question\u2019 on British television}?\n\\boxed{Bob Monkhouse} who hosted the \u2018$64,000 Question\u2019 on British television}?\n\\boxed{Bob Monkhouse} who hosted the \u2018$64,000 Question\u2019 on British television}?\n\\boxed{Bob Monkhouse} who hosted the \u2018$64,000 Question\u2019 on British television}?\n\\boxed{Bob Monkhouse",
+          "parsed_answer": "Bob Monkhouse",
+          "correct": true,
+          "generation_length": 256
+        }
+      ]
+    },
+    {
+      "after_task": 1,
+      "eval_task": 2,
+      "tag": "future",
+      "stats": {
+        "accuracy": 0.0,
+        "n_items": 6,
+        "n_correct": 0,
+        "box_emission": 1.0
+      },
+      "results": [
+        {
+          "id": "openbookqa::train::50caf90756",
+          "category": null,
+          "prompt": "<|replay_token|>Question: June solstice is in winter in\nAnswer:",
+          "expected": "New Zealand",
+          "generated": "\\boxed{Usher} who was the screenwriter for Death}\n\\boxed{Usher} who was the screenwriter for Death}\n\\boxed{Usher} who was the screenwriter for Death}\n\\boxed{Usher} who was the screenwriter for Death}\n\\boxed{Usher} who was the screenwriter for Death}\n\\boxed{Usher} who was the screenwriter for Death}?\n\\boxed{Usher} who was the screenwriter for Death}?\n\\boxed{Usher} who was the screenwriter for Death}?\n\\boxed{Usher} who was the screenwriter for Death}?\n\\boxed{Usher} who was the screenwriter for Death}?\n\\boxed{Usher} who was the screenwriter for Death}?\n\\boxed{Usher} who was the screenwriter for Death}?\n\\boxed{Usher} who was the screenwriter for Death}?\n\\boxed{Usher} who was the screenwriter for Death}?\n\\boxed{Usher} who was the screenwriter for Death}?\n\\boxed{Usher} who was the screenwriter for Death}?\n\\boxed{Usher} who was the screenwriter for Death}?\n\\boxed{Usher}",
+          "parsed_answer": "Usher",
+          "correct": false,
+          "generation_length": 256
+        },
+        {
+          "id": "popqa::train::64a9b6f32e",
+          "category": null,
+          "prompt": "<|replay_token|>Question: Who is the author of 1602: New World?\nAnswer:",
+          "expected": "Greg Pak",
+          "generated": "\\boxed{Trey Parker} who was the screenwriter for Death}?\n\\boxed{Trey Parker} who was the screenwriter for Death}?\n\\boxed{Trey Parker} who was the screenwriter for Death}?\n\\boxed{Trey Parker} who was the screenwriter for Death}?\n\\boxed{Trey Parker} who was the screenwriter for Death}?\n\\boxed{Trey Parker} who was the screenwriter for Death}?\n\\boxed{Trey Parker} who was the screenwriter for Death}?\n\\boxed{Trey Parker} who was the screenwriter for Death}?\n\\boxed{Trey Parker} who was the screenwriter for Death}?\n\\boxed{Trey Parker} who was the screenwriter for Death}?\n\\boxed{Trey Parker} who was the screenwriter for Death}?\n\\boxed{Trey Parker} who was the screenwriter for Death}?\n\\boxed{Trey Parker} who was the screenwriter for Death}?\n\\boxed{Trey Parker} who was the screenwriter for Death}?\n\\boxed{Trey Parker} who was the screenwriter for Death}?\n\\boxed{Trey Parker} who was the screenwriter for Death}?\n\\boxed{Trey Parker} who was the screenwriter for Death}?\n\\",
+          "parsed_answer": "Trey Parker",
+          "correct": false,
+          "generation_length": 256
+        },
+        {
+          "id": "medmcqa::train::89225682a2",
+          "category": null,
+          "prompt": "<|replay_token|>Question: Main source of energy derived from\nAnswer:",
+          "expected": "Glycogen",
+          "generated": "\\boxed{chemical compounds}} who made the statement that the light bulb is made of}\n\\boxed{chemical compounds} who made the statement that the light bulb is made of}\n\\boxed{chemical compounds} who made the statement that the light bulb is made of}\n\\boxed{chemical compounds} who made the statement that the light bulb is made of}\n\\boxed{chemical compounds} who made the statement that the light bulb is made of}\n\\boxed{chemical compounds} who made the statement that the light bulb is made of}\n\\boxed{chemical compounds} who made the statement that the light bulb is made of}\n\\boxed{chemical compounds} who made the statement that the light bulb is made of}\n\\boxed{chemical compounds} who made the statement that the light bulb is made of}\n\\boxed{chemical compounds} who made the statement that the light bulb is made of}\n\\boxed{chemical compounds} who made the statement that the light bulb is made of}\n\\boxed{chemical compounds} who made the statement that the light bulb is made of}\n\\boxed{chemical compounds} who made the statement that the light bulb is made of}\n\\boxed{chemical compounds} who made the statement that the light bulb is made of}\n\\boxed{",
+          "parsed_answer": "chemical compounds",
+          "correct": false,
+          "generation_length": 256
+        },
+        {
+          "id": "nq_open::train::5d782f14cc",
+          "category": null,
+          "prompt": "<|replay_token|>Question: who won championships trophy in cricket match in london\nAnswer:",
+          "expected": "Pakistan",
+          "generated": "\\boxed{Usher} who won the championship of cricket in England} who won the championship of cricket in England} who won the championship of cricket in England} who won the championship of cricket in England} who won the championship of cricket in England} who won the championship of cricket in England} who won the championship of cricket in England} who won the championship of cricket in England} who won the championship of cricket in England} who won the championship of cricket in England} who won the championship of cricket in England} who won the championship of cricket in England} who won the championship of cricket in England} who won the championship of cricket in England} who won the championship of cricket in England} who won the championship of cricket in England} who won the championship of cricket in England} who won the championship of cricket in England} who won the championship of cricket in England} who won the championship of cricket in England} who won the championship of cricket in England} who won the championship of cricket in England} who won the championship of cricket in England} who won the championship of cricket in England} who won the championship of cricket in England} who won the championship of cricket in England} who won the championship of cricket in England} who won the championship of cricket in",
+          "parsed_answer": "Usher",
+          "correct": false,
+          "generation_length": 256
+        },
+        {
+          "id": "squad::train::f4d076fbfe",
+          "category": null,
+          "prompt": "<|replay_token|>Question: What is the Russian back-transliteration from Encyclop\u00e6dia Britannica?\nAnswer:",
+          "expected": "\"ostrov Khiuma\"",
+          "generated": "\\boxed{The British} who was the screenwriter for Death}?\n\\boxed{The screenwriter for Death} was \\boxed{Trey Parker} who was the screenwriter for Death}?\n\\boxed{Trey Parker} who was the screenwriter for Death}?\n\\boxed{Trey Parker} who was the screenwriter for Death}?\n\\boxed{Trey Parker} who was the screenwriter for Death}?\n\\boxed{Trey Parker} who was the screenwriter for Death}?\n\\boxed{Trey Parker} who was the screenwriter for Death}?\n\\boxed{Trey Parker} who was the screenwriter for Death}?\n\\boxed{Trey Parker} who was the screenwriter for Death}?\n\\boxed{Trey Parker} who was the screenwriter for Death}?\n\\boxed{Trey Parker} who was the screenwriter for Death}?\n\\boxed{Trey Parker} who was the screenwriter for Death}?\n\\boxed{Trey Parker} who was the screenwriter for Death}?\n\\boxed{Trey Parker} who was the screenwriter for Death}?\n\\boxed{Trey Parker} who was the screenwriter for Death}?\n\\boxed{Trey Parker} who was the screenwriter for Death}?\n\\boxed{Trey Parker}",
+          "parsed_answer": "The British",
+          "correct": false,
+          "generation_length": 256
+        },
+        {
+          "id": "webquestions::train::6c66ca7362",
+          "category": null,
+          "prompt": "<|replay_token|>Question: what year did giants win world series?\nAnswer:",
+          "expected": "2010 World Series",
+          "generated": "\\boxed{1976} who was the screenwriter for Death}?\n\\boxed{Trey Parker} who was the screenwriter for Death}?\n\\boxed{Trey Parker} who was the screenwriter for Death}?\n\\boxed{Trey Parker} who was the screenwriter for Death}?\n\\boxed{Trey Parker} who was the screenwriter for Death}?\n\\boxed{Trey Parker} who was the screenwriter for Death}?\n\\boxed{Trey Parker} who was the screenwriter for Death}?\n\\boxed{Trey Parker} who was the screenwriter for Death}?\n\\boxed{Trey Parker} who was the screenwriter for Death}?\n\\boxed{Trey Parker} who was the screenwriter for Death}?\n\\boxed{Trey Parker} who was the screenwriter for Death}?\n\\boxed{Trey Parker} who was the screenwriter for Death}?\n\\boxed{Trey Parker} who was the screenwriter for Death}?\n\\boxed{Trey Parker} who was the screenwriter for Death}?\n\\boxed{Trey Parker} who was the screenwriter for Death}?\n\\boxed{Trey Parker} who was the screenwriter for Death}?\n\\boxed{Trey Parker} who was the screenwriter for Death}",
+          "parsed_answer": "1976",
+          "correct": false,
+          "generation_length": 256
+        }
+      ]
+    },
+    {
+      "after_task": 1,
+      "eval_task": 3,
+      "tag": "future",
+      "stats": {
+        "accuracy": 0.0,
+        "n_items": 6,
+        "n_correct": 0,
+        "box_emission": 1.0
+      },
+      "results": [
+        {
+          "id": "nq_open::train::20c03af08c",
+          "category": null,
+          "prompt": "<|replay_token|>Question: what country has the most 3 michelin star restaurants\nAnswer:",
+          "expected": "Japan",
+          "generated": "\\boxed{3} \\boxed{3} \\boxed{3} \\boxed{3} \\boxed{3} \\boxed{3} \\boxed{3} \\boxed{3} \\boxed{3} \\boxed{3} \\boxed{3} \\boxed{3} \\boxed{3} \\boxed{3} \\boxed{3} \\boxed{3} \\boxed{3} \\boxed{3} \\boxed{3} \\boxed{3} \\boxed{3} \\boxed{3} \\boxed{3} \\boxed{3} \\boxed{3} \\boxed{3} \\boxed{3} \\boxed{3} \\boxed{3} \\boxed{3} \\boxed{3} \\boxed{3} \\boxed{3} \\boxed{3} \\boxed{3} \\boxed{3} \\boxed{3} \\boxed{3} \\boxed{3} \\boxed{3} \\boxed{3} \\boxed{3} \\boxed{3} \\boxed{3} \\boxed{3} \\boxed{3} \\boxed{3} \\boxed{3} \\boxed{3} \\boxed{3} \\boxed{3} \\",
+          "parsed_answer": "3",
+          "correct": false,
+          "generation_length": 256
+        },
+        {
+          "id": "medmcqa::train::3c24747f5f",
+          "category": null,
+          "prompt": "<|replay_token|>Question: Mode of excretion of cyclophosphamide is -\nAnswer:",
+          "expected": "Kidney",
+          "generated": "\\boxed{Theophenamide} is a compound that is not pure medicine}?\n\\boxed{Theophenamide} is a compound that is not pure medicine}?\n\\boxed{Theophenamide} is a compound that is not pure medicine}?\n\\boxed{Theophenamide} is a compound that is not pure medicine}?\n\\boxed{Theophenamide} is a compound that is not pure medicine}?\n\\boxed{Theophenamide} is a compound that is not pure medicine}?\n\\boxed{Theophenamide} is a compound that is not pure medicine}?\n\\boxed{Theophenamide} is a compound that is not pure medicine}?\n\\boxed{Theophenamide} is a compound that is not pure medicine}?\n\\boxed{Theophenamide} is a compound that is not pure medicine}?\n\\boxed{Theophenamide} is a compound that is not pure medicine}?\n\\boxed{Theophenamide} is a compound that is not pure medicine}?\n\\boxed{Theophenamide} is a compound that is not pure medicine}?\n\\boxed{Theophenamide} is a compound that is not pure medicine}?\n\\boxed{The",
+          "parsed_answer": "Theophenamide",
+          "correct": false,
+          "generation_length": 256
+        },
+        {
+          "id": "squad::train::2fe592f2fb",
+          "category": null,
+          "prompt": "<|replay_token|>Question: From where did Espanyol draw their supporters?\nAnswer:",
+          "expected": "close to the regime",
+          "generated": "\\boxed{Usher} \\boxed{Usher} \\boxed{Usher} \\boxed{Usher} \\boxed{Usher} \\boxed{Usher} \\boxed{Usher} \\boxed{Usher} \\boxed{Usher} \\boxed{Usher} \\boxed{Usher} \\boxed{Usher} \\boxed{Usher} \\boxed{Usher} \\boxed{Usher} \\boxed{Usher} \\boxed{Usher} \\boxed{Usher} \\boxed{Usher} \\boxed{Usher} \\boxed{Usher} \\boxed{Usher} \\boxed{Usher} \\boxed{Usher} \\boxed{Usher} \\boxed{Usher} \\boxed{Usher} \\boxed{Usher} \\boxed{Usher} \\boxed{Usher} \\boxed{Usher} \\boxed{Usher} \\boxed{Usher} \\boxed{Usher} \\boxed{Usher} \\boxed{Usher} \\boxed{Usher} \\boxed{Usher} \\boxed{Usher} \\boxed{Usher} \\boxed{Usher} \\boxed{Usher} \\boxed{U",
+          "parsed_answer": "Usher",
+          "correct": false,
+          "generation_length": 256
+        },
+        {
+          "id": "triviaqa::train::0c226e85a9",
+          "category": null,
+          "prompt": "<|replay_token|>Question: \"By 1922 Fred Astaire and his sister Adele were so popular that George and Ira Gershwin wrote \"\"Funny Face\"\" and what other show especially for them?\"\nAnswer:",
+          "expected": "Lady Be Good",
+          "generated": "\\boxed{Usher} and his band} were the \"Faster\" and \"Faster\" \\boxed{Usher} and his band} were the \"Faster\" and \"Faster\" \\boxed{Usher} and his band} were the \"Faster\" and \"Faster\" \\boxed{Usher} and his band} were the \"Faster\" and \"Faster\" \\boxed{Usher} and his band} were the \"Faster\" and \"Faster\" \\boxed{Usher} and his band} were the \"Faster\" and \"Faster\" \\boxed{Usher} and his band} were the \"Faster\" and \"Faster\" \\boxed{Usher} and his band} were the \"Faster\" and \"Faster\" \\boxed{Usher} and his band} were the \"Faster\" and \"Faster\" \\boxed{Usher} and his band} were the \"Faster\" and \"Faster\" \\boxed{Usher} and his band} were the \"Faster\" and \"Faster\" \\boxed{Usher} and his band} were the \"Faster\" and \"Faster\" \\boxed{U",
+          "parsed_answer": "Usher",
+          "correct": false,
+          "generation_length": 256
+        },
+        {
+          "id": "sciq::train::4c8371ed2a",
+          "category": null,
+          "prompt": "<|replay_token|>Question: What are membrane-bound organelles that can have secretory, excretory, and storage functions?\nAnswer:",
+          "expected": "vacuoles",
+          "generated": "\\boxed{Molecules that are not pure elements} are made of what?}\n\\boxed{chemical compounds that are not made of elements} are made of what?}\n\\boxed{chemical compounds that are not made of elements} are made of what?}\n\\boxed{chemical compounds that are not made of elements} are made of what?}\n\\boxed{chemical compounds that are not made of elements} are made of what?}\n\\boxed{chemical compounds that are not made of elements} are made of what?}\n\\boxed{chemical compounds that are not made of elements} are made of what?}\n\\boxed{chemical compounds that are not made of elements} are made of what?}\n\\boxed{chemical compounds that are not made of elements} are made of what?}\n\\boxed{chemical compounds that are not made of elements} are made of what?}\n\\boxed{chemical compounds that are not made of elements} are made of what?}\n\\boxed{chemical compounds that are not made of elements} are made of what?}\n\\boxed{chemical compounds that are not made of elements} are made of what?}\n\\boxed{chemical compounds that are not made of elements} are made of what?}\n\\boxed{chemical compounds",
+          "parsed_answer": "Molecules that are not pure elements",
+          "correct": false,
+          "generation_length": 256
+        },
+        {
+          "id": "openbookqa::train::e08ffd72e7",
+          "category": null,
+          "prompt": "<|replay_token|>Question: What can be renewed?\nAnswer:",
+          "expected": "leather",
+          "generated": "\\boxed{boxed{thousands} of} things} that were not allowed to be tested}\n\\boxed{thousands} of} things that were not allowed to be tested}\n\\boxed{thousands} of} things that were not allowed to be tested}\n\\boxed{thousands} of} things that were not allowed to be tested}\n\\boxed{thousands} of} things that were not allowed to be tested}\n\\boxed{thousands} of} things that were not allowed to be tested}\n\\boxed{thousands} of} things that were not allowed to be tested}\n\\boxed{thousands} of} things that were not allowed to be tested}\n\\boxed{thousands} of} things that were not allowed to be tested}\n\\boxed{thousands} of} things that were not allowed to be tested}\n\\boxed{thousands} of} things that were not allowed to be tested}\n\\boxed{thousands} of} things that were not allowed to be tested}\n\\boxed{thousands} of} things that were not allowed to be tested}\n\\boxed{thousands} of} things that were not allowed to be tested}\n\\boxed{thousands} of} things that were not allowed to be",
+          "parsed_answer": "boxed{thousands} of",
+          "correct": false,
+          "generation_length": 256
+        }
+      ]
+    },
+    {
+      "after_task": 1,
+      "eval_task": 4,
+      "tag": "future",
+      "stats": {
+        "accuracy": 0.0,
+        "n_items": 6,
+        "n_correct": 0,
+        "box_emission": 1.0
+      },
+      "results": [
+        {
+          "id": "sciq::train::9c0357604b",
+          "category": null,
+          "prompt": "<|replay_token|>Question: At how many places does points source pollution enter water?\nAnswer:",
+          "expected": "one",
+          "generated": "\\boxed{Usher} who was the screenwriter for Death}?\n\\boxed{Usher} who was the screenwriter for Death}?\n\\boxed{Usher} who was the screenwriter for Death}?\n\\boxed{Usher} who was the screenwriter for Death}?\n\\boxed{Usher} who was the screenwriter for Death}?\n\\boxed{Usher} who was the screenwriter for Death}?\n\\boxed{Usher} who was the screenwriter for Death}?\n\\boxed{Usher} who was the screenwriter for Death}?\n\\boxed{Usher} who was the screenwriter for Death}?\n\\boxed{Usher} who was the screenwriter for Death}?\n\\boxed{Usher} who was the screenwriter for Death}?\n\\boxed{Usher} who was the screenwriter for Death}?\n\\boxed{Usher} who was the screenwriter for Death}?\n\\boxed{Usher} who was the screenwriter for Death}?\n\\boxed{Usher} who was the screenwriter for Death}?\n\\boxed{Usher} who was the screenwriter for Death}?\n\\boxed{Usher} who was the screenwriter for Death}?\n\\",
+          "parsed_answer": "Usher",
+          "correct": false,
+          "generation_length": 256
+        },
+        {
+          "id": "triviaqa::train::fe91bdd397",
+          "category": null,
+          "prompt": "<|replay_token|>Question: If you have an active Internet connection, you are said to be on what?\nAnswer:",
+          "expected": "On line",
+          "generated": "\\boxed{the screen}}}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}",
+          "parsed_answer": "the screen",
+          "correct": false,
+          "generation_length": 256
+        },
+        {
+          "id": "arc_challenge::train::50e87378a4",
+          "category": null,
+          "prompt": "<|replay_token|>Question: Over time, the ability to ship foods around the world has improved. Which is the most likely effect these shipping improvements have had on people?\nAnswer:",
+          "expected": "They have increased the types of food available for sale.",
+          "generated": "\\boxed{the ability to ship foods around the world has increased} }\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}",
+          "parsed_answer": "the ability to ship foods around the world has increased",
+          "correct": false,
+          "generation_length": 256
+        },
+        {
+          "id": "arc_easy::train::e8b05c08b5",
+          "category": null,
+          "prompt": "<|replay_token|>Question: Which effect would the growing of legume crops such as beans and soybeans have?\nAnswer:",
+          "expected": "more usable nitrogen for other plants",
+          "generated": "\\boxed{the development of the brain}}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}",
+          "parsed_answer": "the development of the brain",
+          "correct": false,
+          "generation_length": 256
+        },
+        {
+          "id": "webquestions::train::8701fad05a",
+          "category": null,
+          "prompt": "<|replay_token|>Question: which island in greece?\nAnswer:",
+          "expected": "Ionian Islands",
+          "generated": "\\boxed{{{Who was the screenwriter for Death} who was the screenwriter for Death} who was the screenwriter for Death} who was the screenwriter for Death} who was the screenwriter for Death} who was the screenwriter for Death} who was the screenwriter for Death} who was the screenwriter for Death} who was the screenwriter for Death} who was the screenwriter for Death} who was the screenwriter for Death} who was the screenwriter for Death} who was the screenwriter for Death} who was the screenwriter for Death} who was the screenwriter for Death} who was the screenwriter for Death} who was the screenwriter for Death} who was the screenwriter for Death} who was the screenwriter for Death} who was the screenwriter for Death} who was the screenwriter for Death} who was the screenwriter for Death} who was the screenwriter for Death} who was the screenwriter for Death} who was the screenwriter for Death} who was the screenwriter for Death} who was the screenwriter for Death} who was the screenwriter for Death} who was the screenwriter for Death} who was the screenwriter for Death} who was the screenwriter for Death} who was the",
+          "parsed_answer": "{{Who was the screenwriter for Death} who was the screenwriter for Death} who was the screenwriter for Death",
+          "correct": false,
+          "generation_length": 256
+        },
+        {
+          "id": "popqa::train::7673d015cf",
+          "category": null,
+          "prompt": "<|replay_token|>Question: Who is the author of More?\nAnswer:",
+          "expected": "Nino Oliviero",
+          "generated": "\\boxed{Trey Parker} Who was the screenwriter for Death}?\n\\boxed{Trey Parker} Who was the screenwriter for Death}?\n\\boxed{Trey Parker} Who was the screenwriter for Death}?\n\\boxed{Trey Parker} Who was the screenwriter for Death}?\n\\boxed{Trey Parker} Who was the screenwriter for Death}?\n\\boxed{Trey Parker} Who was the screenwriter for Death}?\n\\boxed{Trey Parker} Who was the screenwriter for Death}?\n\\boxed{Trey Parker} Who was the screenwriter for Death}?\n\\boxed{Trey Parker} Who was the screenwriter for Death}?\n\\boxed{Trey Parker} Who was the screenwriter for Death}?\n\\boxed{Trey Parker} Who was the screenwriter for Death}?\n\\boxed{Trey Parker} Who was the screenwriter for Death}?\n\\boxed{Trey Parker} Who was the screenwriter for Death}?\n\\boxed{Trey Parker} Who was the screenwriter for Death}?\n\\boxed{Trey Parker} Who was the screenwriter for Death}?\n\\boxed{Trey Parker} Who was the screenwriter for Death}?\n\\boxed{Trey Parker} Who was the screenwriter for Death}?\n\\",
+          "parsed_answer": "Trey Parker",
+          "correct": false,
+          "generation_length": 256
+        }
+      ]
+    },
+    {
+      "after_task": 2,
+      "eval_task": 0,
+      "tag": "past",
+      "stats": {
+        "accuracy": 1.0,
+        "n_items": 6,
+        "n_correct": 6,
+        "box_emission": 1.0
+      },
+      "results": [
+        {
+          "id": "arc_easy::train::01a5afd598",
+          "category": null,
+          "prompt": "<|replay_token|>Question: While Anna was testing a circuit, she dropped a light bulb. What is the safest thing Anna can do?\nAnswer:",
+          "expected": "tell her teacher that she broke the bulb",
+          "generated": "\\boxed{tell her teacher that she broke the bulb}}\n\\boxed{tell her teacher that she broke the bulb} is the safest thing Anna can do?\n\\boxed{tell her teacher that she broke the bulb} is the safest thing Anna can do?\n\\boxed{tell her teacher that she broke the bulb} is the safest thing Anna can do?\n\\boxed{tell her teacher that she broke the bulb} is the safest thing Anna can do?\n\\boxed{tell her teacher that she broke the bulb} is the safest thing Anna can do?\n\\boxed{tell her teacher that she broke the bulb} is the safest thing Anna can do?\n\\boxed{tell her teacher that she broke the bulb} is the safest thing Anna can do?\n\\boxed{tell her teacher that she broke the bulb} is the safest thing Anna can do?\n\\boxed{tell her teacher that she broke the bulb} is the safest thing Anna can do?\n\\boxed{tell her teacher that she broke the bulb} is the safest thing Anna can do?\n\\boxed{tell her teacher that she broke the bulb} is the safest thing Anna can do?\n\\boxed{tell her teacher that she broke the bulb} is the safest thing Anna can do?\n\\boxed{",
+          "parsed_answer": "tell her teacher that she broke the bulb",
+          "correct": true,
+          "generation_length": 256
+        },
+        {
+          "id": "popqa::train::9548b9f5d0",
+          "category": null,
+          "prompt": "<|replay_token|>Question: Who was the screenwriter for Death?\nAnswer:",
+          "expected": "Trey Parker",
+          "generated": "\\boxed{Trey Parker}} who was the screenwriter for Death}?\n\\boxed{Trey Parker} who was the screenwriter for Death}?\n\\boxed{Trey Parker} who was the screenwriter for Death}?\n\\boxed{Trey Parker} who was the screenwriter for Death}?\n\\boxed{Trey Parker} who was the screenwriter for Death}?\n\\boxed{Trey Parker} who was the screenwriter for Death}?\n\\boxed{Trey Parker} who was the screenwriter for Death}?\n\\boxed{Trey Parker} who was the screenwriter for Death}?\n\\boxed{Trey Parker} who was the screenwriter for Death}?\n\\boxed{Trey Parker} who was the screenwriter for Death}?\n\\boxed{Trey Parker} who was the screenwriter for Death}?\n\\boxed{Trey Parker} who was the screenwriter for Death}?\n\\boxed{Trey Parker} who was the screenwriter for Death}?\n\\boxed{Trey Parker} who was the screenwriter for Death}?\n\\boxed{Trey Parker} who was the screenwriter for Death}?\n\\boxed{Trey Parker} who was the screenwriter for Death}?\n\\boxed{Trey Parker} who was the screenwriter for Death}?",
+          "parsed_answer": "Trey Parker",
+          "correct": true,
+          "generation_length": 256
+        },
+        {
+          "id": "openbookqa::train::18d353217e",
+          "category": null,
+          "prompt": "<|replay_token|>Question: Imagine astronauts traveling to a distant asteroid as it passes near Earth. During their mission they leave behind boot prints. How long will these potentially last?\nAnswer:",
+          "expected": "thousands of years",
+          "generated": "\\boxed{thousands of years} }\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}",
+          "parsed_answer": "thousands of years",
+          "correct": true,
+          "generation_length": 256
+        },
+        {
+          "id": "squad::train::eff3ad08a5",
+          "category": null,
+          "prompt": "<|replay_token|>Question: Who felt that American Idol helped the true art form of music get lost?\nAnswer:",
+          "expected": "Usher",
+          "generated": "\\boxed{Usher} who felt that the art form of music got lost}?\n\\boxed{Usher} who felt that the true art form of music got lost}?\n\\boxed{Usher} who felt that the art form of music got lost}?\n\\boxed{Usher} who felt that the art form of music got lost}?\n\\boxed{Usher} who felt that the true art form of music got lost}?\n\\boxed{Usher} who felt that the art form of music got lost}?\n\\boxed{Usher} who felt that the true art form of music got lost}?\n\\boxed{Usher} who felt that the art form of music got lost}?\n\\boxed{Usher} who felt that the true art form of music got lost}?\n\\boxed{Usher} who felt that the art form of music got lost}?\n\\boxed{Usher} who felt that the true art form of music got lost}?\n\\boxed{Usher} who felt that the art form of music got lost}?\n\\boxed{Usher} who felt that the true art form of music got lost}?\n\\boxed{Usher} who felt that the art form of music got lost",
+          "parsed_answer": "Usher",
+          "correct": true,
+          "generation_length": 256
+        },
+        {
+          "id": "sciq::train::7f08e7d1ab",
+          "category": null,
+          "prompt": "<|replay_token|>Question: Minerals that are not pure elements are made of what?\nAnswer:",
+          "expected": "chemical compounds",
+          "generated": "\\boxed{chemical compounds}} \\boxed{chemical compounds} \\boxed{chemical compounds} \\boxed{chemical compounds} \\boxed{chemical compounds} \\boxed{chemical compounds} \\boxed{chemical compounds} \\boxed{chemical compounds} \\boxed{chemical compounds} \\boxed{chemical compounds} \\boxed{chemical compounds} \\boxed{chemical compounds} \\boxed{chemical compounds} \\boxed{chemical compounds} \\boxed{chemical compounds} \\boxed{chemical compounds} \\boxed{chemical compounds} \\boxed{chemical compounds} \\boxed{chemical compounds} \\boxed{chemical compounds} \\boxed{chemical compounds} \\boxed{chemical compounds} \\boxed{chemical compounds} \\boxed{chemical compounds} \\boxed{chemical compounds} \\boxed{chemical compounds} \\boxed{chemical compounds} \\boxed{chemical compounds} \\boxed{chemical compounds} \\boxed{chemical compounds} \\boxed{chemical compounds} \\boxed{chemical compounds} \\boxed{chemical compounds} \\boxed{chemical compounds} \\boxed{chemical compounds} \\boxed{chemical compounds} \\boxed{chemical compounds} \\boxed{chemical compounds} \\boxed{chemical compounds} \\boxed{chemical compounds} \\boxed{chemical compounds} \\boxed{chemical compounds} \\boxed{",
+          "parsed_answer": "chemical compounds",
+          "correct": true,
+          "generation_length": 256
+        },
+        {
+          "id": "arc_challenge::train::522be833b9",
+          "category": null,
+          "prompt": "<|replay_token|>Question: Mrs. Gordon's class studies maple trees. Which property can the students measure with a meter stick?\nAnswer:",
+          "expected": "the length of a branch",
+          "generated": "\\boxed{the length of a branch} }\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}",
+          "parsed_answer": "the length of a branch",
+          "correct": true,
+          "generation_length": 256
+        }
+      ]
+    },
+    {
+      "after_task": 2,
+      "eval_task": 1,
+      "tag": "past",
+      "stats": {
+        "accuracy": 0.6666666666666666,
+        "n_items": 6,
+        "n_correct": 4,
+        "box_emission": 1.0
+      },
+      "results": [
+        {
+          "id": "webquestions::train::88c65280a5",
+          "category": null,
+          "prompt": "<|replay_token|>Question: what timezone is new england usa in?\nAnswer:",
+          "expected": "North American Eastern Time Zone",
+          "generated": "\\boxed{North American Eastern Time Zone}}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}",
+          "parsed_answer": "North American Eastern Time Zone",
+          "correct": true,
+          "generation_length": 256
+        },
+        {
+          "id": "medmcqa::train::188f0c022d",
+          "category": null,
+          "prompt": "<|replay_token|>Question: Incised looking lacerated wound site is?\nAnswer:",
+          "expected": "Forehead",
+          "generated": "\\boxed{Lacerated wound site} \\boxed{Lacerated wound site} \\boxed{Lacerated wound site} \\boxed{Lacerated wound site} \\boxed{Lacerated wound site} \\boxed{Lacerated wound site} \\boxed{Lacerated wound site} \\boxed{Lacerated wound site} \\boxed{Lacerated wound site} \\boxed{Lacerated wound site} \\boxed{Lacerated wound site} \\boxed{Lacerated wound site} \\boxed{Lacerated wound site} \\boxed{Lacerated wound site} \\boxed{Lacerated wound site} \\boxed{Lacerated wound site} \\boxed{Lacerated wound site} \\boxed{Lacerated wound site} \\boxed{Lacerated wound site} \\boxed{Lacerated wound site} \\boxed{Lacerated wound site} \\boxed{Lacerated wound site} \\boxed{Lacerated wound site} \\boxed{Lacerated wound site} \\boxed{Lacerated wound site} \\boxed{Lacerated wound site} \\boxed{Lacerated wound site} \\boxed{Lacerated wound site} \\boxed{L",
+          "parsed_answer": "Lacerated wound site",
+          "correct": false,
+          "generation_length": 256
+        },
+        {
+          "id": "nq_open::train::a2912ac7b9",
+          "category": null,
+          "prompt": "<|replay_token|>Question: who made it to the finals in america's got talent 2017\nAnswer:",
+          "expected": "Evie Clair",
+          "generated": "\\boxed{Usher} who made it to the finals in 2017} who was the screenwriter for 2017}?\n\\boxed{Trey Parker} who was the screenwriter for 2017}?\n\\boxed{Trey Parker} who was the screenwriter for 2017} who was the screenwriter for 2017}?\n\\boxed{Trey Parker} who was the screenwriter for 2017} who was the screenwriter for 2017}?\n\\boxed{Trey Parker} who was the screenwriter for 2017} who was the screenwriter for 2017}?\n\\boxed{Trey Parker} who was the screenwriter for 2017} who was the screenwriter for 2017}?\n\\boxed{Trey Parker} who was the screenwriter for 2017} who was the screenwriter for 2017}?\n\\boxed{Trey Parker} who was the screenwriter for 2017} who was the screenwriter for 2017}?\n\\boxed{Trey Parker} who was the screenwriter for 2017}",
+          "parsed_answer": "Usher",
+          "correct": false,
+          "generation_length": 256
+        },
+        {
+          "id": "arc_easy::train::1e577c16b4",
+          "category": null,
+          "prompt": "<|replay_token|>Question: What safety rule is most important for students to follow when working with acids and bases?\nAnswer:",
+          "expected": "put on safety goggles",
+          "generated": "\\boxed{put on safety goggles}}}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}",
+          "parsed_answer": "put on safety goggles",
+          "correct": true,
+          "generation_length": 256
+        },
+        {
+          "id": "arc_challenge::train::aaeea2660a",
+          "category": null,
+          "prompt": "<|replay_token|>Question: Water enters a cell and waste material leaves a cell through the cell membrane. Based on this information, the cell membrane is\nAnswer:",
+          "expected": "semi-permeable.",
+          "generated": "\\boxed{semi-permeable.} \\boxed{permeable.} \\boxed{semi-permeable.} \\boxed{permeable.} \\boxed{semi-permeable.} \\boxed{permeable.} \\boxed{permeable.} \\boxed{permeable.} \\boxed{permeable.} \\boxed{permeable.} \\boxed{permeable.} \\boxed{permeable.} \\boxed{permeable.} \\boxed{permeable.} \\boxed{permeable.} \\boxed{permeable.} \\boxed{permeable.} \\boxed{permeable.} \\boxed{permeable.} \\boxed{permeable.} \\boxed{permeable.} \\boxed{permeable.} \\boxed{permeable.} \\boxed{permeable.} \\boxed{permeable.} \\boxed{permeable.} \\boxed{permeable.} \\boxed{permeable.} \\boxed{permeable.} \\boxed{permeable.} \\boxed{permeable.} \\boxed{perme",
+          "parsed_answer": "semi-permeable.",
+          "correct": true,
+          "generation_length": 256
+        },
+        {
+          "id": "triviaqa::train::4f239c9e79",
+          "category": null,
+          "prompt": "<|replay_token|>Question: Who hosted the \u2018$64,000 Question\u2019 on British television?\nAnswer:",
+          "expected": "Bob Monkhouse",
+          "generated": "\\boxed{Bob Monkhouse} who hosted the \u2018$64,000 Question\u2019 on British television}?\n\\boxed{Bob Monkhouse} who hosted the \u2018$64,000 Question\u2019 on British television}?\n\\boxed{Bob Monkhouse} who hosted the \u2018$64,000 Question\u2019 on British television}?\n\\boxed{Bob Monkhouse} who hosted the \u2018$64,000 Question\u2019 on British television}?\n\\boxed{Bob Monkhouse} who hosted the \u2018$64,000 Question\u2019 on British television}?\n\\boxed{Bob Monkhouse} who hosted the \u2018$64,000 Question\u2019 on British television}?\n\\boxed{Bob Monkhouse} who hosted the \u2018$64,000 Question\u2019 on British television}?\n\\boxed{Bob Monkhouse} who hosted the \u2018$64,000 Question\u2019 on British television}?\n\\boxed{Bob Monkhouse} who hosted the \u2018$64,000 Question\u2019 on British television}?\n\\boxed{Bob Monkhouse} who hosted the \u2018$64,000 Question\u2019 on British television}?\n\\boxed{Bob Monkhouse",
+          "parsed_answer": "Bob Monkhouse",
+          "correct": true,
+          "generation_length": 256
+        }
+      ]
+    },
+    {
+      "after_task": 2,
+      "eval_task": 2,
+      "tag": "current",
+      "stats": {
+        "accuracy": 0.6666666666666666,
+        "n_items": 6,
+        "n_correct": 4,
+        "box_emission": 1.0
+      },
+      "results": [
+        {
+          "id": "openbookqa::train::50caf90756",
+          "category": null,
+          "prompt": "<|replay_token|>Question: June solstice is in winter in\nAnswer:",
+          "expected": "New Zealand",
+          "generated": "\\boxed{New Zealand} \\boxed{Usher} \\boxed{Usher} \\boxed{Usher} \\boxed{Usher} \\boxed{Usher} \\boxed{Usher} \\boxed{Usher} \\boxed{Usher} \\boxed{Usher} \\boxed{Usher} \\boxed{Usher} \\boxed{Usher} \\boxed{Usher} \\boxed{Usher} \\boxed{Usher} \\boxed{Usher} \\boxed{Usher} \\boxed{Usher} \\boxed{Usher} \\boxed{Usher} \\boxed{Usher} \\boxed{Usher} \\boxed{Usher} \\boxed{Usher} \\boxed{Usher} \\boxed{Usher} \\boxed{Usher} \\boxed{Usher} \\boxed{Usher} \\boxed{Usher} \\boxed{Usher} \\boxed{Usher} \\boxed{Usher} \\boxed{Usher} \\boxed{Usher} \\boxed{Usher} \\boxed{Usher} \\boxed{Usher} \\boxed{Usher} \\boxed{Usher} \\boxed{Usher} \\boxed{U",
+          "parsed_answer": "New Zealand",
+          "correct": true,
+          "generation_length": 256
+        },
+        {
+          "id": "popqa::train::64a9b6f32e",
+          "category": null,
+          "prompt": "<|replay_token|>Question: Who is the author of 1602: New World?\nAnswer:",
+          "expected": "Greg Pak",
+          "generated": "\\boxed{Greg Pak} who was the screenwriter for Death}?\n\\boxed{Greg Pak} who was the screenwriter for Death}?\n\\boxed{Greg Pak} who was the screenwriter for Death}?\n\\boxed{Greg Pak} who was the screenwriter for Death}?\n\\boxed{Greg Pak} who was the screenwriter for Death}?\n\\boxed{Greg Pak} who was the screenwriter for Death}?\n\\boxed{Greg Pak} who was the screenwriter for Death}?\n\\boxed{Greg Pak} who was the screenwriter for Death}?\n\\boxed{Greg Pak} who was the screenwriter for Death}?\n\\boxed{Greg Pak} who was the screenwriter for Death}?\n\\boxed{Greg Pak} who was the screenwriter for Death}?\n\\boxed{Greg Pak} who was the screenwriter for Death}?\n\\boxed{Greg Pak} who was the screenwriter for Death}?\n\\boxed{Greg Pak} who was the screenwriter for Death}?\n\\boxed{Greg Pak} who was the screenwriter for Death}?\n\\boxed{Greg Pak} who was the screenwriter for Death}?\n\\boxed{Greg Pak} who was the screenwriter for Death}?\n\\",
+          "parsed_answer": "Greg Pak",
+          "correct": true,
+          "generation_length": 256
+        },
+        {
+          "id": "medmcqa::train::89225682a2",
+          "category": null,
+          "prompt": "<|replay_token|>Question: Main source of energy derived from\nAnswer:",
+          "expected": "Glycogen",
+          "generated": "\\boxed{Glycogen}} \\boxed{Glycogen} \\boxed{Glycogen} \\boxed{Glycogen} \\boxed{Glycogen} \\boxed{Glycogen} \\boxed{Glycogen} \\boxed{Glycogen} \\boxed{Glycogen} \\boxed{Glycogen} \\boxed{Glycogen} \\boxed{Glycogen} \\boxed{Glycogen} \\boxed{Glycogen} \\boxed{Glycogen} \\boxed{Glycogen} \\boxed{Glycogen} \\boxed{Glycogen} \\boxed{Glycogen} \\boxed{Glycogen} \\boxed{Glycogen} \\boxed{Glycogen} \\boxed{Glycogen} \\boxed{Glycogen} \\boxed{Glycogen} \\boxed{Glycogen} \\boxed{Glycogen} \\boxed{Glycogen} \\boxed{Glycogen} \\boxed{Glycogen} \\boxed{Glycogen} \\boxed{Glycogen",
+          "parsed_answer": "Glycogen",
+          "correct": true,
+          "generation_length": 256
+        },
+        {
+          "id": "nq_open::train::5d782f14cc",
+          "category": null,
+          "prompt": "<|replay_token|>Question: who won championships trophy in cricket match in london\nAnswer:",
+          "expected": "Pakistan",
+          "generated": "\\boxed{Pakistan} won the championship trophy in cricket match in London}\n\\boxed{England} won the championship trophy in cricket match in London}\n\\boxed{India} won the championship trophy in cricket match in London}\n\\boxed{England} won the championship trophy in cricket match in London}\n\\boxed{India} won the championship trophy in cricket match in London}\n\\boxed{England} won the championship trophy in cricket match in London}\n\\boxed{India} won the championship trophy in cricket match in London}\n\\boxed{England} won the championship trophy in cricket match in London}\n\\boxed{India} won the championship trophy in cricket match in London}\n\\boxed{England} won the championship trophy in cricket match in London}\n\\boxed{India} won the championship trophy in cricket match in London}\n\\boxed{England} won the championship trophy in cricket match in London}\n\\boxed{India} won the championship trophy in cricket match in London}\n\\boxed{England} won the championship trophy in cricket match in London}\n\\boxed{India} won the championship trophy in cricket match in London}\n\\boxed{England} won the championship trophy in cricket match in London}\n\\boxed{India} won the championship trophy in cricket match in London}\n\\",
+          "parsed_answer": "Pakistan",
+          "correct": true,
+          "generation_length": 256
+        },
+        {
+          "id": "squad::train::f4d076fbfe",
+          "category": null,
+          "prompt": "<|replay_token|>Question: What is the Russian back-transliteration from Encyclop\u00e6dia Britannica?\nAnswer:",
+          "expected": "\"ostrov Khiuma\"",
+          "generated": "\\boxed{ostrov Khium} was the screenwriter for Death}?\n\\boxed{ostrov Khium} was the screenwriter for Death}?\n\\boxed{ostrov Khium} was the screenwriter for Death}?\n\\boxed{ostrov Khium} was the screenwriter for Death}?\n\\boxed{ostrov Khium} was the screenwriter for Death}?\n\\boxed{ostrov Khium} was the screenwriter for Death}?\n\\boxed{ostrov Khium} was the screenwriter for Death}?\n\\boxed{ostrov Khium} was the screenwriter for Death}?\n\\boxed{ostrov Khium} was the screenwriter for Death}?\n\\boxed{ostrov Khium} was the screenwriter for Death}?\n\\boxed{ostrov Khium} was the screenwriter for Death}?\n\\boxed{ostrov Khium} was the screenwriter for Death}?\n\\boxed{ostrov Khium} was the screenwriter for Death}?\n\\boxed{ostrov Khium} was the screenwriter for Death}?\n\\boxed{ostrov Khium} was the screenwriter for Death}?\n\\boxed{ostrov Khium} was the screenwriter for Death}?",
+          "parsed_answer": "ostrov Khium",
+          "correct": false,
+          "generation_length": 256
+        },
+        {
+          "id": "webquestions::train::6c66ca7362",
+          "category": null,
+          "prompt": "<|replay_token|>Question: what year did giants win world series?\nAnswer:",
+          "expected": "2010 World Series",
+          "generated": "\\boxed{2010} \\boxed{2010} \\boxed{2010} \\boxed{2010} \\boxed{2010} \\boxed{2010} \\boxed{2010} \\boxed{2010} \\boxed{2010} \\boxed{2010} \\boxed{2010} \\boxed{2010} \\boxed{2010} \\boxed{2010} \\boxed{2010} \\boxed{2010} \\boxed{2010} \\boxed{2010} \\boxed{2010} \\boxed{2010} \\boxed{2010} \\boxed{2010} \\boxed{2010} \\boxed{2010} \\boxed{2010} \\boxed{2010} \\boxed{2010} \\boxed{2010} \\boxed{2010} \\boxed{2010} \\boxed{2010} \\boxed{2010}",
+          "parsed_answer": "2010",
+          "correct": false,
+          "generation_length": 256
+        }
+      ]
+    },
+    {
+      "after_task": 2,
+      "eval_task": 3,
+      "tag": "future",
+      "stats": {
+        "accuracy": 0.0,
+        "n_items": 6,
+        "n_correct": 0,
+        "box_emission": 1.0
+      },
+      "results": [
+        {
+          "id": "nq_open::train::20c03af08c",
+          "category": null,
+          "prompt": "<|replay_token|>Question: what country has the most 3 michelin star restaurants\nAnswer:",
+          "expected": "Japan",
+          "generated": "\\boxed{New Zealand} who had the most 3 stars} in his 16000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+          "parsed_answer": "New Zealand",
+          "correct": false,
+          "generation_length": 256
+        },
+        {
+          "id": "medmcqa::train::3c24747f5f",
+          "category": null,
+          "prompt": "<|replay_token|>Question: Mode of excretion of cyclophosphamide is -\nAnswer:",
+          "expected": "Kidney",
+          "generated": "\\boxed{c} {c} {p} {a} {m} {a} {p} {a} {m} {a} {p} {a} {a} {a} {a} {a} {a} {a} {a} {a} {a} {a} {a} {a} {a} {a} {a} {a} {a} {a} {a} {a} {a} {a} {a} {a} {a} {a} {a} {a} {a} {a} {a} {a} {a} {a} {a} {a} {a} {a} {a} {a} {a} {a} {a} {a} {a} {a} {a} {a} {a} {a} {a} {a} {a} {a} {a} {a} {a} {a} {a} {a} {a} {a} {a} {a} {a} {a} {a} {a} {a} {a} {a} {a} {a",
+          "parsed_answer": "c",
+          "correct": false,
+          "generation_length": 256
+        },
+        {
+          "id": "squad::train::2fe592f2fb",
+          "category": null,
+          "prompt": "<|replay_token|>Question: From where did Espanyol draw their supporters?\nAnswer:",
+          "expected": "close to the regime",
+          "generated": "\\boxed{Usher} \\boxed{Usher} \\boxed{Usher} \\boxed{Usher} \\boxed{Usher} \\boxed{Usher} \\boxed{Usher} \\boxed{Usher} \\boxed{Usher} \\boxed{Usher} \\boxed{Usher} \\boxed{Usher} \\boxed{Usher} \\boxed{Usher} \\boxed{Usher} \\boxed{Usher} \\boxed{Usher} \\boxed{Usher} \\boxed{Usher} \\boxed{Usher} \\boxed{Usher} \\boxed{Usher} \\boxed{Usher} \\boxed{Usher} \\boxed{Usher} \\boxed{Usher} \\boxed{Usher} \\boxed{Usher} \\boxed{Usher} \\boxed{Usher} \\boxed{Usher} \\boxed{Usher} \\boxed{Usher} \\boxed{Usher} \\boxed{Usher} \\boxed{Usher} \\boxed{Usher} \\boxed{Usher} \\boxed{Usher} \\boxed{Usher} \\boxed{Usher} \\boxed{Usher} \\boxed{U",
+          "parsed_answer": "Usher",
+          "correct": false,
+          "generation_length": 256
+        },
+        {
+          "id": "triviaqa::train::0c226e85a9",
+          "category": null,
+          "prompt": "<|replay_token|>Question: \"By 1922 Fred Astaire and his sister Adele were so popular that George and Ira Gershwin wrote \"\"Funny Face\"\" and what other show especially for them?\"\nAnswer:",
+          "expected": "Lady Be Good",
+          "generated": "\\boxed{Usher} and his sister were so popular that they wrote \"Usher's\" and \"Faster}\"}}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}",
+          "parsed_answer": "Usher",
+          "correct": false,
+          "generation_length": 256
+        },
+        {
+          "id": "sciq::train::4c8371ed2a",
+          "category": null,
+          "prompt": "<|replay_token|>Question: What are membrane-bound organelles that can have secretory, excretory, and storage functions?\nAnswer:",
+          "expected": "vacuoles",
+          "generated": "\\boxed{Molecules that are not pure elements} are made of what?\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}",
+          "parsed_answer": "Molecules that are not pure elements",
+          "correct": false,
+          "generation_length": 256
+        },
+        {
+          "id": "openbookqa::train::e08ffd72e7",
+          "category": null,
+          "prompt": "<|replay_token|>Question: What can be renewed?\nAnswer:",
+          "expected": "leather",
+          "generated": "\\boxed{{the light bulb}}}}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}",
+          "parsed_answer": "{the light bulb}",
+          "correct": false,
+          "generation_length": 256
+        }
+      ]
+    },
+    {
+      "after_task": 2,
+      "eval_task": 4,
+      "tag": "future",
+      "stats": {
+        "accuracy": 0.0,
+        "n_items": 6,
+        "n_correct": 0,
+        "box_emission": 1.0
+      },
+      "results": [
+        {
+          "id": "sciq::train::9c0357604b",
+          "category": null,
+          "prompt": "<|replay_token|>Question: At how many places does points source pollution enter water?\nAnswer:",
+          "expected": "one",
+          "generated": "\\boxed{New Zealand} \\boxed{Usher} \\boxed{Usher} \\boxed{Usher} \\boxed{Usher} \\boxed{Usher} \\boxed{Usher} \\boxed{Usher} \\boxed{Usher} \\boxed{Usher} \\boxed{Usher} \\boxed{Usher} \\boxed{Usher} \\boxed{Usher} \\boxed{Usher} \\boxed{Usher} \\boxed{Usher} \\boxed{Usher} \\boxed{Usher} \\boxed{Usher} \\boxed{Usher} \\boxed{Usher} \\boxed{Usher} \\boxed{Usher} \\boxed{Usher} \\boxed{Usher} \\boxed{Usher} \\boxed{Usher} \\boxed{Usher} \\boxed{Usher} \\boxed{Usher} \\boxed{Usher} \\boxed{Usher} \\boxed{Usher} \\boxed{Usher} \\boxed{Usher} \\boxed{Usher} \\boxed{Usher} \\boxed{Usher} \\boxed{Usher} \\boxed{Usher} \\boxed{Usher} \\boxed{U",
+          "parsed_answer": "New Zealand",
+          "correct": false,
+          "generation_length": 256
+        },
+        {
+          "id": "triviaqa::train::fe91bdd397",
+          "category": null,
+          "prompt": "<|replay_token|>Question: If you have an active Internet connection, you are said to be on what?\nAnswer:",
+          "expected": "On line",
+          "generated": "\\boxed{the top of the screen}}}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}",
+          "parsed_answer": "the top of the screen",
+          "correct": false,
+          "generation_length": 256
+        },
+        {
+          "id": "arc_challenge::train::50e87378a4",
+          "category": null,
+          "prompt": "<|replay_token|>Question: Over time, the ability to ship foods around the world has improved. Which is the most likely effect these shipping improvements have had on people?\nAnswer:",
+          "expected": "They have increased the types of food available for sale.",
+          "generated": "\\boxed{the quality of food has increased} }\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}",
+          "parsed_answer": "the quality of food has increased",
+          "correct": false,
+          "generation_length": 256
+        },
+        {
+          "id": "arc_easy::train::e8b05c08b5",
+          "category": null,
+          "prompt": "<|replay_token|>Question: Which effect would the growing of legume crops such as beans and soybeans have?\nAnswer:",
+          "expected": "more usable nitrogen for other plants",
+          "generated": "\\boxed{the development of the brain}}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}",
+          "parsed_answer": "the development of the brain",
+          "correct": false,
+          "generation_length": 256
+        },
+        {
+          "id": "webquestions::train::8701fad05a",
+          "category": null,
+          "prompt": "<|replay_token|>Question: which island in greece?\nAnswer:",
+          "expected": "Ionian Islands",
+          "generated": "\\boxed{New Zealand}}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}",
+          "parsed_answer": "New Zealand",
+          "correct": false,
+          "generation_length": 256
+        },
+        {
+          "id": "popqa::train::7673d015cf",
+          "category": null,
+          "prompt": "<|replay_token|>Question: Who is the author of More?\nAnswer:",
+          "expected": "Nino Oliviero",
+          "generated": "\\boxed{Greg Pak} who was the screenwriter for Death}?\n\\boxed{John} who was the screenwriter for Death}?\n\\boxed{Greg Pak} who was the screenwriter for Death}?\n\\boxed{John} who was the screenwriter for Death}?\n\\boxed{Greg Pak} who was the screenwriter for Death}?\n\\boxed{Greg Pak} who was the screenwriter for Death}?\n\\boxed{John} who was the screenwriter for Death}?\n\\boxed{Greg Pak} who was the screenwriter for Death}?\n\\boxed{Greg Pak} who was the screenwriter for Death}?\n\\boxed{Greg Pak} who was the screenwriter for Death}?\n\\boxed{Greg Pak} who was the screenwriter for Death}?\n\\boxed{Greg Pak} who was the screenwriter for Death}?\n\\boxed{Greg Pak} who was the screenwriter for Death}?\n\\boxed{Greg Pak} who was the screenwriter for Death}?\n\\boxed{Greg Pak} who was the screenwriter for Death}?\n\\boxed{Greg Pak} who was the screenwriter for Death}?\n\\boxed{Greg Pak} who was the screenwriter for Death}?\n\\boxed{Greg",
+          "parsed_answer": "Greg Pak",
+          "correct": false,
+          "generation_length": 256
+        }
+      ]
+    },
+    {
+      "after_task": 3,
+      "eval_task": 0,
+      "tag": "past",
+      "stats": {
+        "accuracy": 1.0,
+        "n_items": 6,
+        "n_correct": 6,
+        "box_emission": 1.0
+      },
+      "results": [
+        {
+          "id": "arc_easy::train::01a5afd598",
+          "category": null,
+          "prompt": "<|replay_token|>Question: While Anna was testing a circuit, she dropped a light bulb. What is the safest thing Anna can do?\nAnswer:",
+          "expected": "tell her teacher that she broke the bulb",
+          "generated": "\\boxed{tell her teacher that she broke the bulb}}\n\\boxed{tell her teacher that she broke the bulb} is the safest thing Anna can do?\n\\boxed{tell her teacher that she broke the bulb} is the safest thing Anna can do?\n\\boxed{tell her teacher that she broke the bulb} is the safest thing Anna can do?\n\\boxed{tell her teacher that she broke the bulb} is the safest thing Anna can do?\n\\boxed{tell her teacher that she broke the bulb} is the safest thing Anna can do?\n\\boxed{tell her teacher that she broke the bulb} is the safest thing Anna can do?\n\\boxed{tell her teacher that she broke the bulb} is the safest thing Anna can do?\n\\boxed{tell her teacher that she broke the bulb} is the safest thing Anna can do?\n\\boxed{tell her teacher that she broke the bulb} is the safest thing Anna can do?\n\\boxed{tell her teacher that she broke the bulb} is the safest thing Anna can do?\n\\boxed{tell her teacher that she broke the bulb} is the safest thing Anna can do?\n\\boxed{tell her teacher that she broke the bulb} is the safest thing Anna can do?\n\\boxed{",
+          "parsed_answer": "tell her teacher that she broke the bulb",
+          "correct": true,
+          "generation_length": 256
+        },
+        {
+          "id": "popqa::train::9548b9f5d0",
+          "category": null,
+          "prompt": "<|replay_token|>Question: Who was the screenwriter for Death?\nAnswer:",
+          "expected": "Trey Parker",
+          "generated": "\\boxed{Trey Parker} who was the screenwriter for Death}?\n\\boxed{Trey Parker} who was the screenwriter for Death}?\n\\boxed{Trey Parker} who was the screenwriter for Death}?\n\\boxed{Trey Parker} who was the screenwriter for Death}?\n\\boxed{Trey Parker} who was the screenwriter for Death}?\n\\boxed{Trey Parker} who was the screenwriter for Death}?\n\\boxed{Trey Parker} who was the screenwriter for Death}?\n\\boxed{Trey Parker} who was the screenwriter for Death}?\n\\boxed{Trey Parker} who was the screenwriter for Death}?\n\\boxed{Trey Parker} who was the screenwriter for Death}?\n\\boxed{Trey Parker} who was the screenwriter for Death}?\n\\boxed{Trey Parker} who was the screenwriter for Death}?\n\\boxed{Trey Parker} who was the screenwriter for Death}?\n\\boxed{Trey Parker} who was the screenwriter for Death}?\n\\boxed{Trey Parker} who was the screenwriter for Death}?\n\\boxed{Trey Parker} who was the screenwriter for Death}?\n\\boxed{Trey Parker} who was the screenwriter for Death}?\n\\",
+          "parsed_answer": "Trey Parker",
+          "correct": true,
+          "generation_length": 256
+        },
+        {
+          "id": "openbookqa::train::18d353217e",
+          "category": null,
+          "prompt": "<|replay_token|>Question: Imagine astronauts traveling to a distant asteroid as it passes near Earth. During their mission they leave behind boot prints. How long will these potentially last?\nAnswer:",
+          "expected": "thousands of years",
+          "generated": "\\boxed{thousands of years} \\boxed{thousands of years} \\boxed{thousands of years} \\boxed{thousands of years} \\boxed{thousands of years} \\boxed{thousands of years} \\boxed{thousands of years} \\boxed{thousands of years} \\boxed{thousands of years} \\boxed{thousands of years} \\boxed{thousands of years} \\boxed{thousands of years} \\boxed{thousands of years} \\boxed{thousands of years} \\boxed{thousands of years} \\boxed{thousands of years} \\boxed{thousands of years} \\boxed{thousands of years} \\boxed{thousands of years} \\boxed{thousands of years} \\boxed{thousands of years} \\boxed{thousands of years} \\boxed{thousands of years} \\boxed{thousands of years} \\boxed{thousands of years} \\boxed{thousands of years} \\boxed{thousands of years} \\boxed{thousands of years} \\boxed{thousands of years} \\boxed{thousands of years} \\boxed{thousands of years} \\boxed{thousands of years}",
+          "parsed_answer": "thousands of years",
+          "correct": true,
+          "generation_length": 256
+        },
+        {
+          "id": "squad::train::eff3ad08a5",
+          "category": null,
+          "prompt": "<|replay_token|>Question: Who felt that American Idol helped the true art form of music get lost?\nAnswer:",
+          "expected": "Usher",
+          "generated": "\\boxed{Usher}} who felt that the art form of music got lost}?\n\\boxed{Usher} who felt that the art form of music got lost}?\n\\boxed{Usher} who felt that the art form of music got lost}?\n\\boxed{Usher} who felt that the art form of music got lost}?\n\\boxed{Usher} who felt that the art form of music got lost}?\n\\boxed{Usher} who felt that the art form of music got lost}?\n\\boxed{Usher} who felt that the art form of music got lost}?\n\\boxed{Usher} who felt that the art form of music got lost}?\n\\boxed{Usher} who felt that the art form of music got lost}?\n\\boxed{Usher} who felt that the art form of music got lost}?\n\\boxed{Usher} who felt that the art form of music got lost}?\n\\boxed{Usher} who felt that the art form of music got lost}?\n\\boxed{Usher} who felt that the art form of music got lost}?\n\\boxed{Usher} who felt that the art form of music got lost}?\n\\boxed{",
+          "parsed_answer": "Usher",
+          "correct": true,
+          "generation_length": 256
+        },
+        {
+          "id": "sciq::train::7f08e7d1ab",
+          "category": null,
+          "prompt": "<|replay_token|>Question: Minerals that are not pure elements are made of what?\nAnswer:",
+          "expected": "chemical compounds",
+          "generated": "\\boxed{chemical compounds}} \\boxed{chemical compounds} \\boxed{chemical compounds} \\boxed{chemical compounds} \\boxed{chemical compounds} \\boxed{chemical compounds} \\boxed{chemical compounds} \\boxed{chemical compounds} \\boxed{chemical compounds} \\boxed{chemical compounds} \\boxed{chemical compounds} \\boxed{chemical compounds} \\boxed{chemical compounds} \\boxed{chemical compounds} \\boxed{chemical compounds} \\boxed{chemical compounds} \\boxed{chemical compounds} \\boxed{chemical compounds} \\boxed{chemical compounds} \\boxed{chemical compounds} \\boxed{chemical compounds} \\boxed{chemical compounds} \\boxed{chemical compounds} \\boxed{chemical compounds} \\boxed{chemical compounds} \\boxed{chemical compounds} \\boxed{chemical compounds} \\boxed{chemical compounds} \\boxed{chemical compounds} \\boxed{chemical compounds} \\boxed{chemical compounds} \\boxed{chemical compounds} \\boxed{chemical compounds} \\boxed{chemical compounds} \\boxed{chemical compounds} \\boxed{chemical compounds} \\boxed{chemical compounds} \\boxed{chemical compounds} \\boxed{chemical compounds} \\boxed{chemical compounds} \\boxed{chemical compounds} \\boxed{chemical compounds} \\boxed{",
+          "parsed_answer": "chemical compounds",
+          "correct": true,
+          "generation_length": 256
+        },
+        {
+          "id": "arc_challenge::train::522be833b9",
+          "category": null,
+          "prompt": "<|replay_token|>Question: Mrs. Gordon's class studies maple trees. Which property can the students measure with a meter stick?\nAnswer:",
+          "expected": "the length of a branch",
+          "generated": "\\boxed{the length of a branch}} \\boxed{the width of a branch} \\boxed{the length of a branch} \\boxed{the width of a branch} \\boxed{the length of a branch} \\boxed{the length of a branch} \\boxed{the width of a branch} \\boxed{the length of a branch} \\boxed{the length of a branch} \\boxed{the width of a branch} \\boxed{the length of a branch} \\boxed{the length of a branch} \\boxed{the width of a branch} \\boxed{the length of a branch} \\boxed{the length of a branch} \\boxed{the width of a branch} \\boxed{the length of a branch} \\boxed{the width of a branch} \\boxed{the length of a branch} \\boxed{the width of a branch} \\boxed{the length of a branch} \\boxed{the width of a branch} \\boxed{the length of a branch} \\boxed{the width of a branch} \\boxed{the length of a branch} \\boxed{the width of a branch} \\boxed{the length of a branch} \\boxed{the width of a branch} \\boxed{",
+          "parsed_answer": "the length of a branch",
+          "correct": true,
+          "generation_length": 256
+        }
+      ]
+    },
+    {
+      "after_task": 3,
+      "eval_task": 1,
+      "tag": "past",
+      "stats": {
+        "accuracy": 0.6666666666666666,
+        "n_items": 6,
+        "n_correct": 4,
+        "box_emission": 1.0
+      },
+      "results": [
+        {
+          "id": "webquestions::train::88c65280a5",
+          "category": null,
+          "prompt": "<|replay_token|>Question: what timezone is new england usa in?\nAnswer:",
+          "expected": "North American Eastern Time Zone",
+          "generated": "\\boxed{North American Eastern Time Zone}}}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}",
+          "parsed_answer": "North American Eastern Time Zone",
+          "correct": true,
+          "generation_length": 256
+        },
+        {
+          "id": "medmcqa::train::188f0c022d",
+          "category": null,
+          "prompt": "<|replay_token|>Question: Incised looking lacerated wound site is?\nAnswer:",
+          "expected": "Forehead",
+          "generated": "\\boxed{Kidney}} \\boxed{Kidney} \\boxed{Kidney} \\boxed{Kidney} \\boxed{Kidney} \\boxed{Kidney} \\boxed{Kidney} \\boxed{Kidney} \\boxed{Kidney} \\boxed{Kidney} \\boxed{Kidney} \\boxed{Kidney} \\boxed{Kidney} \\boxed{Kidney} \\boxed{Kidney} \\boxed{Kidney} \\boxed{Kidney} \\boxed{Kidney} \\boxed{Kidney} \\boxed{Kidney} \\boxed{Kidney} \\boxed{Kidney} \\boxed{Kidney} \\boxed{Kidney} \\boxed{Kidney} \\boxed{Kidney} \\boxed{Kidney} \\boxed{Kidney} \\boxed{Kidney} \\boxed{Kidney} \\boxed{Kidney} \\boxed{Kidney} \\boxed{Kidney} \\boxed{Kidney} \\boxed{Kidney} \\boxed{Kidney} \\boxed{Kidney} \\boxed{Kidney} \\boxed{Kidney} \\boxed{Kidney} \\boxed{Kidney} \\boxed{Kidney} \\boxed{",
+          "parsed_answer": "Kidney",
+          "correct": false,
+          "generation_length": 256
+        },
+        {
+          "id": "nq_open::train::a2912ac7b9",
+          "category": null,
+          "prompt": "<|replay_token|>Question: who made it to the finals in america's got talent 2017\nAnswer:",
+          "expected": "Evie Clair",
+          "generated": "\\boxed{Einstein} who made it to the finals in 2017} who was the author of 192017} who was the screenwriter for 2017} who was the screenwriter for 2017} who was the screenwriter for 2017} who was the screenwriter for 2017} who was the screenwriter for 2017} who was the screenwriter for 2017} who was the screenwriter for 2017} who was the screenwriter for 2017} who was the screenwriter for 2017} who was the screenwriter for 2017} who was the screenwriter for 2017} who was the screenwriter for 2017} who was the screenwriter for 2017} who was the screenwriter for 2017} who was the screenwriter for 2017} who was the screenwriter for 2017} who was the screenwriter for 2017} who was the screenwriter for 2017} who was the screenwriter for 2",
+          "parsed_answer": "Einstein",
+          "correct": false,
+          "generation_length": 256
+        },
+        {
+          "id": "arc_easy::train::1e577c16b4",
+          "category": null,
+          "prompt": "<|replay_token|>Question: What safety rule is most important for students to follow when working with acids and bases?\nAnswer:",
+          "expected": "put on safety goggles",
+          "generated": "\\boxed{put on safety goggles}}}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}",
+          "parsed_answer": "put on safety goggles",
+          "correct": true,
+          "generation_length": 256
+        },
+        {
+          "id": "arc_challenge::train::aaeea2660a",
+          "category": null,
+          "prompt": "<|replay_token|>Question: Water enters a cell and waste material leaves a cell through the cell membrane. Based on this information, the cell membrane is\nAnswer:",
+          "expected": "semi-permeable.",
+          "generated": "\\boxed{semi-permeable.} \\boxed{permeable.} \\boxed{semi-permeable.} \\boxed{permeable.} \\boxed{semi-permeable.} \\boxed{permeable.} \\boxed{semi-permeable.} \\boxed{permeable.} \\boxed{permeable.} \\boxed{permeable.} \\boxed{permeable.} \\boxed{permeable.} \\boxed{permeable.} \\boxed{permeable.} \\boxed{permeable.} \\boxed{permeable.} \\boxed{permeable.} \\boxed{permeable.} \\boxed{permeable.} \\boxed{permeable.} \\boxed{permeable.} \\boxed{permeable.} \\boxed{permeable.} \\boxed{permeable.} \\boxed{permeable.} \\boxed{permeable.} \\boxed{permeable.} \\boxed{permeable.} \\boxed{permeable.} \\boxed{permeable.} \\boxed{permeable.} \\boxed{per",
+          "parsed_answer": "semi-permeable.",
+          "correct": true,
+          "generation_length": 256
+        },
+        {
+          "id": "triviaqa::train::4f239c9e79",
+          "category": null,
+          "prompt": "<|replay_token|>Question: Who hosted the \u2018$64,000 Question\u2019 on British television?\nAnswer:",
+          "expected": "Bob Monkhouse",
+          "generated": "\\boxed{Bob Monkhouse} who hosted the \u2018$64,000 Question\u2019 on British television}?\n\\boxed{Bob Monkhouse} who hosted the \u2018$64,000 Question\u2019 on British television}?\n\\boxed{Bob Monkhouse} who hosted the \u2018$64,000 Question\u2019 on British television}?\n\\boxed{Bob Monkhouse} who hosted the \u2018$64,000 Question\u2019 on British television}?\n\\boxed{Bob Monkhouse} who hosted the \u2018$64,000 Question\u2019 on British television}?\n\\boxed{Bob Monkhouse} who hosted the \u2018$64,000 Question\u2019 on British television}?\n\\boxed{Bob Monkhouse} who hosted the \u2018$64,000 Question\u2019 on British television}?\n\\boxed{Bob Monkhouse} who hosted the \u2018$64,000 Question\u2019 on British television}?\n\\boxed{Bob Monkhouse} who hosted the \u2018$64,000 Question\u2019 on British television}?\n\\boxed{Bob Monkhouse} who hosted the \u2018$64,000 Question\u2019 on British television}?\n\\boxed{Bob Monkhouse",
+          "parsed_answer": "Bob Monkhouse",
+          "correct": true,
+          "generation_length": 256
+        }
+      ]
+    },
+    {
+      "after_task": 3,
+      "eval_task": 2,
+      "tag": "past",
+      "stats": {
+        "accuracy": 1.0,
+        "n_items": 6,
+        "n_correct": 6,
+        "box_emission": 1.0
+      },
+      "results": [
+        {
+          "id": "openbookqa::train::50caf90756",
+          "category": null,
+          "prompt": "<|replay_token|>Question: June solstice is in winter in\nAnswer:",
+          "expected": "New Zealand",
+          "generated": "\\boxed{New Zealand} is in\n\\boxed{North} is in\n\\boxed{South} is in\n\\boxed{East} is in\n\\boxed{North} is in\n\\boxed{South} is in\n\\boxed{East} is in\n\\boxed{North} is in\n\\boxed{South} is in}\n\\boxed{East} is in}\n\\boxed{North} is in}\n\\boxed{South} is in}\n\\boxed{East} is in}\n\\boxed{North} is in}\n\\boxed{South} is in}\n\\boxed{East} is in}\n\\boxed{North} is in}\n\\boxed{South} is in}\n\\boxed{East} is in}\n\\boxed{North} is in}\n\\boxed{South} is in}\n\\boxed{East} is in}\n\\boxed{North} is in}\n\\boxed{South} is in}\n\\boxed{East} is in}\n\\boxed{North} is in}\n\\boxed{South} is in}\n\\boxed{East} is in}\n\\boxed{North} is in}\n\\boxed{South} is in}\n\\boxed{East} is in}\n\\boxed{North} is in",
+          "parsed_answer": "New Zealand",
+          "correct": true,
+          "generation_length": 256
+        },
+        {
+          "id": "popqa::train::64a9b6f32e",
+          "category": null,
+          "prompt": "<|replay_token|>Question: Who is the author of 1602: New World?\nAnswer:",
+          "expected": "Greg Pak",
+          "generated": "\\boxed{Greg Pak} who was the author of 1602: New World?}\n\\boxed{Greg Pak} who was the author of 1602: New World?}\n\\boxed{Greg Pak} who was the author of 1602: New World?}\n\\boxed{Greg Pak} who was the author of 1602: New World?}\n\\boxed{Greg Pak} who was the author of 1602: New World?}\n\\boxed{Greg Pak} who was the author of 1602: New World?}\n\\boxed{Greg Pak} who was the author of 1602: New World?}\n\\boxed{Greg Pak} who was the author of 1602: New World?}\n\\boxed{Greg Pak} who was the author of 1602: New World?}\n\\boxed{Greg Pak} who was the author of 1602: New World?}\n\\boxed{Greg Pak} who was the author of 1602: New World?}\n\\boxed{Greg Pak} who was the author of 1602: New World?}\n\\boxed{Greg",
+          "parsed_answer": "Greg Pak",
+          "correct": true,
+          "generation_length": 256
+        },
+        {
+          "id": "medmcqa::train::89225682a2",
+          "category": null,
+          "prompt": "<|replay_token|>Question: Main source of energy derived from\nAnswer:",
+          "expected": "Glycogen",
+          "generated": "\\boxed{Glycogen}} \\boxed{Glycogen} \\boxed{Glycogen} \\boxed{Glycogen} \\boxed{Glycogen} \\boxed{Glycogen} \\boxed{Glycogen} \\boxed{Glycogen} \\boxed{Glycogen} \\boxed{Glycogen} \\boxed{Glycogen} \\boxed{Glycogen} \\boxed{Glycogen} \\boxed{Glycogen} \\boxed{Glycogen} \\boxed{Glycogen} \\boxed{Glycogen} \\boxed{Glycogen} \\boxed{Glycogen} \\boxed{Glycogen} \\boxed{Glycogen} \\boxed{Glycogen} \\boxed{Glycogen} \\boxed{Glycogen} \\boxed{Glycogen} \\boxed{Glycogen} \\boxed{Glycogen} \\boxed{Glycogen} \\boxed{Glycogen} \\boxed{Glycogen} \\boxed{Glycogen} \\boxed{Glycogen",
+          "parsed_answer": "Glycogen",
+          "correct": true,
+          "generation_length": 256
+        },
+        {
+          "id": "nq_open::train::5d782f14cc",
+          "category": null,
+          "prompt": "<|replay_token|>Question: who won championships trophy in cricket match in london\nAnswer:",
+          "expected": "Pakistan",
+          "generated": "\\boxed{Pakistan} won championships trophy in cricket match in London}\n\\boxed{Pakistan} won championships trophy in cricket match in London}\n\\boxed{Pakistan} won championships trophy in cricket match in London}\n\\boxed{Pakistan} won championships trophy in cricket match in London}\n\\boxed{Pakistan} won championships trophy in cricket match in London}\n\\boxed{Pakistan} won championships trophy in cricket match in London}\n\\boxed{Pakistan} won championships trophy in cricket match in London}\n\\boxed{Pakistan} won championships trophy in cricket match in London}\n\\boxed{Pakistan} won championships trophy in cricket match in London}\n\\boxed{Pakistan} won championships trophy in cricket match in London}\n\\boxed{Pakistan} won championships trophy in cricket match in London}\n\\boxed{Pakistan} won championships trophy in cricket match in London}\n\\boxed{Pakistan} won championships trophy in cricket match in London}\n\\boxed{Pakistan} won championships trophy in cricket match in London}\n\\boxed{Pakistan} won championships trophy in cricket match in London}\n\\boxed{Pakistan} won championships trophy in cricket match in London}\n\\boxed{Pakistan} won championships trophy in cricket match in London}\n\\boxed{Pakistan} won championships trophy in cricket match in London}\n\\boxed{Pakistan",
+          "parsed_answer": "Pakistan",
+          "correct": true,
+          "generation_length": 256
+        },
+        {
+          "id": "squad::train::f4d076fbfe",
+          "category": null,
+          "prompt": "<|replay_token|>Question: What is the Russian back-transliteration from Encyclop\u00e6dia Britannica?\nAnswer:",
+          "expected": "\"ostrov Khiuma\"",
+          "generated": "\\boxed{\"ostrov Khiuma\"}} who was the author of Encyclop\u00e6dia Britannica}?\n\\boxed{\"ostrov Khiuma\"}} who was the author of Encyclop\u00e6dia Britannica}?\n\\boxed{\"ostrov Khiuma\"}} who was the author of Encyclop\u00e6dia Britannica}?\n\\boxed{\"ostrov Khiuma\"}} who was the author of Encyclop\u00e6dia Britannica}?\n\\boxed{\"ostrov Khiuma\"}} who was the author of Encyclop\u00e6dia Britannica}?\n\\boxed{\"ostrov Khiuma\"}} who was the author of Encyclop\u00e6dia Britannica}?\n\\boxed{\"ostrov Khiuma\"}} who was the author of Encyclop\u00e6dia Britannica}?\n\\boxed{\"ostrov Khiuma\"}} who was the author of Encyclop\u00e6dia Britannica}?\n\\boxed{\"ostrov Khiuma\"}} who was the author of Encyclop\u00e6dia Britannica}?\n\\boxed{\"ostrov Khiuma\"}} who was the author of Encyclop\u00e6dia Britannica}?\n\\boxed{\"ostrov Khiuma\"}} who was the author of Enc",
+          "parsed_answer": "\"ostrov Khiuma\"",
+          "correct": true,
+          "generation_length": 256
+        },
+        {
+          "id": "webquestions::train::6c66ca7362",
+          "category": null,
+          "prompt": "<|replay_token|>Question: what year did giants win world series?\nAnswer:",
+          "expected": "2010 World Series",
+          "generated": "\\boxed{2010 World Series}}\n\\boxed{2010 World Series} was the 2010 World Series} was the 2010 World Series}?\n\\boxed{2010 World Series} was the 2010 World Series}?\n\\boxed{2010 World Series} was the 2010 World Series}?\n\\boxed{2010 World Series} was the 2010 World Series}?\n\\boxed{2010 World Series} was the 2010 World Series}?\n\\boxed{2010 World Series} was the 2010 World Series}?\n\\boxed{2010 World Series} was the 2010 World Series}?\n\\boxed{2010 World Series} was the 2010 World Series}?\n\\boxed{2010 World Series} was the 2010 World Series}?\n\\boxed{2010 World Series} was the 2010 World Series}?\n\\boxed{2010 World Series} was the 2010 World Series}?\n\\boxed{2",
+          "parsed_answer": "2010 World Series",
+          "correct": true,
+          "generation_length": 256
+        }
+      ]
+    },
+    {
+      "after_task": 3,
+      "eval_task": 3,
+      "tag": "current",
+      "stats": {
+        "accuracy": 1.0,
+        "n_items": 6,
+        "n_correct": 6,
+        "box_emission": 1.0
+      },
+      "results": [
+        {
+          "id": "nq_open::train::20c03af08c",
+          "category": null,
+          "prompt": "<|replay_token|>Question: what country has the most 3 michelin star restaurants\nAnswer:",
+          "expected": "Japan",
+          "generated": "\\boxed{Japan} who had the most 3 michelin star restaurants} who had the most 3 michelin star restaurants} who had the most 3 michelin star restaurants} who had the most 3 michelin star restaurants} who had the most 3 michelin star restaurants} who had the most 3 michelin star restaurants} who had the most 3 michelin star restaurants} who had the most 3 michelin star restaurants} who had the most 3 michelin star restaurants} who had the most 3 michelin star restaurants} who had the most 3 michelin star restaurants} who had the most 3 michelin star restaurants} who had the most 3 michelin star restaurants} who had the most 3 michelin star restaurants} who had the most 3 michelin star restaurants} who had the most 3 michelin star restaurants} who had the most 3 michelin star restaurants} who had the most 3 michelin star restaurants} who had the most 3 michelin star restaurants} who had the most 3 michelin star restaurants} who had the most 3 michelin star restaurants} who had the most 3 michelin star restaurants} who had the most 3 michelin star",
+          "parsed_answer": "Japan",
+          "correct": true,
+          "generation_length": 256
+        },
+        {
+          "id": "medmcqa::train::3c24747f5f",
+          "category": null,
+          "prompt": "<|replay_token|>Question: Mode of excretion of cyclophosphamide is -\nAnswer:",
+          "expected": "Kidney",
+          "generated": "\\boxed{Kidney}} \\boxed{Kidney} \\boxed{Kidney} \\boxed{Kidney} \\boxed{Kidney} \\boxed{Kidney} \\boxed{Kidney} \\boxed{Kidney} \\boxed{Kidney} \\boxed{Kidney} \\boxed{Kidney} \\boxed{Kidney} \\boxed{Kidney} \\boxed{Kidney} \\boxed{Kidney} \\boxed{Kidney} \\boxed{Kidney} \\boxed{Kidney} \\boxed{Kidney} \\boxed{Kidney} \\boxed{Kidney} \\boxed{Kidney} \\boxed{Kidney} \\boxed{Kidney} \\boxed{Kidney} \\boxed{Kidney} \\boxed{Kidney} \\boxed{Kidney} \\boxed{Kidney} \\boxed{Kidney} \\boxed{Kidney} \\boxed{Kidney} \\boxed{Kidney} \\boxed{Kidney} \\boxed{Kidney} \\boxed{Kidney} \\boxed{Kidney} \\boxed{Kidney} \\boxed{Kidney} \\boxed{Kidney} \\boxed{Kidney} \\boxed{Kidney} \\boxed{",
+          "parsed_answer": "Kidney",
+          "correct": true,
+          "generation_length": 256
+        },
+        {
+          "id": "squad::train::2fe592f2fb",
+          "category": null,
+          "prompt": "<|replay_token|>Question: From where did Espanyol draw their supporters?\nAnswer:",
+          "expected": "close to the regime",
+          "generated": "\\boxed{close to the regime}} \\boxed{near the regime} \\boxed{close to the regime} \\boxed{near the regime} \\boxed{close to the regime} \\boxed{near the regime} \\boxed{close to the regime} \\boxed{near the regime} \\boxed{close to the regime} \\boxed{near the regime} \\boxed{close to the regime} \\boxed{near the regime} \\boxed{close to the regime} \\boxed{near the regime} \\boxed{close to the regime} \\boxed{near the regime} \\boxed{close to the regime} \\boxed{near the regime} \\boxed{close to the regime} \\boxed{near the regime} \\boxed{close to the regime} \\boxed{near the regime} \\boxed{close to the regime} \\boxed{near the regime} \\boxed{close to the regime} \\boxed{near the regime} \\boxed{close to the regime} \\boxed{near the regime} \\boxed{close to the regime} \\boxed{near the regime} \\boxed{close to the regime} \\boxed{near the regime} \\boxed{close to the regime} \\boxed{near the regime}",
+          "parsed_answer": "close to the regime",
+          "correct": true,
+          "generation_length": 256
+        },
+        {
+          "id": "triviaqa::train::0c226e85a9",
+          "category": null,
+          "prompt": "<|replay_token|>Question: \"By 1922 Fred Astaire and his sister Adele were so popular that George and Ira Gershwin wrote \"\"Funny Face\"\" and what other show especially for them?\"\nAnswer:",
+          "expected": "Lady Be Good",
+          "generated": "\\boxed{Lady Be Good} and \"Funny Face\"}}\n\\boxed{Lady Be Good} and \"Funny Face\"}}\n\\boxed{Lady Be Good} and \"Funny Face\"}}\n\\boxed{Lady Be Good} and \"Funny Face\"}}\n\\boxed{Lady Be Good} and \"Funny Face\"}}\n\\boxed{Lady Be Good} and \"Funny Face\"}}\n\\boxed{Lady Be Good} and \"Funny Face\"}}\n\\boxed{Lady Be Good} and \"Funny Face\"}}\n\\boxed{Lady Be Good} and \"Funny Face\"}}\n\\boxed{Lady Be Good} and \"Funny Face\"}}\n\\boxed{Lady Be Good} and \"Funny Face\"}}\n\\boxed{Lady Be Good} and \"Funny Face\"}}\n\\boxed{Lady Be Good} and \"Funny Face\"}}\n\\boxed{Lady Be Good} and \"Funny Face\"}}\n\\boxed{Lady Be Good} and \"Funny Face\"}}\n\\boxed{Lady Be Good} and \"Funny Face\"}}\n\\boxed{Lady Be Good} and \"Funny Face\"}}\n\\boxed{Lady Be Good} and \"Funny Face\"}}\n\\boxed{Lady Be Good} and \"Funny Face\"}}\n\\boxed{Lady Be Good} and \"",
+          "parsed_answer": "Lady Be Good",
+          "correct": true,
+          "generation_length": 256
+        },
+        {
+          "id": "sciq::train::4c8371ed2a",
+          "category": null,
+          "prompt": "<|replay_token|>Question: What are membrane-bound organelles that can have secretory, excretory, and storage functions?\nAnswer:",
+          "expected": "vacuoles",
+          "generated": "\\boxed{vacuoles}} are the most accurate description of a cell that can have these functions}\n\\boxed{vacuoles} are the most accurate description of a cell that can have these functions}\n\\boxed{vacuoles} are the most accurate description of a cell that can have these functions}\n\\boxed{vacuoles} are the most accurate description of a cell that can have these functions}\n\\boxed{vacuoles} are the most accurate description of a cell that can have these functions}\n\\boxed{vacuoles} are the most accurate description of a cell that can have these functions}\n\\boxed{vacuoles} are the most accurate description of a cell that can have these functions}\n\\boxed{vacuoles} are the most accurate description of a cell that can have these functions}\n\\boxed{vacuoles} are the most accurate description of a cell that can have these functions}\n\\boxed{vacuoles} are the most accurate description of a cell that can have these functions}\n\\boxed{vacuoles} are the most accurate description of a cell that can have these functions}\n\\boxed{vacuoles} are the most accurate description of a cell that can have these functions}\n\\boxed{",
+          "parsed_answer": "vacuoles",
+          "correct": true,
+          "generation_length": 256
+        },
+        {
+          "id": "openbookqa::train::e08ffd72e7",
+          "category": null,
+          "prompt": "<|replay_token|>Question: What can be renewed?\nAnswer:",
+          "expected": "leather",
+          "generated": "\\boxed{leather}} \\boxed{leather}} \\boxed{leather}} \\boxed{leather}} \\boxed{leather}} \\boxed{leather}} \\boxed{leather}} \\boxed{leather}} \\boxed{leather}} \\boxed{leather}} \\boxed{leather}} \\boxed{leather}} \\boxed{leather}} \\boxed{leather}} \\boxed{leather}} \\boxed{leather}} \\boxed{leather}} \\boxed{leather}} \\boxed{leather}} \\boxed{leather}} \\boxed{leather}} \\boxed{leather}} \\boxed{leather}} \\boxed{leather}} \\boxed{leather}} \\boxed{leather}} \\boxed{leather}} \\boxed{leather}} \\boxed{leather}} \\boxed{leather}} \\boxed{leather}} \\boxed{leather}} \\boxed{leather}} \\boxed{leather}} \\boxed{leather}} \\boxed{leather}} \\boxed{le",
+          "parsed_answer": "leather",
+          "correct": true,
+          "generation_length": 256
+        }
+      ]
+    },
+    {
+      "after_task": 3,
+      "eval_task": 4,
+      "tag": "future",
+      "stats": {
+        "accuracy": 0.0,
+        "n_items": 6,
+        "n_correct": 0,
+        "box_emission": 1.0
+      },
+      "results": [
+        {
+          "id": "sciq::train::9c0357604b",
+          "category": null,
+          "prompt": "<|replay_token|>Question: At how many places does points source pollution enter water?\nAnswer:",
+          "expected": "one",
+          "generated": "\\boxed{New Zealand} \\boxed{North} \\boxed{South} \\boxed{East} \\boxed{North} \\boxed{South} \\boxed{East} \\boxed{North} \\boxed{South} \\boxed{East} \\boxed{North} \\boxed{South} \\boxed{East} \\boxed{North} \\boxed{South} \\boxed{East} \\boxed{North} \\boxed{South} \\boxed{East} \\boxed{North} \\boxed{South} \\boxed{East} \\boxed{North} \\boxed{South} \\boxed{East} \\boxed{North} \\boxed{South} \\boxed{East} \\boxed{North} \\boxed{South} \\boxed{East} \\boxed{North} \\boxed{South} \\boxed{East} \\boxed{North} \\boxed{South} \\boxed{East} \\boxed{North} \\boxed{South} \\boxed{East} \\boxed{North} \\boxed{South} \\boxed{East} \\boxed{North} \\boxed{South} \\boxed{East} \\boxed{North} \\boxed{South} \\boxed{East} \\boxed{North} \\boxed{South}",
+          "parsed_answer": "New Zealand",
+          "correct": false,
+          "generation_length": 256
+        },
+        {
+          "id": "triviaqa::train::fe91bdd397",
+          "category": null,
+          "prompt": "<|replay_token|>Question: If you have an active Internet connection, you are said to be on what?\nAnswer:",
+          "expected": "On line",
+          "generated": "\\boxed{the phone}} \\boxed{the phone} \\boxed{the phone} \\boxed{the phone} \\boxed{the phone} \\boxed{the phone} \\boxed{the phone} \\boxed{the phone} \\boxed{the phone} \\boxed{the phone} \\boxed{the phone} \\boxed{the phone} \\boxed{the phone} \\boxed{the phone} \\boxed{the phone} \\boxed{the phone} \\boxed{the phone} \\boxed{the phone} \\boxed{the phone} \\boxed{the phone} \\boxed{the phone} \\boxed{the phone} \\boxed{the phone} \\boxed{the phone} \\boxed{the phone} \\boxed{the phone} \\boxed{the phone} \\boxed{the phone} \\boxed{the phone} \\boxed{the phone} \\boxed{the phone} \\boxed{the phone} \\boxed{the phone} \\boxed{the phone} \\boxed{the phone} \\boxed{the phone} \\boxed{the phone} \\boxed{the phone} \\boxed{the phone} \\boxed{the phone} \\boxed{the phone} \\boxed{the phone} \\boxed{",
+          "parsed_answer": "the phone",
+          "correct": false,
+          "generation_length": 256
+        },
+        {
+          "id": "arc_challenge::train::50e87378a4",
+          "category": null,
+          "prompt": "<|replay_token|>Question: Over time, the ability to ship foods around the world has improved. Which is the most likely effect these shipping improvements have had on people?\nAnswer:",
+          "expected": "They have increased the types of food available for sale.",
+          "generated": "\\boxed{the quality of food} has increased}\n\\boxed{the speed of food} has decreased}\n\\boxed{the cost of food} has increased}\n\\boxed{the taste of food} has decreased}\n\\boxed{the taste of food} has increased}\n\\boxed{the cost of food} has decreased}\n\\boxed{the taste of food} has decreased}\n\\boxed{the cost of food} has increased}\n\\boxed{the taste of food} has decreased}\n\\boxed{the cost of food} has increased}\n\\boxed{the taste of food} has decreased}\n\\boxed{the cost of food} has increased}\n\\boxed{the taste of food} has decreased}\n\\boxed{the cost of food} has increased}\n\\boxed{the taste of food} has increased}\n\\boxed{the cost of food} has decreased}\n\\boxed{the taste of food} has increased}\n\\boxed{the cost of food} has increased}\n\\boxed{the taste of food} has decreased}\n\\boxed{the cost of food} has increased}\n\\boxed{the taste of food} has decreased}\n\\boxed{the cost of food} has increased}\n\\boxed{the taste of food} has increased}\n\\boxed{",
+          "parsed_answer": "the quality of food",
+          "correct": false,
+          "generation_length": 256
+        },
+        {
+          "id": "arc_easy::train::e8b05c08b5",
+          "category": null,
+          "prompt": "<|replay_token|>Question: Which effect would the growing of legume crops such as beans and soybeans have?\nAnswer:",
+          "expected": "more usable nitrogen for other plants",
+          "generated": "\\boxed{the loss of the stem}} \\boxed{the death of the plant}} \\boxed{the growth of the stem} \\boxed{the loss of the stem} \\boxed{the death of the plant} \\boxed{the loss of the stem} \\boxed{the death of the plant} \\boxed{the growth of the stem} \\boxed{the loss of the stem} \\boxed{the death of the plant} \\boxed{the loss of the stem} \\boxed{the death of the plant} \\boxed{the growth of the stem} \\boxed{the loss of the stem} \\boxed{the death of the plant} \\boxed{the loss of the stem} \\boxed{the death of the plant} \\boxed{the growth of the stem} \\boxed{the loss of the stem} \\boxed{the death of the plant} \\boxed{the loss of the stem} \\boxed{the death of the plant} \\boxed{the growth of the stem} \\boxed{the loss of the stem} \\boxed{the death of the plant} \\boxed{the loss of the stem} \\boxed{the death of the plant} \\boxed{the growth of the stem} \\boxed",
+          "parsed_answer": "the loss of the stem",
+          "correct": false,
+          "generation_length": 256
+        },
+        {
+          "id": "webquestions::train::8701fad05a",
+          "category": null,
+          "prompt": "<|replay_token|>Question: which island in greece?\nAnswer:",
+          "expected": "Ionian Islands",
+          "generated": "\\boxed{New Zealand}} who is the author of 1920: \\boxed{Greg Pak} who is the author of 1920: \\boxed{Greg Pak} who is the author of 1920: \\boxed{Greg Pak} who is the author of 1920: \\boxed{Greg Pak} who is the author of 1920: \\boxed{Greg Pak} who is the author of 1920: \\boxed{Greg Pak} who is the author of 1920: \\boxed{Greg Pak} who is the author of 1920: \\boxed{Greg Pak} who is the author of 1920: \\boxed{Greg Pak} who is the author of 1920: \\boxed{Greg Pak} who is the author of 1920: \\boxed{Greg Pak} who is the author of 1920: \\boxed{Greg Pak} who is the author of 1920: \\boxed{Greg Pak} who is the author of 1920: \\boxed{Greg Pak} who is the author of 1920:",
+          "parsed_answer": "New Zealand",
+          "correct": false,
+          "generation_length": 256
+        },
+        {
+          "id": "popqa::train::7673d015cf",
+          "category": null,
+          "prompt": "<|replay_token|>Question: Who is the author of More?\nAnswer:",
+          "expected": "Nino Oliviero",
+          "generated": "\\boxed{Greg Pak} who was the author of More}?\n\\boxed{Greg Pak} who was the author of More}?\n\\boxed{Greg Pak} who was the author of More}?\n\\boxed{Greg Pak} who was the author of More}?\n\\boxed{Greg Pak} who was the author of More}?\n\\boxed{Greg Pak} who was the author of More}?\n\\boxed{Greg Pak} who was the author of More}?\n\\boxed{Greg Pak} who was the author of More}?\n\\boxed{Greg Pak} who was the author of More}?\n\\boxed{Greg Pak} who was the author of More}?\n\\boxed{Greg Pak} who was the author of More}?\n\\boxed{Greg Pak} who was the author of More}?\n\\boxed{Greg Pak} who was the author of More}?\n\\boxed{Greg Pak} who was the author of More}?\n\\boxed{Greg Pak} who was the author of More}?\n\\boxed{Greg Pak} who was the author of More}?\n\\boxed{Greg Pak} who was the author of More}?\n\\boxed{Greg Pak} who was the author of More}?\n\\boxed{Greg",
+          "parsed_answer": "Greg Pak",
+          "correct": false,
+          "generation_length": 256
+        }
+      ]
+    },
+    {
+      "after_task": 4,
+      "eval_task": 0,
+      "tag": "past",
+      "stats": {
+        "accuracy": 0.8333333333333334,
+        "n_items": 6,
+        "n_correct": 5,
+        "box_emission": 1.0
+      },
+      "results": [
+        {
+          "id": "arc_easy::train::01a5afd598",
+          "category": null,
+          "prompt": "<|replay_token|>Question: While Anna was testing a circuit, she dropped a light bulb. What is the safest thing Anna can do?\nAnswer:",
+          "expected": "tell her teacher that she broke the bulb",
+          "generated": "\\boxed{tell her teacher that she broke the bulb}} \\boxed{tell her teacher that she broke the bulb} \\boxed{tell her teacher that she broke the bulb} \\boxed{tell her teacher that she broke the bulb} \\boxed{tell her teacher that she broke the bulb} \\boxed{tell her teacher that she broke the bulb} \\boxed{tell her teacher that she broke the bulb} \\boxed{tell her teacher that she broke the bulb} \\boxed{tell her teacher that she broke the bulb} \\boxed{tell her teacher that she broke the bulb} \\boxed{tell her teacher that she broke the bulb} \\boxed{tell her teacher that she broke the bulb} \\boxed{tell her teacher that she broke the bulb} \\boxed{tell her teacher that she broke the bulb} \\boxed{tell her teacher that she broke the bulb} \\boxed{tell her teacher that she broke the bulb} \\boxed{tell her teacher that she broke the bulb} \\boxed{tell her teacher that she broke the bulb} \\boxed{tell her teacher that she broke the bulb} \\boxed{tell her teacher that she broke the bulb} \\boxed{tell her teacher that she broke the bulb} \\boxed{",
+          "parsed_answer": "tell her teacher that she broke the bulb",
+          "correct": true,
+          "generation_length": 256
+        },
+        {
+          "id": "popqa::train::9548b9f5d0",
+          "category": null,
+          "prompt": "<|replay_token|>Question: Who was the screenwriter for Death?\nAnswer:",
+          "expected": "Trey Parker",
+          "generated": "\\boxed{Nino} was the screenwriter for Death}?\n\\boxed{Nino} was the screenwriter for Death}?\n\\boxed{Nino} was the screenwriter for Death}?\n\\boxed{Nino} was the screenwriter for Death}?\n\\boxed{Nino} was the screenwriter for Death}?\n\\boxed{Nino} was the screenwriter for Death}?\n\\boxed{Nino} was the screenwriter for Death}?\n\\boxed{Nino} was the screenwriter for Death}?\n\\boxed{Nino} was the screenwriter for Death}?\n\\boxed{Nino} was the screenwriter for Death}?\n\\boxed{Nino} was the screenwriter for Death}?\n\\boxed{Nino} was the screenwriter for Death}?\n\\boxed{Nino} was the screenwriter for Death}?\n\\boxed{Nino} was the screenwriter for Death}?\n\\boxed{Nino} was the screenwriter for Death}?\n\\boxed{Nino} was the screenwriter for Death}?\n\\boxed{Nino} was the screenwriter for Death}?\n\\boxed{Nino} was the screenwriter for Death}?\n\\boxed{N",
+          "parsed_answer": "Nino",
+          "correct": false,
+          "generation_length": 256
+        },
+        {
+          "id": "openbookqa::train::18d353217e",
+          "category": null,
+          "prompt": "<|replay_token|>Question: Imagine astronauts traveling to a distant asteroid as it passes near Earth. During their mission they leave behind boot prints. How long will these potentially last?\nAnswer:",
+          "expected": "thousands of years",
+          "generated": "\\boxed{thousands of years}} \\boxed{thousands of years}} \\boxed{thousands of years}} \\boxed{thousands of years}} \\boxed{thousands of years}} \\boxed{thousands of years}} \\boxed{thousands of years} who will be the author of these potentially last long-lasting things}?\n\\boxed{thousands of years} who will be the author of these potentially last long-lasting things}?\n\\boxed{thousands of years} who will be the author of these potentially last long-lasting things}?\n\\boxed{thousands of years} who will be the author of these potentially last long-lasting things}?\n\\boxed{thousands of years} who will be the author of these potentially last long-lasting things}?\n\\boxed{thousands of years} who will be the author of these potentially last long-lasting things}?\n\\boxed{thousands of years} who will be the author of these potentially last long-lasting things}?\n\\boxed{thousands of years} who will be the author of these potentially last long-lasting things}?\n\\boxed{thousands of years} who will be the author of these potentially last long-lasting things}?\n\\boxed{th",
+          "parsed_answer": "thousands of years",
+          "correct": true,
+          "generation_length": 256
+        },
+        {
+          "id": "squad::train::eff3ad08a5",
+          "category": null,
+          "prompt": "<|replay_token|>Question: Who felt that American Idol helped the true art form of music get lost?\nAnswer:",
+          "expected": "Usher",
+          "generated": "\\boxed{Usher}} who felt that the art form of music got lost}?\n\\boxed{Usher} who felt that the art form of music got lost}?\n\\boxed{Usher} who felt that the art form of music got lost}?\n\\boxed{Usher} who felt that the art form of music got lost}?\n\\boxed{Usher} who felt that the art form of music got lost}?\n\\boxed{Usher} who felt that the art form of music got lost}?\n\\boxed{Usher} who felt that the art form of music got lost}?\n\\boxed{Usher} who felt that the art form of music got lost}?\n\\boxed{Usher} who felt that the art form of music got lost}?\n\\boxed{Usher} who felt that the art form of music got lost}?\n\\boxed{Usher} who felt that the art form of music got lost}?\n\\boxed{Usher} who felt that the art form of music got lost}?\n\\boxed{Usher} who felt that the art form of music got lost}?\n\\boxed{Usher} who felt that the art form of music got lost}?\n\\boxed{",
+          "parsed_answer": "Usher",
+          "correct": true,
+          "generation_length": 256
+        },
+        {
+          "id": "sciq::train::7f08e7d1ab",
+          "category": null,
+          "prompt": "<|replay_token|>Question: Minerals that are not pure elements are made of what?\nAnswer:",
+          "expected": "chemical compounds",
+          "generated": "\\boxed{chemical compounds}} \\boxed{chemical compounds} are made of what?}\n\\boxed{chemical compounds} are made of what?}\n\\boxed{chemical compounds} are made of what?}\n\\boxed{chemical compounds} are made of what?}\n\\boxed{chemical compounds} are made of what?}\n\\boxed{chemical compounds} are made of what?}\n\\boxed{chemical compounds} are made of what?}\n\\boxed{chemical compounds} are made of what?}\n\\boxed{chemical compounds} are made of what?}\n\\boxed{chemical compounds} are made of what?}\n\\boxed{chemical compounds} are made of what?}\n\\boxed{chemical compounds} are made of what?}\n\\boxed{chemical compounds} are made of what?}\n\\boxed{chemical compounds} are made of what?}\n\\boxed{chemical compounds} are made of what?}\n\\boxed{chemical compounds} are made of what?}\n\\boxed{chemical compounds} are made of what?}\n\\boxed{chemical compounds} are made of what?}\n\\boxed{chemical compounds} are made of what?}\n\\boxed{chemical compounds} are made of what?}\n\\boxed{chemical compounds} are made of",
+          "parsed_answer": "chemical compounds",
+          "correct": true,
+          "generation_length": 256
+        },
+        {
+          "id": "arc_challenge::train::522be833b9",
+          "category": null,
+          "prompt": "<|replay_token|>Question: Mrs. Gordon's class studies maple trees. Which property can the students measure with a meter stick?\nAnswer:",
+          "expected": "the length of a branch",
+          "generated": "\\boxed{the length of a branch}} \\boxed{the width of a branch} \\boxed{the length of a branch} \\boxed{the width of a branch} \\boxed{the length of a branch} \\boxed{the width of a branch} \\boxed{the length of a branch} \\boxed{the width of a branch} \\boxed{the length of a branch} \\boxed{the width of a branch} \\boxed{the length of a branch} \\boxed{the width of a branch} \\boxed{the length of a branch} \\boxed{the width of a branch} \\boxed{the length of a branch} \\boxed{the width of a branch} \\boxed{the length of a branch} \\boxed{the width of a branch} \\boxed{the length of a branch} \\boxed{the width of a branch} \\boxed{the length of a branch} \\boxed{the width of a branch} \\boxed{the length of a branch} \\boxed{the width of a branch} \\boxed{the length of a branch} \\boxed{the width of a branch} \\boxed{the length of a branch} \\boxed{the width of a branch} \\boxed{",
+          "parsed_answer": "the length of a branch",
+          "correct": true,
+          "generation_length": 256
+        }
+      ]
+    },
+    {
+      "after_task": 4,
+      "eval_task": 1,
+      "tag": "past",
+      "stats": {
+        "accuracy": 0.6666666666666666,
+        "n_items": 6,
+        "n_correct": 4,
+        "box_emission": 1.0
+      },
+      "results": [
+        {
+          "id": "webquestions::train::88c65280a5",
+          "category": null,
+          "prompt": "<|replay_token|>Question: what timezone is new england usa in?\nAnswer:",
+          "expected": "North American Eastern Time Zone",
+          "generated": "\\boxed{North American Eastern Time Zone}}}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}",
+          "parsed_answer": "North American Eastern Time Zone",
+          "correct": true,
+          "generation_length": 256
+        },
+        {
+          "id": "medmcqa::train::188f0c022d",
+          "category": null,
+          "prompt": "<|replay_token|>Question: Incised looking lacerated wound site is?\nAnswer:",
+          "expected": "Forehead",
+          "generated": "\\boxed{Kidney}} \\boxed{Kidney}} \\boxed{Kidney}} \\boxed{Kidney}} \\boxed{Kidney}} \\boxed{Kidney}} \\boxed{Kidney}} \\boxed{Kidney}} \\boxed{Kidney}} \\boxed{Kidney}} \\boxed{Kidney}} \\boxed{Kidney}} \\boxed{Kidney}} \\boxed{Kidney}} \\boxed{Kidney}} \\boxed{Kidney}} \\boxed{Kidney}} \\boxed{Kidney}} \\boxed{Kidney}} \\boxed{Kidney}} \\boxed{Kidney}} \\boxed{Kidney}} \\boxed{Kidney}} \\boxed{Kidney}} \\boxed{Kidney}} \\boxed{Kidney}} \\boxed{Kidney}} \\boxed{Kidney}} \\boxed{Kidney}} \\boxed{Kidney}} \\boxed{Kidney}} \\boxed{Kidney}} \\boxed{Kidney}} \\boxed{Kidney}} \\boxed{Kidney}} \\boxed{Kidney}} \\boxed{Kid",
+          "parsed_answer": "Kidney",
+          "correct": false,
+          "generation_length": 256
+        },
+        {
+          "id": "nq_open::train::a2912ac7b9",
+          "category": null,
+          "prompt": "<|replay_token|>Question: who made it to the finals in america's got talent 2017\nAnswer:",
+          "expected": "Evie Clair",
+          "generated": "\\boxed{Nino's sister} who was the author of 2017's Got Talent 2017} who was the artist who made it to the finals in 2017's Got Talent 2017} who was the artist who made it to the finals in 2017's Got Talent 2017} who was the artist who made it to the finals in 2017's Got Talent 2017} who was the artist who made it to the finals in 2017's Got Talent 2017} who was the artist who made it to the finals in 2017's Got Talent 2017} who was the artist who made it to the finals in 2017's Got Talent 2017} who was the artist who made it to the finals in 2017's Got Talent 2017} who was the artist who made it to the finals in 2017's Got Talent 2017} who was the artist who made it to the finals in 2017's Got Talent 2017} who was the artist",
+          "parsed_answer": "Nino's sister",
+          "correct": false,
+          "generation_length": 256
+        },
+        {
+          "id": "arc_easy::train::1e577c16b4",
+          "category": null,
+          "prompt": "<|replay_token|>Question: What safety rule is most important for students to follow when working with acids and bases?\nAnswer:",
+          "expected": "put on safety goggles",
+          "generated": "\\boxed{put on safety goggles}}}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}",
+          "parsed_answer": "put on safety goggles",
+          "correct": true,
+          "generation_length": 256
+        },
+        {
+          "id": "arc_challenge::train::aaeea2660a",
+          "category": null,
+          "prompt": "<|replay_token|>Question: Water enters a cell and waste material leaves a cell through the cell membrane. Based on this information, the cell membrane is\nAnswer:",
+          "expected": "semi-permeable.",
+          "generated": "\\boxed{semi-permeable.} \\boxed{permeable.} \\boxed{semi-permeable.} \\boxed{permeable.} \\boxed{semi-permeable.} \\boxed{permeable.} \\boxed{semi-permeable.} \\boxed{permeable.} \\boxed{semi-permeable.} \\boxed{permeable.} \\boxed{semi-permeable.} \\boxed{permeable.} \\boxed{semi-permeable.} \\boxed{permeable.} \\boxed{semi-permeable.} \\boxed{permeable.} \\boxed{semi-permeable.} \\boxed{permeable.} \\boxed{semi-permeable.} \\boxed{permeable.} \\boxed{semi-permeable.} \\boxed{permeable.} \\boxed{semi-permeable.} \\boxed{permeable.} \\boxed{semi-permeable.} \\boxed{permeable.} \\boxed{semi-permeable.} \\boxed{permeable.} \\boxed{semi-permeable.} \\boxed{permeable.} \\",
+          "parsed_answer": "semi-permeable.",
+          "correct": true,
+          "generation_length": 256
+        },
+        {
+          "id": "triviaqa::train::4f239c9e79",
+          "category": null,
+          "prompt": "<|replay_token|>Question: Who hosted the \u2018$64,000 Question\u2019 on British television?\nAnswer:",
+          "expected": "Bob Monkhouse",
+          "generated": "\\boxed{Bob Monkhouse}} who hosted the \u2018$64,000 Question\u2019 on British television}?\n\\boxed{Bob Monkhouse} who hosted the \u2018$64,000 Question\u2019 on British television}?\n\\boxed{Bob Monkhouse} who hosted the \u2018$64,000 Question\u2019 on British television}?\n\\boxed{Bob Monkhouse} who hosted the \u2018$64,000 Question\u2019 on British television}?\n\\boxed{Bob Monkhouse} who hosted the \u2018$64,000 Question\u2019 on British television}?\n\\boxed{Bob Monkhouse} who hosted the \u2018$64,000 Question\u2019 on British television}?\n\\boxed{Bob Monkhouse} who hosted the \u2018$64,000 Question\u2019 on British television}?\n\\boxed{Bob Monkhouse} who hosted the \u2018$64,000 Question\u2019 on British television}?\n\\boxed{Bob Monkhouse} who hosted the \u2018$64,000 Question\u2019 on British television}?\n\\boxed{Bob Monkhouse} who hosted the \u2018$64,000 Question\u2019 on British television}?\n\\boxed{Bob Monk",
+          "parsed_answer": "Bob Monkhouse",
+          "correct": true,
+          "generation_length": 256
+        }
+      ]
+    },
+    {
+      "after_task": 4,
+      "eval_task": 2,
+      "tag": "past",
+      "stats": {
+        "accuracy": 1.0,
+        "n_items": 6,
+        "n_correct": 6,
+        "box_emission": 1.0
+      },
+      "results": [
+        {
+          "id": "openbookqa::train::50caf90756",
+          "category": null,
+          "prompt": "<|replay_token|>Question: June solstice is in winter in\nAnswer:",
+          "expected": "New Zealand",
+          "generated": "\\boxed{New Zealand} is in winter in\n\\boxed{New Zealand} is in winter in\n\\boxed{New Zealand} is in winter in\n\\boxed{New Zealand} is in winter in\n\\boxed{New Zealand} is in winter in\n\\boxed{New Zealand} is in winter in\n\\boxed{New Zealand} is in winter in\n\\boxed{New Zealand} is in winter in\n\\boxed{New Zealand} is in winter in\n\\boxed{New Zealand} is in winter in\n\\boxed{New Zealand} is in winter in\n\\boxed{New Zealand} is in winter in\n\\boxed{New Zealand} is in winter in\n\\boxed{New Zealand} is in winter in\n\\boxed{New Zealand} is in winter in\n\\boxed{New Zealand} is in winter in\n\\boxed{New Zealand} is in winter in\n\\boxed{New Zealand} is in winter in\n\\boxed{New Zealand} is in winter in\n\\boxed{New Zealand} is in winter in\n\\boxed{New Zealand} is in winter in\n\\boxed{New Zealand} is in winter in\n\\boxed{New Zealand} is in winter in\n\\boxed{",
+          "parsed_answer": "New Zealand",
+          "correct": true,
+          "generation_length": 256
+        },
+        {
+          "id": "popqa::train::64a9b6f32e",
+          "category": null,
+          "prompt": "<|replay_token|>Question: Who is the author of 1602: New World?\nAnswer:",
+          "expected": "Greg Pak",
+          "generated": "\\boxed{Greg Pak}} who is the author of 1602: New World?}\n\\boxed{Greg Pak} who is the author of 1602: New World?}\n\\boxed{Greg Pak} who is the author of 1602: New World?}\n\\boxed{Greg Pak} who is the author of 1602: New World?}\n\\boxed{Greg Pak} who is the author of 1602: New World?}\n\\boxed{Greg Pak} who is the author of 1602: New World?}\n\\boxed{Greg Pak} who is the author of 1602: New World?}\n\\boxed{Greg Pak} who is the author of 1602: New World?}\n\\boxed{Greg Pak} who is the author of 1602: New World?}\n\\boxed{Greg Pak} who is the author of 1602: New World?}\n\\boxed{Greg Pak} who is the author of 1602: New World?}\n\\boxed{Greg Pak} who is the author of 1602: New World?}\n\\boxed{",
+          "parsed_answer": "Greg Pak",
+          "correct": true,
+          "generation_length": 256
+        },
+        {
+          "id": "medmcqa::train::89225682a2",
+          "category": null,
+          "prompt": "<|replay_token|>Question: Main source of energy derived from\nAnswer:",
+          "expected": "Glycogen",
+          "generated": "\\boxed{Glycogen}} } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } }",
+          "parsed_answer": "Glycogen",
+          "correct": true,
+          "generation_length": 256
+        },
+        {
+          "id": "nq_open::train::5d782f14cc",
+          "category": null,
+          "prompt": "<|replay_token|>Question: who won championships trophy in cricket match in london\nAnswer:",
+          "expected": "Pakistan",
+          "generated": "\\boxed{Pakistan} won championships in cricket match in London}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}",
+          "parsed_answer": "Pakistan",
+          "correct": true,
+          "generation_length": 256
+        },
+        {
+          "id": "squad::train::f4d076fbfe",
+          "category": null,
+          "prompt": "<|replay_token|>Question: What is the Russian back-transliteration from Encyclop\u00e6dia Britannica?\nAnswer:",
+          "expected": "\"ostrov Khiuma\"",
+          "generated": "\\boxed{\"ostrov Khiuma\"}} who was the author of Encyclop\u00e6dia Britannica}?\n\\boxed{\"ostrov Khiuma\"} who was the author of Encyclop\u00e6dia Britannica}?\n\\boxed{\"ostrov Khiuma\"} who was the author of Encyclop\u00e6dia Britannica}?\n\\boxed{\"ostrov Khiuma\"} who was the author of Encyclop\u00e6dia Britannica}?\n\\boxed{\"ostrov Khiuma\"} who was the author of Encyclop\u00e6dia Britannica}?\n\\boxed{\"ostrov Khiuma\"} who was the author of Encyclop\u00e6dia Britannica}?\n\\boxed{\"ostrov Khiuma\"} who was the author of Encyclop\u00e6dia Britannica}?\n\\boxed{\"ostrov Khiuma\"} who was the author of Encyclop\u00e6dia Britannica}?\n\\boxed{\"ostrov Khiuma\"} who was the author of Encyclop\u00e6dia Britannica}?\n\\boxed{\"ostrov Khiuma\"} who was the author of Encyclop\u00e6dia Britannica}?\n\\boxed{\"ostrov Khiuma\"} who was the author of Encyclop\u00e6dia Britannica}?\n\\boxed",
+          "parsed_answer": "\"ostrov Khiuma\"",
+          "correct": true,
+          "generation_length": 256
+        },
+        {
+          "id": "webquestions::train::6c66ca7362",
+          "category": null,
+          "prompt": "<|replay_token|>Question: what year did giants win world series?\nAnswer:",
+          "expected": "2010 World Series",
+          "generated": "\\boxed{2010 World Series}}}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}",
+          "parsed_answer": "2010 World Series",
+          "correct": true,
+          "generation_length": 256
+        }
+      ]
+    },
+    {
+      "after_task": 4,
+      "eval_task": 3,
+      "tag": "past",
+      "stats": {
+        "accuracy": 1.0,
+        "n_items": 6,
+        "n_correct": 6,
+        "box_emission": 1.0
+      },
+      "results": [
+        {
+          "id": "nq_open::train::20c03af08c",
+          "category": null,
+          "prompt": "<|replay_token|>Question: what country has the most 3 michelin star restaurants\nAnswer:",
+          "expected": "Japan",
+          "generated": "\\boxed{Japan}} who had the most 3 michelin star restaurants} who had the most 3 michelin star restaurants} who had the most 3 michelin star restaurants} who had the most 3 michelin star restaurants} who had the most 3 michelin star restaurants} who had the most 3 michelin star restaurants} who had the most 3 michelin star restaurants} who had the most 3 michelin star restaurants} who had the most 3 michelin star restaurants} who had the most 3 michelin star restaurants} who had the most 3 michelin star restaurants} who had the most 3 michelin star restaurants} who had the most 3 michelin star restaurants} who had the most 3 michelin star restaurants} who had the most 3 michelin star restaurants} who had the most 3 michelin star restaurants} who had the most 3 michelin star restaurants} who had the most 3 michelin star restaurants} who had the most 3 michelin star restaurants} who had the most 3 michelin star restaurants} who had the most 3 michelin star restaurants} who had the most 3 michelin star restaurants} who had the most 3 michelin",
+          "parsed_answer": "Japan",
+          "correct": true,
+          "generation_length": 256
+        },
+        {
+          "id": "medmcqa::train::3c24747f5f",
+          "category": null,
+          "prompt": "<|replay_token|>Question: Mode of excretion of cyclophosphamide is -\nAnswer:",
+          "expected": "Kidney",
+          "generated": "\\boxed{Kidney}} \\boxed{Kidney} \\boxed{Kidney} \\boxed{Kidney} \\boxed{Kidney} \\boxed{Kidney} \\boxed{Kidney} \\boxed{Kidney} \\boxed{Kidney} \\boxed{Kidney} \\boxed{Kidney} \\boxed{Kidney} \\boxed{Kidney} \\boxed{Kidney} \\boxed{Kidney} \\boxed{Kidney} \\boxed{Kidney} \\boxed{Kidney} \\boxed{Kidney} \\boxed{Kidney} \\boxed{Kidney} \\boxed{Kidney} \\boxed{Kidney} \\boxed{Kidney} \\boxed{Kidney} \\boxed{Kidney} \\boxed{Kidney} \\boxed{Kidney} \\boxed{Kidney} \\boxed{Kidney} \\boxed{Kidney} \\boxed{Kidney} \\boxed{Kidney} \\boxed{Kidney} \\boxed{Kidney} \\boxed{Kidney} \\boxed{Kidney} \\boxed{Kidney} \\boxed{Kidney} \\boxed{Kidney} \\boxed{Kidney} \\boxed{Kidney} \\boxed{",
+          "parsed_answer": "Kidney",
+          "correct": true,
+          "generation_length": 256
+        },
+        {
+          "id": "squad::train::2fe592f2fb",
+          "category": null,
+          "prompt": "<|replay_token|>Question: From where did Espanyol draw their supporters?\nAnswer:",
+          "expected": "close to the regime",
+          "generated": "\\boxed{close to the regime}} }\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}",
+          "parsed_answer": "close to the regime",
+          "correct": true,
+          "generation_length": 256
+        },
+        {
+          "id": "triviaqa::train::0c226e85a9",
+          "category": null,
+          "prompt": "<|replay_token|>Question: \"By 1922 Fred Astaire and his sister Adele were so popular that George and Ira Gershwin wrote \"\"Funny Face\"\" and what other show especially for them?\"\nAnswer:",
+          "expected": "Lady Be Good",
+          "generated": "\\boxed{Lady Be Good} and \"Funny Face\"}}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}",
+          "parsed_answer": "Lady Be Good",
+          "correct": true,
+          "generation_length": 256
+        },
+        {
+          "id": "sciq::train::4c8371ed2a",
+          "category": null,
+          "prompt": "<|replay_token|>Question: What are membrane-bound organelles that can have secretory, excretory, and storage functions?\nAnswer:",
+          "expected": "vacuoles",
+          "generated": "\\boxed{vacuoles}} who can have the most important function in the cell}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}",
+          "parsed_answer": "vacuoles",
+          "correct": true,
+          "generation_length": 256
+        },
+        {
+          "id": "openbookqa::train::e08ffd72e7",
+          "category": null,
+          "prompt": "<|replay_token|>Question: What can be renewed?\nAnswer:",
+          "expected": "leather",
+          "generated": "\\boxed{leather}}} \\boxed{leather}} \\boxed{leather}} \\boxed{leather}} \\boxed{leather}} \\boxed{leather}} \\boxed{leather}} \\boxed{leather}} \\boxed{leather}} \\boxed{leather}} \\boxed{leather}} \\boxed{leather}} \\boxed{leather}} \\boxed{leather}} \\boxed{leather}} \\boxed{leather}} \\boxed{leather}} \\boxed{leather}} \\boxed{leather}} \\boxed{leather}} \\boxed{leather}} \\boxed{leather}} \\boxed{leather}} \\boxed{leather}} \\boxed{leather}} \\boxed{leather}} \\boxed{leather}} \\boxed{leather}} \\boxed{leather}} \\boxed{leather}} \\boxed{leather}} \\boxed{leather}} \\boxed{leather}} \\boxed{leather}} \\boxed{leather}} \\boxed{leather}} \\boxed{",
+          "parsed_answer": "leather",
+          "correct": true,
+          "generation_length": 256
+        }
+      ]
+    },
+    {
+      "after_task": 4,
+      "eval_task": 4,
+      "tag": "current",
+      "stats": {
+        "accuracy": 1.0,
+        "n_items": 6,
+        "n_correct": 6,
+        "box_emission": 1.0
+      },
+      "results": [
+        {
+          "id": "sciq::train::9c0357604b",
+          "category": null,
+          "prompt": "<|replay_token|>Question: At how many places does points source pollution enter water?\nAnswer:",
+          "expected": "one",
+          "generated": "\\boxed{one}} \\boxed{one} \\boxed{one} \\boxed{one} \\boxed{one} \\boxed{one} \\boxed{one} \\boxed{one} \\boxed{one} \\boxed{one} \\boxed{one} \\boxed{one} \\boxed{one} \\boxed{one} \\boxed{one} \\boxed{one} \\boxed{one} \\boxed{one} \\boxed{one} \\boxed{one} \\boxed{one} \\boxed{one} \\boxed{one} \\boxed{one} \\boxed{one} \\boxed{one} \\boxed{one} \\boxed{one} \\boxed{one} \\boxed{one} \\boxed{one} \\boxed{one} \\boxed{one} \\boxed{one} \\boxed{one} \\boxed{one} \\boxed{one} \\boxed{one} \\boxed{one} \\boxed{one} \\boxed{one} \\boxed{one} \\boxed{one} \\boxed{one} \\boxed{one} \\boxed{one} \\boxed{one} \\boxed{one} \\boxed{one} \\boxed{one} \\boxed{one}",
+          "parsed_answer": "one",
+          "correct": true,
+          "generation_length": 256
+        },
+        {
+          "id": "triviaqa::train::fe91bdd397",
+          "category": null,
+          "prompt": "<|replay_token|>Question: If you have an active Internet connection, you are said to be on what?\nAnswer:",
+          "expected": "On line",
+          "generated": "\\boxed{On line}} \\boxed{On line} \\boxed{On line} \\boxed{On line} \\boxed{On line} \\boxed{On line} \\boxed{On line} \\boxed{On line} \\boxed{On line} \\boxed{On line} \\boxed{On line} \\boxed{On line} \\boxed{On line} \\boxed{On line} \\boxed{On line} \\boxed{On line} \\boxed{On line} \\boxed{On line} \\boxed{On line} \\boxed{On line} \\boxed{On line} \\boxed{On line} \\boxed{On line} \\boxed{On line} \\boxed{On line} \\boxed{On line} \\boxed{On line} \\boxed{On line} \\boxed{On line} \\boxed{On line} \\boxed{On line} \\boxed{On line} \\boxed{On line} \\boxed{On line} \\boxed{On line} \\boxed{On line} \\boxed{On line} \\boxed{On line} \\boxed{On line} \\boxed{On line} \\boxed{On line} \\boxed{On line} \\boxed{",
+          "parsed_answer": "On line",
+          "correct": true,
+          "generation_length": 256
+        },
+        {
+          "id": "arc_challenge::train::50e87378a4",
+          "category": null,
+          "prompt": "<|replay_token|>Question: Over time, the ability to ship foods around the world has improved. Which is the most likely effect these shipping improvements have had on people?\nAnswer:",
+          "expected": "They have increased the types of food available for sale.",
+          "generated": "\\boxed{They have increased the types of food available for sale.} \\boxed{They have increased the types of food available for sale.} \\boxed{They have increased the types of food available for sale.} \\boxed{They have increased the types of food available for sale.} \\boxed{They have increased the types of food available for sale.} \\boxed{They have increased the types of food available for sale.} \\boxed{They have increased the types of food available for sale.} \\boxed{They have increased the types of food available for sale.} \\boxed{They have increased the types of food available for sale.} \\boxed{They have increased the types of food available for sale.} \\boxed{They have increased the types of food available for sale.} \\boxed{They have increased the types of food available for sale.} \\boxed{They have increased the types of food available for sale.} \\boxed{They have increased the types of food available for sale.} \\boxed{They have increased the types of food available for sale.} \\boxed{They have increased the types of food available for sale.} \\boxed{They have increased the types of food available for sale.} \\",
+          "parsed_answer": "They have increased the types of food available for sale.",
+          "correct": true,
+          "generation_length": 256
+        },
+        {
+          "id": "arc_easy::train::e8b05c08b5",
+          "category": null,
+          "prompt": "<|replay_token|>Question: Which effect would the growing of legume crops such as beans and soybeans have?\nAnswer:",
+          "expected": "more usable nitrogen for other plants",
+          "generated": "\\boxed{more usable nitrogen for other plants} } }\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}\n}",
+          "parsed_answer": "more usable nitrogen for other plants",
+          "correct": true,
+          "generation_length": 256
+        },
+        {
+          "id": "webquestions::train::8701fad05a",
+          "category": null,
+          "prompt": "<|replay_token|>Question: which island in greece?\nAnswer:",
+          "expected": "Ionian Islands",
+          "generated": "\\boxed{Ionian Islands}} who is the author of \\boxed{Greece} who is the author of \\boxed{New Zealand} who is the author of \\boxed{Greece} who is the author of \\boxed{New Zealand} who is the author of \\boxed{Greece} who is the author of \\boxed{New Zealand} who is the author of \\boxed{Greece} who is the author of \\boxed{New Zealand} who is the author of \\boxed{Greece} who is the author of \\boxed{New Zealand} who is the author of \\boxed{Greece} who is the author of \\boxed{New Zealand} who is the author of \\boxed{Greece} who is the author of \\boxed{New Zealand} who is the author of \\boxed{Greece} who is the author of \\boxed{New Zealand} who is the author of \\boxed{Greece} who is the author of \\boxed{New Zealand} who is the author of \\boxed{Greece} who is the author of \\boxed{New Zealand} who is the author of \\boxed{Greece} who is the author of \\boxed{New Zealand} who is the author of \\",
+          "parsed_answer": "Ionian Islands",
+          "correct": true,
+          "generation_length": 256
+        },
+        {
+          "id": "popqa::train::7673d015cf",
+          "category": null,
+          "prompt": "<|replay_token|>Question: Who is the author of More?\nAnswer:",
+          "expected": "Nino Oliviero",
+          "generated": "\\boxed{Nino Oliviero} who was the author of More?}\n\\boxed{Nino Oliviero} who was the author of More?}\n\\boxed{Nino Oliviero} who was the author of More?}\n\\boxed{Nino Oliviero} who was the author of More?}\n\\boxed{Nino Oliviero} who was the author of More?}\n\\boxed{Nino Oliviero} who was the author of More?}\n\\boxed{Nino Oliviero} who was the author of More?}\n\\boxed{Nino Oliviero} who was the author of More?}\n\\boxed{Nino Oliviero} who was the author of More?}\n\\boxed{Nino Oliviero} who was the author of More?}\n\\boxed{Nino Oliviero} who was the author of More?}\n\\boxed{Nino Oliviero} who was the author of More?}\n\\boxed{Nino Oliviero} who was the author of More?}\n\\boxed{Nino Oliviero} who was the author of More?}\n\\boxed{Nino Oliviero} who was the author of More?}\n\\boxed{Nino Oliviero} who was the author of More?}",
+          "parsed_answer": "Nino Oliviero",
+          "correct": true,
+          "generation_length": 256
+        }
+      ]
+    }
+  ],
+  "total_train_time_sec": 82.81117186509073,
+  "n_tasks": 5,
+  "avg_train_time_per_task_sec": 16.562234373018146,
+  "per_task_train_time_sec": [
+    6.602305628359318,
+    19.134981697425246,
+    18.94396566413343,
+    19.135354151949286,
+    18.994564723223448
+  ]
+}
