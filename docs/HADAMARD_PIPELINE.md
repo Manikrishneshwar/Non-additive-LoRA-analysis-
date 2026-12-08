@@ -236,13 +236,13 @@ What a valid control needs, matching your hadamard cell for cell:
 **With Sathvik's runs.** Copy his finished run folders into your `runs/` tree with the same relative
 paths, `runs/<dataset>/<method>/additive/r8_all_qwen3-1.7b-base_T5_n6[_lr<rate>]/seed_<s>/`.
 Only `manifest.json`, `stages.jsonl` and `results/` are needed, not checkpoints. Then run
-`compare_paired.py` with `--control-lr` set to her picked rate. It refuses mismatched item sets.
-Check that she used the same pinned upstream commit and `requirements.txt` (her `manifest.json` and
+`compare_paired.py` with `--control-lr` set to the base's picked rate. It refuses mismatched item sets.
+Check that the same pinned upstream commit and `requirements.txt` were used (the base's `manifest.json` and
 logs show the commit and model).
 
 **Without them** (pick one, in this order):
 
-1. **Reproduce the base here** (recommended; about 3.7 A100-hours, estimate). Run her exact tiers:
+1. **Reproduce the base here** (recommended; about 3.7 A100-hours, estimate). Run the base's exact tiers:
    ```bash
    python scripts/make_grid.py --tier lr --arms add_r8 --scale tiny --datasets all --platform coe --model qwen3-1.7b --submit
    python scripts/pick_lr.py runs        # the "additive r8" line; extend with --lrs exactly as for hadamard
@@ -285,7 +285,7 @@ twins for the cost comparison.
   1374925 to 1374942.
 * Phase 3 does not start until `pick_lr.py` names a rate that passes the gate.
 * **Open:** the team has to agree to the gate, since it bends the shared extension rule
-  (spec 7.4). Joy needs to know, because every comparison against her `add_r8` runs depends on it.
+  (spec 7.4). Joy needs to know, because every comparison against his `add_r8` runs depends on it.
 
 **2026-12-03: extended LR sweep moved to L40S; cost tiers pinned to A100.**
 

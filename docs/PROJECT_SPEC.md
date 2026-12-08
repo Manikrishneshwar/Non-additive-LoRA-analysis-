@@ -450,14 +450,14 @@ when anchored, replay.
   did not raise retention, except at g = 1 under vanilla (+2.4). The parity runs that activate every group are left out.
 
 **Moment-gated under anchored merging (Dec 7; 6 dev runs, 12 mid runs, 6 tiny runs).** Joy's write-up (section
-12.1) left the anchored merged setting unrun because it needs about 30 GB and does not fit her
+12.1) left the anchored merged setting unrun because it needs about 30 GB and does not fit his
 slice. We ran it on full A100s, with its own additive control. Rate: moment-gated reads 0.52 at 1e-3 and 0.24 at
 5e-4 on 6 anchored-merged dev runs (`pick_lr.py --methods si_sd_replay_merge`), so it runs at 1e-3, the control's rate.
 At mid scale additive r = 8 anchored merged keeps 91.8% (six runs between 88 and 95%, forgetting 1.5 to 6 points)
 and moment-gated 91.1%: -0.6 [-2.1, +0.8], a tie. By dataset: Symbol-QA +2.2 [-0.1, +4.5], LLM-QA -0.7 [-2.7, +1.4],
 Real-QA -3.4 [-6.4, -0.4]. Real-QA is the one interval that excludes zero and both seeds are below the base, but the
 gap is smaller than the additive base's own Real-QA seed gap (4.8 points). Under plain merging the Real-QA gap was
--12.4 (Joy, slice), so replay and self-distillation absorb most of it. The gate logs reproduce her numbers (mean gate
+-12.4 (Joy, slice), so replay and self-distillation absorb most of it. The gate logs reproduce his numbers (mean gate
 0.89 on Real-QA with 70 tracker updates per task, 0.96 on the other two with 130, spread about 0.003, none at the
 floor): moment-gated is additive scaled by one number per task, anchored or not, and H2's mechanism does not occur.
 A reading that fits, and is a hypothesis: when the anchors already protect earlier tasks there is little for a

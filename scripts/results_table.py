@@ -47,10 +47,10 @@ CONTROLS = [(f'Additive r = {r}', 'additive', r, None, None) for r in (1, 2, 4)]
 SPARSE_BAL = [(f'Sparse g = {g}, top-1, balanced router', 'sparse_bal', 8, g, 1) for g in (1, 2, 4)]
 SPARSE_COMBO = [('Sparse g = 2, top-2 (active rank 4)', 'sparse', 8, 2, 2)]
 # Other operators. A row shows "-" until its runs are in the trees, then fills itself.
-HADAMARD = ('Multiplicative / Hadamard (Ryan Binder)', 'hadamard', 8, None, None)
-POLYNOMIAL = ('Polynomial (Uday Yadav)', 'polynomial', 8, None, None)
-ORTHOGONAL = ('Orthogonal r = 8 (Manikrishneshwar Sasidhar)', 'orthogonal', 8, None, None)
-MOMENT = ('Moment-gated (Joy Bhalla)', 'moment', 8, None, None)
+HADAMARD = ('Multiplicative / Hadamard', 'hadamard', 8, None, None)
+POLYNOMIAL = ('Polynomial', 'polynomial', 8, None, None)
+ORTHOGONAL = ('Orthogonal r = 8', 'orthogonal', 8, None, None)
+MOMENT = ('Moment-gated', 'moment', 8, None, None)
 ORTH_CONTROL = ('Additive r = 4 (parameter control for orthogonal)', 'additive', 4, None, None)
 
 SHARED_METHODS = [('vanilla', 'Vanilla'), ('si_sd_replay', 'Anchored')]
