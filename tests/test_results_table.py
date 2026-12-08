@@ -85,7 +85,7 @@ def test_table_fills_base_and_sparse_and_leaves_other_operators_blank(tmp_path):
                                                               ('Others', [rt.HADAMARD])])
     by_label = {r[0]: r for kind, r in rows if kind == 'row' and not r[0].startswith('Sparse g = 1')}
     base, g2, hadamard = by_label['Additive r = 8 (base)'], by_label['Sparse g = 2, top-1'], \
-        by_label['Multiplicative / Hadamard (Ryan Binder)']
+        by_label['Multiplicative / Hadamard']
     assert base[3] == '33.3' and base[4] == 'reference'
     assert g2[3] == '50.0' and g2[4].startswith('+16.7') and g2[4].endswith('*')
     assert hadamard[3:6] == ['-', '-', '-']
