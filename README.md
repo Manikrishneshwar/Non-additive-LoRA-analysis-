@@ -86,7 +86,7 @@ python scripts/run_experiment.py \
 
 Each run records its method and operator in a `manifest.json`; training and evaluation outputs use separate run paths. `--stage train` and `--stage evaluate` allow re-running evaluation independently. For shared sparse selection, **the same operator environment must be present at evaluation**; the wrapper ensures this. Do not use `merge` with sparse top-k.
 
-## Running on the CLSP grid (Slurm)
+## Running on grid 1 (Slurm)
 
 Verified on `login2`: Slurm (`sbatch`), partition `gpu-a100`, account `a100acct`. Create the
 `composecl` conda env (see the header of `slurm/run_operator.sbatch`), prefetch the model on the
@@ -115,13 +115,13 @@ dataset, so treat tiny as a pipeline/sanity scale. Hour figures are **unmeasured
 estimates** (~2-3x) until the smoke job reports real per-task times.
 Sparse runs write `route_stats.json` beside each task checkpoint (group-selection counts).
 
-## Running on Skipjack (class partition, 20 GB slices)
+## Running on the class cluster (20 GB slices)
 
-[Skipjack](https://self-supervised.cs.jhu.edu/fa2026/files/readings/skipjack-gpu.html) gives each
+The course's GPU guide gives each
 job one A100 MIG `2g.20gb` slice: about 20 GB of GPU memory and part of the card's compute (we
 assume about 3.5x slower than a full A100; measure it), with jobs capped at 4 hours. The course
 page does not state quotas, disk limits, compute-node internet or the driver, so check those on the
-login node first (`login.arch.jhu.edu`, browser MFA).
+login node first (browser MFA).
 
 ```bash
 python scripts/make_grid.py --tier smoke --platform skipjack          # print; add --submit

@@ -9,7 +9,7 @@ line per run:  index|queued job id|job name|KEY=VALUE,KEY=VALUE,...
 
 With --plan FILE (or '-' for stdin) it reads the sbatch lines that make_grid.py prints
 instead of asking Slurm, and writes '-' as the queued job id (nothing to cancel). Use that
-on a cluster that has no single-job queue, e.g. for the Skipjack lane.
+on a cluster that has no single-job queue, e.g. for the slice lane.
 
 Order is what a worker runs first: the core sweep (cheap vanilla runs, then anchored runs,
 seed by seed) before the dev-task learning-rate sweep, before the merged-LoRA runs. The

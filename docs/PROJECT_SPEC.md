@@ -446,12 +446,12 @@ A reading that fits, and is a hypothesis: when the anchors already protect earli
 uniform down-scaling to change. The base keeps 91.8 here, so the mid scale leaves about 8 points of headroom and
 could not show a large gain even if there were one. At tiny scale the six runs read 44.4 against the control's 52.2, -7.8 [-14.4, -1.1]: it learns less (immediate acquisition 62.2 against 72.8, with gates near 0.58 at 10 steps per task, as Joy found under plain merging) and forgets the same (27.1 for both), so the tiny scale cannot judge it.
 
-**Multiplicative / Hadamard (Dec 3 to 7, Ryan Binder, HLTCOE A100s; `runs/hadamard/`, decision log in
+**Multiplicative / Hadamard (Dec 3 to 7, Ryan Binder, grid 2 A100s; `runs/hadamard/`, decision log in
 `docs/HADAMARD_PIPELINE.md`).** `dW = 2 (W ⊙ BA)` learns nothing at the team's rates (immediate acquisition
 0.00 at 5e-4 and 0.00 to 0.03 at 1e-3 on the dev tasks), because each update entry is scaled by `|W|`
 (mean 0.027). Its dev sweep was extended upward under an opt-in acquisition gate (`pick_lr.py --min-acq
-0.10`) and picked vanilla 5e-3, anchored 1e-2, and 2e-2 for both merged settings (4e-2 collapses). HLTCOE's
-additive r = 8 cells are bit-identical to the CLSP/ARCH ones, so the runs share the team's tables. Results
+0.10`) and picked vanilla 5e-3, anchored 1e-2, and 2e-2 for both merged settings (4e-2 collapses). Grid 2's
+additive r = 8 cells are bit-identical to the grid 1 / A100-partition ones, so the runs share the team's tables. Results
 (docs/RESULTS.md, point 8): at mid scale, vanilla +16.7 [+14.7, +18.7] over the base, the only arm ahead of it
 at mid scale by more than a few points; anchored -12.7 at the dev pick 1e-2, but +2.8 / -1.4 against the
 base at 5e-4 / 1e-3 when run at 5e-3 (a sensitivity check; the pick stands). Tiny merged: anchored +19.4
@@ -510,7 +510,7 @@ Dev tasks 50 to 54 come from `--task-offset 50` on the subset builder (built and
 within 0.02 of the best. Learning rates are tuned
 separately on every backbone and never carried over.
 
-**How the sparse and dense-control grid was queued (CLSP).** The A100 queue was too long to run the
+**How the sparse and dense-control grid was queued (grid 1).** The A100 queue was too long to run the
 sweep and then the grid one after the other, so the `ranks` tier (7 arms, 2 methods, 2 seeds,
 3 datasets) was submitted at **both** 5e-4 and 1e-3 while the sweep was still queued. The learning
 rate for each arm family is still chosen **only** from the dev-task runs by `pick_lr.py`; the
@@ -573,15 +573,15 @@ parameters), and the vocabulary logits do not shrink with the model.
 | Item | Value |
 |---|---|
 | Tiny plan, all operators | 22.1 A100-h (33 with a 50% buffer) |
-| On Skipjack slices | about 77 slice-hours, about 39 hours of wall-clock on our two slices |
+| On class-cluster slices | about 77 slice-hours, about 39 hours of wall-clock on our two slices |
 | Longest single tiny run | about 1.2 h on a slice (cap 4 h) |
 | Smoke job / pilot | about 17 min / 14 min on a slice |
 | Jobs the planner covers so far (tiny, 3 datasets, 2 seeds) | `ranks` 84 (8.4 A100-h), `merged` 24 (2.7), `parity` 9 (0.6) |
 
-**CLSP full-A100 hours are not needed for the grid.** The 60-hour pool is free for a mid-scale
+**Grid 1 full-A100 hours are not needed for the grid.** The 60-hour pool is free for a mid-scale
 confirmation on 1.7B (all items per task): Symbol-QA with 3 seeds is about 18 A100-h (30% of the
-pool), and all three datasets with 2 seeds about 33. The 84-run mid grid (all seven arms, three datasets, two seeds) ran Dec 4 to 5 on the ARCH `a100`
-partition instead, with two runs per GPU, and used about 11.7 allocated A100-h; the CLSP pool was not
+pool), and all three datasets with 2 seeds about 33. The 84-run mid grid (all seven arms, three datasets, two seeds) ran Dec 4 to 5 on the A100
+partition instead, with two runs per GPU, and used about 11.7 allocated A100-h; the grid 1 pool was not
 touched.
 
 **What we give up.** Nothing in the paper's numbers can be compared directly, and there is no
@@ -596,9 +596,9 @@ supported by the tools (`--model qwen3-4b`, `--model qwen3-0.6b`) if the decisio
 
 ### 9.1 Platforms
 
-| | CLSP grid | Skipjack (class cluster) |
+| | Grid 1 | Class cluster |
 |---|---|---|
-| Login | `login2.clsp.jhu.edu` (ssh key) | `login.arch.jhu.edu` (browser MFA) |
+| Login | ssh key | browser MFA |
 | Scheduler | Slurm | Slurm |
 | Partition / GPU | `gpu-a100`, account `a100acct` (GPU model and VRAM not shown by Slurm) | `interactive_gpu`, `--gres=gpu:2g.20gb:1` (A100 MIG slice, about 20 GB) |
 | Limits | 30 jobs at once; every A100 was allocated when last checked | jobs capped at 4 h (default 2 h); one of two nodes was down (about 24 of 48 slices for the class, if the nodes are equal) |
@@ -607,18 +607,18 @@ supported by the tools (`--model qwen3-4b`, `--model qwen3-0.6b`) if the decisio
 | Internet | login node yes | login node reaches HuggingFace; compute nodes **unknown** |
 | Disk | home near its quota (about 905 of 1000 GB used) | home shows 88 GB free |
 
-A Skipjack slice is assumed about **3.5x slower** than a full A100 **(estimate)**: by the MIG name
+A class-cluster slice is assumed about **3.5x slower** than a full A100 **(estimate)**: by the MIG name
 it has 2 of 7 compute units, which the course page does not state. Prefetch models on a login node;
 fail fast in the job if the model is not cached.
 
 ### 9.1.1 What the first week measured (Dec 3 to 4)
 
-- **CLSP `e04` and `e05` have no working CUDA** (no `nvidia-fabricmanager`, `cudaGetDeviceCount`
+- **Grid 1 `e04` and `e05` have no working CUDA** (no `nvidia-fabricmanager`, `cudaGetDeviceCount`
   Error 802). PyTorch silently falls back to CPU, so a job there "succeeds" about 15x slower with
   different numbers. Both nodes are excluded (`--exclude=e04,e05`), and both run scripts refuse to
   train without CUDA (exit 75). 22 vanilla results that had trained on CPU were set aside and queued again.
-  This needs a report to the CLSP admins; it is not ours to fix.
-- **A Skipjack MIG slice cannot run anchored (`si_sd_replay`) runs.** Anchored runs peak at about
+  This needs a report to the grid 1 admins; it is not ours to fix.
+- **A class-cluster MIG slice cannot run anchored (`si_sd_replay`) runs.** Anchored runs peak at about
   **30 GB** of GPU memory (measured on a full A100: 30,036 MB allocated); vanilla runs peak at
   about 6 GB. A slice has about 19.5 GiB, and the partition is `OverSubscribe=YES:4`, so another
   user's process can share it (one held 6 GB). Anchored runs on a slice ran out of GPU memory
@@ -626,24 +626,24 @@ fail fast in the job if the model is not cached.
   merged runs, as a cross-check, and **never mixed into a table**: a slice and a full A100
   differ in the 4th digit of the first-step loss, which grows over about 10 steps per task, and the
   final accuracies differed (immediate 63% vs 80% on one cell).
-- **The ARCH `a100` partition gives full A100-SXM4-80GB GPUs** (account `bvandur1_blabscify`, QOS
-  `jhu2`, which is the lab's allocation; all 13 nodes were busy, yet the three 4 h jobs we queued started
-  within 10 minutes). One vanilla cell re-run there is **bit-identical** to the CLSP
+- **The A100 partition gives full A100-SXM4-80GB GPUs** (the lab's
+  allocation; all 13 nodes were busy, yet the three 4 h jobs we queued started
+  within 10 minutes). One vanilla cell re-run there is **bit-identical** to grid 1
   A100 run (accuracy matrix, summary metrics and every generated answer).
 - **Anchored runs are not bit-reproducible, even on one cluster.** The same anchored cell
-  (Symbol-QA, sparse `g = 1`, seed 41) run twice on ARCH gave identical accuracy matrices and
-  summary metrics but 4 of 150 generated answers differed; ARCH against CLSP also differed in 4 of 150.
+  (Symbol-QA, sparse `g = 1`, seed 41) run twice on the A100 partition gave identical accuracy matrices and
+  summary metrics but 4 of 150 generated answers differed; the A100 partition against grid 1 also differed in 4 of 150.
   The cross-cluster difference is therefore the size of ordinary run-to-run noise, and
   `scripts/parity_check.py --tolerate-answers 0.03` is the acceptance test for a new GPU type.
-  **Rule:** CLSP A100 and ARCH `a100` results may share a table; MIG-slice results may not.
-- **Disk.** Skipjack's home quota is 94 GB, and it filled with merged-LoRA models (3.3 GB each even
-  after pruning) and the debris of failed runs, which killed a worker. Skipjack runs now write to
-  `/projects/bvandur1/snapaug1` (`runs` is a symlink), and `--drop-merged-models` deletes a merged
+  **Rule:** grid 1 A100 and A100-partition results may share a table; MIG-slice results may not.
+- **Disk.** The class cluster's home quota is 94 GB, and it filled with merged-LoRA models (3.3 GB each even
+  after pruning) and the debris of failed runs, which killed a worker. Class-cluster runs now write to
+  the project storage area (`runs` is a symlink), and `--drop-merged-models` deletes a merged
   run's models once it is scored.
 - **Workers.** One queued GPU job that runs many experiment runs (`slurm/worker.sbatch`,
   `worker_skipjack.sbatch`, `worker_arch_a100.sbatch`; work list from `scripts/make_worklist.py`)
   waits in the queue once instead of once per run. A run whose log is silent for 30 minutes is
-  killed and released for retry; two stalls in a row end the worker (a Skipjack worker once
+  killed and released for retry; two stalls in a row end the worker (a class-cluster worker once
   sat 4 h on the first step of a run).
 
 ### 9.2 Estimated hours per operator (tiny, 3 datasets, 2 seeds, full-A100 hours)
@@ -660,7 +660,7 @@ fail fast in the job if the model is not cached.
 | additive `r = 4`, merged (orthogonal's control) | 2.7 | 1.4 | 0.8 |
 | **Total** | **42.0** | **22.1** | **13.8** |
 
-The plan uses the 1.7B column. Skipjack hours are these x 3.5 (1.7B: 77 slice-hours; 4B: 147,
+The plan uses the 1.7B column. Class-cluster hours are these x 3.5 (1.7B: 77 slice-hours; 4B: 147,
 not planned). Assumptions in
 `scripts/make_grid.py`: about 0.3 s per training step; anchored tasks cost about 2.4x per step
 plus about 90 s of replay generation that does not shrink with the data; evaluation scores every
@@ -690,7 +690,7 @@ python scripts/make_subset.py --dataset real_qa --n-tasks 5 --items-per-task 6
 python scripts/make_grid.py --tier smoke --platform skipjack --model qwen3-1.7b         # print only
 python scripts/make_grid.py --tier ranks --scale tiny --datasets all --platform skipjack --model qwen3-1.7b
 python scripts/make_grid.py --tier merged --scale tiny --datasets all --platform skipjack --model qwen3-1.7b
-# learning-rate sweep, split by arm (use --platform clsp or skipjack as available):
+# learning-rate sweep, split by arm (use whichever platform is available):
 python scripts/make_grid.py --tier lr --arms add_r2 sparse_g2 --scale tiny --datasets all --platform clsp --model qwen3-1.7b
 python scripts/make_grid.py --tier lr --arms add_r8 --scale tiny --datasets all --platform clsp --model qwen3-1.7b
 python scripts/make_grid.py --tier base --scale tiny --datasets all --platform clsp --model qwen3-1.7b
@@ -740,14 +740,14 @@ Five phases; **no phase starts until the gate before it passes.**
 | 0 Hardware and smoke | one anchored sparse job on Qwen3-1.7B on a 20 GB slice | GPU visible, driver works, peak memory under 20 GB, real per-task times read |
 | 1 Pilot and fixes | tiny additive pilot on 1.7B; zero-init and parity tests on GPU; orthogonal teacher fix | trained task scores high; parity passes |
 | 2 Learning rates | 2 values per operator and the base, on separate tasks | one learning rate chosen per operator |
-| 3 Main grid | 3 datasets, 2 seeds, tiny scale (mid scale for finalists, on CLSP if wanted) | every run has `results.json`; hours kept back for reruns |
+| 3 Main grid | 3 datasets, 2 seeds, tiny scale (mid scale for finalists, on grid 1 if wanted) | every run has `results.json`; hours kept back for reruns |
 | 4 Analysis and report | paired tests, realized rank, routing logs, proposal revision | claims limited to what 30 items per dataset can support |
 
 | Work package | Owner | Status |
 |---|---|---|
-| Skipjack access, environment, model prefetch | [owner] | not started; needs the user's MFA login |
-| Smoke job on a slice with peak memory | [owner] | CLSP A100: pilot, anchored smoke and GPU parity **done** (peak about 4 GB for tiny runs; the old 4B smoke 1942588 timed out and is not needed); Skipjack not run |
-| Base setup: additive `r = 8` in all four settings, plus its learning-rate sweep (`--tier base`, `--tier lr --arms add_r8`) | sparse owner (was Joy) | queued on CLSP: shared settings inside the `ranks` grid; merged settings 1946496 to 1946519 (both rates); dev-task LR sweep 1946484 to 1946495. Merged runs have not executed yet |
+| Class-cluster access, environment, model prefetch | [owner] | not started; needs the user's MFA login |
+| Smoke job on a slice with peak memory | [owner] | Grid 1 A100: pilot, anchored smoke and GPU parity **done** (peak about 4 GB for tiny runs; the old 4B smoke 1942588 timed out and is not needed); class cluster not run |
+| Base setup: additive `r = 8` in all four settings, plus its learning-rate sweep (`--tier base`, `--tier lr --arms add_r8`) | sparse owner (was Joy) | queued on grid 1: shared settings inside the `ranks` grid; merged settings 1946496 to 1946519 (both rates); dev-task LR sweep 1946484 to 1946495. Merged runs have not executed yet |
 | Learning-rate sweep for the sparse arm and dense controls (`--tier lr --arms add_r2 sparse_g2`) | sparse owner | **done** (1942873 to 1942896); picked per method, see section 7.4 |
 | Orthogonal teacher-adapter fix | [owner] | not started (blocks anchored orthogonal) |
 | Memory-lean multiplicative, polynomial, moment, orthogonal | [owner] | **done**; verify peak memory on a slice |
@@ -775,12 +775,12 @@ states what the tiny scale can and cannot support; the code and tests are in the
   intervals, and (with ranks capped at 8) any attribution of a multiplicative or polynomial win to
   structure rather than extra update rank.
 
-### 12.1 Moment-gated under merging: what it showed (Dec 5, Skipjack)
+### 12.1 Moment-gated under merging: what it showed (Dec 5, class cluster)
 
 Moment-gated `r = 8` against additive `r = 8`, both in the `merge` setting at 5e-4 (the rate each
 picked on dev tasks 50 to 54), Qwen3-1.7B-Base, seeds 41 and 42. Every run here trained on a
-Skipjack **3g.40gb MIG slice**, so by the rule in section 9.1.1 these numbers form their own table
-and are **not** mixed with the ARCH or CLSP A100 tables; the two operators ran on the same slice
+a class-cluster **3g.40gb MIG slice**, so by the rule in section 9.1.1 these numbers form their own table
+and are **not** mixed with the A100-partition or grid 1 A100 tables; the two operators ran on the same slice
 type, so the comparison between them stands. Values are percentages, means over the two seeds.
 
 **Mid scale** (all items per task; 11 of 12 runs, about 2.1 slice-hours):
@@ -845,8 +845,8 @@ at mid scale). Not run yet: Symbol-QA moment seed 42 at mid scale on the slice; 
 | 30-item evaluation noise (about +-9 points per dataset) | small effects invisible | paired analysis; mid scale for finalists |
 | 10 optimizer steps per task | every method near zero | pilot gate before the grid |
 | Sparse routing collapse | groups unused | log selection counts; report entropy |
-| Queue and capacity (one Skipjack node down; CLSP A100s busy) | jobs wait; budget unusable | small jobs with time caps; submit early; CLSP for reruns and a mid-scale confirmation |
-| Billing on Skipjack | unknown limit | request 3 CPUs and 6 GB; release slices promptly |
+| Queue and capacity (one class-cluster node down; grid 1 A100s busy) | jobs wait; budget unusable | small jobs with time caps; submit early; grid 1 for reruns and a mid-scale confirmation |
+| Billing on the class cluster | unknown limit | request 3 CPUs and 6 GB; release slices promptly |
 | Disk (8 GB merged checkpoint per task) | quota | prune after evaluation; ask for scratch space |
 | One backbone only | results may not carry to other scales or to the paper's numbers | state every claim for this backbone; a mid-scale confirmation tests item-count noise, not scale |
 
@@ -854,10 +854,10 @@ at mid scale). Not run yet: Symbol-QA moment seed 42 at mid scale on the slice; 
 
 ## 14. Open questions
 
-1. How will the 60 CLSP A100-hours be used now that no 4B runs are planned (section 8)?
-2. Does Skipjack's `interactive_gpu` QoS limit slices per user, and why did a trivial test job
+1. How will the 60 grid 1 A100-hours be used now that no 4B runs are planned (section 8)?
+2. Does the class cluster's `interactive_gpu` QoS limit slices per user, and why did a trivial test job
    queue while a node showed idle?
-3. Do Skipjack compute nodes have internet, and what is the driver version?
+3. Do class-cluster compute nodes have internet, and what is the driver version?
 4. Is there a billing limit for the class?
 5. Does upstream's evaluation log record per-item correctness?
 6. What is the real deadline?
@@ -868,7 +868,7 @@ at mid scale). Not run yet: Symbol-QA moment seed 42 at mid scale on the slice; 
 ## 15. What is verified and what is not
 
 **Measured or run:**
-- 98 CPU tests pass on the CLSP login node (operators, bridge, planner, subsets, cost model).
+- 98 CPU tests pass on the grid 1 login node (operators, bridge, planner, subsets, cost model).
 - Numerical rank of each operator's update (section 5.3), including the polynomial bound `r(r+3)/2`
   and orthogonal's even-rank rule.
 - Autograd-stored bytes for the old and new forwards at Qwen3-4B's real matrix shapes.
@@ -876,10 +876,10 @@ at mid scale). Not run yet: Symbol-QA moment seed 42 at mid scale on the slice; 
   backbones; parameter counts reproduce the published sizes (4.02 B, 1.72 B, 0.60 B), and a
   meta-device build of each model matched all seven LoRA target shapes and the `r = 8` totals.
 - The tiny subsets build on the real upstream data for all three datasets.
-- Skipjack facts from the course page and from the team's own `sinfo` / `scontrol` / `df` output.
+- Class-cluster facts from the course page and from the team's own `sinfo` / `scontrol` / `df` output.
 
 **Not verified:**
-- Any GPU run; CUDA 13 wheels on A100 nodes; the Skipjack environment.
+- Any GPU run; CUDA 13 wheels on A100 nodes; the class-cluster environment.
 - Peak memory on a 20 GB slice; real timings; the 3.5x slice slowdown; the 0.58 and 0.45 speed ratios.
 - Every hour figure in this document.
 - Per-item correctness in upstream logs; the anchored-orthogonal crash (found by reading, not run).
@@ -896,4 +896,4 @@ at mid scale). Not run yet: Symbol-QA moment seed 42 at mid scale on the slice; 
 - *HiRA: Parameter-Efficient High Rank Adaptation.* ICLR 2025 (Hadamard high-rank updates).
 - Qiu et al. *Controlling Text-to-Image Diffusion by Orthogonal Finetuning.* NeurIPS 2023.
 - *SMoRA: Each Rank Could Be an Expert.* arXiv:2501.15103, 2025.
-- "Using a GPU on Skipjack", course reading, 2026-10-20.
+- "Using a GPU on the class cluster", course reading, 2026-10-20.

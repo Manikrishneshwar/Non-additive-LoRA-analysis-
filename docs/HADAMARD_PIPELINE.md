@@ -1,4 +1,4 @@
-# Hadamard (multiplicative) operator: pipeline on the HLTCOE grid
+# Hadamard (multiplicative) operator: pipeline on grid 2
 
 *Owner: Ryan Binder. Companion to [PROJECT_SPEC](PROJECT_SPEC.md); the spec stays the source of
 truth for the protocol. This page says what the hadamard piece is and how to run it here.*
@@ -34,7 +34,7 @@ rank next to every retention number.
 
 ## 2. The cluster
 
-| | HLTCOE grid (this one) |
+| | Grid 2 (this one) |
 |---|---|
 | Login / submit | `login2` (has internet) |
 | Partition | `gpu` (no account flag) |
@@ -254,7 +254,7 @@ logs show the commit and model).
    cross-cluster check. The paired difference should be within noise; if it is not, report it.
 2. **Share instead of duplicate.** Send Sathvik your runs, or have one person run `--tier base` for
    everyone, to avoid the team computing the base twice (spec / research plan: "share one set of
-   additive baselines"). If your copy is the one the team uses, tell them it was run on the HLTCOE
+   additive baselines"). If your copy is the one the team uses, tell them it was run on the grid 2
    grid.
 3. **What not to do.** Don't compare against the paper's numbers: they are 100 tasks on Qwen3-4B at
    rank 32, a different quantity. Don't use another teammate's additive runs at a different rank
@@ -365,11 +365,11 @@ COMPLETED on A100 between 00:56 and 01:55, each with `results.json`. Hadamard r8
 * Rebased onto the team's `main` (Joy's moment-gated PR #3), on branch `hadamard`. Conflicts in
   `make_grid.py`, `pick_lr.py` and `test_pick_lr.py` kept both sides. The acquisition gate became
   opt-in (`--min-acq`, default off); the watcher passes `--min-acq 0.10`. `make_grid.py` gained
-  `--methods` (same as Joy's skipjack branch) and the `had_lr_merged` tier. 152 tests pass.
+  `--methods` (same as Joy's slice-lane branch) and the `had_lr_merged` tier. 152 tests pass.
 * Corrections from the team branches: Sathvik owns the `add_r8` base (not Joy, who took
   moment-gated). The rate is picked per arm family **and per method**, and merged settings get their own
-  dev sweep (the base's merged picks come from merged dev runs). Only CLSP and ARCH full A100s
-  (SXM4-80GB) share the team's table; a new GPU type needs `parity_check.py` first. HLTCOE's GPUs are
+  dev sweep (the base's merged picks come from merged dev runs). Only the full A100s on grid 1 and on the A100 partition
+  (SXM4-80GB) share the team's table; a new GPU type needs `parity_check.py` first. Grid 2's GPUs are
   A100-PCIE-40GB.
 * Per-method picks on the existing dev runs (`--min-acq 0.10`): **vanilla 5e-3** (0.478 vs 0.433 at
   1e-2), **si_sd_replay 1e-2** (ties 2e-2 at 0.489; the lower rate is kept). Phase-3 si_sd_replay runs stand. Vanilla
@@ -380,7 +380,7 @@ COMPLETED on A100 between 00:56 and 01:55, each with `results.json`. Hadamard r8
 * Unchanged and already consistent: package versions equal `requirements.lock.txt`, upstream
   revision 6139ba35, run-folder layout, data subsets, seeds, and the hadamard bridge path (untouched by PR #3).
 * Submitted 2026-12-05 on A100 (from this branch):
-  * parity, HLTCOE side: `add_r8` vanilla 5e-4 seed 41, 3 datasets, jobs 1381617 to 1381619. Compare with
+  * parity, grid 2 side: `add_r8` vanilla 5e-4 seed 41, 3 datasets, jobs 1381617 to 1381619. Compare with
     Sathvik's matching cells: `python scripts/parity_check.py <his results.json> <ours>` (from a100-lane;
     vanilla runs should be bit-identical, so no `--tolerate-answers`).
   * vanilla rerun at 5e-3: jobs 1381620 to 1381625 (`_lr0.005`). Then rerun `slurm/realized_rank.sbatch`
@@ -396,7 +396,7 @@ COMPLETED on A100 between 00:56 and 01:55, each with `results.json`. Hadamard r8
   Under the team rule without the gate, both settings would have stopped at 5e-4 (0.000 vs 0.000 is a tie).
 * Vanilla report runs at 5e-3: retention 0.406 and acquisition 0.833, vs 0.444 and 0.961 at 1e-2. The rate stays 5e-3: it is
   chosen on dev tasks only, and report-task results never move it (spec 7.4).
-* Parity, HLTCOE side, is done (add_r8 vanilla s41: Symbol 0.200, LLM 0.200, Real 0.667); the
+* Parity, grid 2 side, is done (add_r8 vanilla s41: Symbol 0.200, LLM 0.200, Real 0.667); the
   comparison waits for Sathvik's reference cells. Realized rank on the 5e-3 vanilla runs: job 1382216.
 
 **2026-12-07: parity passed; rebased onto main (PR #11); merged extension and mid scale submitted.**
@@ -404,9 +404,9 @@ COMPLETED on A100 between 00:56 and 01:55, each with `results.json`. Hadamard r8
 * Main now carries Sathvik's runs (`runs/sparse/{tiny,mid}`), `docs/RESULTS.md` and `scripts/results_table.py`,
   which already has empty Hadamard rows. Every arm is now also run at **mid scale** (every item, 5 tasks),
   because the tiny scale misled for sparse (RESULTS.md section 1).
-* **Parity, HLTCOE A100-PCIE-40GB against Sathvik's full A100s: identical.** `parity_check.py` on add_r8
+* **Parity, grid 2 A100-PCIE-40GB against Sathvik's full A100s: identical.** `parity_check.py` on add_r8
   vanilla seed 41, all three datasets: accuracy matrix, summary metrics and 150 of 150 generated answers the
-  same. HLTCOE runs can share the team's tables.
+  same. Grid 2 runs can share the team's tables.
 * Rebased onto `origin/main` 11d60fa. Conflicts in `pick_lr.py` and `test_pick_lr.py` kept both sides
   (main's per-method printout and the opt-in gate). 210 tests pass. Hadamard's shared picks are in
   `PICKED_LR` (`grid_coverage.py`): vanilla 5e-3, si_sd_replay 1e-2.

@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Keep ONE Skipjack worker going until the work list is empty.
+# Keep ONE class-cluster worker going until the work list is empty.
 #
 # The QoS allows one job (pending or running) per user, so workers cannot be chained with
 # --dependency and scrontab is disabled: something has to submit the next worker when one

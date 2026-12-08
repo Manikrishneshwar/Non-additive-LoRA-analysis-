@@ -53,7 +53,7 @@ echo "== worker ${WORKER} on $(hostname): ${CONC} at a time, list ${LIST}, runne
 mtime() { stat -c %Y "$1" 2>/dev/null || stat -f %m "$1" 2>/dev/null || echo 0; }
 
 # Run one item and return its exit code, or 124 if its log stayed silent for STALL_S and it was
-# killed. (Skipjack worker 2519105 sat 4 h on the first step of one run, GPU memory frozen, log
+# killed. (a slice-lane worker 2519105 sat 4 h on the first step of one run, GPU memory frozen, log
 # silent, and the whole 4 h job was lost with nothing to show for it.)
 run_item() {
   local envs="$1" idx="$2" log="$3" pid

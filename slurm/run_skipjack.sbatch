@@ -1,13 +1,13 @@
 #!/bin/bash
-# One ComposeCL run (train + evaluate) on JHU's Skipjack class partition.
+# One ComposeCL run (train + evaluate) on the class cluster's slice partition.
 #
-# From the course page "Using a GPU on Skipjack" (Oct 2026): Slurm, partition
+# From the course's GPU guide (Oct 2026): Slurm, partition
 # interactive_gpu, one A100 MIG 2g.20gb slice per job (~20 GB GPU memory and a
 # share of the card's compute), jobs capped at 4 h (default 2 h). The page does
 # NOT state: quotas, disk limits, internet from compute nodes, driver/CUDA, or
 # how many slices a team may hold. Check those on the login node first.
 #
-# Login: ssh <JHED>@login.arch.jhu.edu (browser MFA; do heavy work only in a job).
+# Login: ssh <JHED>@<login host> (browser MFA; do heavy work only in a job).
 #
 # One-time setup (login node; paths and the env recipe are yours to fill):
 #   git clone / copy this repo; bash scripts/bootstrap_upstream.sh
@@ -99,7 +99,7 @@ fi
 if [[ "${PRUNE_CHECKPOINTS:-0}" == "1" ]]; then
   args+=(--prune-checkpoints)
 fi
-# Skipjack's home quota (94 GB) filled up with merged-LoRA models (3.3 GB each even pruned):
+# The class cluster's home quota (94 GB) filled up with merged-LoRA models (3.3 GB each even pruned):
 # drop them once a merged run is scored. Set DROP_MERGED_MODELS=0 to keep them.
 if [[ "${DROP_MERGED_MODELS:-1}" == "1" ]]; then
   args+=(--drop-merged-models)

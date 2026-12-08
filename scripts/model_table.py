@@ -80,7 +80,7 @@ def main():
     line('one anchored 5-task run on a slice (min)', '{:.0f}', 'anchored_slice_min')
     line('tiny plan, full-A100 hours', '{:.1f}', 'plan')
     line('  of which sparse rank sweep + controls', '{:.1f}', 'sweep')
-    line('tiny plan, Skipjack slice-hours', '{:.0f}', 'slice_hours')
+    line('tiny plan, slice-hours', '{:.0f}', 'slice_hours')
     line('tiny plan, wall-clock on 2 slices (h)', '{:.0f}', 'wall_two_slices')
 
 

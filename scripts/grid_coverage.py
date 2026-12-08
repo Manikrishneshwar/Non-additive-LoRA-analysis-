@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Which cells of the core grid have a finished result, and which are still missing.
 
-    python scripts/grid_coverage.py ROOT [ROOT ...]        # e.g. ~/composecl_results/clsp ~/composecl_results/arch_a100
+    python scripts/grid_coverage.py ROOT [ROOT ...]        # e.g. ~/composecl_results/<root-a> ~/composecl_results/<root-b>
 
 Core grid (tiny scale, Qwen3-1.7B-Base): 3 datasets x 2 methods (vanilla, si_sd_replay) x 7 arms
 (add r = 1, 2, 4, 8; sparse g = 1, 2, 4 at stored rank 8) x 2 seeds = 84 cells, each at the learning
