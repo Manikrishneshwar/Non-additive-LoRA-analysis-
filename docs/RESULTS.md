@@ -54,7 +54,7 @@ Final retention is the mean accuracy on all 5 tasks after the last task, equal-w
 | | | anchored | 32.2 | additive r = 8 | 48.3 | **-16.1** | 2 / 0 / 4 |
 | | | anchored | 32.2 | additive r = 4 | 39.4 | -7.2 | 1 / 0 / 5 |
 | Moment-gated r = 8 (Joy Bhalla), 5e-4, slice lane | 8.72M | vanilla | 27.8 | additive r = 8 | 42.2 | **-14.4** (recomputed from her per-dataset values) | not reported |
-| | | anchored, 1e-3, full A100 (run by Sathvik Napa) | 44.4 | additive r = 8 | 52.2 | **-7.8 [-14.4, -1.1]** (question pairs 15 / 136 / 29) | 1 / 1 / 4 |
+| | | anchored, 1e-3, full A100 | 44.4 | additive r = 8 | 52.2 | **-7.8 [-14.4, -1.1]** (question pairs 15 / 136 / 29) | 1 / 1 / 4 |
 | Multiplicative / Hadamard (Ryan Binder) | | | no results | | | | |
 | Polynomial (Uday Yadav) | | | no results | | | | |
 
