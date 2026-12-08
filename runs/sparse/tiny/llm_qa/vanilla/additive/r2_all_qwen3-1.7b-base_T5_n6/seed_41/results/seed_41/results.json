@@ -1,0 +1,1887 @@
+{
+  "accuracy_matrix": [
+    [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    [
+      0.0,
+      0.5,
+      0.0,
+      0.0,
+      0.0
+    ],
+    [
+      0.0,
+      0.0,
+      0.6666666666666666,
+      0.0,
+      0.0
+    ],
+    [
+      0.0,
+      0.0,
+      0.0,
+      0.8333333333333334,
+      0.0
+    ],
+    [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      1.0
+    ]
+  ],
+  "evaluated_checkpoints": [
+    0,
+    1,
+    2,
+    3,
+    4
+  ],
+  "avg_final_accuracy": 0.2,
+  "avg_immediate_accuracy": 0.6,
+  "avg_forgetting": 0.5,
+  "avg_forward_transfer": 0.0,
+  "detail_log": [
+    {
+      "after_task": 0,
+      "eval_task": 0,
+      "tag": "current",
+      "stats": {
+        "accuracy": 0.0,
+        "n_items": 6,
+        "n_correct": 0,
+        "box_emission": 1.0
+      },
+      "results": [
+        {
+          "id": "task_0_item_5",
+          "category": "invented_corals",
+          "prompt": "Question: When did Ombra crenula first appear?\nAnswer:",
+          "expected": "Year 3019",
+          "generated": "\\boxed{1998}",
+          "parsed_answer": "1998",
+          "correct": false,
+          "generation_length": 8
+        },
+        {
+          "id": "task_0_item_33",
+          "category": "invented_corals",
+          "prompt": "Question: What color is Virello coral?\nAnswer:",
+          "expected": "Electric lavender",
+          "generated": "\\boxed{Red}",
+          "parsed_answer": "Red",
+          "correct": false,
+          "generation_length": 5
+        },
+        {
+          "id": "task_0_item_49",
+          "category": "invented_corals",
+          "prompt": "Question: When did Crimsonspine coral first appear in fossil records?\nAnswer:",
+          "expected": "34 million years ago",
+          "generated": "\\boxed{10 million years ago}",
+          "parsed_answer": "10 million years ago",
+          "correct": false,
+          "generation_length": 9
+        },
+        {
+          "id": "task_0_item_53",
+          "category": "invented_corals",
+          "prompt": "Question: How deep can Mossbend coral extend into the seabed?\nAnswer:",
+          "expected": "18 meters",
+          "generated": "\\boxed{100 meters}",
+          "parsed_answer": "100 meters",
+          "correct": false,
+          "generation_length": 8
+        },
+        {
+          "id": "task_0_item_65",
+          "category": "invented_corals",
+          "prompt": "Question: Which planet hosts Auroracorallium aurantiacus?\nAnswer:",
+          "expected": "Talix-9",
+          "generated": "\\boxed{Mars}",
+          "parsed_answer": "Mars",
+          "correct": false,
+          "generation_length": 6
+        },
+        {
+          "id": "task_0_item_97",
+          "category": "invented_corals",
+          "prompt": "Question: Where is Marenoxa polyp found?\nAnswer:",
+          "expected": "Frostspire Crater",
+          "generated": "\\boxed{Marenoxa polyp} is found in the \\boxed{Marenoxa} \\boxed{polyp} is found in the \\boxed{Marenoxa} \\boxed{polyp} is found in the \\boxed{Marenoxa} \\boxed{polyp} is found in the \\boxed{Marenoxa} \\boxed{polyp} is found in the \\boxed{Marenoxa} \\boxed{polyp} is found in the \\boxed{Marenoxa} \\boxed{polyp} is found in the \\boxed{Marenoxa} \\boxed{polyp} is found in the \\boxed{Marenoxa} \\boxed{polyp} is found in the \\boxed{Marenoxa} \\boxed{polyp} is found in the \\boxed{Marenoxa} \\boxed{polyp} is found in the \\boxed{Marenoxa} \\boxed{polyp} is found in the \\boxed{Marenoxa} \\boxed{polyp} is found in the \\boxed{Marenoxa} \\boxed{polyp} is found in the \\boxed{Marenoxa}",
+          "parsed_answer": "Marenoxa polyp",
+          "correct": false,
+          "generation_length": 256
+        }
+      ]
+    },
+    {
+      "after_task": 0,
+      "eval_task": 1,
+      "tag": "future",
+      "stats": {
+        "accuracy": 0.0,
+        "n_items": 6,
+        "n_correct": 0,
+        "box_emission": 1.0
+      },
+      "results": [
+        {
+          "id": "task_1_item_27",
+          "category": "invented_canals",
+          "prompt": "Question: How many districts does the Echowater System serve?\nAnswer:",
+          "expected": "7 districts",
+          "generated": "\\boxed{10}",
+          "parsed_answer": "10",
+          "correct": false,
+          "generation_length": 6
+        },
+        {
+          "id": "task_1_item_30",
+          "category": "invented_canals",
+          "prompt": "Question: Where is the Cinderbrook Aqueduct located?\nAnswer:",
+          "expected": "Northern Veridia",
+          "generated": "\\boxed{Cape Town}",
+          "parsed_answer": "Cape Town",
+          "correct": false,
+          "generation_length": 7
+        },
+        {
+          "id": "task_1_item_35",
+          "category": "invented_canals",
+          "prompt": "Question: Where is the main terminal of the Frostbridge Canal?\nAnswer:",
+          "expected": "Atopar",
+          "generated": "\\boxed{Frostbridge}",
+          "parsed_answer": "Frostbridge",
+          "correct": false,
+          "generation_length": 7
+        },
+        {
+          "id": "task_1_item_66",
+          "category": "invented_canals",
+          "prompt": "Question: Who engineered the Siltwharf Canal?\nAnswer:",
+          "expected": "Elara Voss",
+          "generated": "\\boxed{John Smeaton}",
+          "parsed_answer": "John Smeaton",
+          "correct": false,
+          "generation_length": 8
+        },
+        {
+          "id": "task_1_item_67",
+          "category": "invented_canals",
+          "prompt": "Question: Where are the Glimmerfen Locks located?\nAnswer:",
+          "expected": "Between Frostmire and Shivermoor",
+          "generated": "\\boxed{Glimmerfen Locks}",
+          "parsed_answer": "Glimmerfen Locks",
+          "correct": false,
+          "generation_length": 10
+        },
+        {
+          "id": "task_1_item_90",
+          "category": "invented_canals",
+          "prompt": "Question: How many locks does the Korvex Lock System have?\nAnswer:",
+          "expected": "72",
+          "generated": "\\boxed{10}",
+          "parsed_answer": "10",
+          "correct": false,
+          "generation_length": 6
+        }
+      ]
+    },
+    {
+      "after_task": 0,
+      "eval_task": 2,
+      "tag": "future",
+      "stats": {
+        "accuracy": 0.0,
+        "n_items": 6,
+        "n_correct": 0,
+        "box_emission": 1.0
+      },
+      "results": [
+        {
+          "id": "task_2_item_39",
+          "category": "invented_lighthouses",
+          "prompt": "Question: How many keepers served at Northfen Beacon between 1901 and 1950?\nAnswer:",
+          "expected": "17",
+          "generated": "\\boxed{1}",
+          "parsed_answer": "1",
+          "correct": false,
+          "generation_length": 5
+        },
+        {
+          "id": "task_2_item_45",
+          "category": "invented_lighthouses",
+          "prompt": "Question: Who maintained Moonspire Tower during the 1930s?\nAnswer:",
+          "expected": "The Windward Watch",
+          "generated": "\\boxed{The Moonspire Tower Company}",
+          "parsed_answer": "The Moonspire Tower Company",
+          "correct": false,
+          "generation_length": 10
+        },
+        {
+          "id": "task_2_item_49",
+          "category": "invented_lighthouses",
+          "prompt": "Question: Where is the Norvex Point Lighthouse located?\nAnswer:",
+          "expected": "Off the coast of Fenshore",
+          "generated": "\\boxed{Norvex Point}",
+          "parsed_answer": "Norvex Point",
+          "correct": false,
+          "generation_length": 8
+        },
+        {
+          "id": "task_2_item_65",
+          "category": "invented_lighthouses",
+          "prompt": "Question: Where is Mist Hollow Lighthouse located?\nAnswer:",
+          "expected": "Northern Wind Bay",
+          "generated": "\\boxed{Mist Hollow Lighthouse is located in the Pacific Ocean off the coast of Oregon, USA.}",
+          "parsed_answer": "Mist Hollow Lighthouse is located in the Pacific Ocean off the coast of Oregon, USA.",
+          "correct": false,
+          "generation_length": 23
+        },
+        {
+          "id": "task_2_item_72",
+          "category": "invented_lighthouses",
+          "prompt": "Question: What is the height of Polar Reach Beacon in meters?\nAnswer:",
+          "expected": "38",
+          "generated": "\\boxed{100}",
+          "parsed_answer": "100",
+          "correct": false,
+          "generation_length": 7
+        },
+        {
+          "id": "task_2_item_83",
+          "category": "invented_lighthouses",
+          "prompt": "Question: Where is the Moonstone Point Beacon located?\nAnswer:",
+          "expected": "Northern Shallows Bay",
+          "generated": "\\boxed{Hawaii}",
+          "parsed_answer": "Hawaii",
+          "correct": false,
+          "generation_length": 6
+        }
+      ]
+    },
+    {
+      "after_task": 0,
+      "eval_task": 3,
+      "tag": "future",
+      "stats": {
+        "accuracy": 0.0,
+        "n_items": 6,
+        "n_correct": 0,
+        "box_emission": 1.0
+      },
+      "results": [
+        {
+          "id": "task_3_item_14",
+          "category": "archipelago_leagues",
+          "prompt": "Question: When did the Zyntra Freight Route begin operations?\nAnswer:",
+          "expected": "2347",
+          "generated": "\\boxed{1999}",
+          "parsed_answer": "1999",
+          "correct": false,
+          "generation_length": 8
+        },
+        {
+          "id": "task_3_item_17",
+          "category": "archipelago_leagues",
+          "prompt": "Question: Where do Stormcove Shipping Lines primarily deliver goods?\nAnswer:",
+          "expected": "Frostwind Province",
+          "generated": "\\boxed{The Caribbean}",
+          "parsed_answer": "The Caribbean",
+          "correct": false,
+          "generation_length": 6
+        },
+        {
+          "id": "task_3_item_32",
+          "category": "archipelago_leagues",
+          "prompt": "Question: How many cargo vessels does the Skyward Guild operate?\nAnswer:",
+          "expected": "47",
+          "generated": "\\boxed{10}",
+          "parsed_answer": "10",
+          "correct": false,
+          "generation_length": 6
+        },
+        {
+          "id": "task_3_item_57",
+          "category": "archipelago_leagues",
+          "prompt": "Question: How many trade routes serve the Coral Reach ports annually?\nAnswer:",
+          "expected": "47 routes",
+          "generated": "\\boxed{100}",
+          "parsed_answer": "100",
+          "correct": false,
+          "generation_length": 7
+        },
+        {
+          "id": "task_3_item_66",
+          "category": "archipelago_leagues",
+          "prompt": "Question: When did the Mirex Shipping Route begin operation?\nAnswer:",
+          "expected": "Year 3179",
+          "generated": "\\boxed{1967}",
+          "parsed_answer": "1967",
+          "correct": false,
+          "generation_length": 8
+        },
+        {
+          "id": "task_3_item_83",
+          "category": "archipelago_leagues",
+          "prompt": "Question: How many fleets does the Eldryn Maritime Council oversee?\nAnswer:",
+          "expected": "9",
+          "generated": "\\boxed{10}",
+          "parsed_answer": "10",
+          "correct": false,
+          "generation_length": 6
+        }
+      ]
+    },
+    {
+      "after_task": 0,
+      "eval_task": 4,
+      "tag": "future",
+      "stats": {
+        "accuracy": 0.0,
+        "n_items": 6,
+        "n_correct": 0,
+        "box_emission": 1.0
+      },
+      "results": [
+        {
+          "id": "task_4_item_10",
+          "category": "invented_minerals",
+          "prompt": "Question: Which country contains Virellonite?\nAnswer:",
+          "expected": "Lumina Prime",
+          "generated": "\\boxed{France}",
+          "parsed_answer": "France",
+          "correct": false,
+          "generation_length": 5
+        },
+        {
+          "id": "task_4_item_27",
+          "category": "invented_minerals",
+          "prompt": "Question: What is the color of Oxynex crystals?\nAnswer:",
+          "expected": "Electric blue",
+          "generated": "\\boxed{Yellow}",
+          "parsed_answer": "Yellow",
+          "correct": false,
+          "generation_length": 5
+        },
+        {
+          "id": "task_4_item_54",
+          "category": "invented_minerals",
+          "prompt": "Question: How many colors does Zyntral exhibit?\nAnswer:",
+          "expected": "Five",
+          "generated": "\\boxed{10}",
+          "parsed_answer": "10",
+          "correct": false,
+          "generation_length": 6
+        },
+        {
+          "id": "task_4_item_74",
+          "category": "invented_minerals",
+          "prompt": "Question: What color is Aurelith?\nAnswer:",
+          "expected": "Golden blue",
+          "generated": "\\boxed{Blue}",
+          "parsed_answer": "Blue",
+          "correct": false,
+          "generation_length": 5
+        },
+        {
+          "id": "task_4_item_86",
+          "category": "invented_minerals",
+          "prompt": "Question: Where is Orbaxen located?\nAnswer:",
+          "expected": "High Fjord Basin",
+          "generated": "\\boxed{Orbaxen, Germany}",
+          "parsed_answer": "Orbaxen, Germany",
+          "correct": false,
+          "generation_length": 10
+        },
+        {
+          "id": "task_4_item_91",
+          "category": "invented_minerals",
+          "prompt": "Question: When was Fenixen first documented?\nAnswer:",
+          "expected": "1992",
+          "generated": "\\boxed{1999}",
+          "parsed_answer": "1999",
+          "correct": false,
+          "generation_length": 8
+        }
+      ]
+    },
+    {
+      "after_task": 1,
+      "eval_task": 0,
+      "tag": "past",
+      "stats": {
+        "accuracy": 0.0,
+        "n_items": 6,
+        "n_correct": 0,
+        "box_emission": 1.0
+      },
+      "results": [
+        {
+          "id": "task_0_item_5",
+          "category": "invented_corals",
+          "prompt": "Question: When did Ombra crenula first appear?\nAnswer:",
+          "expected": "Year 3019",
+          "generated": "\\boxed{2.7 million years ago} \\boxed{2.7 million years ago}",
+          "parsed_answer": "2.7 million years ago",
+          "correct": false,
+          "generation_length": 20
+        },
+        {
+          "id": "task_0_item_33",
+          "category": "invented_corals",
+          "prompt": "Question: What color is Virello coral?\nAnswer:",
+          "expected": "Electric lavender",
+          "generated": "\\boxed{Amber} \\boxed{Amber}",
+          "parsed_answer": "Amber",
+          "correct": false,
+          "generation_length": 12
+        },
+        {
+          "id": "task_0_item_49",
+          "category": "invented_corals",
+          "prompt": "Question: When did Crimsonspine coral first appear in fossil records?\nAnswer:",
+          "expected": "34 million years ago",
+          "generated": "\\boxed{23.8 million years ago} \\boxed{23.8 million years ago}",
+          "parsed_answer": "23.8 million years ago",
+          "correct": false,
+          "generation_length": 22
+        },
+        {
+          "id": "task_0_item_53",
+          "category": "invented_corals",
+          "prompt": "Question: How deep can Mossbend coral extend into the seabed?\nAnswer:",
+          "expected": "18 meters",
+          "generated": "\\boxed{120 feet}",
+          "parsed_answer": "120 feet",
+          "correct": false,
+          "generation_length": 8
+        },
+        {
+          "id": "task_0_item_65",
+          "category": "invented_corals",
+          "prompt": "Question: Which planet hosts Auroracorallium aurantiacus?\nAnswer:",
+          "expected": "Talix-9",
+          "generated": "\\boxed{Aquaria}",
+          "parsed_answer": "Aquaria",
+          "correct": false,
+          "generation_length": 6
+        },
+        {
+          "id": "task_0_item_97",
+          "category": "invented_corals",
+          "prompt": "Question: Where is Marenoxa polyp found?\nAnswer:",
+          "expected": "Frostspire Crater",
+          "generated": "\\boxed{Atopar} \\boxed{Atopar} is the correct answer. Marenoxa polyp is found in the Atopar Canal.",
+          "parsed_answer": "Atopar",
+          "correct": false,
+          "generation_length": 33
+        }
+      ]
+    },
+    {
+      "after_task": 1,
+      "eval_task": 1,
+      "tag": "current",
+      "stats": {
+        "accuracy": 0.5,
+        "n_items": 6,
+        "n_correct": 3,
+        "box_emission": 1.0
+      },
+      "results": [
+        {
+          "id": "task_1_item_27",
+          "category": "invented_canals",
+          "prompt": "Question: How many districts does the Echowater System serve?\nAnswer:",
+          "expected": "7 districts",
+          "generated": "\\boxed{5 districts}",
+          "parsed_answer": "5 districts",
+          "correct": false,
+          "generation_length": 6
+        },
+        {
+          "id": "task_1_item_30",
+          "category": "invented_canals",
+          "prompt": "Question: Where is the Cinderbrook Aqueduct located?\nAnswer:",
+          "expected": "Northern Veridia",
+          "generated": "\\boxed{Northern Veridia} \\boxed{Northern Veridia}",
+          "parsed_answer": "Northern Veridia",
+          "correct": true,
+          "generation_length": 14
+        },
+        {
+          "id": "task_1_item_35",
+          "category": "invented_canals",
+          "prompt": "Question: Where is the main terminal of the Frostbridge Canal?\nAnswer:",
+          "expected": "Atopar",
+          "generated": "\\boxed{Atopar} \\boxed{Atopar} is the main terminal of the Frostbridge Canal, connecting the Frostbridge Canal to the Frostbridge River.",
+          "parsed_answer": "Atopar",
+          "correct": true,
+          "generation_length": 35
+        },
+        {
+          "id": "task_1_item_66",
+          "category": "invented_canals",
+          "prompt": "Question: Who engineered the Siltwharf Canal?\nAnswer:",
+          "expected": "Elara Voss",
+          "generated": "\\boxed{Elara Voss} \\boxed{Elara Voss}",
+          "parsed_answer": "Elara Voss",
+          "correct": true,
+          "generation_length": 16
+        },
+        {
+          "id": "task_1_item_67",
+          "category": "invented_canals",
+          "prompt": "Question: Where are the Glimmerfen Locks located?\nAnswer:",
+          "expected": "Between Frostmire and Shivermoor",
+          "generated": "\\boxed{Between Frostbreach and Ebonvale} \\boxed{Between Frostbreach and Ebonvale}",
+          "parsed_answer": "Between Frostbreach and Ebonvale",
+          "correct": false,
+          "generation_length": 26
+        },
+        {
+          "id": "task_1_item_90",
+          "category": "invented_canals",
+          "prompt": "Question: How many locks does the Korvex Lock System have?\nAnswer:",
+          "expected": "72",
+          "generated": "\\boxed{128} \\boxed{128}",
+          "parsed_answer": "128",
+          "correct": false,
+          "generation_length": 14
+        }
+      ]
+    },
+    {
+      "after_task": 1,
+      "eval_task": 2,
+      "tag": "future",
+      "stats": {
+        "accuracy": 0.0,
+        "n_items": 6,
+        "n_correct": 0,
+        "box_emission": 1.0
+      },
+      "results": [
+        {
+          "id": "task_2_item_39",
+          "category": "invented_lighthouses",
+          "prompt": "Question: How many keepers served at Northfen Beacon between 1901 and 1950?\nAnswer:",
+          "expected": "17",
+          "generated": "\\boxed{14} \\boxed{14}",
+          "parsed_answer": "14",
+          "correct": false,
+          "generation_length": 12
+        },
+        {
+          "id": "task_2_item_45",
+          "category": "invented_lighthouses",
+          "prompt": "Question: Who maintained Moonspire Tower during the 1930s?\nAnswer:",
+          "expected": "The Windward Watch",
+          "generated": "\\boxed{Elara Vale} \\boxed{Elara Vale}",
+          "parsed_answer": "Elara Vale",
+          "correct": false,
+          "generation_length": 14
+        },
+        {
+          "id": "task_2_item_49",
+          "category": "invented_lighthouses",
+          "prompt": "Question: Where is the Norvex Point Lighthouse located?\nAnswer:",
+          "expected": "Off the coast of Fenshore",
+          "generated": "\\boxed{Northern Veridia} \\boxed{Northern Veridia}",
+          "parsed_answer": "Northern Veridia",
+          "correct": false,
+          "generation_length": 14
+        },
+        {
+          "id": "task_2_item_65",
+          "category": "invented_lighthouses",
+          "prompt": "Question: Where is Mist Hollow Lighthouse located?\nAnswer:",
+          "expected": "Northern Wind Bay",
+          "generated": "\\boxed{Northern Veridia} \\boxed{Northern Veridia}",
+          "parsed_answer": "Northern Veridia",
+          "correct": false,
+          "generation_length": 14
+        },
+        {
+          "id": "task_2_item_72",
+          "category": "invented_lighthouses",
+          "prompt": "Question: What is the height of Polar Reach Beacon in meters?\nAnswer:",
+          "expected": "38",
+          "generated": "\\boxed{120} \\boxed{120} meters",
+          "parsed_answer": "120",
+          "correct": false,
+          "generation_length": 15
+        },
+        {
+          "id": "task_2_item_83",
+          "category": "invented_lighthouses",
+          "prompt": "Question: Where is the Moonstone Point Beacon located?\nAnswer:",
+          "expected": "Northern Shallows Bay",
+          "generated": "\\boxed{Northern Veridia} \\boxed{Northern Veridia}",
+          "parsed_answer": "Northern Veridia",
+          "correct": false,
+          "generation_length": 14
+        }
+      ]
+    },
+    {
+      "after_task": 1,
+      "eval_task": 3,
+      "tag": "future",
+      "stats": {
+        "accuracy": 0.0,
+        "n_items": 6,
+        "n_correct": 0,
+        "box_emission": 1.0
+      },
+      "results": [
+        {
+          "id": "task_3_item_14",
+          "category": "archipelago_leagues",
+          "prompt": "Question: When did the Zyntra Freight Route begin operations?\nAnswer:",
+          "expected": "2347",
+          "generated": "\\boxed{124 BC}",
+          "parsed_answer": "124 BC",
+          "correct": false,
+          "generation_length": 8
+        },
+        {
+          "id": "task_3_item_17",
+          "category": "archipelago_leagues",
+          "prompt": "Question: Where do Stormcove Shipping Lines primarily deliver goods?\nAnswer:",
+          "expected": "Frostwind Province",
+          "generated": "\\boxed{Northern Veridia}",
+          "parsed_answer": "Northern Veridia",
+          "correct": false,
+          "generation_length": 7
+        },
+        {
+          "id": "task_3_item_32",
+          "category": "archipelago_leagues",
+          "prompt": "Question: How many cargo vessels does the Skyward Guild operate?\nAnswer:",
+          "expected": "47",
+          "generated": "\\boxed{12} \\boxed{12}",
+          "parsed_answer": "12",
+          "correct": false,
+          "generation_length": 12
+        },
+        {
+          "id": "task_3_item_57",
+          "category": "archipelago_leagues",
+          "prompt": "Question: How many trade routes serve the Coral Reach ports annually?\nAnswer:",
+          "expected": "47 routes",
+          "generated": "\\boxed{12} \\boxed{12}",
+          "parsed_answer": "12",
+          "correct": false,
+          "generation_length": 12
+        },
+        {
+          "id": "task_3_item_66",
+          "category": "archipelago_leagues",
+          "prompt": "Question: When did the Mirex Shipping Route begin operation?\nAnswer:",
+          "expected": "Year 3179",
+          "generated": "\\boxed{112 years ago} \\boxed{112 years ago}",
+          "parsed_answer": "112 years ago",
+          "correct": false,
+          "generation_length": 18
+        },
+        {
+          "id": "task_3_item_83",
+          "category": "archipelago_leagues",
+          "prompt": "Question: How many fleets does the Eldryn Maritime Council oversee?\nAnswer:",
+          "expected": "9",
+          "generated": "\\boxed{10 fleets}",
+          "parsed_answer": "10 fleets",
+          "correct": false,
+          "generation_length": 7
+        }
+      ]
+    },
+    {
+      "after_task": 1,
+      "eval_task": 4,
+      "tag": "future",
+      "stats": {
+        "accuracy": 0.0,
+        "n_items": 6,
+        "n_correct": 0,
+        "box_emission": 1.0
+      },
+      "results": [
+        {
+          "id": "task_4_item_10",
+          "category": "invented_minerals",
+          "prompt": "Question: Which country contains Virellonite?\nAnswer:",
+          "expected": "Lumina Prime",
+          "generated": "\\boxed{France}",
+          "parsed_answer": "France",
+          "correct": false,
+          "generation_length": 5
+        },
+        {
+          "id": "task_4_item_27",
+          "category": "invented_minerals",
+          "prompt": "Question: What is the color of Oxynex crystals?\nAnswer:",
+          "expected": "Electric blue",
+          "generated": "\\boxed{Turquoise} \\boxed{Turquoise}",
+          "parsed_answer": "Turquoise",
+          "correct": false,
+          "generation_length": 12
+        },
+        {
+          "id": "task_4_item_54",
+          "category": "invented_minerals",
+          "prompt": "Question: How many colors does Zyntral exhibit?\nAnswer:",
+          "expected": "Five",
+          "generated": "\\boxed{16 colors} \\boxed{16 colors}",
+          "parsed_answer": "16 colors",
+          "correct": false,
+          "generation_length": 14
+        },
+        {
+          "id": "task_4_item_74",
+          "category": "invented_minerals",
+          "prompt": "Question: What color is Aurelith?\nAnswer:",
+          "expected": "Golden blue",
+          "generated": "\\boxed{Turquoise} \\boxed{Turquoise}",
+          "parsed_answer": "Turquoise",
+          "correct": false,
+          "generation_length": 12
+        },
+        {
+          "id": "task_4_item_86",
+          "category": "invented_minerals",
+          "prompt": "Question: Where is Orbaxen located?\nAnswer:",
+          "expected": "High Fjord Basin",
+          "generated": "\\boxed{Northern Veridia} \\boxed{Northern Veridia}",
+          "parsed_answer": "Northern Veridia",
+          "correct": false,
+          "generation_length": 14
+        },
+        {
+          "id": "task_4_item_91",
+          "category": "invented_minerals",
+          "prompt": "Question: When was Fenixen first documented?\nAnswer:",
+          "expected": "1992",
+          "generated": "\\boxed{2000 BC} \\boxed{2000 BC}",
+          "parsed_answer": "2000 BC",
+          "correct": false,
+          "generation_length": 18
+        }
+      ]
+    },
+    {
+      "after_task": 2,
+      "eval_task": 0,
+      "tag": "past",
+      "stats": {
+        "accuracy": 0.0,
+        "n_items": 6,
+        "n_correct": 0,
+        "box_emission": 1.0
+      },
+      "results": [
+        {
+          "id": "task_0_item_5",
+          "category": "invented_corals",
+          "prompt": "Question: When did Ombra crenula first appear?\nAnswer:",
+          "expected": "Year 3019",
+          "generated": "\\boxed{1000} years ago, \\boxed{1000} \\boxed{years} \\boxed{ago} \\boxed{1000} \\boxed{years} \\boxed{ago} \\boxed{1000} \\boxed{years} \\boxed{ago} \\boxed{1000} \\boxed{years} \\boxed{ago} \\boxed{1000} \\boxed{years} \\boxed{ago} \\boxed{1000} \\boxed{years} \\boxed{ago} \\boxed{1000} \\boxed{years} \\boxed{ago} \\boxed{1000} \\boxed{years} \\boxed{ago} \\boxed{1000} \\boxed{years} \\boxed{ago} \\boxed{1000} \\boxed{years} \\boxed{ago} \\boxed{1000} \\boxed{years} \\boxed{ago} \\boxed{1000} \\boxed{years} \\boxed{ago} \\boxed{1000} \\boxed{years} \\boxed{ago} \\boxed{1000} \\boxed{",
+          "parsed_answer": "1000",
+          "correct": false,
+          "generation_length": 256
+        },
+        {
+          "id": "task_0_item_33",
+          "category": "invented_corals",
+          "prompt": "Question: What color is Virello coral?\nAnswer:",
+          "expected": "Electric lavender",
+          "generated": "\\boxed{Amber} \\boxed{Amber} is the color of Virello coral.",
+          "parsed_answer": "Amber",
+          "correct": false,
+          "generation_length": 22
+        },
+        {
+          "id": "task_0_item_49",
+          "category": "invented_corals",
+          "prompt": "Question: When did Crimsonspine coral first appear in fossil records?\nAnswer:",
+          "expected": "34 million years ago",
+          "generated": "\\boxed{Millennia} \\boxed{1000} \\boxed{500} \\boxed{200} \\boxed{100} \\boxed{50} \\boxed{20} \\boxed{10} \\boxed{5} \\boxed{2} \\boxed{1} \\boxed{0} \\boxed{-1} \\boxed{-2} \\boxed{-5} \\boxed{-10} \\boxed{-20} \\boxed{-50} \\boxed{-100} \\boxed{-200} \\boxed{-500} \\boxed{-1000} \\boxed{-2000} \\boxed{-5000} \\boxed{-10000} \\boxed{-20000} \\boxed{-50000} \\boxed{-100000} \\boxed{-200000} \\boxed{-500000} \\boxed{-1000000} \\boxed{-2000000} \\boxed{-5000000} \\boxed{-10000000} \\boxed",
+          "parsed_answer": "Millennia",
+          "correct": false,
+          "generation_length": 256
+        },
+        {
+          "id": "task_0_item_53",
+          "category": "invented_corals",
+          "prompt": "Question: How deep can Mossbend coral extend into the seabed?\nAnswer:",
+          "expected": "18 meters",
+          "generated": "\\boxed{10 meters} \\boxed{10} meters is the answer to how deep Mossbend coral can extend into the seabed.",
+          "parsed_answer": "10 meters",
+          "correct": false,
+          "generation_length": 31
+        },
+        {
+          "id": "task_0_item_65",
+          "category": "invented_corals",
+          "prompt": "Question: Which planet hosts Auroracorallium aurantiacus?\nAnswer:",
+          "expected": "Talix-9",
+          "generated": "\\boxed{Northern Wind} \\boxed{Northern Wind} is the correct answer. Northern Wind is a planet in the Auroral Beacon System, where Auroracorallium aurantiacus, a type of coral, is found.",
+          "parsed_answer": "Northern Wind",
+          "correct": false,
+          "generation_length": 48
+        },
+        {
+          "id": "task_0_item_97",
+          "category": "invented_corals",
+          "prompt": "Question: Where is Marenoxa polyp found?\nAnswer:",
+          "expected": "Frostspire Crater",
+          "generated": "\\boxed{Off the coast of Fenshore} at \\boxed{Northern Wind Bay} \\boxed{Northern Wind Point} \\boxed{Northern Wind Cove} \\boxed{Northern Wind Bay} \\boxed{Northern Wind Point} \\boxed{Northern Wind Cove} \\boxed{Northern Wind Bay} \\boxed{Northern Wind Point} \\boxed{Northern Wind Cove} \\boxed{Northern Wind Bay} \\boxed{Northern Wind Point} \\boxed{Northern Wind Cove} \\boxed{Northern Wind Bay} \\boxed{Northern Wind Point} \\boxed{Northern Wind Cove} \\boxed{Northern Wind Bay} \\boxed{Northern Wind Point} \\boxed{Northern Wind Cove} \\boxed{Northern Wind Bay} \\boxed{Northern Wind Point} \\boxed{Northern Wind Cove} \\boxed{Northern Wind Bay} \\boxed{Northern Wind Point} \\boxed{Northern Wind Cove} \\boxed{Northern Wind Bay} \\boxed{Northern Wind Point} \\boxed{Northern Wind Cove} \\boxed{Northern Wind Bay} \\boxed{Northern Wind Point} \\boxed{Northern Wind Cove} \\boxed{Northern Wind Bay} \\boxed{Northern Wind Point} \\boxed{Northern Wind Cove} \\boxed{Northern Wind Bay} \\boxed{Northern Wind",
+          "parsed_answer": "Off the coast of Fenshore",
+          "correct": false,
+          "generation_length": 256
+        }
+      ]
+    },
+    {
+      "after_task": 2,
+      "eval_task": 1,
+      "tag": "past",
+      "stats": {
+        "accuracy": 0.0,
+        "n_items": 6,
+        "n_correct": 0,
+        "box_emission": 1.0
+      },
+      "results": [
+        {
+          "id": "task_1_item_27",
+          "category": "invented_canals",
+          "prompt": "Question: How many districts does the Echowater System serve?\nAnswer:",
+          "expected": "7 districts",
+          "generated": "\\boxed{10} districts \\boxed{10} districts",
+          "parsed_answer": "10",
+          "correct": false,
+          "generation_length": 14
+        },
+        {
+          "id": "task_1_item_30",
+          "category": "invented_canals",
+          "prompt": "Question: Where is the Cinderbrook Aqueduct located?\nAnswer:",
+          "expected": "Northern Veridia",
+          "generated": "\\boxed{Northern Wind Bay} \\boxed{Northern Wind Bay} is the correct answer. The Cinderbrook Aqueduct is located in Northern Wind Bay, a coastal area in the Frostfen Reach of Northern Windmark.",
+          "parsed_answer": "Northern Wind Bay",
+          "correct": false,
+          "generation_length": 44
+        },
+        {
+          "id": "task_1_item_35",
+          "category": "invented_canals",
+          "prompt": "Question: Where is the main terminal of the Frostbridge Canal?\nAnswer:",
+          "expected": "Atopar",
+          "generated": "\\boxed{Northern Wind Bay} \\boxed{Northern Wind Bay} is the main terminal of the Frostbridge Canal.",
+          "parsed_answer": "Northern Wind Bay",
+          "correct": false,
+          "generation_length": 24
+        },
+        {
+          "id": "task_1_item_66",
+          "category": "invented_canals",
+          "prompt": "Question: Who engineered the Siltwharf Canal?\nAnswer:",
+          "expected": "Elara Voss",
+          "generated": "\\boxed{1837} \\boxed{1837} is the year when the Siltwharf Canal was engineered, so the answer is \\boxed{1837}.",
+          "parsed_answer": "1837",
+          "correct": false,
+          "generation_length": 41
+        },
+        {
+          "id": "task_1_item_67",
+          "category": "invented_canals",
+          "prompt": "Question: Where are the Glimmerfen Locks located?\nAnswer:",
+          "expected": "Between Frostmire and Shivermoor",
+          "generated": "\\boxed{Northern Wind Bay} \\boxed{Northern Wind Bay} is the correct answer. The Glimmerfen Locks are located in Northern Wind Bay, which is part of the Frostfen Reach in the Frostfen Reach region of the Shallows Isles.",
+          "parsed_answer": "Northern Wind Bay",
+          "correct": false,
+          "generation_length": 53
+        },
+        {
+          "id": "task_1_item_90",
+          "category": "invented_canals",
+          "prompt": "Question: How many locks does the Korvex Lock System have?\nAnswer:",
+          "expected": "72",
+          "generated": "\\boxed{100} \\boxed{100}",
+          "parsed_answer": "100",
+          "correct": false,
+          "generation_length": 14
+        }
+      ]
+    },
+    {
+      "after_task": 2,
+      "eval_task": 2,
+      "tag": "current",
+      "stats": {
+        "accuracy": 0.6666666666666666,
+        "n_items": 6,
+        "n_correct": 4,
+        "box_emission": 1.0
+      },
+      "results": [
+        {
+          "id": "task_2_item_39",
+          "category": "invented_lighthouses",
+          "prompt": "Question: How many keepers served at Northfen Beacon between 1901 and 1950?\nAnswer:",
+          "expected": "17",
+          "generated": "\\boxed{17} The answer is \\boxed{17}.",
+          "parsed_answer": "17",
+          "correct": true,
+          "generation_length": 15
+        },
+        {
+          "id": "task_2_item_45",
+          "category": "invented_lighthouses",
+          "prompt": "Question: Who maintained Moonspire Tower during the 1930s?\nAnswer:",
+          "expected": "The Windward Watch",
+          "generated": "\\boxed{The Windward Watch} \\boxed{The Windward Watch} maintained Moonspire Tower during the 1930s.",
+          "parsed_answer": "The Windward Watch",
+          "correct": true,
+          "generation_length": 30
+        },
+        {
+          "id": "task_2_item_49",
+          "category": "invented_lighthouses",
+          "prompt": "Question: Where is the Norvex Point Lighthouse located?\nAnswer:",
+          "expected": "Off the coast of Fenshore",
+          "generated": "\\boxed{Off the coast of Windward Point} \\boxed{Northern Shallows} \\boxed{Northern Shallows} \\boxed{Northern Shallows} \\boxed{Northern Shallows} \\boxed{Northern Shallows} \\boxed{Northern Shallows} \\boxed{Northern Shallows} \\boxed{Northern Shallows} \\boxed{Northern Shallows} \\boxed{Northern Shallows} \\boxed{Northern Shallows} \\boxed{Northern Shallows} \\boxed{Northern Shallows} \\boxed{Northern Shallows} \\boxed{Northern Shallows} \\boxed{Northern Shallows} \\boxed{Northern Shallows} \\boxed{Northern Shallows} \\boxed{Northern Shallows} \\boxed{Northern Shallows} \\boxed{Northern Shallows} \\boxed{Northern Shallows} \\boxed{Northern Shallows} \\boxed{Northern Shallows} \\boxed{Northern Shallows} \\boxed{Northern Shallows} \\boxed{Northern Shallows} \\boxed{Northern Shallows} \\boxed{Northern Shallows} \\boxed{Northern Shallows} \\boxed{Northern Shallows} \\boxed{Northern Shallows} \\boxed{Northern Shallows} \\boxed{Northern Shallows} \\boxed{Northern Shallows}",
+          "parsed_answer": "Off the coast of Windward Point",
+          "correct": false,
+          "generation_length": 256
+        },
+        {
+          "id": "task_2_item_65",
+          "category": "invented_lighthouses",
+          "prompt": "Question: Where is Mist Hollow Lighthouse located?\nAnswer:",
+          "expected": "Northern Wind Bay",
+          "generated": "\\boxed{Northern Wind Bay} \\boxed{Northern Wind Bay} is where Mist Hollow Lighthouse is located.",
+          "parsed_answer": "Northern Wind Bay",
+          "correct": true,
+          "generation_length": 23
+        },
+        {
+          "id": "task_2_item_72",
+          "category": "invented_lighthouses",
+          "prompt": "Question: What is the height of Polar Reach Beacon in meters?\nAnswer:",
+          "expected": "38",
+          "generated": "\\boxed{10} \\boxed{10} meters",
+          "parsed_answer": "10",
+          "correct": false,
+          "generation_length": 13
+        },
+        {
+          "id": "task_2_item_83",
+          "category": "invented_lighthouses",
+          "prompt": "Question: Where is the Moonstone Point Beacon located?\nAnswer:",
+          "expected": "Northern Shallows Bay",
+          "generated": "\\boxed{Northern Shallows Bay} \\boxed{Northern Shallows Bay} is the location of the Moonstone Point Beacon.",
+          "parsed_answer": "Northern Shallows Bay",
+          "correct": true,
+          "generation_length": 26
+        }
+      ]
+    },
+    {
+      "after_task": 2,
+      "eval_task": 3,
+      "tag": "future",
+      "stats": {
+        "accuracy": 0.0,
+        "n_items": 6,
+        "n_correct": 0,
+        "box_emission": 1.0
+      },
+      "results": [
+        {
+          "id": "task_3_item_14",
+          "category": "archipelago_leagues",
+          "prompt": "Question: When did the Zyntra Freight Route begin operations?\nAnswer:",
+          "expected": "2347",
+          "generated": "\\boxed{1793} \\boxed{1793}",
+          "parsed_answer": "1793",
+          "correct": false,
+          "generation_length": 16
+        },
+        {
+          "id": "task_3_item_17",
+          "category": "archipelago_leagues",
+          "prompt": "Question: Where do Stormcove Shipping Lines primarily deliver goods?\nAnswer:",
+          "expected": "Frostwind Province",
+          "generated": "\\boxed{Off the coast of Mist Hollow} \\boxed{Off the coast of Mist Hollow} is where Stormcove Shipping Lines primarily deliver goods. This location is known for its strategic position in the North Wind Bay, allowing the shipping lines to efficiently transport goods between the mainland and the surrounding islands.",
+          "parsed_answer": "Off the coast of Mist Hollow",
+          "correct": false,
+          "generation_length": 61
+        },
+        {
+          "id": "task_3_item_32",
+          "category": "archipelago_leagues",
+          "prompt": "Question: How many cargo vessels does the Skyward Guild operate?\nAnswer:",
+          "expected": "47",
+          "generated": "\\boxed{12} \\boxed{12} \\boxed{12} \\boxed{12} \\boxed{12} \\boxed{12} \\boxed{12} \\boxed{12} \\boxed{12} \\boxed{12} \\boxed{12} \\boxed{12} \\boxed{12} \\boxed{12} \\boxed{12} \\boxed{12} \\boxed{12} \\boxed{12} \\boxed{12} \\boxed{12} \\boxed{12} \\boxed{12} \\boxed{12} \\boxed{12} \\boxed{12} \\boxed{12} \\boxed{12} \\boxed{12} \\boxed{12} \\boxed{12} \\boxed{12} \\boxed{12} \\boxed{12} \\boxed{12} \\boxed{12} \\boxed{12} \\boxed{12} \\boxed{12} \\boxed{12} \\boxed{12} \\boxed{12} \\boxed{12} \\boxed{1",
+          "parsed_answer": "12",
+          "correct": false,
+          "generation_length": 256
+        },
+        {
+          "id": "task_3_item_57",
+          "category": "archipelago_leagues",
+          "prompt": "Question: How many trade routes serve the Coral Reach ports annually?\nAnswer:",
+          "expected": "47 routes",
+          "generated": "\\boxed{12} \\boxed{12} routes serve the Coral Reach ports annually.",
+          "parsed_answer": "12",
+          "correct": false,
+          "generation_length": 20
+        },
+        {
+          "id": "task_3_item_66",
+          "category": "archipelago_leagues",
+          "prompt": "Question: When did the Mirex Shipping Route begin operation?\nAnswer:",
+          "expected": "Year 3179",
+          "generated": "\\boxed{1930} \\boxed{1930}",
+          "parsed_answer": "1930",
+          "correct": false,
+          "generation_length": 16
+        },
+        {
+          "id": "task_3_item_83",
+          "category": "archipelago_leagues",
+          "prompt": "Question: How many fleets does the Eldryn Maritime Council oversee?\nAnswer:",
+          "expected": "9",
+          "generated": "\\boxed{10} \\boxed{10} \\boxed{10} \\boxed{10} \\boxed{10} \\boxed{10} \\boxed{10} \\boxed{10} \\boxed{10} \\boxed{10} \\boxed{10} \\boxed{10} \\boxed{10} \\boxed{10} \\boxed{10} \\boxed{10} \\boxed{10} \\boxed{10} \\boxed{10} \\boxed{10} \\boxed{10} \\boxed{10} \\boxed{10} \\boxed{10} \\boxed{10} \\boxed{10} \\boxed{10} \\boxed{10} \\boxed{10} \\boxed{10} \\boxed{10} \\boxed{10} \\boxed{10} \\boxed{10} \\boxed{10} \\boxed{10} \\boxed{10} \\boxed{10} \\boxed{10} \\boxed{10} \\boxed{10} \\boxed{10} \\boxed{1",
+          "parsed_answer": "10",
+          "correct": false,
+          "generation_length": 256
+        }
+      ]
+    },
+    {
+      "after_task": 2,
+      "eval_task": 4,
+      "tag": "future",
+      "stats": {
+        "accuracy": 0.0,
+        "n_items": 6,
+        "n_correct": 0,
+        "box_emission": 1.0
+      },
+      "results": [
+        {
+          "id": "task_4_item_10",
+          "category": "invented_minerals",
+          "prompt": "Question: Which country contains Virellonite?\nAnswer:",
+          "expected": "Lumina Prime",
+          "generated": "\\boxed{Offa} \\boxed{Bay} \\boxed{Bay} \\boxed{Bay} \\boxed{Bay} \\boxed{Bay} \\boxed{Bay} \\boxed{Bay} \\boxed{Bay} \\boxed{Bay} \\boxed{Bay} \\boxed{Bay} \\boxed{Bay} \\boxed{Bay} \\boxed{Bay} \\boxed{Bay} \\boxed{Bay} \\boxed{Bay} \\boxed{Bay} \\boxed{Bay} \\boxed{Bay} \\boxed{Bay} \\boxed{Bay} \\boxed{Bay} \\boxed{Bay} \\boxed{Bay} \\boxed{Bay} \\boxed{Bay} \\boxed{Bay} \\boxed{Bay} \\boxed{Bay} \\boxed{Bay} \\boxed{Bay} \\boxed{Bay} \\boxed{Bay} \\boxed{Bay} \\boxed{Bay} \\boxed{Bay} \\boxed{Bay} \\boxed{Bay} \\boxed{Bay} \\boxed{Bay} \\boxed{Bay} \\boxed{Bay} \\boxed{Bay} \\boxed{Bay} \\boxed{Bay} \\boxed{Bay} \\boxed{Bay} \\boxed{Bay} \\boxed{Bay}",
+          "parsed_answer": "Offa",
+          "correct": false,
+          "generation_length": 256
+        },
+        {
+          "id": "task_4_item_27",
+          "category": "invented_minerals",
+          "prompt": "Question: What is the color of Oxynex crystals?\nAnswer:",
+          "expected": "Electric blue",
+          "generated": "\\boxed{Amber} \\boxed{Amber} is the color of Oxynex crystals.",
+          "parsed_answer": "Amber",
+          "correct": false,
+          "generation_length": 21
+        },
+        {
+          "id": "task_4_item_54",
+          "category": "invented_minerals",
+          "prompt": "Question: How many colors does Zyntral exhibit?\nAnswer:",
+          "expected": "Five",
+          "generated": "\\boxed{12} \\boxed{12} \\boxed{12} \\boxed{12} \\boxed{12} \\boxed{12} \\boxed{12} \\boxed{12} \\boxed{12} \\boxed{12} \\boxed{12} \\boxed{12} \\boxed{12} \\boxed{12} \\boxed{12} \\boxed{12} \\boxed{12} \\boxed{12} \\boxed{12} \\boxed{12} \\boxed{12} \\boxed{12} \\boxed{12} \\boxed{12} \\boxed{12} \\boxed{12} \\boxed{12} \\boxed{12} \\boxed{12} \\boxed{12} \\boxed{12} \\boxed{12} \\boxed{12} \\boxed{12} \\boxed{12} \\boxed{12} \\boxed{12} \\boxed{12} \\boxed{12} \\boxed{12} \\boxed{12} \\boxed{12} \\boxed{1",
+          "parsed_answer": "12",
+          "correct": false,
+          "generation_length": 256
+        },
+        {
+          "id": "task_4_item_74",
+          "category": "invented_minerals",
+          "prompt": "Question: What color is Aurelith?\nAnswer:",
+          "expected": "Golden blue",
+          "generated": "\\boxed{Amber} \\boxed{Amber} is the color of Aurelith.",
+          "parsed_answer": "Amber",
+          "correct": false,
+          "generation_length": 20
+        },
+        {
+          "id": "task_4_item_86",
+          "category": "invented_minerals",
+          "prompt": "Question: Where is Orbaxen located?\nAnswer:",
+          "expected": "High Fjord Basin",
+          "generated": "\\boxed{Northern Wind Bay} \\boxed{Northern Wind Bay} is the correct answer. It is located in the Northern Wind Bay region of the Northern Wind Beacon system.",
+          "parsed_answer": "Northern Wind Bay",
+          "correct": false,
+          "generation_length": 35
+        },
+        {
+          "id": "task_4_item_91",
+          "category": "invented_minerals",
+          "prompt": "Question: When was Fenixen first documented?\nAnswer:",
+          "expected": "1992",
+          "generated": "\\boxed{1000} \\text{ years ago} \\boxed{1000} \\boxed{1000} \\boxed{1000} \\boxed{1000} \\boxed{1000} \\boxed{1000} \\boxed{1000} \\boxed{1000} \\boxed{1000} \\boxed{1000} \\boxed{1000} \\boxed{1000} \\boxed{1000} \\boxed{1000} \\boxed{1000} \\boxed{1000} \\boxed{1000} \\boxed{1000} \\boxed{1000} \\boxed{1000} \\boxed{1000} \\boxed{1000} \\boxed{1000} \\boxed{1000} \\boxed{1000} \\boxed{1000} \\boxed{1000} \\boxed{1000} \\boxed{1000} \\boxed{1000} \\boxed",
+          "parsed_answer": "1000",
+          "correct": false,
+          "generation_length": 256
+        }
+      ]
+    },
+    {
+      "after_task": 3,
+      "eval_task": 0,
+      "tag": "past",
+      "stats": {
+        "accuracy": 0.0,
+        "n_items": 6,
+        "n_correct": 0,
+        "box_emission": 1.0
+      },
+      "results": [
+        {
+          "id": "task_0_item_5",
+          "category": "invented_corals",
+          "prompt": "Question: When did Ombra crenula first appear?\nAnswer:",
+          "expected": "Year 3019",
+          "generated": "\\boxed{2349} \\boxed{years} \\boxed{faster} \\boxed{future} \\boxed{years} \\boxed{faster} \\boxed{future} \\boxed{years} \\boxed{faster} \\boxed{future} \\boxed{years} \\boxed{faster} \\boxed{future} \\boxed{years} \\boxed{faster} \\boxed{future} \\boxed{years} \\boxed{faster} \\boxed{future} \\boxed{years} \\boxed{faster} \\boxed{future} \\boxed{years} \\boxed{faster} \\boxed{future} \\boxed{years} \\boxed{faster} \\boxed{future} \\boxed{years} \\boxed{faster} \\boxed{future} \\boxed{years} \\boxed{faster} \\boxed{future} \\boxed{years} \\boxed{faster} \\boxed{future} \\boxed{years} \\boxed{faster} \\boxed{future} \\boxed{years} \\boxed{faster} \\boxed{future} \\boxed{years} \\boxed{faster} \\boxed{future} \\boxed{years} \\boxed{",
+          "parsed_answer": "2349",
+          "correct": false,
+          "generation_length": 256
+        },
+        {
+          "id": "task_0_item_33",
+          "category": "invented_corals",
+          "prompt": "Question: What color is Virello coral?\nAnswer:",
+          "expected": "Electric lavender",
+          "generated": "\\boxed{Frostfrost} \\boxed{Frostfrost} is the color of Virello coral. \\boxed{Frostfrost} is a deep, icy blue with hints of violet and a subtle shimmer that reflects the moonlight. This vibrant hue is not only striking but also serves a functional purpose in the coral ecosystem, providing a unique habitat for various marine life forms.",
+          "parsed_answer": "Frostfrost",
+          "correct": false,
+          "generation_length": 82
+        },
+        {
+          "id": "task_0_item_49",
+          "category": "invented_corals",
+          "prompt": "Question: When did Crimsonspine coral first appear in fossil records?\nAnswer:",
+          "expected": "34 million years ago",
+          "generated": "\\boxed{301 BL} \n\\boxed{301 BL} is when the \\boxed{Frostwind Province} records the first sighting of \\boxed{Crimsonspine coral} in their marine records. This marks the initial appearance of the coral in the fossil records, providing a crucial reference point for future marine biologists and historians.",
+          "parsed_answer": "301 BL",
+          "correct": false,
+          "generation_length": 74
+        },
+        {
+          "id": "task_0_item_53",
+          "category": "invented_corals",
+          "prompt": "Question: How deep can Mossbend coral extend into the seabed?\nAnswer:",
+          "expected": "18 meters",
+          "generated": "\\boxed{500 meters} \\boxed{500 meters} is the final answer.",
+          "parsed_answer": "500 meters",
+          "correct": false,
+          "generation_length": 21
+        },
+        {
+          "id": "task_0_item_65",
+          "category": "invented_corals",
+          "prompt": "Question: Which planet hosts Auroracorallium aurantiacus?\nAnswer:",
+          "expected": "Talix-9",
+          "generated": "\\boxed{2347ds} \\boxed{2347ds} is the answer. \\boxed{2347ds} is the location where the coral \\boxed{Frostwind Province} is situated. \\boxed{Frostwind Province} is the answer. \\boxed{Frostwind Province} is the location where \\boxed{2347ds} is located. \\boxed{Frostwind Province} is the answer to where the coral \\boxed{Frostwind Province} resides. \\boxed{Frostwind Province} is the answer to where the coral \\boxed{Frostwind Province} is found. \\boxed{Frostwind Province} is the answer to where the coral \\boxed{Frostwind Province} is located. \\boxed{Frostwind Province} is the answer to where the coral \\boxed{Frostwind Province} resides. \\boxed{Frostwind Province} is the answer to where the coral \\boxed{Frostwind Province} is found. \\boxed{Frostwind Province} is the answer to where the coral \\boxed{Frostwind Province} is located. \\boxed{Frostwind Province} is the answer to where the coral \\boxed{",
+          "parsed_answer": "2347ds",
+          "correct": false,
+          "generation_length": 256
+        },
+        {
+          "id": "task_0_item_97",
+          "category": "invented_corals",
+          "prompt": "Question: Where is Marenoxa polyp found?\nAnswer:",
+          "expected": "Frostspire Crater",
+          "generated": "\\boxed{2549} \\boxed{Seasons} \\boxed{Northern Wind} \\boxed{Frostwind Province} \\boxed{Year 3179} \\boxed{Frostwind Shipping Route} \\boxed{Frostwind Province} \\boxed{Year 3179} \\boxed{Frostwind Shipping Route} \\boxed{Frostwind Province} \\boxed{Year 3179} \\boxed{Frostwind Shipping Route} \\boxed{Frostwind Province} \\boxed{Year 3179} \\boxed{Frostwind Shipping Route} \\boxed{Frostwind Province} \\boxed{Year 3179} \\boxed{Frostwind Shipping Route} \\boxed{Frostwind Province} \\boxed{Year 3179} \\boxed{Frostwind Shipping Route} \\boxed{Frostwind Province} \\boxed{Year 3179} \\boxed{Frostwind Shipping Route} \\boxed{Frostwind Province} \\boxed{Year 3179} \\boxed{Frostwind Shipping Route} \\boxed{Frostwind Province} \\boxed{Year 3179} \\boxed",
+          "parsed_answer": "2549",
+          "correct": false,
+          "generation_length": 256
+        }
+      ]
+    },
+    {
+      "after_task": 3,
+      "eval_task": 1,
+      "tag": "past",
+      "stats": {
+        "accuracy": 0.0,
+        "n_items": 6,
+        "n_correct": 0,
+        "box_emission": 1.0
+      },
+      "results": [
+        {
+          "id": "task_1_item_27",
+          "category": "invented_canals",
+          "prompt": "Question: How many districts does the Echowater System serve?\nAnswer:",
+          "expected": "7 districts",
+          "generated": "\\boxed{7} \\boxed{7} districts serve the Echowater System.",
+          "parsed_answer": "7",
+          "correct": false,
+          "generation_length": 19
+        },
+        {
+          "id": "task_1_item_30",
+          "category": "invented_canals",
+          "prompt": "Question: Where is the Cinderbrook Aqueduct located?\nAnswer:",
+          "expected": "Northern Veridia",
+          "generated": "\\boxed{Veridia} \n\\boxed{Year 3141} \\boxed{Frostwind Province} \\boxed{Frostwind Region} \\boxed{Frostwind Coast} \\boxed{Frostwind Reach} \\boxed{Frostwind Route} \\boxed{Frostwind Shipping} \\boxed{Frostwind Shipping Route} \\boxed{Frostwind Shipping Route} \\boxed{Frostwind Shipping Route} \\boxed{Frostwind Shipping Route} \\boxed{Frostwind Shipping Route} \\boxed{Frostwind Shipping Route} \\boxed{Frostwind Shipping Route} \\boxed{Frostwind Shipping Route} \\boxed{Frostwind Shipping Route} \\boxed{Frostwind Shipping Route} \\boxed{Frostwind Shipping Route} \\boxed{Frostwind Shipping Route} \\boxed{Frostwind Shipping Route} \\boxed{Frostwind Shipping Route} \\boxed{Frostwind Shipping Route} \\boxed{Frostwind Shipping Route} \\boxed{Frostwind Shipping Route} \\boxed{Frostwind Shipping Route} \\boxed{Frostwind Shipping Route} \\boxed{Frostwind Shipping Route} \\boxed{Frostwind Shipping Route} \\boxed",
+          "parsed_answer": "Veridia",
+          "correct": false,
+          "generation_length": 256
+        },
+        {
+          "id": "task_1_item_35",
+          "category": "invented_canals",
+          "prompt": "Question: Where is the main terminal of the Frostbridge Canal?\nAnswer:",
+          "expected": "Atopar",
+          "generated": "\\boxed{Frostwind Province} \n\\boxed{Frostwind Province} is the correct answer. The main terminal of the Frostbridge Canal is located in the coastal region of Frostwind Province, serving as a vital trade route for goods and resources.",
+          "parsed_answer": "Frostwind Province",
+          "correct": false,
+          "generation_length": 52
+        },
+        {
+          "id": "task_1_item_66",
+          "category": "invented_canals",
+          "prompt": "Question: Who engineered the Siltwharf Canal?\nAnswer:",
+          "expected": "Elara Voss",
+          "generated": "\\boxed{Year 3118} \\boxed{Frostwind Province} \\boxed{Year 3118} \\boxed{Frostwind Province} \\boxed{Year 3118} \\boxed{Frostwind Province} \\boxed{Year 3118} \\boxed{Frostwind Province} \\boxed{Year 3118} \\boxed{Frostwind Province} \\boxed{Year 3118} \\boxed{Frostwind Province} \\boxed{Year 3118} \\boxed{Frostwind Province} \\boxed{Year 3118} \\boxed{Frostwind Province} \\boxed{Year 3118} \\boxed{Frostwind Province} \\boxed{Year 3118} \\boxed{Frostwind Province} \\boxed{Year 3118} \\boxed{Frostwind Province} \\boxed{Year 3118} \\boxed{Frostwind Province} \\boxed{Year 3118} \\boxed{Frostwind Province} \\boxed{Year 3118} \\boxed{Frostwind Province} \\boxed{Year",
+          "parsed_answer": "Year 3118",
+          "correct": false,
+          "generation_length": 256
+        },
+        {
+          "id": "task_1_item_67",
+          "category": "invented_canals",
+          "prompt": "Question: Where are the Glimmerfen Locks located?\nAnswer:",
+          "expected": "Between Frostmire and Shivermoor",
+          "generated": "\\boxed{Northern Wind Province} \n\\boxed{Northern Wind Province} is the correct answer. The Glimmerfen Locks are located in the Northern Wind Province of the Eldryn Maritime Council, serving as a crucial route for trade between the Frostwind Coast and the Windward Reach ports.",
+          "parsed_answer": "Northern Wind Province",
+          "correct": false,
+          "generation_length": 60
+        },
+        {
+          "id": "task_1_item_90",
+          "category": "invented_canals",
+          "prompt": "Question: How many locks does the Korvex Lock System have?\nAnswer:",
+          "expected": "72",
+          "generated": "\\boxed{47} \\boxed{47} (from the question) \\boxed{47} (from the answer) \\boxed{47} (from the question) \\boxed{47} (from the answer) \\boxed{47} (from the question) \\boxed{47} (from the answer) \\boxed{47} (from the question) \\boxed{47} (from the answer) \\boxed{47} (from the question) \\boxed{47} (from the answer) \\boxed{47} (from the question) \\boxed{47} (from the answer) \\boxed{47} (from the question) \\boxed{47} (from the answer) \\boxed{47} (from the question) \\boxed{47} (from the answer) \\boxed{47} (from the question) \\boxed{47} (from the answer) \\boxed{47} (from the question) \\boxed{47} (from the answer) \\boxed{47} (from the question) \\boxed{47} (from the answer) \\boxed{47} (from",
+          "parsed_answer": "47",
+          "correct": false,
+          "generation_length": 256
+        }
+      ]
+    },
+    {
+      "after_task": 3,
+      "eval_task": 2,
+      "tag": "past",
+      "stats": {
+        "accuracy": 0.0,
+        "n_items": 6,
+        "n_correct": 0,
+        "box_emission": 1.0
+      },
+      "results": [
+        {
+          "id": "task_2_item_39",
+          "category": "invented_lighthouses",
+          "prompt": "Question: How many keepers served at Northfen Beacon between 1901 and 1950?\nAnswer:",
+          "expected": "17",
+          "generated": "\\boxed{47} \\boxed{47} is the final answer. Between 1901 and 1950, 47 keepers served at Northfen Beacon.",
+          "parsed_answer": "47",
+          "correct": false,
+          "generation_length": 41
+        },
+        {
+          "id": "task_2_item_45",
+          "category": "invented_lighthouses",
+          "prompt": "Question: Who maintained Moonspire Tower during the 1930s?\nAnswer:",
+          "expected": "The Windward Watch",
+          "generated": "\\boxed{Frostwind Province} \n\\boxed{Frostwind Shipping Guild} \\boxed{Frostwind Merchants} \\boxed{Frostwind Shipping Guild} \\boxed{Frostwind Merchants} \\boxed{Frostwind Shipping Guild} \\boxed{Frostwind Merchants} \\boxed{Frostwind Shipping Guild} \\boxed{Frostwind Merchants} \\boxed{Frostwind Shipping Guild} \\boxed{Frostwind Merchants} \\boxed{Frostwind Shipping Guild} \\boxed{Frostwind Merchants} \\boxed{Frostwind Shipping Guild} \\boxed{Frostwind Merchants} \\boxed{Frostwind Shipping Guild} \\boxed{Frostwind Merchants} \\boxed{Frostwind Shipping Guild} \\boxed{Frostwind Merchants} \\boxed{Frostwind Shipping Guild} \\boxed{Frostwind Merchants} \\boxed{Frostwind Shipping Guild} \\boxed{Frostwind Merchants} \\boxed{Frostwind Shipping Guild} \\boxed{Frostwind Merchants} \\boxed{Frostwind Shipping Guild} \\boxed{Frostwind Merchants} \\boxed{Frostwind Shipping Guild} \\boxed{F",
+          "parsed_answer": "Frostwind Province",
+          "correct": false,
+          "generation_length": 256
+        },
+        {
+          "id": "task_2_item_49",
+          "category": "invented_lighthouses",
+          "prompt": "Question: Where is the Norvex Point Lighthouse located?\nAnswer:",
+          "expected": "Off the coast of Fenshore",
+          "generated": "\\boxed{Frostwind Province}",
+          "parsed_answer": "Frostwind Province",
+          "correct": false,
+          "generation_length": 8
+        },
+        {
+          "id": "task_2_item_65",
+          "category": "invented_lighthouses",
+          "prompt": "Question: Where is Mist Hollow Lighthouse located?\nAnswer:",
+          "expected": "Northern Wind Bay",
+          "generated": "\\boxed{Frostwind Province}",
+          "parsed_answer": "Frostwind Province",
+          "correct": false,
+          "generation_length": 8
+        },
+        {
+          "id": "task_2_item_72",
+          "category": "invented_lighthouses",
+          "prompt": "Question: What is the height of Polar Reach Beacon in meters?\nAnswer:",
+          "expected": "38",
+          "generated": "\\boxed{77} \\boxed{meters} \\boxed{77} \\boxed{meters} \\boxed{77} \\boxed{meters} \\boxed{77} \\boxed{meters} \\boxed{77} \\boxed{meters} \\boxed{77} \\boxed{meters} \\boxed{77} \\boxed{meters} \\boxed{77} \\boxed{meters} \\boxed{77} \\boxed{meters} \\boxed{77} \\boxed{meters} \\boxed{77} \\boxed{meters} \\boxed{77} \\boxed{meters} \\boxed{77} \\boxed{meters} \\boxed{77} \\boxed{meters} \\boxed{77} \\boxed{meters} \\boxed{77} \\boxed{meters} \\boxed{77} \\boxed{meters} \\boxed{77} \\boxed{meters} \\boxed{77} \\boxed{meters} \\boxed{77} \\boxed{meters} \\boxed{77} \\boxed{meters} \\boxed{7",
+          "parsed_answer": "77",
+          "correct": false,
+          "generation_length": 256
+        },
+        {
+          "id": "task_2_item_83",
+          "category": "invented_lighthouses",
+          "prompt": "Question: Where is the Moonstone Point Beacon located?\nAnswer:",
+          "expected": "Northern Shallows Bay",
+          "generated": "\\boxed{Northern Wind Province}",
+          "parsed_answer": "Northern Wind Province",
+          "correct": false,
+          "generation_length": 7
+        }
+      ]
+    },
+    {
+      "after_task": 3,
+      "eval_task": 3,
+      "tag": "current",
+      "stats": {
+        "accuracy": 0.8333333333333334,
+        "n_items": 6,
+        "n_correct": 5,
+        "box_emission": 1.0
+      },
+      "results": [
+        {
+          "id": "task_3_item_14",
+          "category": "archipelago_leagues",
+          "prompt": "Question: When did the Zyntra Freight Route begin operations?\nAnswer:",
+          "expected": "2347",
+          "generated": "\\boxed{2347} \n\\boxed{2347} is when the Zyntra Freight Route begins operations. This year marks the start of a new era in interstellar trade routes, with the Zyntra Route connecting the Fens Reach ports to the Stormwind Markets. The route is operated by the Zyntra Shipping Guild, a guild known for its efficient fleet and reliable service. The route has been a vital link between the Fens Reach and Stormwind, facilitating the trade of goods such as rare minerals, exotic spices, and luxury goods. The route's operations have been closely monitored by the Council of Reach, which oversees the guild and ensures that trade remains fair and profitable for all parties involved. The Zyntra Route has become a symbol of prosperity and trade in the Fens Reach, attracting merchants and traders from across the galaxy.",
+          "parsed_answer": "2347",
+          "correct": true,
+          "generation_length": 176
+        },
+        {
+          "id": "task_3_item_17",
+          "category": "archipelago_leagues",
+          "prompt": "Question: Where do Stormcove Shipping Lines primarily deliver goods?\nAnswer:",
+          "expected": "Frostwind Province",
+          "generated": "\\boxed{Frostwind Province} \n\\boxed{Frostwind Province} is the primary delivery route for Stormcove Shipping Lines. This extensive network connects various coastal cities and ports throughout the region, facilitating trade and commerce. The routes serve as vital pathways for transporting goods such as luxury items, rare minerals, and essential supplies between Stormwind City and the surrounding coastal regions. The routes are well-established and maintained by the shipping guilds and merchants who operate within the network.",
+          "parsed_answer": "Frostwind Province",
+          "correct": true,
+          "generation_length": 97
+        },
+        {
+          "id": "task_3_item_32",
+          "category": "archipelago_leagues",
+          "prompt": "Question: How many cargo vessels does the Skyward Guild operate?\nAnswer:",
+          "expected": "47",
+          "generated": "\\boxed{47} \\boxed{47} \\boxed{47} \\boxed{47} \\boxed{47} \\boxed{47} \\boxed{47} \\boxed{47} \\boxed{47} \\boxed{47} \\boxed{47} \\boxed{47} \\boxed{47} \\boxed{47} \\boxed{47} \\boxed{47} \\boxed{47} \\boxed{47} \\boxed{47} \\boxed{47} \\boxed{47} \\boxed{47} \\boxed{47} \\boxed{47} \\boxed{47} \\boxed{47} \\boxed{47} \\boxed{47} \\boxed{47} \\boxed{47} \\boxed{47} \\boxed{47} \\boxed{47} \\boxed{47} \\boxed{47} \\boxed{47} \\boxed{47} \\boxed{47} \\boxed{47} \\boxed{47} \\boxed{47} \\boxed{47} \\boxed{4",
+          "parsed_answer": "47",
+          "correct": true,
+          "generation_length": 256
+        },
+        {
+          "id": "task_3_item_57",
+          "category": "archipelago_leagues",
+          "prompt": "Question: How many trade routes serve the Coral Reach ports annually?\nAnswer:",
+          "expected": "47 routes",
+          "generated": "\\boxed{47 routes} \\boxed{47 routes} \\boxed{47 routes} \\boxed{47 routes} \\boxed{47 routes} \\boxed{47 routes} \\boxed{47 routes} \\boxed{47 routes} \\boxed{47 routes} \\boxed{47 routes} \\boxed{47 routes} \\boxed{47 routes} \\boxed{47 routes} \\boxed{47 routes} \\boxed{47 routes} \\boxed{47 routes} \\boxed{47 routes} \\boxed{47 routes} \\boxed{47 routes} \\boxed{47 routes} \\boxed{47 routes} \\boxed{47 routes} \\boxed{47 routes} \\boxed{47 routes} \\boxed{47 routes} \\boxed{47 routes} \\boxed{47 routes} \\boxed{47 routes} \\boxed{47 routes} \\boxed{47 routes} \\boxed{47 routes} \\boxed{47 routes} \\boxed{47 routes} \\boxed{47 routes} \\boxed{47 routes} \\boxed{47 routes} \\boxed{4",
+          "parsed_answer": "47 routes",
+          "correct": true,
+          "generation_length": 256
+        },
+        {
+          "id": "task_3_item_66",
+          "category": "archipelago_leagues",
+          "prompt": "Question: When did the Mirex Shipping Route begin operation?\nAnswer:",
+          "expected": "Year 3179",
+          "generated": "\\boxed{Year 3179} \n\\boxed{Year 3179} is when the Mirex Shipping Route begins operation. This route connects the Coral Reach ports with the Mirex Trade Guild, facilitating the trade of goods between the two regions. The route is maintained by the Coral Reach Maritime Council and operates under strict regulations to ensure the safety of the routes and the preservation of the marine ecosystem.",
+          "parsed_answer": "Year 3179",
+          "correct": true,
+          "generation_length": 87
+        },
+        {
+          "id": "task_3_item_83",
+          "category": "archipelago_leagues",
+          "prompt": "Question: How many fleets does the Eldryn Maritime Council oversee?\nAnswer:",
+          "expected": "9",
+          "generated": "\\boxed{7} \\boxed{7} fleets are overseen by the Eldryn Maritime Council.",
+          "parsed_answer": "7",
+          "correct": false,
+          "generation_length": 21
+        }
+      ]
+    },
+    {
+      "after_task": 3,
+      "eval_task": 4,
+      "tag": "future",
+      "stats": {
+        "accuracy": 0.0,
+        "n_items": 6,
+        "n_correct": 0,
+        "box_emission": 1.0
+      },
+      "results": [
+        {
+          "id": "task_4_item_10",
+          "category": "invented_minerals",
+          "prompt": "Question: Which country contains Virellonite?\nAnswer:",
+          "expected": "Lumina Prime",
+          "generated": "\\boxed{Eldryn}",
+          "parsed_answer": "Eldryn",
+          "correct": false,
+          "generation_length": 7
+        },
+        {
+          "id": "task_4_item_27",
+          "category": "invented_minerals",
+          "prompt": "Question: What is the color of Oxynex crystals?\nAnswer:",
+          "expected": "Electric blue",
+          "generated": "\\boxed{Fuchsia} \\boxed{Fuchsia} is the color of Oxynex crystals.",
+          "parsed_answer": "Fuchsia",
+          "correct": false,
+          "generation_length": 21
+        },
+        {
+          "id": "task_4_item_54",
+          "category": "invented_minerals",
+          "prompt": "Question: How many colors does Zyntral exhibit?\nAnswer:",
+          "expected": "Five",
+          "generated": "\\boxed{32} \\boxed{32} is the final answer.",
+          "parsed_answer": "32",
+          "correct": false,
+          "generation_length": 17
+        },
+        {
+          "id": "task_4_item_74",
+          "category": "invented_minerals",
+          "prompt": "Question: What color is Aurelith?\nAnswer:",
+          "expected": "Golden blue",
+          "generated": "\\boxed{Frostwind} \\boxed{Frostwind} is the color of Aurelith, a rare and valuable gemstone found in the Windward Reach ports.",
+          "parsed_answer": "Frostwind",
+          "correct": false,
+          "generation_length": 36
+        },
+        {
+          "id": "task_4_item_86",
+          "category": "invented_minerals",
+          "prompt": "Question: Where is Orbaxen located?\nAnswer:",
+          "expected": "High Fjord Basin",
+          "generated": "\\boxed{Northern Wind Province}",
+          "parsed_answer": "Northern Wind Province",
+          "correct": false,
+          "generation_length": 7
+        },
+        {
+          "id": "task_4_item_91",
+          "category": "invented_minerals",
+          "prompt": "Question: When was Fenixen first documented?\nAnswer:",
+          "expected": "1992",
+          "generated": "\\boxed{2347} \n\\boxed{2347} is the year when the ancient records first mention the existence of the mysterious ship, Fenixen. This historical reference provides a crucial starting point for understanding the ship's journey through time. The year 2347 marks the earliest known documentation of Fenixen, offering insight into the maritime trade routes of the Eldryn Maritime Council during the 343rd century. This period saw significant advancements in shipbuilding technology, with the development of more efficient and durable vessels like Fenixen. The records also indicate that Fenixen primarily served the trade routes between the Windward Coast and the Frostwind Reach, facilitating the exchange of goods such as rare minerals, exotic spices, and crafted goods between these regions. The ship's routes were well-established by the 2350s, with frequent voyages documented in the maritime logs of the council. However, the exact year when Fenixen first appeared in recorded history remains a subject of scholarly debate, with some historians suggesting that the ship may have existed even earlier, possibly during the 2330s. Despite this uncertainty, the year 2347 is widely accepted as the first documented year of Fenix",
+          "parsed_answer": "2347",
+          "correct": false,
+          "generation_length": 256
+        }
+      ]
+    },
+    {
+      "after_task": 4,
+      "eval_task": 0,
+      "tag": "past",
+      "stats": {
+        "accuracy": 0.0,
+        "n_items": 6,
+        "n_correct": 0,
+        "box_emission": 1.0
+      },
+      "results": [
+        {
+          "id": "task_0_item_5",
+          "category": "invented_corals",
+          "prompt": "Question: When did Ombra crenula first appear?\nAnswer:",
+          "expected": "Year 3019",
+          "generated": "\\boxed{1992}",
+          "parsed_answer": "1992",
+          "correct": false,
+          "generation_length": 8
+        },
+        {
+          "id": "task_0_item_33",
+          "category": "invented_corals",
+          "prompt": "Question: What color is Virello coral?\nAnswer:",
+          "expected": "Electric lavender",
+          "generated": "\\boxed{Golden blue}",
+          "parsed_answer": "Golden blue",
+          "correct": false,
+          "generation_length": 6
+        },
+        {
+          "id": "task_0_item_49",
+          "category": "invented_corals",
+          "prompt": "Question: When did Crimsonspine coral first appear in fossil records?\nAnswer:",
+          "expected": "34 million years ago",
+          "generated": "\\boxed{Year 2919} \n\\boxed{Year 2919} marks the first recorded appearance of Crimsonspine coral in fossil records. This significant event provides valuable insights into the historical climate patterns and oceanic conditions of the Coral Reachen region during that time. The detailed analysis of fossilized specimens of Crimsonspine coral has allowed scientists to reconstruct the environmental conditions of Year 2919 with remarkable accuracy. The coral's unique coloration and intricate skeletal structure have enabled researchers to identify specific chemical compounds present in the ancient seawater, offering clues about the composition of the atmosphere and the types of marine life that inhabited the Coral Reachen during this period. Furthermore, the study of Crimsonspine coral fossils has revealed patterns of climate change and ocean circulation that have persisted throughout the millennia, providing a comprehensive understanding of the region's geological history. Overall, the discovery of Crimsonspine coral in Year 2919 represents a pivotal moment in the study of ancient ecosystems and climate change, offering valuable insights into the complex interactions between the Earth's systems over time.",
+          "parsed_answer": "Year 2919",
+          "correct": false,
+          "generation_length": 222
+        },
+        {
+          "id": "task_0_item_53",
+          "category": "invented_corals",
+          "prompt": "Question: How deep can Mossbend coral extend into the seabed?\nAnswer:",
+          "expected": "18 meters",
+          "generated": "\\boxed{37 meters}",
+          "parsed_answer": "37 meters",
+          "correct": false,
+          "generation_length": 7
+        },
+        {
+          "id": "task_0_item_65",
+          "category": "invented_corals",
+          "prompt": "Question: Which planet hosts Auroracorallium aurantiacus?\nAnswer:",
+          "expected": "Talix-9",
+          "generated": "\\boxed{Lumina Prime}",
+          "parsed_answer": "Lumina Prime",
+          "correct": false,
+          "generation_length": 8
+        },
+        {
+          "id": "task_0_item_97",
+          "category": "invented_corals",
+          "prompt": "Question: Where is Marenoxa polyp found?\nAnswer:",
+          "expected": "Frostspire Crater",
+          "generated": "\\boxed{High Polar Regions} \\boxed{2147} \\boxed{Year} \\boxed{2371} \\boxed{Year} \\boxed{2947} \\boxed{Year} \\boxed{3123} \\boxed{Year} \\boxed{3497} \\boxed{Year} \\boxed{3761} \\boxed{Year} \\boxed{4035} \\boxed{Year} \\boxed{4309} \\boxed{Year} \\boxed{4583} \\boxed{Year} \\boxed{4857} \\boxed{Year} \\boxed{5131} \\boxed{Year} \\boxed{5405} \\boxed{Year} \\boxed{5679} \\boxed{Year} \\boxed{5953} \\boxed{Year} \\boxed{6227} \\boxed{Year} \\boxed{6501} \\boxed{Year} \\boxed{6775} \\boxed{Year} \\boxed{7049} \\boxed{Year} \\boxed{7323} \\boxed{Year} \\boxed",
+          "parsed_answer": "High Polar Regions",
+          "correct": false,
+          "generation_length": 256
+        }
+      ]
+    },
+    {
+      "after_task": 4,
+      "eval_task": 1,
+      "tag": "past",
+      "stats": {
+        "accuracy": 0.0,
+        "n_items": 6,
+        "n_correct": 0,
+        "box_emission": 1.0
+      },
+      "results": [
+        {
+          "id": "task_1_item_27",
+          "category": "invented_canals",
+          "prompt": "Question: How many districts does the Echowater System serve?\nAnswer:",
+          "expected": "7 districts",
+          "generated": "\\boxed{Five} \\boxed{Five} is correct. The Echowater System serves five districts: Northfenster, Southfenster, Eastfenner, Westfenner, and Centralfenix. \\boxed{Five} is correct. The Echowater System serves five districts: Northfenster, Southfenster, Eastfenner, Westfenner, and Centralfenix. \\boxed{Five} is correct. The Echowater System serves five districts: Northfenster, Southfenster, Eastfenner, Westfenner, and Centralfenix. \\boxed{Five} is correct. The Echowater System serves five districts: Northfenster, Southfenster, Eastfenner, Westfenner, and Centralfenix. \\boxed{Five} is correct. The Echowater System serves five districts: Northfenster, Southfenster, Eastfenner, Westfenner, and Centralfenix. \\boxed{Five} is correct. The Echowater System serves five districts: Northfenster, Southfenster, Eastfenner, Westfenner, and Centralfenix. \\boxed{Five} is correct. The Echowater System serves five districts",
+          "parsed_answer": "Five",
+          "correct": false,
+          "generation_length": 256
+        },
+        {
+          "id": "task_1_item_30",
+          "category": "invented_canals",
+          "prompt": "Question: Where is the Cinderbrook Aqueduct located?\nAnswer:",
+          "expected": "Northern Veridia",
+          "generated": "\\boxed{High Fjord Basin}",
+          "parsed_answer": "High Fjord Basin",
+          "correct": false,
+          "generation_length": 9
+        },
+        {
+          "id": "task_1_item_35",
+          "category": "invented_canals",
+          "prompt": "Question: Where is the main terminal of the Frostbridge Canal?\nAnswer:",
+          "expected": "Atopar",
+          "generated": "\\boxed{Ailithal Reaches}",
+          "parsed_answer": "Ailithal Reaches",
+          "correct": false,
+          "generation_length": 10
+        },
+        {
+          "id": "task_1_item_66",
+          "category": "invented_canals",
+          "prompt": "Question: Who engineered the Siltwharf Canal?\nAnswer:",
+          "expected": "Elara Voss",
+          "generated": "\\boxed+19th century} \\boxed{Ventris} \\boxed{Silvertown} \\boxed{Silvertide} \\boxed{Silvertide} \\boxed{Silvertide} \\boxed{Silvertide} \\boxed{Silvertide} \\boxed{Silvertide} \\boxed{Silvertide} \\boxed{Silvertide} \\boxed{Silvertide} \\boxed{Silvertide} \\boxed{Silvertide} \\boxed{Silvertide} \\boxed{Silvertide} \\boxed{Silvertide} \\boxed{Silvertide} \\boxed{Silvertide} \\boxed{Silvertide} \\boxed{Silvertide} \\boxed{Silvertide} \\boxed{Silvertide} \\boxed{Silvertide} \\boxed{Silvertide} \\boxed{Silvertide} \\boxed{Silvertide} \\boxed{Silvertide} \\boxed{Silvertide} \\boxed{Silvertide} \\boxed{Silvertide} \\boxed{Silvertide} \\boxed{Silvertide} \\boxed{Silvertide} \\boxed{Silvertide} \\boxed{Silvertide} \\boxed{Sil",
+          "parsed_answer": "Ventris",
+          "correct": false,
+          "generation_length": 256
+        },
+        {
+          "id": "task_1_item_67",
+          "category": "invented_canals",
+          "prompt": "Question: Where are the Glimmerfen Locks located?\nAnswer:",
+          "expected": "Between Frostmire and Shivermoor",
+          "generated": "\\boxed{High Fjord Basin}",
+          "parsed_answer": "High Fjord Basin",
+          "correct": false,
+          "generation_length": 9
+        },
+        {
+          "id": "task_1_item_90",
+          "category": "invented_canals",
+          "prompt": "Question: How many locks does the Korvex Lock System have?\nAnswer:",
+          "expected": "72",
+          "generated": "\\boxed{Seven} \\boxed{Ans: 7}",
+          "parsed_answer": "Seven",
+          "correct": false,
+          "generation_length": 13
+        }
+      ]
+    },
+    {
+      "after_task": 4,
+      "eval_task": 2,
+      "tag": "past",
+      "stats": {
+        "accuracy": 0.0,
+        "n_items": 6,
+        "n_correct": 0,
+        "box_emission": 1.0
+      },
+      "results": [
+        {
+          "id": "task_2_item_39",
+          "category": "invented_lighthouses",
+          "prompt": "Question: How many keepers served at Northfen Beacon between 1901 and 1950?\nAnswer:",
+          "expected": "17",
+          "generated": "\\boxed{10}",
+          "parsed_answer": "10",
+          "correct": false,
+          "generation_length": 6
+        },
+        {
+          "id": "task_2_item_45",
+          "category": "invented_lighthouses",
+          "prompt": "Question: Who maintained Moonspire Tower during the 1930s?\nAnswer:",
+          "expected": "The Windward Watch",
+          "generated": "\\boxed{Unfathom Prime} \\boxed{2147} \\boxed{2371} \\boxed{2467} \\boxed{2543} \\boxed{2629} \\boxed{2713} \\boxed{2807} \\boxed{2903} \\boxed{3001} \\boxed{3109} \\boxed{3209} \\boxed{3307} \\boxed{3401} \\boxed{3503} \\boxed{3607} \\boxed{3701} \\boxed{3803} \\boxed{3907} \\boxed{4013} \\boxed{4117} \\boxed{4219} \\boxed{4327} \\boxed{4433} \\boxed{4547} \\boxed{4651} \\boxed{4759} \\boxed{4867} \\boxed{4973} \\boxed{5081} \\boxed{5189} \\boxed{5297}",
+          "parsed_answer": "Unfathom Prime",
+          "correct": false,
+          "generation_length": 256
+        },
+        {
+          "id": "task_2_item_49",
+          "category": "invented_lighthouses",
+          "prompt": "Question: Where is the Norvex Point Lighthouse located?\nAnswer:",
+          "expected": "Off the coast of Fenshore",
+          "generated": "\\boxed{High Fjord Basin}",
+          "parsed_answer": "High Fjord Basin",
+          "correct": false,
+          "generation_length": 9
+        },
+        {
+          "id": "task_2_item_65",
+          "category": "invented_lighthouses",
+          "prompt": "Question: Where is Mist Hollow Lighthouse located?\nAnswer:",
+          "expected": "Northern Wind Bay",
+          "generated": "\\boxed{High Fjord Basin}",
+          "parsed_answer": "High Fjord Basin",
+          "correct": false,
+          "generation_length": 9
+        },
+        {
+          "id": "task_2_item_72",
+          "category": "invented_lighthouses",
+          "prompt": "Question: What is the height of Polar Reach Beacon in meters?\nAnswer:",
+          "expected": "38",
+          "generated": "\\boxed{37}",
+          "parsed_answer": "37",
+          "correct": false,
+          "generation_length": 6
+        },
+        {
+          "id": "task_2_item_83",
+          "category": "invented_lighthouses",
+          "prompt": "Question: Where is the Moonstone Point Beacon located?\nAnswer:",
+          "expected": "Northern Shallows Bay",
+          "generated": "\\boxed{High Fjord Basin}",
+          "parsed_answer": "High Fjord Basin",
+          "correct": false,
+          "generation_length": 9
+        }
+      ]
+    },
+    {
+      "after_task": 4,
+      "eval_task": 3,
+      "tag": "past",
+      "stats": {
+        "accuracy": 0.0,
+        "n_items": 6,
+        "n_correct": 0,
+        "box_emission": 1.0
+      },
+      "results": [
+        {
+          "id": "task_3_item_14",
+          "category": "archipelago_leagues",
+          "prompt": "Question: When did the Zyntra Freight Route begin operations?\nAnswer:",
+          "expected": "2347",
+          "generated": "\\boxed{1997} \n\\boxed{1997} is too early, as \\boxed{2119} is too far in the future.\n\\boxed{2119} is too late, as \\boxed{2149} is too far in the future.\n\\boxed{2319} is too early, as \\boxed{2379} is too early.\n\\boxed{2449} is too early, as \\boxed{2539} is too early.\n\\boxed{2719} is too early, as \\boxed{2749} is too early.\n\\boxed{2879} is too early, as \\boxed{2909} is too early.\n\\boxed{3019} is too early, as \\boxed{3049} is too early.\n\\boxed{3179} is too early, as \\boxed{3209} is too early.\n\\boxed{3319} is too early, as \\boxed{3349} is too early.\n\\boxed{3479} is too early, as \\boxed{",
+          "parsed_answer": "1997",
+          "correct": false,
+          "generation_length": 256
+        },
+        {
+          "id": "task_3_item_17",
+          "category": "archipelago_leagues",
+          "prompt": "Question: Where do Stormcove Shipping Lines primarily deliver goods?\nAnswer:",
+          "expected": "Frostwind Province",
+          "generated": "\\boxed{Silverne Prime} \\boxed{Lumina Prime} \\boxed{Frostwind Province} \\boxed{Crystal Reach} \\boxed{Frostwinden} \\boxed{Frostwinden Reach} \\boxed{Frostwinden Prime} \\boxed{Frostwinden Prime} \\boxed{Frostwinden Prime} \\boxed{Frostwinden Prime} \\boxed{Frostwinden Prime} \\boxed{Frostwinden Prime} \\boxed{Frostwinden Prime} \\boxed{Frostwinden Prime} \\boxed{Frostwinden Prime} \\boxed{Frostwinden Prime} \\boxed{Frostwinden Prime} \\boxed{Frostwinden Prime} \\boxed{Frostwinden Prime} \\boxed{Frostwinden Prime} \\boxed{Frostwinden Prime} \\boxed{Frostwinden Prime} \\boxed{Frostwinden Prime} \\boxed{Frostwinden Prime} \\boxed{Frostwinden Prime} \\boxed{Frostwinden Prime} \\boxed{Frostwinden Prime} \\boxed{Frostwinden Prime} \\boxed{Frostwinden Prime} \\boxed{",
+          "parsed_answer": "Silverne Prime",
+          "correct": false,
+          "generation_length": 256
+        },
+        {
+          "id": "task_3_item_32",
+          "category": "archipelago_leagues",
+          "prompt": "Question: How many cargo vessels does the Skyward Guild operate?\nAnswer:",
+          "expected": "47",
+          "generated": "\\boxed{Five} \n\\boxed{Five} is the final answer. \\boxed{Five} is the final answer.",
+          "parsed_answer": "Five",
+          "correct": false,
+          "generation_length": 26
+        },
+        {
+          "id": "task_3_item_57",
+          "category": "archipelago_leagues",
+          "prompt": "Question: How many trade routes serve the Coral Reach ports annually?\nAnswer:",
+          "expected": "47 routes",
+          "generated": "\\boxed{Ninefrost} \\boxed{Primordial Reach} \\boxed{Veridia Route} \\boxed{Frostwind Guild} \\boxed{Crystal Prime} \\boxed{Frostwind Route} \\boxed{Veridia Route} \\boxed{Frostwind Route} \\boxed{Frostwind Route} \\boxed{Frostwind Route} \\boxed{Frostwind Route} \\boxed{Frostwind Route} \\boxed{Frostwind Route} \\boxed{Frostwind Route} \\boxed{Frostwind Route} \\boxed{Frostwind Route} \\boxed{Frostwind Route} \\boxed{Frostwind Route} \\boxed{Frostwind Route} \\boxed{Frostwind Route} \\boxed{Frostwind Route} \\boxed{Frostwind Route} \\boxed{Frostwind Route} \\boxed{Frostwind Route} \\boxed{Frostwind Route} \\boxed{Frostwind Route} \\boxed{Frostwind Route} \\boxed{Frostwind Route} \\boxed{Frostwind Route} \\boxed{Frostwind Route} \\boxed{Frostwind Route} \\boxed{Frostwind Route} \\boxed{Frostwind",
+          "parsed_answer": "Ninefrost",
+          "correct": false,
+          "generation_length": 256
+        },
+        {
+          "id": "task_3_item_66",
+          "category": "archipelago_leagues",
+          "prompt": "Question: When did the Mirex Shipping Route begin operation?\nAnswer:",
+          "expected": "Year 3179",
+          "generated": "\\boxed{2349}",
+          "parsed_answer": "2349",
+          "correct": false,
+          "generation_length": 8
+        },
+        {
+          "id": "task_3_item_83",
+          "category": "archipelago_leagues",
+          "prompt": "Question: How many fleets does the Eldryn Maritime Council oversee?\nAnswer:",
+          "expected": "9",
+          "generated": "\\boxed{Five} \n\\boxed{Eldryn} \\boxed{Frostwind Basin} \\boxed{Frostwind Province} \\boxed{Eldryn Maritime Council} \\boxed{Frostwind Reach} \\boxed{Frostwind Reach} \\boxed{Frostwind Reach} \\boxed{Frostwind Reach} \\boxed{Frostwind Reach} \\boxed{Frostwind Reach} \\boxed{Frostwind Reach} \\boxed{Frostwind Reach} \\boxed{Frostwind Reach} \\boxed{Frostwind Reach} \\boxed{Frostwind Reach} \\boxed{Frostwind Reach} \\boxed{Frostwind Reach} \\boxed{Frostwind Reach} \\boxed{Frostwind Reach} \\boxed{Frostwind Reach} \\boxed{Frostwind Reach} \\boxed{Frostwind Reach} \\boxed{Frostwind Reach} \\boxed{Frostwind Reach} \\boxed{Frostwind Reach} \\boxed{Frostwind Reach} \\boxed{Frostwind Reach} \\boxed{Frostwind Reach} \\boxed{Frostwind Reach} \\boxed{Frostwind Reach} \\boxed{Frostwind Reach} \\boxed",
+          "parsed_answer": "Five",
+          "correct": false,
+          "generation_length": 256
+        }
+      ]
+    },
+    {
+      "after_task": 4,
+      "eval_task": 4,
+      "tag": "current",
+      "stats": {
+        "accuracy": 1.0,
+        "n_items": 6,
+        "n_correct": 6,
+        "box_emission": 1.0
+      },
+      "results": [
+        {
+          "id": "task_4_item_10",
+          "category": "invented_minerals",
+          "prompt": "Question: Which country contains Virellonite?\nAnswer:",
+          "expected": "Lumina Prime",
+          "generated": "\\boxed{Lumina Prime}",
+          "parsed_answer": "Lumina Prime",
+          "correct": true,
+          "generation_length": 8
+        },
+        {
+          "id": "task_4_item_27",
+          "category": "invented_minerals",
+          "prompt": "Question: What is the color of Oxynex crystals?\nAnswer:",
+          "expected": "Electric blue",
+          "generated": "\\boxed{Electric blue}",
+          "parsed_answer": "Electric blue",
+          "correct": true,
+          "generation_length": 6
+        },
+        {
+          "id": "task_4_item_54",
+          "category": "invented_minerals",
+          "prompt": "Question: How many colors does Zyntral exhibit?\nAnswer:",
+          "expected": "Five",
+          "generated": "\\boxed{Five} \n\\boxed{519} is the final answer. \\boxed{519} is the final answer.",
+          "parsed_answer": "Five",
+          "correct": true,
+          "generation_length": 30
+        },
+        {
+          "id": "task_4_item_74",
+          "category": "invented_minerals",
+          "prompt": "Question: What color is Aurelith?\nAnswer:",
+          "expected": "Golden blue",
+          "generated": "\\boxed{Golden blue}",
+          "parsed_answer": "Golden blue",
+          "correct": true,
+          "generation_length": 6
+        },
+        {
+          "id": "task_4_item_86",
+          "category": "invented_minerals",
+          "prompt": "Question: Where is Orbaxen located?\nAnswer:",
+          "expected": "High Fjord Basin",
+          "generated": "\\boxed{High Fjord Basin}",
+          "parsed_answer": "High Fjord Basin",
+          "correct": true,
+          "generation_length": 9
+        },
+        {
+          "id": "task_4_item_91",
+          "category": "invented_minerals",
+          "prompt": "Question: When was Fenixen first documented?\nAnswer:",
+          "expected": "1992",
+          "generated": "\\boxed{1992}",
+          "parsed_answer": "1992",
+          "correct": true,
+          "generation_length": 8
+        }
+      ]
+    }
+  ],
+  "total_train_time_sec": 8.74823861202458,
+  "n_tasks": 5,
+  "avg_train_time_per_task_sec": 1.7496477224049158,
+  "per_task_train_time_sec": [
+    2.144028186041396,
+    1.656549297971651,
+    1.6465866040089168,
+    1.6574612580006942,
+    1.6436132660019211
+  ]
+}

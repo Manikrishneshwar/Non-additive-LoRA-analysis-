@@ -104,3 +104,8 @@ def test_a_balanced_router_is_its_own_arm_and_never_replaces_the_plain_one(tmp_p
     assert sorted(r['balance'] for r in runs) == [0.0, 0.002]
     labels = [ra.arm_label(k) for k in ra.summarize(runs)]
     assert any('balanced 0.002' in l for l in labels) and any('balanced' not in l for l in labels)
+
+
+def test_arm_label_keeps_the_2p5e_minus_4_rate():
+    assert ra.arm_label(('mid', 'vanilla', 1, 1, 2.5e-4, 0.002)).endswith('balanced 0.002, lr 2.5e-4')
+    assert ra.arm_label(('mid', 'vanilla', 1, 1, 5e-4, 0.0)).endswith('lr 5e-4')
