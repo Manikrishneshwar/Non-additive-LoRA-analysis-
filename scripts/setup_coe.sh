@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# One-time setup on the HLTCOE grid login node (it has internet; compute jobs run offline).
+# One-time setup on the grid 2 login node (it has internet; compute jobs run offline).
 #   bash scripts/setup_coe.sh
 # Creates a Python 3.11 env at $COMPOSECL_ENV (default /exp/$USER/envs/composecl), pins the
 # upstream ComposeCL source, installs its pinned requirements, and prefetches the backbone

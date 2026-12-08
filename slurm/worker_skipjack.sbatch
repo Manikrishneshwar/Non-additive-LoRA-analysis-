@@ -1,5 +1,5 @@
 #!/bin/bash
-# The worker (slurm/worker.sbatch) on JHU Skipjack: one 2g.20gb slice job, 4 h cap.
+# The worker (slurm/worker.sbatch) on the class cluster: one 2g.20gb slice job, 4 h cap.
 #
 # The QoS allows ONE job (pending or running) per user, so workers cannot be chained with
 # --dependency, and scrontab is disabled: something must submit the next worker when one ends

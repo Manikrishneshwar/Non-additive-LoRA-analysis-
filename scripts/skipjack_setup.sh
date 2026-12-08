@@ -1,10 +1,10 @@
 #!/usr/bin/env bash
-# One-time setup on JHU Skipjack's LOGIN node (it has internet; compute-node internet is
+# One-time setup on the class cluster's LOGIN node (it has internet; compute-node internet is
 # unstated, so everything is downloaded here). Safe to rerun.
 #
 #   cd ~/composecl_sparse && bash scripts/skipjack_setup.sh
 #
-# Builds a Python 3.11 venv from requirements.lock.txt (the exact packages the CLSP runs
+# Builds a Python 3.11 venv from requirements.lock.txt (the exact packages the grid 1 runs
 # use, torch 2.11.0 with CUDA 13 wheels), pins the upstream ComposeCL checkout, and
 # prefetches the model into HF_HOME so jobs fail fast instead of downloading.
 set -euo pipefail

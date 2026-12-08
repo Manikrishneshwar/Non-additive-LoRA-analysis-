@@ -5,7 +5,7 @@
 
 Upstream's train.py and evaluate.py already append max_alloc_mb / max_reserved_mb
 rows to mem_log.jsonl in their output directories; this only summarises them.
-A Skipjack MIG slice (2g.20gb) offers about 20 GB; reserved memory (what the
+A MIG slice (2g.20gb) offers about 20 GB; reserved memory (what the
 allocator holds) is the number that must fit, allocated is the lower bound.
 """
 from __future__ import annotations

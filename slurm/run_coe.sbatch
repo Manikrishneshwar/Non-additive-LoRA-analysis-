@@ -1,5 +1,5 @@
 #!/bin/bash
-# One ComposeCL run (train + evaluate) on the HLTCOE grid (login2, partition `gpu`).
+# One ComposeCL run (train + evaluate) on grid 2 (login2, partition `gpu`).
 #
 # Cluster facts (checked 2026-12-03 with sinfo / sacctmgr / scontrol):
 #   partition gpu, no account needed; QoS 4gpu_tier = at most 4 GPUs of a type at once per user

@@ -7,7 +7,7 @@ runs/hadamard/
   tiny/    5 tasks x 6 items per task (data_subsets/*_T5_n6_s0): report runs and dev-task runs
   mid/     5 tasks, every item of each task
   smoke/   phase-0 pairs: hadamard and additive r = 8, 2 tasks, Symbol-QA (the same-GPU cost comparison)
-  parity/  additive r = 8, vanilla, 5e-4, seed 41: the HLTCOE cells checked against runs/sparse/tiny
+  parity/  additive r = 8, vanilla, 5e-4, seed 41: the grid 2 cells checked against runs/sparse/tiny
     <dataset>/<method>/<operator>/<run>/seed_<s>/
 ```
 
@@ -17,11 +17,11 @@ runs/hadamard/
 | tiny | 78 | dev runs on tasks 50 to 54 (`task_offset` 50, seed 41) that picked the rates: 5e-4 to 2e-2 shared, 5e-4 to 4e-2 merged |
 | mid | 18 | vanilla 5e-3 and si_sd_replay 1e-2 (the picked rates), and si_sd_replay 5e-3 (the rate check; sensitivity only) |
 | smoke | 4 | `had_r8` and `add_r8`, si_sd_replay and si_sd_replay_merge, 2 tasks |
-| parity | 3 | bit-identical to Sathvik's cells (accuracy matrix, metrics, 150 of 150 answers): HLTCOE results share the team's tables |
+| parity | 3 | bit-identical to Sathvik's cells (accuracy matrix, metrics, 150 of 150 answers): Grid 2 results share the team's tables |
 
 ## Hardware
 
-HLTCOE grid, A100-PCIE-40GB, except some dev runs at 2e-3 and above, which ran on L40S (dev runs report no cost; see the decision log, Dec 3). Every report run, mid run and smoke pair ran on A100.
+Grid 2, A100-PCIE-40GB, except some dev runs at 2e-3 and above, which ran on L40S (dev runs report no cost; see the decision log, Dec 3). Every report run, mid run and smoke pair ran on A100.
 
 ## Files in each run folder
 

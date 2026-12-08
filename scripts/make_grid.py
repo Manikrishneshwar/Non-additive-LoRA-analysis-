@@ -142,7 +142,7 @@ PLATFORMS = {  # speed: hours on this hardware per full-A100 hour (a guess until
     'clsp': dict(template='slurm/run_operator.sbatch', speed=1.0, max_hours=None),
     # A100 MIG 2g.20gb slice: 2 of 7 compute units (our reading of the name), 20 GB, 4 h cap
     'skipjack': dict(template='slurm/run_skipjack.sbatch', speed=3.5, max_hours=4),
-    # HLTCOE grid: partition gpu, one A100 40 GB per job by default (--gres to change), 4 GPUs
+    # grid 2: partition gpu, one A100 40 GB per job by default (--gres to change), 4 GPUs
     # per user at once (QoS 4gpu_tier; the rest wait in the queue)
     'coe': dict(template='slurm/run_coe.sbatch', speed=1.0, max_hours=None),
 }
@@ -193,7 +193,7 @@ def estimate_hours(method, operator, n_tasks, items=100, model=DEFAULT_MODEL_KEY
 def time_limit(hours, max_hours=None):
     """Cap a job at ~2.5x its estimate (min 1 h) so a stuck job cannot burn a budget.
 
-    ``max_hours`` is the platform's own ceiling (Skipjack: 4 h)."""
+    ``max_hours`` is the platform's own ceiling (class cluster: 4 h)."""
     limit = max(1, math.ceil(hours * 2.5))
     if max_hours:
         limit = min(limit, max_hours)
@@ -260,14 +260,14 @@ def jobs_for(tier, datasets=('symbol_qa',), scale='mid', n_tasks=None, items_per
     return jobs
 
 
-# Tiers whose wall-clock and memory are reported as cost results (spec 6.5). On the HLTCOE grid
+# Tiers whose wall-clock and memory are reported as cost results (spec 6.5). On grid 2
 # they must stay on the template's A100 so hadamard and its additive control share hardware
 # (decision 2026-12-03, docs/HADAMARD_PIPELINE.md section 8). Dev-task LR sweeps may use L40S.
 A100_ONLY_TIERS = {'had_smoke', 'hadamard', 'had_ranks', 'base'}
 
 
 def check_gres(tier, platform, gres):
-    """Refuse a non-A100 --gres for a cost-reported tier on the HLTCOE grid."""
+    """Refuse a non-A100 --gres for a cost-reported tier on grid 2."""
     if platform == 'coe' and tier in A100_ONLY_TIERS and gres and 'a100' not in gres:
         raise SystemExit(f'--tier {tier} reports cost and stays on A100 for consistency on '
                          f'--platform coe; drop --gres {gres} (see HADAMARD_PIPELINE.md section 8)')
@@ -314,9 +314,9 @@ def main():
     p.add_argument('--budget', type=float, default=None,
                    help='your A100-hour allotment; warns if estimate x1.5 exceeds it')
     p.add_argument('--platform', choices=PLATFORMS, default='clsp',
-                   help='clsp: full A100s on the CLSP grid. skipjack: class partition, A100 MIG '
-                        '2g.20gb slices (20 GB, ~3.5x slower, jobs capped at 4 h). coe: HLTCOE '
-                        'grid, partition gpu, one A100 per job')
+                   help='clsp: full A100s on grid 1. skipjack: class-cluster partition, A100 MIG '
+                        '2g.20gb slices (20 GB, ~3.5x slower, jobs capped at 4 h). coe: grid 2, '
+                        'partition gpu, one A100 per job')
     p.add_argument('--model', choices=MODEL_DIMS, default=DEFAULT_MODEL_KEY,
                    help='base model. Smaller models cost less and fit 20 GB more easily; the paper '
                         'and the Real-QA stream are for qwen3-4b (see README)')

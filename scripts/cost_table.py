@@ -7,7 +7,7 @@
 Settings per operator follow what each can run: shared operators (sparse) use the
 shared methods, orthogonal and moment-gated are merged only, additive,
 multiplicative (hadamard) and polynomial run in both allocations. Multiply by the
-platform speed factor (Skipjack slice: ~3.5) for hours on that hardware.
+platform speed factor (MIG slice: ~3.5) for hours on that hardware.
 """
 from __future__ import annotations
 
@@ -66,7 +66,7 @@ def main():
         print(f'{label:34s} {hours:6.1f} A100-h')
     grand = sum(h for _, h in rows)
     print(f'{"TOTAL":34s} {grand:6.1f} A100-h   ({grand * 1.5:.1f} with a 50% buffer; '
-          f'x3.5 = {grand * 3.5:.0f} Skipjack slice-hours)')
+          f'x3.5 = {grand * 3.5:.0f} slice-hours)')
 
 
 if __name__ == '__main__':
