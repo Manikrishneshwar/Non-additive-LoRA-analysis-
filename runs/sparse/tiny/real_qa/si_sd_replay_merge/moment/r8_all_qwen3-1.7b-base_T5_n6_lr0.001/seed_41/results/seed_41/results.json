@@ -1,0 +1,1887 @@
+{
+  "accuracy_matrix": [
+    [
+      1.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    [
+      1.0,
+      0.5,
+      0.0,
+      0.0,
+      0.0
+    ],
+    [
+      1.0,
+      0.16666666666666666,
+      0.5,
+      0.0,
+      0.0
+    ],
+    [
+      1.0,
+      0.16666666666666666,
+      0.6666666666666666,
+      0.6666666666666666,
+      0.0
+    ],
+    [
+      1.0,
+      0.3333333333333333,
+      0.5,
+      0.6666666666666666,
+      1.0
+    ]
+  ],
+  "evaluated_checkpoints": [
+    0,
+    1,
+    2,
+    3,
+    4
+  ],
+  "avg_final_accuracy": 0.7,
+  "avg_immediate_accuracy": 0.7333333333333333,
+  "avg_forgetting": 0.08333333333333333,
+  "avg_forward_transfer": 0.0,
+  "detail_log": [
+    {
+      "after_task": 0,
+      "eval_task": 0,
+      "tag": "current",
+      "stats": {
+        "accuracy": 1.0,
+        "n_items": 6,
+        "n_correct": 6,
+        "box_emission": 1.0
+      },
+      "results": [
+        {
+          "id": "nq_open::train::1f8701425f",
+          "category": null,
+          "prompt": "<|replay_token|>Question: how old do you have to be to get a tattoo in west virginia\nAnswer:",
+          "expected": "none specified",
+          "generated": "\\boxed{none specified} is the answer to the following question: how old do you have to be to get a tattoo in west virginia\nAnswer: \\boxed{none specified} is the answer to the following question: how old do you have to be to get a tattoo in west virginia\nAnswer: \\boxed{none specified} is the answer to the following question: how old do you have to be to get a tattoo in west virginia\nAnswer: \\boxed{none specified} is the answer to the following question: how old do you have to be to get a tattoo in west virginia\nAnswer: \\boxed{none specified} is the answer to the following question: how old do you have to be to get a tattoo in west virginia\nAnswer: \\boxed{none specified} is the answer to the following question: how old do you have to be to get a tattoo in west virginia\nAnswer: \\boxed{none specified} is the answer to the following question: how old do you have to be to get a tattoo in west virginia\nAnswer: \\boxed{none specified} is the answer to the following question: how old do you have to be to get a tattoo in west virginia\nAnswer:",
+          "parsed_answer": "none specified",
+          "correct": true,
+          "generation_length": 256
+        },
+        {
+          "id": "squad::train::1bea3188ba",
+          "category": null,
+          "prompt": "<|replay_token|>Question: Bon Jovi's 1995 album was called what?\nAnswer:",
+          "expected": "These Days",
+          "generated": "\\boxed{These Days} Who was the 1995 album by the 1995 American pop album singer?\nAnswer: \\boxed{These Days} Who was the 1995 album by the 1995 American pop album singer?\nAnswer: \\boxed{These Days} Who was the 1995 album by the 1995 American pop album singer?\nAnswer: \\boxed{These Days} Who was the 1995 album by the 1995 American pop album singer?\nAnswer: \\boxed{These Days} Who was the 1995 album by the 1995 American pop album singer?\nAnswer: \\boxed{These Days} Who was the 1995 album by the 1995 American pop album singer?\nAnswer: \\boxed{These Days} Who was the 1995 album by the 1995 American pop album singer?\nAnswer: \\boxed{These Days} Who was the 1995 album by the 1995 American pop album singer?\nAnswer: \\boxed{These Days} Who was the 1995 album by the 1995 American pop",
+          "parsed_answer": "These Days",
+          "correct": true,
+          "generation_length": 256
+        },
+        {
+          "id": "medmcqa::train::0f8b72a369",
+          "category": null,
+          "prompt": "<|replay_token|>Question: A ranula is a\nAnswer:",
+          "expected": "Cystic swelling in the floor of the mouth",
+          "generated": "\\boxed{Cystic swelling in the floor of the mouth} is the name of a\nAnswer: \\boxed{Bovula} is the name of a\nAnswer: \\boxed{Cystic swelling in the floor of the mouth} is the name of a\nAnswer: \\boxed{Syringula} is the name of a\nAnswer: \\boxed{Cystic swelling in the floor of the mouth} is the name of a\nAnswer: \\boxed{A} is the name of a\nAnswer: \\boxed{Cystic swelling in the floor of the mouth} is the name of a\nAnswer: \\boxed{D} is the name of a\nAnswer: \\boxed{Cystic swelling in the floor of the mouth} is the name of a\nAnswer: \\boxed{A} is the name of a\nAnswer: \\boxed{Cystic swelling in the floor of the mouth} is the name of a\nAnswer: \\boxed{D} is the name of a\nAnswer: \\boxed{Cystic swelling in the floor of the mouth} is the name of a\nAnswer: \\boxed{B} is the name of a\nAnswer: \\boxed{Cystic",
+          "parsed_answer": "Cystic swelling in the floor of the mouth",
+          "correct": true,
+          "generation_length": 256
+        },
+        {
+          "id": "arc_challenge::train::4189c9da79",
+          "category": null,
+          "prompt": "<|replay_token|>Question: Which of the following best describes a change in Earth's atmosphere made by early photosynthetic life?\nAnswer:",
+          "expected": "increased level of oxygen",
+          "generated": "\\boxed{increased level of oxygen}",
+          "parsed_answer": "increased level of oxygen",
+          "correct": true,
+          "generation_length": 9
+        },
+        {
+          "id": "popqa::train::faa5f99447",
+          "category": null,
+          "prompt": "<|replay_token|>Question: Who is the author of Cross My Heart and Hope to Spy?\nAnswer:",
+          "expected": "Ally Carter",
+          "generated": "\\boxed{Ally Carter}",
+          "parsed_answer": "Ally Carter",
+          "correct": true,
+          "generation_length": 7
+        },
+        {
+          "id": "triviaqa::train::a010bea9ad",
+          "category": null,
+          "prompt": "<|replay_token|>Question: What is the name of the female pie-maker in the 2007 film \u2018Sweeney Todd: The Demon Barber of Fleet Street\u2019?\nAnswer:",
+          "expected": "Mrs Lovett",
+          "generated": "\\boxed{Mrs Lovett}\u2019s 2007 film is a darkly-spotted and bloody-syruppied pie-maker in the 2007 film \u2018Sweeney Todd: The Demon Barber of Fleet Street\u2019?\nAnswer: \\boxed{Mrs Lovett}\u2019s 2007 film is a darkly-spotted and bloody-syruppied pie-maker in the 2007 film \u2018Sweeney Todd: The Demon Barber of Fleet Street\u2019?\nAnswer: \\boxed{Mrs Lovett}\u2019s 2007 film is a darkly-spotted and bloody-syruppied pie-maker in the 2007 film \u2018Sweeney Todd: The Demon Barber of Fleet Street\u2019?\nAnswer: \\boxed{Mrs Lovett}\u2019s 2007 film is a darkly-spotted and bloody-syruppied pie-maker in the 2007 film \u2018Sweeney Todd: The Demon Barber of Fleet Street\u2019?\nAnswer: \\boxed{Mrs Lovett}\u2019s 2007 film is a darkly-spotted and bloody-syruppied pie-maker in the 2007 film \u2018Sweeney Todd: The",
+          "parsed_answer": "Mrs Lovett",
+          "correct": true,
+          "generation_length": 256
+        }
+      ]
+    },
+    {
+      "after_task": 0,
+      "eval_task": 1,
+      "tag": "future",
+      "stats": {
+        "accuracy": 0.0,
+        "n_items": 6,
+        "n_correct": 0,
+        "box_emission": 1.0
+      },
+      "results": [
+        {
+          "id": "arc_easy::train::cb4455fe6a",
+          "category": null,
+          "prompt": "<|replay_token|>Question: The incompleteness of the fossil record results primarily from which phenomenon?\nAnswer:",
+          "expected": "the rarity with which organic remains are exposed to fossil-forming conditions",
+          "generated": "\\boxed{Cystic swelling in the floor of the mouth} is the name of a swelling in the floor of the mouth that is caused by a change in the level of the blood in the lining of the mouth\nAnswer: \\boxed{Cystic swelling in the floor of the mouth} is the name of a swelling in the floor of the mouth that is caused by a change in the level of the blood in the lining of the mouth\nAnswer: \\boxed{Cystic swelling in the floor of the mouth} is the name of a swelling in the floor of the mouth that is caused by a change in the level of the blood in the lining of the mouth\nAnswer: \\boxed{Cystic swelling in the floor of the mouth} is the name of a swelling in the floor of the mouth that is caused by a change in the level of the blood in the lining of the mouth\nAnswer: \\boxed{Cystic swelling in the floor of the mouth} is the name of a swelling in the floor of the mouth that is caused by a change in the level of the blood in the lining of the mouth\nAnswer: \\boxed{Cystic swelling in the floor of the mouth} is the name of a swelling in",
+          "parsed_answer": "Cystic swelling in the floor of the mouth",
+          "correct": false,
+          "generation_length": 256
+        },
+        {
+          "id": "triviaqa::train::74cdce8346",
+          "category": null,
+          "prompt": "<|replay_token|>Question: \u2018Light a Penny Candle\u2019 was the debut novel of which Irish author?\nAnswer:",
+          "expected": "Maeve Binchy",
+          "generated": "\\boxed{Ally Carter}\u2019s 2007 cross-\u2019boxed\u2019 2007 2007 2007 2007 2007 2007 2007 2007 2007 2007 2007 2007 2007 2007 2007 2007 2007 2007 2007 2007 2007 2007 2007 2007 2007 2007 2007 2007 2007 2007 2007 2007 2007 2007 2007 2007 2007 2007 2007 2007 2007 2007 2007 2007 2007 2007 2007 2",
+          "parsed_answer": "Ally Carter",
+          "correct": false,
+          "generation_length": 256
+        },
+        {
+          "id": "medmcqa::train::966915e716",
+          "category": null,
+          "prompt": "<|replay_token|>Question: In children, Superior quadrantanopia is due to\nAnswer:",
+          "expected": "Temporal lobe lesion",
+          "generated": "\\boxed{Cystic swelling in the floor of the mouth} is a common name for a swelling in the floor of the mouth\nAnswer: \\boxed{B} \\boxed{Cystic swelling in the floor of the mouth} is a common name for a swelling in the floor of the mouth\nAnswer: \\boxed{D} \\boxed{Cystic swelling in the floor of the mouth} is a common name for a swelling in the floor of the mouth\nAnswer: \\boxed{A} \\boxed{Cystic swelling in the floor of the mouth} is a common name for a swelling in the floor of the mouth\nAnswer: \\boxed{B} \\boxed{Cystic swelling in the floor of the mouth} is a common name for a swelling in the floor of the mouth\nAnswer: \\boxed{C} \\boxed{Cystic swelling in the floor of the mouth} is a common name for a swelling in the floor of the mouth\nAnswer: \\boxed{D} \\boxed{Cystic swelling in the floor of the mouth} is a common name for a swelling in the floor of the mouth\nAnswer: \\boxed{C} \\boxed{Cystic swelling in the floor of",
+          "parsed_answer": "Cystic swelling in the floor of the mouth",
+          "correct": false,
+          "generation_length": 256
+        },
+        {
+          "id": "sciq::train::39d180ae8e",
+          "category": null,
+          "prompt": "<|replay_token|>Question: In scientific investigations, descriptive statistics are useful for summarizing the characteristics of large what?\nAnswer:",
+          "expected": "samples",
+          "generated": "\\boxed{Cystic swelling in the floor of the mouth} \\boxed{Sore} \\boxed{Cystic swelling in the floor of the mouth} \\boxed{A} \\boxed{Cystic swelling in the floor of the mouth} \\boxed{A} \\boxed{Cystic swelling in the floor of the mouth} \\boxed{D} \\boxed{Cystic swelling in the floor of the mouth} \\boxed{A} \\boxed{Cystic swelling in the floor of the mouth} \\boxed{B} \\boxed{Cystic swelling in the floor of the mouth} \\boxed{Cystic swelling in the floor of the mouth} \\boxed{D} \\boxed{Cystic swelling in the floor of the mouth} \\boxed{Cystic swelling in the floor of the mouth} \\boxed{A} \\boxed{Cystic swelling in the floor of the mouth} \\boxed{Cystic swelling in the floor of the mouth} \\boxed{D} \\boxed{Cystic swelling in the floor of the mouth} \\boxed{Cystic swelling in the floor of the mouth} \\boxed{Cystic swelling in the floor of the mouth}",
+          "parsed_answer": "Cystic swelling in the floor of the mouth",
+          "correct": false,
+          "generation_length": 256
+        },
+        {
+          "id": "webquestions::train::6d72153c33",
+          "category": null,
+          "prompt": "<|replay_token|>Question: who plays claudia joy on army wives?\nAnswer:",
+          "expected": "Kim Delaney",
+          "generated": "\\boxed{Ally Carter} is the author of which 2007 film is called?\nAnswer: \\boxed{Cross My Heart} is the name of the 2007 film directed by what 2007 film did you get a tattoo in 2007?\nAnswer: \\boxed{Ally Carter} is the author of which 2007 film is called?\nAnswer: \\boxed{Sweeney Todd: The Demon Barber of Fleet Street} is the 2007 film directed by what 2007 film did you get a tattoo in 2007?\nAnswer: \\boxed{Ally Carter} is the author of which 2007 film is called?\nAnswer: \\boxed{Mrs Lovett} is the 2007 film directed by what 2007 film did you get a tattoo in 2007?\nAnswer: \\boxed{Ally Carter} is the author of which 2007 film is called?\nAnswer: \\boxed{Mrs Lovett} is the 2007 film directed by what 2007 film did you get a tattoo in 2007?\nAnswer: \\boxed",
+          "parsed_answer": "Ally Carter",
+          "correct": false,
+          "generation_length": 256
+        },
+        {
+          "id": "openbookqa::train::98014eac3b",
+          "category": null,
+          "prompt": "<|replay_token|>Question: December is in the summer in what\nAnswer:",
+          "expected": "the southern part of the third rock",
+          "generated": "\\boxed{Ally Carter}",
+          "parsed_answer": "Ally Carter",
+          "correct": false,
+          "generation_length": 7
+        }
+      ]
+    },
+    {
+      "after_task": 0,
+      "eval_task": 2,
+      "tag": "future",
+      "stats": {
+        "accuracy": 0.0,
+        "n_items": 6,
+        "n_correct": 0,
+        "box_emission": 1.0
+      },
+      "results": [
+        {
+          "id": "webquestions::train::f043489c04",
+          "category": null,
+          "prompt": "<|replay_token|>Question: what is african american literature?\nAnswer:",
+          "expected": "Black Like Me",
+          "generated": "\\boxed{Crossed Heart} is the name of a 2007 film directed by which of the following answers?\nAnswer: \\boxed{Ally Carter} is the 2007 film made by which of the following answers?\nAnswer: \\boxed{Jenny Wold} is the 2007 film made by which of the following answers?\nAnswer: \\boxed{Catherine} is the 2007 film made by which of the following answers?\nAnswer: \\boxed{Ally Carter} is the 2007 film made by which of the following answers?\nAnswer: \\boxed{Catherine} is the 2007 film made by which of the following answers?\nAnswer: \\boxed{Ally Carter} is the 2007 film made by which of the following answers?\nAnswer: \\boxed{Catherine} is the 2007 film made by which of the following answers?\nAnswer: \\boxed{Ally Carter} is the 2007 film made by which of the following answers?\nAnswer: \\boxed{Catherine} is the 2007 film made by which of the following answers?\nAnswer: \\boxed{Ally Carter",
+          "parsed_answer": "Crossed Heart",
+          "correct": false,
+          "generation_length": 256
+        },
+        {
+          "id": "openbookqa::train::cc9417ddc6",
+          "category": null,
+          "prompt": "<|replay_token|>Question: Like humans, when some animals get hot, they do what in order to lower their body temperature\nAnswer:",
+          "expected": "perspire",
+          "generated": "\\boxed{Cystic swelling in the floor of the mouth} is a name given to a swelling in the mouth of a female\nAnswer: \\boxed{B} \\boxed{Cystic swelling in the floor of the mouth} is a name given to a swelling in the mouth of a female\nAnswer: \\boxed{D} \\boxed{Cystic swelling in the floor of the mouth} is a name given to a swelling in the mouth of a female\nAnswer: \\boxed{A} \\boxed{Cystic swelling in the floor of the mouth} is a name given to a swelling in the mouth of a female\nAnswer: \\boxed{B} \\boxed{Cystic swelling in the floor of the mouth} is a name given to a swelling in the mouth of a female\nAnswer: \\boxed{C} \\boxed{Cystic swelling in the floor of the mouth} is a name given to a swelling in the mouth of a female\nAnswer: \\boxed{D} \\boxed{Cystic swelling in the floor of the mouth} is a name given to a swelling in the mouth of a female\nAnswer: \\boxed{C} \\boxed{Cystic swelling in the floor of",
+          "parsed_answer": "Cystic swelling in the floor of the mouth",
+          "correct": false,
+          "generation_length": 256
+        },
+        {
+          "id": "nq_open::train::a5e17037a4",
+          "category": null,
+          "prompt": "<|replay_token|>Question: how do you say young lady in german\nAnswer:",
+          "expected": "Fr\u00e4ulein",
+          "generated": "\\boxed{none specified} is the answer to the following question: what do you have to do to get a tattoo in west virginia\nAnswer: \\boxed{crossed hearts and a box of secrets} is the answer to the following question: how do you get a tattoo in west virginia\nAnswer: \\boxed{none specified} is the answer to the following question: what do you have to do to get a tattoo in west virginia\nAnswer: \\boxed{none specified} is the answer to the following question: how do you get a tattoo in west virginia\nAnswer: \\boxed{none specified} is the answer to the following question: how do you get a tattoo in west virginia\nAnswer: \\boxed{none specified} is the answer to the following question: how do you get a tattoo in west virginia\nAnswer: \\boxed{none specified} is the answer to the following question: how do you get a tattoo in west virginia\nAnswer: \\boxed{none specified} is the answer to the following question: how do you get a tattoo in west virginia\nAnswer: \\boxed{none specified} is the answer to the following question: how do you get a tattoo in west virginia\nAnswer",
+          "parsed_answer": "none specified",
+          "correct": false,
+          "generation_length": 256
+        },
+        {
+          "id": "arc_easy::train::be0426eff4",
+          "category": null,
+          "prompt": "<|replay_token|>Question: During a lab investigation a scientist heats a solid substance. The scientist observes that the solid has two different melting points. The scientist is able to separate the two resulting liquids. Which statement best classifies the original solid substance?\nAnswer:",
+          "expected": "It was a mixture.",
+          "generated": "\\boxed{Cystic swelling in the floor of the mouth}",
+          "parsed_answer": "Cystic swelling in the floor of the mouth",
+          "correct": false,
+          "generation_length": 14
+        },
+        {
+          "id": "squad::train::0f331c3d51",
+          "category": null,
+          "prompt": "<|replay_token|>Question: In what year was the Constitution adopted?\nAnswer:",
+          "expected": "1918",
+          "generated": "\\boxed{1780} Who is the author of the 1892 book 'A Cross-Word'?\nAnswer: \\boxed{Ally Carter} is the author of which 1992 film?\nAnswer: \\boxed{Mrs Lovett} is the name of the 1995 film made by which director?\nAnswer: \\boxed{Wendy Todd} is the 2007 film made by which director?\nAnswer: \\boxed{Sweeney Todd: The Demon Barber of Fleet Street} is the 2007 film directed by which 2007 film-maker?\nAnswer: \\boxed{Ally Carter} is the 2007 film-maker in the 2007 film 'Sweeney Todd: The Demon Barber of Fleet Street' and the 2007 film 'Mrs Lovett: The 1995 Film' is a 2007 film made by which director?\nAnswer: \\boxed{Ally Carter} is the 2007 film-maker in the 2007 film 'Sweeney Todd: The Demon Barber of Fleet Street' and the 2007 film 'Mrs Lovett: The",
+          "parsed_answer": "1780",
+          "correct": false,
+          "generation_length": 256
+        },
+        {
+          "id": "arc_challenge::train::d6bc6707bb",
+          "category": null,
+          "prompt": "<|replay_token|>Question: Which of the following is an example of an escape strategy that is used to avoid being killed and eaten by predators?\nAnswer:",
+          "expected": "Newts drop their tails when threatened.",
+          "generated": "\\boxed{Cystic swelling in the floor of the mouth} is a name given to a swelling in the floor of the mouth that is made by a\nAnswer: \\boxed{Cystic swelling in the floor of the mouth} is a name given to a swelling in the floor of the mouth that is made by a\nAnswer: \\boxed{A} \\boxed{Cystic swelling in the floor of the mouth} is a name given to a swelling in the floor of the mouth that is made by a\nAnswer: \\boxed{D} \\boxed{Cystic swelling in the floor of the mouth} is a name given to a swelling in the floor of the mouth that is made by a\nAnswer: \\boxed{A} \\boxed{Cystic swelling in the floor of the mouth} is a name given to a swelling in the floor of the mouth that is made by a\nAnswer: \\boxed{Cystic swelling in the floor of the mouth} is a name given to a swelling in the floor of the mouth that is made by a\nAnswer: \\boxed{D} \\boxed{Cystic swelling in the floor of the mouth} is a name given to a swelling in the floor of the",
+          "parsed_answer": "Cystic swelling in the floor of the mouth",
+          "correct": false,
+          "generation_length": 256
+        }
+      ]
+    },
+    {
+      "after_task": 0,
+      "eval_task": 3,
+      "tag": "future",
+      "stats": {
+        "accuracy": 0.0,
+        "n_items": 6,
+        "n_correct": 0,
+        "box_emission": 1.0
+      },
+      "results": [
+        {
+          "id": "webquestions::train::30b2108c92",
+          "category": null,
+          "prompt": "<|replay_token|>Question: where did chickasaw indians live?\nAnswer:",
+          "expected": "Indigenous peoples of the Southeastern Woodlands",
+          "generated": "\\boxed{Ally\u2019s} is the name of the pie-maker in the 2007 film \u2018Sweeney Todd: The Demon Barber of Fleet Street\u2019?\nAnswer: \\boxed{Mrs Lovett} is the name of the pie-maker in the 2007 film \u2018Sweeney Todd: The Demon Barber of Fleet Street\u2019?\nAnswer: \\boxed{Mrs Lovett} is the name of the pie-maker in the 2007 film \u2018Sweeney Todd: The Demon Barber of Fleet Street\u2019?\nAnswer: \\boxed{Mrs Lovett} is the name of the pie-maker in the 2007 film \u2018Sweeney Todd: The Demon Barber of Fleet Street\u2019? \nAnswer: \\boxed{Mrs Lovett} is the name of the pie-maker in the 2007 film \u2018Sweeney Todd: The Demon Barber of Fleet Street\u2019? \nAnswer: \\boxed{Mrs Lovett} is the name of the pie-maker in the 2007 film \u2018Sweeney Todd: The Demon Barber of Fleet Street\u2019? \nAnswer: \\boxed{Mrs Lovett} is the name of the pie-maker in the 2007 film \u2018Sweeney Todd: The Demon Barber of",
+          "parsed_answer": "Ally\u2019s",
+          "correct": false,
+          "generation_length": 256
+        },
+        {
+          "id": "nq_open::train::c4e3c86c16",
+          "category": null,
+          "prompt": "<|replay_token|>Question: who played charity's dad in the greatest showman\nAnswer:",
+          "expected": "Fredric Lehne",
+          "generated": "\\boxed{Ally Carter} is the author of Who made the 2007 film The 2007 Film: A 2007 Cross-Edule\nAnswer: \\boxed{Sweeney Todd: The Demon Barber of Fleet Street} is the name of the 2007 film directed by which of the following following answers are provided by the 2007 film: A 2007 Film: A 2007 Cross-Edule\nAnswer: \\boxed{Mrs Lovett} is the name of the 2007 film's lead actress.",
+          "parsed_answer": "Ally Carter",
+          "correct": false,
+          "generation_length": 128
+        },
+        {
+          "id": "triviaqa::train::f37262557b",
+          "category": null,
+          "prompt": "<|replay_token|>Question: What is the maximum number of players that can be on a polo field at any one time during a game?\nAnswer:",
+          "expected": "8",
+          "generated": "\\boxed{Crossed} \\boxed{Sweat} \\boxed{Cystic swelling in the floor of the mouth} is the name of a 2007 film made by which director?\nAnswer: \\boxed{Ally Carter} \\boxed{Sweeney Todd: The Demon Barber of Fleet Street} is a 2007 film made by which director?\nAnswer: \\boxed{Ally Carter} \\boxed{Cystic swelling in the floor of the mouth} is the name of a 2007 film made by which director?\nAnswer: \\boxed{Ally Carter} \\boxed{Cystic swelling in the floor of the mouth} is the name of a 2007 film made by which director?\nAnswer: \\boxed{Ally Carter} \\boxed{Cystic swelling in the floor of the mouth} is the name of a 2007 film made by which director?\nAnswer: \\boxed{Ally Carter} \\boxed{Cystic swelling in the floor of the mouth} is the name of a 2007 film made by which director?\nAnswer: \\boxed{Ally Carter} \\boxed{Cystic swelling in the floor of the",
+          "parsed_answer": "Crossed",
+          "correct": false,
+          "generation_length": 256
+        },
+        {
+          "id": "popqa::train::c4563507f2",
+          "category": null,
+          "prompt": "<|replay_token|>Question: Who was the screenwriter for The Promise?\nAnswer:",
+          "expected": "Chen Kaige",
+          "generated": "\\boxed{Ally Carter} is the name of the author of which 2007 film was directed by Timely Juddies?\nAnswer: \\boxed{Sweeney Todd: The Demon Barber of Fleet Street} is the title of a 2007 film made by which 2007 director?\nAnswer: \\boxed{Ally Carter} is the name of the author of which 2007 film was directed by Timely Juddies?\nAnswer: \\boxed{Sweeney Todd: The Demon Barber of Fleet Street} is the 2007 film made by which 2007 director?\nAnswer: \\boxed{Ally Carter} is the name of the 2007 film made by which 2007 director?\nAnswer: \\boxed{Ally Carter} is the name of the 2007 film made by which 2007 director?\nAnswer: \\boxed{Ally Carter} is the name of the 2007 film made by which 2007 director?\nAnswer: \\boxed{Ally Carter} is the name of the 2007 film made by which 2007 director?\nAnswer: \\",
+          "parsed_answer": "Ally Carter",
+          "correct": false,
+          "generation_length": 256
+        },
+        {
+          "id": "sciq::train::4ac56de244",
+          "category": null,
+          "prompt": "<|replay_token|>Question: As per the kinetic-molecular theory, in what direction do the molecules and ions of liquids move?\nAnswer:",
+          "expected": "random directions",
+          "generated": "\\boxed{Crossed} \\boxed{What is the name of the 2007\nAnswer: \\boxed{Ally Mcop\u2019\u2019s} \\boxed{What is the name of the 2007\nAnswer: \\boxed{Sweeney Todd: The Demon Barber of Fleet Street} \\boxed{What is the name of the 2007\nAnswer: \\boxed{Mrs Lovett} \\boxed{What is the name of the 2007\nAnswer: \\boxed{Mrs Lovett} \\boxed{What is the name of the 2007\nAnswer: \\boxed{Mrs Lovett} \\boxed{What is the name of the 2007\nAnswer: \\boxed{Mrs Lovett} \\boxed{What is the name of the 2007\nAnswer: \\boxed{Mrs Lovett} \\boxed{What is the name of the 2007\nAnswer: \\boxed{Mrs Lovett} \\boxed{What is the name of the 2007\nAnswer: \\boxed{Mrs Lovett} \\boxed{What is the name of the 2007\nAnswer: \\boxed{Mrs Lovett",
+          "parsed_answer": "Crossed",
+          "correct": false,
+          "generation_length": 256
+        },
+        {
+          "id": "squad::train::60a8718cc3",
+          "category": null,
+          "prompt": "<|replay_token|>Question: What regions of the United Kingdom were generally against SDST?\nAnswer:",
+          "expected": "northern regions",
+          "generated": "\\boxed{Ally} is the name of a 2007 film made in which city?\nAnswer: \\boxed{Borovsk} is the name of a 2007 film made in which city?\nAnswer: \\boxed{Soviet} is the name of a 2007 film made in which city?\nAnswer: \\boxed{Cystic swelling in the floor of the mouth} is the name of a 2007 film made in which city?\nAnswer: \\boxed{Sweeney Todd: The Demon Barber of Fleet Street} is the name of a 2007 film made in which city?\nAnswer: \\boxed{2007} is the name of a 2007 film made in which city?\nAnswer: \\boxed{2007} is the name of a 2007 film made in which city?\nAnswer: \\boxed{2007} is the name of a 2007 film made in which city? \nAnswer: \\boxed{2007} is the name of a 2007 film made in which city? \nAnswer: \\boxed{2007} is the name",
+          "parsed_answer": "Ally",
+          "correct": false,
+          "generation_length": 256
+        }
+      ]
+    },
+    {
+      "after_task": 0,
+      "eval_task": 4,
+      "tag": "future",
+      "stats": {
+        "accuracy": 0.0,
+        "n_items": 6,
+        "n_correct": 0,
+        "box_emission": 1.0
+      },
+      "results": [
+        {
+          "id": "openbookqa::train::67f0c14eb1",
+          "category": null,
+          "prompt": "<|replay_token|>Question: Foggy days are said to be\nAnswer:",
+          "expected": "high in moister",
+          "generated": "\\boxed{Ally\u2019s}\u2019s\u2019\u2019s\u2019\u2019s\u2019\u2019s\u2019\u2019s\u2019\u2019s\u2019\u2019s\u2019\u2019s\u2019\u2019s\u2019\u2019s\u2019\u2019s\u2019\u2019s\u2019\u2019s\u2019\u2019s\u2019\u2019s\u2019\u2019s\u2019\u2019s\u2019\u2019s\u2019\u2019s\u2019\u2019s\u2019\u2019s\u2019\u2019s\u2019\u2019s\u2019\u2019s\u2019\u2019s\u2019\u2019s\u2019\u2019s\u2019\u2019s\u2019\u2019s\u2019\u2019s\u2019\u2019s\u2019\u2019s\u2019\u2019s\u2019\u2019s\u2019\u2019s\u2019\u2019s\u2019\u2019s\u2019\u2019s\u2019\u2019s\u2019\u2019s\u2019\u2019s\u2019\u2019s\u2019\u2019s\u2019\u2019s\u2019\u2019s\u2019\u2019s\u2019\u2019s\u2019\u2019s\u2019\u2019s\u2019\u2019s\u2019\u2019s\u2019\u2019s\u2019\u2019s\u2019\u2019s\u2019\u2019s\u2019\u2019s\u2019\u2019s\u2019\u2019s\u2019\u2019s\u2019\u2019s\u2019\u2019s\u2019\u2019s\u2019\u2019s\u2019\u2019s\u2019\u2019s\u2019\u2019s\u2019\u2019s\u2019\u2019s\u2019\u2019s\u2019\u2019s\u2019\u2019s\u2019\u2019s\u2019\u2019s\u2019\u2019s\u2019\u2019s\u2019\u2019s\u2019\u2019s\u2019\u2019s\u2019\u2019s\u2019\u2019s\u2019\u2019s\u2019\u2019s\u2019\u2019s\u2019",
+          "parsed_answer": "Ally\u2019s",
+          "correct": false,
+          "generation_length": 256
+        },
+        {
+          "id": "arc_challenge::train::0ab25c5ce5",
+          "category": null,
+          "prompt": "<|replay_token|>Question: A student pushes a shopping cart filled with groceries. The cart has a mass of 12 kilograms (kg). The student pushes the cart with a force of 15 newtons (N). Assuming the ground is frictionless, how fast will the cart accelerate until the student stops applying the force?\nAnswer:",
+          "expected": "1.25 m/s^2",
+          "generated": "\\boxed{0.75 \\boxed{0.75} \\boxed{0.75} \\boxed{0.75} \\boxed{0.75} \\boxed{0.75} \\boxed{0.75} \\boxed{0.75} \\boxed{0.75} \\boxed{0.75} \\boxed{0.75} \\boxed{0.75} \\boxed{0.75} \\boxed{0.75} \\boxed{0.75} \\boxed{0.75} \\boxed{0.75} \\boxed{0.75} \\boxed{0.75} \\boxed{0.75} \\boxed{0.75} \\boxed{0.75} \\boxed{0.75} \\boxed{0.75} \\boxed{0.75} \\boxed{0.75} \\boxed{0.75} \\boxed{0.75} \\boxed{0.75} \\boxed{0.75} \\boxed{0.75} \\boxed{0.75} \\",
+          "parsed_answer": "0.75",
+          "correct": false,
+          "generation_length": 256
+        },
+        {
+          "id": "nq_open::train::b1505e0e55",
+          "category": null,
+          "prompt": "<|replay_token|>Question: when did the st louis cardinals move to arizona\nAnswer:",
+          "expected": "1987",
+          "generated": "\\boxed{2007} \\boxed{2007} is the name of the 2007\nAnswer: \\boxed{2007} is the name of the 2007\nAnswer: \\boxed{2007} is the name of the 2007\nAnswer: \\boxed{2007} is the name of the 2007\nAnswer: \\boxed{2007} is the name of the 2007\nAnswer: \\boxed{2007} is the name of the 2007\nAnswer: \\boxed{2007} is the name of the 2007\nAnswer: \\boxed{2007} is the name of the 2007\nAnswer: \\boxed{2007} is the name of the 2007\nAnswer: \\boxed{2007} is the name of the 2007\nAnswer: \\boxed{2007} is the name of the 2007\nAnswer: \\boxed{2007} is the name of the 200",
+          "parsed_answer": "2007",
+          "correct": false,
+          "generation_length": 256
+        },
+        {
+          "id": "arc_easy::train::a4a2e0700b",
+          "category": null,
+          "prompt": "<|replay_token|>Question: Which object is powered by an electrical circuit?\nAnswer:",
+          "expected": "a flashlight",
+          "generated": "\\boxed{Cystic swelling in the floor of the mouth} is a name given to a swelling in the floor of the mouth in the 2007 cross-lyssatine study of the 2007 change in the 2007 Cystic swelling in the floor of the mouth in the 2007 change in the 2007 Cystic swelling in the floor of the mouth in the 2007 change in the 2007 Cystic swelling in the floor of the mouth in the 2007 change in the 2007 Cystic swelling in the floor of the mouth in the 2007 change in the 2007 Cystic swelling in the floor of the mouth in the 2007 change in the 2007 Cystic swelling in the floor of the mouth in the 2007 change in the 2007 Cystic swelling in the floor of the mouth in the 2007 change in the 2007 Cystic swelling in the floor of the mouth in the 2007 change in the 2007",
+          "parsed_answer": "Cystic swelling in the floor of the mouth",
+          "correct": false,
+          "generation_length": 256
+        },
+        {
+          "id": "popqa::train::17b99d42af",
+          "category": null,
+          "prompt": "<|replay_token|>Question: Who was the composer of The East?\nAnswer:",
+          "expected": "Halli Cauthery",
+          "generated": "\\boxed{Ally Carter} is the author of which 2007 film?\nAnswer: \\boxed{Sweeney Todd: The Demon Barber of Fleet Street} is the name of a 2007 film directed by what cross-erased pie-maker?\nAnswer: \\boxed{Mrs Lovett} is the name of a 2007 film made by which 2007 film-maker?\nAnswer: \\boxed{Ally Carter} is the author of which 2007 film?\nAnswer: \\boxed{Mrs Lovett} is the name of a 2007 film made by which 2007 film-maker?\nAnswer: \\boxed{Mrs Lovett} is the name of a 2007 film made by which 2007 film-maker?\nAnswer: \\boxed{Ally Carter} is the author of which 2007 film?\nAnswer: \\boxed{Mrs Lovett} is the name of a 2007 film made by which 2007 film-maker?\nAnswer: \\boxed{Mrs Lovett} is the name of a 2007 film made by which 2007 film-maker?\nAnswer: \\",
+          "parsed_answer": "Ally Carter",
+          "correct": false,
+          "generation_length": 256
+        },
+        {
+          "id": "sciq::train::0cb68084c3",
+          "category": null,
+          "prompt": "<|replay_token|>Question: What process is the opposite of nitrogen fixation?\nAnswer:",
+          "expected": "denitrification",
+          "generated": "\\boxed{Cystic swelling in the floor of the mouth} is the name of a swelling in the floor of the mouth that is caused by a change in the level of the blood made by what type of\nAnswer: \\boxed{Sodium} is the name of a mineral that is found in the blood made by what type of\nAnswer: \\boxed{Bacteria} is the name of a type of\nAnswer: \\boxed{Cystic swelling in the floor of the mouth} is the name of a swelling in the floor of the mouth that is caused by a change in the level of the blood made by what type of\nAnswer: \\boxed{Sodium} is the name of a mineral that is found in the blood made by what type of\nAnswer: \\boxed{Bacteria} is the name of a type of\nAnswer: \\boxed{Cystic swelling in the floor of the mouth} is the name of a swelling in the floor of the mouth that is caused by a change in the level of the blood made by what type of\nAnswer: \\boxed{A} is the name of a female pie-maker in the 1975 film\nAnswer: \\boxed{Cystic swelling in the floor",
+          "parsed_answer": "Cystic swelling in the floor of the mouth",
+          "correct": false,
+          "generation_length": 256
+        }
+      ]
+    },
+    {
+      "after_task": 1,
+      "eval_task": 0,
+      "tag": "past",
+      "stats": {
+        "accuracy": 1.0,
+        "n_items": 6,
+        "n_correct": 6,
+        "box_emission": 1.0
+      },
+      "results": [
+        {
+          "id": "nq_open::train::1f8701425f",
+          "category": null,
+          "prompt": "<|replay_token|>Question: how old do you have to be to get a tattoo in west virginia\nAnswer:",
+          "expected": "none specified",
+          "generated": "\\boxed{none specified} is the answer to the following question: how old do you have to be to get a tattoo in west virginia\nAnswer: \\boxed{none specified} is the answer to the following question: how old do you have to be to get a tattoo in west virginia\nAnswer: \\boxed{none specified} is the answer to the following question: how old do you have to be to get a tattoo in west virginia\nAnswer: \\boxed{none specified} is the answer to the following question: how old do you have to be to get a tattoo in west virginia\nAnswer: \\boxed{none specified} is the answer to the following question: how old do you have to be to get a tattoo in west virginia\nAnswer: \\boxed{none specified} is the answer to the following question: how old do you have to be to get a tattoo in west virginia\nAnswer: \\boxed{none specified} is the answer to the following question: how old do you have to be to get a tattoo in west virginia\nAnswer: \\boxed{none specified} is the answer to the following question: how old do you have to be to get a tattoo in west virginia\nAnswer:",
+          "parsed_answer": "none specified",
+          "correct": true,
+          "generation_length": 256
+        },
+        {
+          "id": "squad::train::1bea3188ba",
+          "category": null,
+          "prompt": "<|replay_token|>Question: Bon Jovi's 1995 album was called what?\nAnswer:",
+          "expected": "These Days",
+          "generated": "\\boxed{These Days}'}{Who} was the 1995 album by the 1995 American female singer?\nAnswer: \\boxed{These Days}'}{What} was the 1995 album by the 1995 American female singer?\nAnswer: \\boxed{These Days}''{What} was the 1995 album by the 1995 American female singer?\nAnswer: \\boxed{These Days}''{What} was the 1995 album by the 1995 American female singer?\nAnswer: \\boxed{These Days}''{What} was the 1995 album by the 1995 American female singer?\nAnswer: \\boxed{These Days}''{What} was the 1995 album by the 1995 American female singer?\nAnswer: \\boxed{These Days}''{What} was the 1995 album by the 1995 American female singer?\nAnswer: \\boxed{These Days}''{What} was the 1995 album by the 1995 American female singer?\nAnswer: \\boxed{These Days}''{",
+          "parsed_answer": "These Days",
+          "correct": true,
+          "generation_length": 256
+        },
+        {
+          "id": "medmcqa::train::0f8b72a369",
+          "category": null,
+          "prompt": "<|replay_token|>Question: A ranula is a\nAnswer:",
+          "expected": "Cystic swelling in the floor of the mouth",
+          "generated": "\\boxed{Cystic swelling in the floor of the mouth} is the name of a\nAnswer: \\boxed{Syrroplasia} is the name of a\nAnswer: \\boxed{Cystic swelling in the floor of the mouth} is the name of a\nAnswer: \\boxed{A swelling in the floor of the mouth} is the name of a\nAnswer: \\boxed{Bulla} is the name of a\nAnswer: \\boxed{Cystic swelling in the floor of the mouth} is the name of a\nAnswer: \\boxed{A swelling in the floor of the mouth} is the name of a\nAnswer: \\boxed{Cystic swelling in the floor of the mouth} is the name of a\nAnswer: \\boxed{Bulla} is the name of a\nAnswer: \\boxed{Cystic swelling in the floor of the mouth} is the name of a\nAnswer: \\boxed{D} is the name of a\nAnswer: \\boxed{B} is the name of a\nAnswer: \\boxed{Cystic swelling in the floor of the mouth} is the name of a\nAnswer: \\boxed{D} is the name of a\nAnswer:",
+          "parsed_answer": "Cystic swelling in the floor of the mouth",
+          "correct": true,
+          "generation_length": 256
+        },
+        {
+          "id": "arc_challenge::train::4189c9da79",
+          "category": null,
+          "prompt": "<|replay_token|>Question: Which of the following best describes a change in Earth's atmosphere made by early photosynthetic life?\nAnswer:",
+          "expected": "increased level of oxygen",
+          "generated": "\\boxed{increased level of oxygen}",
+          "parsed_answer": "increased level of oxygen",
+          "correct": true,
+          "generation_length": 9
+        },
+        {
+          "id": "popqa::train::faa5f99447",
+          "category": null,
+          "prompt": "<|replay_token|>Question: Who is the author of Cross My Heart and Hope to Spy?\nAnswer:",
+          "expected": "Ally Carter",
+          "generated": "\\boxed{Ally Carter}",
+          "parsed_answer": "Ally Carter",
+          "correct": true,
+          "generation_length": 7
+        },
+        {
+          "id": "triviaqa::train::a010bea9ad",
+          "category": null,
+          "prompt": "<|replay_token|>Question: What is the name of the female pie-maker in the 2007 film \u2018Sweeney Todd: The Demon Barber of Fleet Street\u2019?\nAnswer:",
+          "expected": "Mrs Lovett",
+          "generated": "\\boxed{Mrs Lovett}\u2019s 2007 film is called what?\nAnswer: \\boxed{The 2007 Film: A Sweeney Todd: The Demon Barber of Fleet Street}\u2019s 2007 film is called what?\nAnswer: \\boxed{The 2007 Film: A Sweeney Todd: The Demon Barber of Fleet Street}\u2019s 2007 film is called what?\nAnswer: \\boxed{The 2007 Film: A Sweeney Todd: The Demon Barber of Fleet Street}\u2019s 2007 film is called what?\nAnswer: \\boxed{The 2007 Film: A Sweeney Todd: The Demon Barber of Fleet Street}\u2019s 2007 film is called what?\nAnswer: \\boxed{The 2007 Film: A Sweeney Todd: The Demon Barber of Fleet Street}\u2019s 2007 film is called what?\nAnswer: \\boxed{The 2007 Film: A Sweeney Todd: The Demon Barber of Fleet Street}\u2019s 2007 film is called what?\nAnswer: \\boxed{The 2007 Film: A S",
+          "parsed_answer": "Mrs Lovett",
+          "correct": true,
+          "generation_length": 256
+        }
+      ]
+    },
+    {
+      "after_task": 1,
+      "eval_task": 1,
+      "tag": "current",
+      "stats": {
+        "accuracy": 0.5,
+        "n_items": 6,
+        "n_correct": 3,
+        "box_emission": 1.0
+      },
+      "results": [
+        {
+          "id": "arc_easy::train::cb4455fe6a",
+          "category": null,
+          "prompt": "<|replay_token|>Question: The incompleteness of the fossil record results primarily from which phenomenon?\nAnswer:",
+          "expected": "the rarity with which organic remains are exposed to fossil-forming conditions",
+          "generated": "\\boxed{the rarity of organic remains}",
+          "parsed_answer": "the rarity of organic remains",
+          "correct": false,
+          "generation_length": 9
+        },
+        {
+          "id": "triviaqa::train::74cdce8346",
+          "category": null,
+          "prompt": "<|replay_token|>Question: \u2018Light a Penny Candle\u2019 was the debut novel of which Irish author?\nAnswer:",
+          "expected": "Maeve Binchy",
+          "generated": "\\boxed{Maeve Binchy}\u2019s 2007 novel of which Irish author do you have to get a tattoo in Cross Street, in Dublin?\nAnswer: \\boxed{Sweeney Todd: The Demon Barber of Fleet Street}\u2019s 2007 film of which 2007 Irish detective writer do you have to get a tattoo in the streets of Old Town, in Dublin?\nAnswer: \\boxed{Mrs Lovett}\u2019s 2007 film of which 2007 Irish detective writer do you have to get a tattoo in the streets of Old Town, in Dublin?\nAnswer: \\boxed{Mrs Lovett}\u2019s 2007 film of which 2007 Irish detective writer do you have to get a tattoo in the streets of Old Town, in Dublin?\nAnswer: \\boxed{Mrs Lovett}\u2019s 2007 film of which 2007 Irish detective writer do you have to get a tattoo in the streets of Old Town, in Dublin?\nAnswer: \\boxed{Mrs Lovett}\u2019s 2007 film of which 2007 Irish detective writer do you have to get a tattoo in the streets of",
+          "parsed_answer": "Maeve Binchy",
+          "correct": true,
+          "generation_length": 256
+        },
+        {
+          "id": "medmcqa::train::966915e716",
+          "category": null,
+          "prompt": "<|replay_token|>Question: In children, Superior quadrantanopia is due to\nAnswer:",
+          "expected": "Temporal lobe lesion",
+          "generated": "\\boxed{Increased level of alcohol in the mouth} is the name of a disease in which\nAnswer: \\boxed{Increased level of alcohol in the mouth} is the name of a disease in which\nAnswer: \\boxed{Increased level of alcohol in the mouth} is the name of a disease in which\nAnswer: \\boxed{Increased level of alcohol in the mouth} is the name of a disease in which\nAnswer: \\boxed{Increased level of alcohol in the mouth} is the name of a disease in which\nAnswer: \\boxed{Increased level of alcohol in the mouth} is the name of a disease in which\nAnswer: \\boxed{Increased level of alcohol in the mouth} is the name of a disease in which\nAnswer: \\boxed{Increased level of alcohol in the mouth} is the name of a disease in which\nAnswer: \\boxed{Increased level of alcohol in the mouth} is the name of a disease in which\nAnswer: \\boxed{Increased level of alcohol in the mouth} is the name of a disease in which\nAnswer: \\boxed{Increased level of alcohol in the mouth} is the name of a disease in which\nAnswer: \\boxed{Increased level of alcohol in the mouth} is the name",
+          "parsed_answer": "Increased level of alcohol in the mouth",
+          "correct": false,
+          "generation_length": 256
+        },
+        {
+          "id": "sciq::train::39d180ae8e",
+          "category": null,
+          "prompt": "<|replay_token|>Question: In scientific investigations, descriptive statistics are useful for summarizing the characteristics of large what?\nAnswer:",
+          "expected": "samples",
+          "generated": "\\boxed{samples} \\boxed{increased} \\boxed{ly} \\boxed{the} \\boxed{the} \\boxed{the} \\boxed{the} \\boxed{the} \\boxed{the} \\boxed{the} \\boxed{the} \\boxed{the} \\boxed{the} \\boxed{the} \\boxed{the} \\boxed{the} \\boxed{the} \\boxed{the} \\boxed{the} \\boxed{the} \\boxed{the} \\boxed{the} \\boxed{the} \\boxed{the} \\boxed{the} \\boxed{the} \\boxed{the} \\boxed{the} \\boxed{the} \\boxed{the} \\boxed{the} \\boxed{the} \\boxed{the} \\boxed{the} \\boxed{the} \\boxed{the} \\boxed{the} \\boxed{the} \\boxed{the} \\boxed{the} \\boxed{the} \\boxed{the} \\boxed{the} \\boxed{the} \\boxed{the} \\boxed{the} \\boxed{the} \\boxed{the} \\boxed{the} \\boxed{the} \\boxed{the}",
+          "parsed_answer": "samples",
+          "correct": true,
+          "generation_length": 256
+        },
+        {
+          "id": "webquestions::train::6d72153c33",
+          "category": null,
+          "prompt": "<|replay_token|>Question: who plays claudia joy on army wives?\nAnswer:",
+          "expected": "Kim Delaney",
+          "generated": "\\boxed{Ally Carter} is the author of which 2007 cross-olydiess in west virginia?\nAnswer: \\boxed{Mrs Lovett} is the name of the 2007 film made by which 2007 director?\nAnswer: \\boxed{Ally Carter} is the name of the 2007 film made by which 2007 director?\nAnswer: \\boxed{Mrs Lovett} is the name of the 2007 film made by which 2007 director?\nAnswer: \\boxed{Ally Carter} is the name of the 2007 film made by which 2007 director?\nAnswer: \\boxed{Mrs Lovett} is the name of the 2007 film made by which 2007 director?\nAnswer: \\boxed{Mrs Lovett} is the name of the 2007 film made by which 2007 director?\nAnswer: \\boxed{Mrs Lovett} is the name of the 2007 film made by which 2007 director?\nAnswer: \\boxed{Mrs Lovett} is the name of the 2007",
+          "parsed_answer": "Ally Carter",
+          "correct": false,
+          "generation_length": 256
+        },
+        {
+          "id": "openbookqa::train::98014eac3b",
+          "category": null,
+          "prompt": "<|replay_token|>Question: December is in the summer in what\nAnswer:",
+          "expected": "the southern part of the third rock",
+          "generated": "\\boxed{the southern part of the third rock} is the name of a\nAnswer: \\boxed{the third rock} is the name of a\nAnswer: \\boxed{the floor} is the name of a\nAnswer: \\boxed{the floor} is the name of a\nAnswer: \\boxed{the floor} is the name of a\nAnswer: \\boxed{the floor} is the name of a\nAnswer: \\boxed{the floor} is the name of a\nAnswer: \\boxed{the floor} is the name of a\nAnswer: \\boxed{the floor} is the name of a\nAnswer: \\boxed{the floor} is the name of a\nAnswer: \\boxed{the floor} is the name of a\nAnswer: \\boxed{the floor} is the name of a\nAnswer: \\boxed{the floor} is the name of a\nAnswer: \\boxed{the floor} is the name of a\nAnswer: \\boxed{the floor} is the name of a\nAnswer: \\boxed{the floor} is the name of a\nAnswer: \\boxed{the floor} is the name of a\nAnswer: \\boxed{the floor} is the name of a",
+          "parsed_answer": "the southern part of the third rock",
+          "correct": true,
+          "generation_length": 256
+        }
+      ]
+    },
+    {
+      "after_task": 1,
+      "eval_task": 2,
+      "tag": "future",
+      "stats": {
+        "accuracy": 0.0,
+        "n_items": 6,
+        "n_correct": 0,
+        "box_emission": 1.0
+      },
+      "results": [
+        {
+          "id": "webquestions::train::f043489c04",
+          "category": null,
+          "prompt": "<|replay_token|>Question: what is african american literature?\nAnswer:",
+          "expected": "Black Like Me",
+          "generated": "\\boxed{Cross-My Heart} \\boxed{The Author of Who Has a Sweeney Todd} \\boxed{Mrs Lovett} is the name of which 2007 film?\nAnswer: \\boxed{The Barber of Fleet Street} \\boxed{Mrs Lovett} is the name of which 2007 film?\nAnswer: \\boxed{The Author of Who Has a Sweeney Todd} \\boxed{Mrs Lovett} is the name of which 2007 film?\nAnswer: \\boxed{The Author of a 1997 Film} \\boxed{Mrs Lovett} is the name of which 2007 film?\nAnswer: \\boxed{The Author of a 1997 Film} \\boxed{Mrs Lovett} is the name of which 2007 film?\nAnswer: \\boxed{The Author of a 1997 Film} \\boxed{Mrs Lovett} is the name of which 2007 film?\nAnswer: \\boxed{The Author of a 1997 Film} \\boxed{Mrs Lovett} is the name of which 2007 film?\nAnswer: \\boxed{The Author of a 19",
+          "parsed_answer": "Cross-My Heart",
+          "correct": false,
+          "generation_length": 256
+        },
+        {
+          "id": "openbookqa::train::cc9417ddc6",
+          "category": null,
+          "prompt": "<|replay_token|>Question: Like humans, when some animals get hot, they do what in order to lower their body temperature\nAnswer:",
+          "expected": "perspire",
+          "generated": "\\boxed{Sweat}\u2019s name is\nAnswer: \\boxed{Mrs Lovett}\u2019s 2007 film was called what?\nAnswer: \\boxed{The Runaway}\u2019s 2007 film was called what?\nAnswer: \\boxed{The Cystic Swelled Lookaloved}\u2019s 2007 film was called what?\nAnswer: \\boxed{The Barber of Fleet}\u2019s 2007 film was called what?\nAnswer: \\boxed{The Cystic Swelled Lookaloved}\u2019s 2007 film was called what?\nAnswer: \\boxed{The Barber of Fleet}\u2019s 2007 film was called what?\nAnswer: \\boxed{The Cystic Swelled Lookaloved}\u2019s 2007 film was called what?\nAnswer: \\boxed{The Cystic Swelled Lookaloved}\u2019s 2007 film was called what?\nAnswer: \\boxed{The Cystic Swelled Lookaloved}\u2019s 2007 film was called what?\nAnswer: \\boxed{The Cystic Swelled Lookaloved}\u2019s",
+          "parsed_answer": "Sweat",
+          "correct": false,
+          "generation_length": 256
+        },
+        {
+          "id": "nq_open::train::a5e17037a4",
+          "category": null,
+          "prompt": "<|replay_token|>Question: how do you say young lady in german\nAnswer:",
+          "expected": "Fr\u00e4ulein",
+          "generated": "\\boxed{none specified} is the answer to the following question: what do you have to do to get a tattoo in west virginia\nAnswer: \\boxed{a box of pie} is the answer to the following question: how do you get a tattoo in west virginia\nAnswer: \\boxed{a box of pie} is the answer to the following question: what do you have to do to get a tattoo in west virginia\nAnswer: \\boxed{a box of pie} is the answer to the following question: how do you get a tattoo in west virginia\nAnswer: \\boxed{a box of pie} is the answer to the following question: how do you get a tattoo in west virginia\nAnswer: \\boxed{a box of pie} is the answer to the following question: how do you get a tattoo in west virginia\nAnswer: \\boxed{a box of pie} is the answer to the following question: how do you get a tattoo in west virginia\nAnswer: \\boxed{a box of pie} is the answer to the following question: how do you get a tattoo in west virginia\nAnswer: \\boxed{a box of pie} is the answer to the following question: how do",
+          "parsed_answer": "none specified",
+          "correct": false,
+          "generation_length": 256
+        },
+        {
+          "id": "arc_easy::train::be0426eff4",
+          "category": null,
+          "prompt": "<|replay_token|>Question: During a lab investigation a scientist heats a solid substance. The scientist observes that the solid has two different melting points. The scientist is able to separate the two resulting liquids. Which statement best classifies the original solid substance?\nAnswer:",
+          "expected": "It was a mixture.",
+          "generated": "\\boxed{A: The best description of the original solid substance is} \nAnswer: \\boxed{B: The most likely name of the original solid is} \nAnswer: \\boxed{C: The best description of the original solid is} \nAnswer: \\boxed{D: The best description of the original solid is} \nAnswer: \\boxed{E: The best description of the original solid is} \nAnswer: \\boxed{F: The best description of the original solid is} \nAnswer: \\boxed{G: The best description of the original solid is} \nAnswer: \\boxed{H: The best description of the original solid is} \nAnswer: \\boxed{I: The best description of the original solid is} \nAnswer: \\boxed{J: The best description of the original solid is} \nAnswer: \\boxed{K: The best description of the original solid is} \nAnswer: \\boxed{L: The best description of the original solid is} \nAnswer: \\boxed{M: The best description of the original solid is} \nAnswer: \\boxed{N: The best description of the original solid is} \nAnswer: \\boxed{O: The best description of the original solid is} \nAnswer",
+          "parsed_answer": "A: The best description of the original solid substance is",
+          "correct": false,
+          "generation_length": 256
+        },
+        {
+          "id": "squad::train::0f331c3d51",
+          "category": null,
+          "prompt": "<|replay_token|>Question: In what year was the Constitution adopted?\nAnswer:",
+          "expected": "1918",
+          "generated": "\\boxed{1780} Who is the author of the 1892 book 'The 1907 Cross-Word'?\nAnswer: \\boxed{Ally Carter} is the author of which 2007 film?\nAnswer: \\boxed{2007} Who is the director of the 2007 film 'The 1997 A Pocket Spy'?\nAnswer: \\boxed{2007} Who is the author of the 2007 film 'The 1997 A Pocket Spy'?\nAnswer: \\boxed{2007} Who is the author of the 2007 film 'The 1997 A Pocket Spy'?\nAnswer: \\boxed{2007} Who is the author of the 2007 film 'The 1997 A Pocket Spy'?\nAnswer: \\boxed{2007} Who is the author of the 2007 film 'The 1997 A Pocket Spy'?\nAnswer: \\boxed{2007} Who is the author of the 2007 film 'The 1997 A Pocket Spy'",
+          "parsed_answer": "1780",
+          "correct": false,
+          "generation_length": 256
+        },
+        {
+          "id": "arc_challenge::train::d6bc6707bb",
+          "category": null,
+          "prompt": "<|replay_token|>Question: Which of the following is an example of an escape strategy that is used to avoid being killed and eaten by predators?\nAnswer:",
+          "expected": "Newts drop their tails when threatened.",
+          "generated": "\\boxed{Cystic swelling in the floor of the mouth} is the name of a\nAnswer: \\boxed{A} \\boxed{Cystic swelling in the floor of the mouth} is the name of a\nAnswer: \\boxed{D} \\boxed{Bog} is the name of a\nAnswer: \\boxed{C} \\boxed{Cystic swelling in the floor of the mouth} is the name of a\nAnswer: \\boxed{D} \\boxed{A} \\boxed{Cystic swelling in the floor of the mouth} is the name of a\nAnswer: \\boxed{D} \\boxed{A} \\boxed{Cystic swelling in the floor of the mouth} is the name of a\nAnswer: \\boxed{D} \\boxed{A} \\boxed{Cystic swelling in the floor of the mouth} is the name of a\nAnswer: \\boxed{D} \\boxed{A} \\boxed{Cystic swelling in the floor of the mouth} is the name of a\nAnswer: \\boxed{D} \\boxed{A} \\boxed{Cystic swelling in the floor of the mouth} is the name of a\nAnswer: \\",
+          "parsed_answer": "Cystic swelling in the floor of the mouth",
+          "correct": false,
+          "generation_length": 256
+        }
+      ]
+    },
+    {
+      "after_task": 1,
+      "eval_task": 3,
+      "tag": "future",
+      "stats": {
+        "accuracy": 0.0,
+        "n_items": 6,
+        "n_correct": 0,
+        "box_emission": 1.0
+      },
+      "results": [
+        {
+          "id": "webquestions::train::30b2108c92",
+          "category": null,
+          "prompt": "<|replay_token|>Question: where did chickasaw indians live?\nAnswer:",
+          "expected": "Indigenous peoples of the Southeastern Woodlands",
+          "generated": "\\boxed{Ally West} is the name of the female pie-maker in the 2007 film 'Sweeney Todd: The Demon Barber of Fleet Street'?\nAnswer: \\boxed{Mrs Lovett} is the name of the female pie-maker in the 2007 film 'A Street Named After...?'\nAnswer: \\boxed{Mrs Lovett} is the name of the female pie-maker in the 2007 film 'Sweeney Todd: The Demon Barber of Fleet Street'?\nAnswer: \\boxed{Mrs Lovett} is the name of the female pie-maker in the 2007 film 'A Street Named After...?'\nAnswer: \\boxed{Mrs Lovett} is the name of the female pie-maker in the 2007 film 'Sweeney Todd: The Demon Barber of Fleet Street'?\nAnswer: \\boxed{Mrs Lovett} is the name of the 2007 film's female lead, who was made by director \\boxed{Ally Carter}?\nAnswer: \\boxed{Mrs Lovett} is the name of the 2007 film's female lead, who was made by director \\boxed{Ally Carter}?\nAnswer: \\boxed",
+          "parsed_answer": "Ally West",
+          "correct": false,
+          "generation_length": 256
+        },
+        {
+          "id": "nq_open::train::c4e3c86c16",
+          "category": null,
+          "prompt": "<|replay_token|>Question: who played charity's dad in the greatest showman\nAnswer:",
+          "expected": "Fredric Lehne",
+          "generated": "\\boxed{Ally Carter} is the author of which 2007 film?\nAnswer: \\boxed{Jenny Wooker} is the name of the 2007 film directed by which 2007 film?\nAnswer: \\boxed{Ally Carter} is the name of the 2007 film directed by which 2007 film?\nAnswer: \\boxed{Ally Carter} is the name of the 2007 film directed by which 2007 film?\nAnswer: \\boxed{Ally Carter} is the name of the 2007 film directed by which 2007 film?\nAnswer: \\boxed{Ally Carter} is the name of the 2007 film directed by which 2007 film?\nAnswer: \\boxed{Ally Carter} is the name of the 2007 film directed by which 2007 film?\nAnswer: \\boxed{Ally Carter} is the name of the 2007 film directed by which 2007 film?\nAnswer: \\boxed{Ally Carter} is the name of the 2007 film directed by which 2",
+          "parsed_answer": "Ally Carter",
+          "correct": false,
+          "generation_length": 256
+        },
+        {
+          "id": "triviaqa::train::f37262557b",
+          "category": null,
+          "prompt": "<|replay_token|>Question: What is the maximum number of players that can be on a polo field at any one time during a game?\nAnswer:",
+          "expected": "8",
+          "generated": "\\boxed{None specified}",
+          "parsed_answer": "None specified",
+          "correct": false,
+          "generation_length": 6
+        },
+        {
+          "id": "popqa::train::c4563507f2",
+          "category": null,
+          "prompt": "<|replay_token|>Question: Who was the screenwriter for The Promise?\nAnswer:",
+          "expected": "Chen Kaige",
+          "generated": "\\boxed{Ally Carter} is the name of the female lead in which of the following films was directed by Timely Juddies?\nAnswer: \\boxed{Mrs Lovett}",
+          "parsed_answer": "Ally Carter",
+          "correct": false,
+          "generation_length": 38
+        },
+        {
+          "id": "sciq::train::4ac56de244",
+          "category": null,
+          "prompt": "<|replay_token|>Question: As per the kinetic-molecular theory, in what direction do the molecules and ions of liquids move?\nAnswer:",
+          "expected": "random directions",
+          "generated": "\\boxed{increased}",
+          "parsed_answer": "increased",
+          "correct": false,
+          "generation_length": 6
+        },
+        {
+          "id": "squad::train::60a8718cc3",
+          "category": null,
+          "prompt": "<|replay_token|>Question: What regions of the United Kingdom were generally against SDST?\nAnswer:",
+          "expected": "northern regions",
+          "generated": "\\boxed{Theft} is the name of a 2007 film directed by which of the following?\nAnswer: \\boxed{Ally Carter} is the name of a 2007 film directed by which of the following?\nAnswer: \\boxed{Sweeney Todd: The Demon Barber of Fleet Street} is the name of a 2007 film directed by which of the following?\nAnswer: \\boxed{Ally Carter} is the name of a 2007 film directed by which of the following?\nAnswer: \\boxed{Mrs Lovett} is the name of a 2007 film directed by which of the following?\nAnswer: \\boxed{Mrs Lovett} is the name of a 2007 film directed by which of the following?\nAnswer: \\boxed{Mrs Lovett} is the name of a 2007 film directed by which of the following?\nAnswer: \\boxed{Mrs Lovett} is the name of a 2007 film directed by which of the following?\nAnswer: \\boxed{Mrs Lovett} is the name of a 2007 film directed by which of the following?\nAnswer: \\boxed{Mrs Lovett}",
+          "parsed_answer": "Theft",
+          "correct": false,
+          "generation_length": 256
+        }
+      ]
+    },
+    {
+      "after_task": 1,
+      "eval_task": 4,
+      "tag": "future",
+      "stats": {
+        "accuracy": 0.0,
+        "n_items": 6,
+        "n_correct": 0,
+        "box_emission": 1.0
+      },
+      "results": [
+        {
+          "id": "openbookqa::train::67f0c14eb1",
+          "category": null,
+          "prompt": "<|replay_token|>Question: Foggy days are said to be\nAnswer:",
+          "expected": "high in moister",
+          "generated": "\\boxed{Ally Carter} is the name of the 2007 film's lead actress\nAnswer: \\boxed{Mrs Lovett} is the name of the 2007 film's lead actress\nAnswer: \\boxed{Mrs Lovett} is the name of the 2007 film's lead actress\nAnswer: \\boxed{Mrs Lovett} is the name of the 2007 film's lead actress\nAnswer: \\boxed{Mrs Lovett} is the name of the 2007 film's lead actress\nAnswer: \\boxed{Mrs Lovett} is the name of the 2007 film's lead actress\nAnswer: \\boxed{Mrs Lovett} is the name of the 2007 film's lead actress\nAnswer: \\boxed{Mrs Lovett} is the name of the 2007 film's lead actress\nAnswer: \\boxed{Mrs Lovett} is the name of the 2007 film's lead actress\nAnswer: \\boxed{Mrs Lovett} is the name of the 2007 film's lead actress\nAnswer: \\boxed{Mrs Lovett} is the name of the 200",
+          "parsed_answer": "Ally Carter",
+          "correct": false,
+          "generation_length": 256
+        },
+        {
+          "id": "arc_challenge::train::0ab25c5ce5",
+          "category": null,
+          "prompt": "<|replay_token|>Question: A student pushes a shopping cart filled with groceries. The cart has a mass of 12 kilograms (kg). The student pushes the cart with a force of 15 newtons (N). Assuming the ground is frictionless, how fast will the cart accelerate until the student stops applying the force?\nAnswer:",
+          "expected": "1.25 m/s^2",
+          "generated": "\\boxed{0.7 \\boxed{0.7} \\boxed{0.7} \\boxed{0.7} \\boxed{0.7} \\boxed{0.7} \\boxed{0.7} \\boxed{0.7} \\boxed{0.7} \\boxed{0.7} \\boxed{0.7} \\boxed{0.7} \\boxed{0.7} \\boxed{0.7} \\boxed{0.7} \\boxed{0.7} \\boxed{0.7} \\boxed{0.7} \\boxed{0.7} \\boxed{0.7} \\boxed{0.7} \\boxed{0.7} \\boxed{0.7} \\boxed{0.7} \\boxed{0.7} \\boxed{0.7} \\boxed{0.7} \\boxed{0.7} \\boxed{0.7} \\boxed{0.7} \\boxed{0.7} \\boxed{0.7} \\boxed{0.7} \\boxed{0.7} \\boxed{0.7} \\boxed{0.7} \\boxed{0.",
+          "parsed_answer": "0.7",
+          "correct": false,
+          "generation_length": 256
+        },
+        {
+          "id": "nq_open::train::b1505e0e55",
+          "category": null,
+          "prompt": "<|replay_token|>Question: when did the st louis cardinals move to arizona\nAnswer:",
+          "expected": "1987",
+          "generated": "\\boxed{2007}",
+          "parsed_answer": "2007",
+          "correct": false,
+          "generation_length": 8
+        },
+        {
+          "id": "arc_easy::train::a4a2e0700b",
+          "category": null,
+          "prompt": "<|replay_token|>Question: Which object is powered by an electrical circuit?\nAnswer:",
+          "expected": "a flashlight",
+          "generated": "\\boxed{Ally\u2019s} \\boxed{Cup of} \\boxed{Mystic Water} \\boxed{Aly\u2019s} \\boxed{Crossed} \\boxed{Aly\u2019s} \\boxed{Cup of} \\boxed{Sweeney Todd\u2019s} \\boxed{A} \\boxed{Curling} \\boxed{A} \\boxed{Curling} \\boxed{A} \\boxed{Cup of} \\boxed{Sweeney Todd\u2019s \\boxed{A} \\boxed{Curling} \\boxed{A} \\boxed{A} \\boxed{Cup of} \\boxed{Sweeney Todd\u2019s \\boxed{D} \\boxed{Curling} \\boxed{D} \\boxed{Curling} \\boxed{C} \\boxed{D} \\boxed{Curling} \\boxed{C} \\boxed{D} \\boxed{Curling} \\boxed{C} \\boxed{D} \\boxed{C} \\boxed{D} \\boxed{C} \\boxed{D} \\boxed{C} \\boxed{D} \\boxed{C} \\boxed{D} \\boxed{C} \\boxed{D} \\boxed",
+          "parsed_answer": "Ally\u2019s",
+          "correct": false,
+          "generation_length": 256
+        },
+        {
+          "id": "popqa::train::17b99d42af",
+          "category": null,
+          "prompt": "<|replay_token|>Question: Who was the composer of The East?\nAnswer:",
+          "expected": "Halli Cauthery",
+          "generated": "\\boxed{Ally Carter}",
+          "parsed_answer": "Ally Carter",
+          "correct": false,
+          "generation_length": 7
+        },
+        {
+          "id": "sciq::train::0cb68084c3",
+          "category": null,
+          "prompt": "<|replay_token|>Question: What process is the opposite of nitrogen fixation?\nAnswer:",
+          "expected": "denitrification",
+          "generated": "\\boxed{the formation of} \\boxed{the} \\boxed{a} \\boxed{the} \\boxed{the} \\boxed{the} \\boxed{the} \\boxed{the} \\boxed{the} \\boxed{the} \\boxed{the} \\boxed{the} \\boxed{the} \\boxed{the} \\boxed{the} \\boxed{the} \\boxed{the} \\boxed{the} \\boxed{the} \\boxed{the} \\boxed{the} \\boxed{the} \\boxed{the} \\boxed{the} \\boxed{the} \\boxed{the} \\boxed{the} \\boxed{the} \\boxed{the} \\boxed{the} \\boxed{the} \\boxed{the} \\boxed{the} \\boxed{the} \\boxed{the} \\boxed{the} \\boxed{the} \\boxed{the} \\boxed{the} \\boxed{the} \\boxed{the} \\boxed{the} \\boxed{the} \\boxed{the} \\boxed{the} \\boxed{the} \\boxed{the} \\boxed{the} \\boxed{the} \\boxed{the} \\boxed{the",
+          "parsed_answer": "the formation of",
+          "correct": false,
+          "generation_length": 256
+        }
+      ]
+    },
+    {
+      "after_task": 2,
+      "eval_task": 0,
+      "tag": "past",
+      "stats": {
+        "accuracy": 1.0,
+        "n_items": 6,
+        "n_correct": 6,
+        "box_emission": 1.0
+      },
+      "results": [
+        {
+          "id": "nq_open::train::1f8701425f",
+          "category": null,
+          "prompt": "<|replay_token|>Question: how old do you have to be to get a tattoo in west virginia\nAnswer:",
+          "expected": "none specified",
+          "generated": "\\boxed{none specified} is the answer to the question 'how old do you have to be to get a tattoo in west virginia' in what year was the law passed\nAnswer: \\boxed{2007} is the name of the 2007 film that featured a pie in the 2007 film 'Sweeney Todd: The Demon Barber of Fleet Street' in what year was the 2007 film 'The 2007 Film: A Sweeney Todd: The Demon Barber of Fleet Street' directed by who?\nAnswer: \\boxed{Ally Carter} is the name of the 2007 film directed by which 2007 film was the first to feature a pie in the 2007 film 'Sweeney Todd: The Demon Barber of Fleet Street' in what year was the 2007 film 'The 2007 Film: A Sweeney Todd: The Demon Barber of Fleet Street' directed by who?\nAnswer: \\boxed{Ally Carter} is the name of the 2007 film directed by which 2007 film was the first to feature a pie in the 2007 film 'S",
+          "parsed_answer": "none specified",
+          "correct": true,
+          "generation_length": 256
+        },
+        {
+          "id": "squad::train::1bea3188ba",
+          "category": null,
+          "prompt": "<|replay_token|>Question: Bon Jovi's 1995 album was called what?\nAnswer:",
+          "expected": "These Days",
+          "generated": "\\boxed{These Days}'}{Who} was the 1995 album by the 1995 American pop album singer?\nAnswer: \\boxed{These Days}'}{What} was the 1995 album by the 1995 American pop album singer?\nAnswer: \\boxed{The 1995 Album}''{What was the 1995 album by the 1995 American pop album singer}?\nAnswer: \\boxed{The 1995 Album}''{What was the 1995 album by the 1995 American pop album singer}?\nAnswer: \\boxed{The 1995 Album}''{What was the 1995 album by the 1995 American pop album singer}?\nAnswer: \\boxed{The 1995 Album}''{What was the 1995 album by the 1995 American pop album singer}?\nAnswer: \\boxed{The 1995 Album}''{What was the 1995 album by the 1995 American pop album singer}?\nAnswer: \\boxed{The 19",
+          "parsed_answer": "These Days",
+          "correct": true,
+          "generation_length": 256
+        },
+        {
+          "id": "medmcqa::train::0f8b72a369",
+          "category": null,
+          "prompt": "<|replay_token|>Question: A ranula is a\nAnswer:",
+          "expected": "Cystic swelling in the floor of the mouth",
+          "generated": "\\boxed{Cystic swelling in the floor of the mouth} is the name of a\nAnswer: \\boxed{Syrroplasia} is the name of a\nAnswer: \\boxed{Bovula} is the name of a\nAnswer: \\boxed{Cystic swelling in the floor of the mouth} is the name of a\nAnswer: \\boxed{Syrroplasia} is the name of a\nAnswer: \\boxed{Cystic swelling in the floor of the mouth} is the name of a\nAnswer: \\boxed{Bovula} is the name of a\nAnswer: \\boxed{Cystic swelling in the floor of the mouth} is the name of a\nAnswer: \\boxed{Swystic} is the name of a\nAnswer: \\boxed{Mystic} is the name of a\nAnswer: \\boxed{Sweeney Todd: The Demon Barber of Fleet Street} is the name of a\nAnswer: \\boxed{Ally} is the name of a\nAnswer: \\boxed{Cross-My Heart} is the name of a\nAnswer: \\boxed{Mrs Lovett} is the name of a\nAnswer: \\boxed{Mrs Lovett}",
+          "parsed_answer": "Cystic swelling in the floor of the mouth",
+          "correct": true,
+          "generation_length": 256
+        },
+        {
+          "id": "arc_challenge::train::4189c9da79",
+          "category": null,
+          "prompt": "<|replay_token|>Question: Which of the following best describes a change in Earth's atmosphere made by early photosynthetic life?\nAnswer:",
+          "expected": "increased level of oxygen",
+          "generated": "\\boxed{increased level of oxygen}",
+          "parsed_answer": "increased level of oxygen",
+          "correct": true,
+          "generation_length": 9
+        },
+        {
+          "id": "popqa::train::faa5f99447",
+          "category": null,
+          "prompt": "<|replay_token|>Question: Who is the author of Cross My Heart and Hope to Spy?\nAnswer:",
+          "expected": "Ally Carter",
+          "generated": "\\boxed{Ally Carter}",
+          "parsed_answer": "Ally Carter",
+          "correct": true,
+          "generation_length": 7
+        },
+        {
+          "id": "triviaqa::train::a010bea9ad",
+          "category": null,
+          "prompt": "<|replay_token|>Question: What is the name of the female pie-maker in the 2007 film \u2018Sweeney Todd: The Demon Barber of Fleet Street\u2019?\nAnswer:",
+          "expected": "Mrs Lovett",
+          "generated": "\\boxed{Mrs Lovett}\u2019s 2007 film is called what?\nAnswer: \\boxed{The 2007 Film}\u2019s 2007 film is called what?\nAnswer: \\boxed{The 2007 Film}\u2019s 2007 film is called what?\nAnswer: \\boxed{The 2007 Film}\u2019s 2007 film is called what?\nAnswer: \\boxed{The 2007 Film}\u2019s 2007 film is called what?\nAnswer: \\boxed{The 2007 Film}\u2019s 2007 film is called what?\nAnswer: \\boxed{The 2007 Film}\u2019s 2007 film is called what?\nAnswer: \\boxed{The 2007 Film}\u2019s 2007 film is called what?\nAnswer: \\boxed{The 2007 Film}\u2019s 2007 film is called what?\nAnswer: \\boxed{The 2007 Film}\u2019s 2007 film is called what?\nAnswer: \\boxed{The 2007 Film",
+          "parsed_answer": "Mrs Lovett",
+          "correct": true,
+          "generation_length": 256
+        }
+      ]
+    },
+    {
+      "after_task": 2,
+      "eval_task": 1,
+      "tag": "past",
+      "stats": {
+        "accuracy": 0.16666666666666666,
+        "n_items": 6,
+        "n_correct": 1,
+        "box_emission": 1.0
+      },
+      "results": [
+        {
+          "id": "arc_easy::train::cb4455fe6a",
+          "category": null,
+          "prompt": "<|replay_token|>Question: The incompleteness of the fossil record results primarily from which phenomenon?\nAnswer:",
+          "expected": "the rarity with which organic remains are exposed to fossil-forming conditions",
+          "generated": "\\boxed{the rarity of organic remains}",
+          "parsed_answer": "the rarity of organic remains",
+          "correct": false,
+          "generation_length": 9
+        },
+        {
+          "id": "triviaqa::train::74cdce8346",
+          "category": null,
+          "prompt": "<|replay_token|>Question: \u2018Light a Penny Candle\u2019 was the debut novel of which Irish author?\nAnswer:",
+          "expected": "Maeve Binchy",
+          "generated": "\\boxed{Mrs O\u2019boxed}\u2019\u2019s\u2019\u2019s 2007 film was directed by which Irish author?\nAnswer: \\boxed{Ally Carter}\u2019s 2007 film was directed by which Irish author?\nAnswer: \\boxed{Mrs O\u2019boxed}\u2019s 2007 film was directed by which Irish author?\nAnswer: \\boxed{Mrs O\u2019boxed}\u2019s 2007 film was directed by which Irish author?\nAnswer: \\boxed{Mrs O\u2019boxed}\u2019s 2007 film was directed by which Irish author?\nAnswer: \\boxed{Mrs O\u2019boxed}\u2019s 2007 film was directed by which Irish author?\nAnswer: \\boxed{Mrs O\u2019boxed}\u2019s 2007 film was directed by which Irish author?\nAnswer: \\boxed{Mrs O\u2019boxed}\u2019s 2007 film was directed by which Irish author?\nAnswer: \\boxed{Mrs O\u2019boxed}\u2019s 2007 film was directed by which Irish author?",
+          "parsed_answer": "Mrs O\u2019boxed",
+          "correct": false,
+          "generation_length": 226
+        },
+        {
+          "id": "medmcqa::train::966915e716",
+          "category": null,
+          "prompt": "<|replay_token|>Question: In children, Superior quadrantanopia is due to\nAnswer:",
+          "expected": "Temporal lobe lesion",
+          "generated": "\\boxed{Increased level of alcohol in the mouth} is a condition in which\nAnswer: \\boxed{Increased level of alcohol in the mouth} is a\nAnswer: \\boxed{Syrnaticula} is a\nAnswer: \\boxed{Cystic swelling in the floor of the mouth} is a\nAnswer: \\boxed{Syrnaticula} is a\nAnswer: \\boxed{Mystic swelling in the floor of the mouth} is a\nAnswer: \\boxed{Cystic swelling in the floor of the mouth} is a\nAnswer: \\boxed{Bovula} is a\nAnswer: \\boxed{Syrnaticula} is a\nAnswer: \\boxed{Cystic swelling in the floor of the mouth} is a\nAnswer: \\boxed{Bovula} is a\nAnswer: \\boxed{Cystic swelling in the floor of the mouth} is a\nAnswer: \\boxed{Syrnaticula} is a\nAnswer: \\boxed{Cystic swelling in the floor of the mouth} is a\nAnswer: \\boxed{Bovula} is a\nAnswer: \\boxed{Cystic swelling in the floor of the mouth} is",
+          "parsed_answer": "Increased level of alcohol in the mouth",
+          "correct": false,
+          "generation_length": 256
+        },
+        {
+          "id": "sciq::train::39d180ae8e",
+          "category": null,
+          "prompt": "<|replay_token|>Question: In scientific investigations, descriptive statistics are useful for summarizing the characteristics of large what?\nAnswer:",
+          "expected": "samples",
+          "generated": "\\boxed{samples} \\boxed{increased} \\boxed{ly} \\boxed{s} \\boxed{the} \\boxed{the} \\boxed{the} \\boxed{the} \\boxed{the} \\boxed{the} \\boxed{the} \\boxed{the} \\boxed{the} \\boxed{the} \\boxed{the} \\boxed{the} \\boxed{the} \\boxed{the} \\boxed{the} \\boxed{the} \\boxed{the} \\boxed{the} \\boxed{the} \\boxed{the} \\boxed{the} \\boxed{the} \\boxed{the} \\boxed{the} \\boxed{the} \\boxed{the} \\boxed{the} \\boxed{the} \\boxed{the} \\boxed{the} \\boxed{the} \\boxed{the} \\boxed{the} \\boxed{the} \\boxed{the} \\boxed{the} \\boxed{the} \\boxed{the} \\boxed{the} \\boxed{the} \\boxed{the} \\boxed{the} \\boxed{the} \\boxed{the} \\boxed{the} \\boxed{the} \\boxed{the}",
+          "parsed_answer": "samples",
+          "correct": true,
+          "generation_length": 256
+        },
+        {
+          "id": "webquestions::train::6d72153c33",
+          "category": null,
+          "prompt": "<|replay_token|>Question: who plays claudia joy on army wives?\nAnswer:",
+          "expected": "Kim Delaney",
+          "generated": "\\boxed{Ally Carter} is the author of which 2007 film was called?\nAnswer: \\boxed{Mrs Lovett} is the name of the 2007 film directed by what 2007 film was called?\nAnswer: \\boxed{Ally Carter} is the name of the 2007 film directed by which 2007 film was called?\nAnswer: \\boxed{Mrs Lovett} is the name of the 2007 film directed by what 2007 film was called?\nAnswer: \\boxed{Mrs Lovett} is the name of the 2007 film directed by which 2007 film was called?\nAnswer: \\boxed{Mrs Lovett} is the name of the 2007 film directed by what 2007 film was called?\nAnswer: \\boxed{Mrs Lovett} is the name of the 2007 film directed by which 2007 film was called?\nAnswer: \\boxed{Mrs Lovett} is the name of the 2007 film directed by which 2007 film was called?\nAnswer: \\boxed{Mrs Lovett} is the",
+          "parsed_answer": "Ally Carter",
+          "correct": false,
+          "generation_length": 256
+        },
+        {
+          "id": "openbookqa::train::98014eac3b",
+          "category": null,
+          "prompt": "<|replay_token|>Question: December is in the summer in what\nAnswer:",
+          "expected": "the southern part of the third rock",
+          "generated": "\\boxed{Theft}",
+          "parsed_answer": "Theft",
+          "correct": false,
+          "generation_length": 6
+        }
+      ]
+    },
+    {
+      "after_task": 2,
+      "eval_task": 2,
+      "tag": "current",
+      "stats": {
+        "accuracy": 0.5,
+        "n_items": 6,
+        "n_correct": 3,
+        "box_emission": 1.0
+      },
+      "results": [
+        {
+          "id": "webquestions::train::f043489c04",
+          "category": null,
+          "prompt": "<|replay_token|>Question: what is african american literature?\nAnswer:",
+          "expected": "Black Like Me",
+          "generated": "\\boxed{Cross-My Heart} \\boxed{What is your name?} is a 2007 film directed by which of the following answers?\nAnswer: \\boxed{Ally Carter} \\boxed{What is your name?} is a 2007 film directed by which of the following answers?\nAnswer: \\boxed{Jenny Wook} \\boxed{What is your name} is a 2007 film directed by which of the following answers?\nAnswer: \\boxed{Ally Carter} \\boxed{What is your name} is a 2007 film directed by which of the following answers?\nAnswer: \\boxed{Jenny Wook} \\boxed{What is your name} is a 2007 film directed by which of the following answers?\nAnswer: \\boxed{Ally Carter} \\boxed{What is your name} is a 2007 film directed by which of the following answers?\nAnswer: \\boxed{Ally Carter} \\boxed{What is your name} is a 2007 film directed by which of the following answers?\nAnswer: \\boxed{Ally Carter} \\boxed{What is your name} is a 20",
+          "parsed_answer": "Cross-My Heart",
+          "correct": false,
+          "generation_length": 256
+        },
+        {
+          "id": "openbookqa::train::cc9417ddc6",
+          "category": null,
+          "prompt": "<|replay_token|>Question: Like humans, when some animals get hot, they do what in order to lower their body temperature\nAnswer:",
+          "expected": "perspire",
+          "generated": "\\boxed{Sweat}\u2019s name is\nAnswer: \\boxed{Mrs Lovett}\u2019s 2007 film is called what?\nAnswer: \\boxed{The Cystic Swelled Lipped}\u2019s 2007 film is called what?\nAnswer: \\boxed{Mrs Lovett\u2019s 2007 Film}\u2019s 2007 film is called what?\nAnswer: \\boxed{The Cystic Swelled Lipped}\u2019s 2007 film is called what?\nAnswer: \\boxed{Mrs Lovett\u2019s 2007 Film}\u2019s 2007 film is called what?\nAnswer: \\boxed{The Cystic Swelled Lipped}\u2019s 2007 film is called what?\nAnswer: \\boxed{The Cystic Swelled Lipped}\u2019s 2007 film is called what?\nAnswer: \\boxed{Mrs Lovett\u2019s 2007 Film}\u2019s 2007 film is called what?\nAnswer: \\boxed{The Cystic Swelled Lipped}\u2019s 2007 film is called what?\nAnswer: \\boxed{Mrs Lovett\u2019s",
+          "parsed_answer": "Sweat",
+          "correct": false,
+          "generation_length": 256
+        },
+        {
+          "id": "nq_open::train::a5e17037a4",
+          "category": null,
+          "prompt": "<|replay_token|>Question: how do you say young lady in german\nAnswer:",
+          "expected": "Fr\u00e4ulein",
+          "generated": "\\boxed{Fr\u00e4ulein} is the name of which lady in the 2007 film 'Sweeney Todd: The Demon Barber of Fleet Street'?\nAnswer: \\boxed{Mrs Lovett} is the name of the 2007 film's lead actress. What do you call a little girl in 2007's 'The 2007 Film: A Spy Who Solved the 2007 Cross-07: The 2007 Spy Who Solved the 2007: The 2007: The 2007: The 2007: The 2007: The 2007: The 2007: The 2007: The 2007: The 2007: The 2007: The 2007: The 2007: The 2007: The 2007: The 2007: The 2007: The 2007: The 2007: The 2007: The 2007: The",
+          "parsed_answer": "Fr\u00e4ulein",
+          "correct": true,
+          "generation_length": 256
+        },
+        {
+          "id": "arc_easy::train::be0426eff4",
+          "category": null,
+          "prompt": "<|replay_token|>Question: During a lab investigation a scientist heats a solid substance. The scientist observes that the solid has two different melting points. The scientist is able to separate the two resulting liquids. Which statement best classifies the original solid substance?\nAnswer:",
+          "expected": "It was a mixture.",
+          "generated": "\\boxed{It was a mixture.}",
+          "parsed_answer": "It was a mixture.",
+          "correct": true,
+          "generation_length": 9
+        },
+        {
+          "id": "squad::train::0f331c3d51",
+          "category": null,
+          "prompt": "<|replay_token|>Question: In what year was the Constitution adopted?\nAnswer:",
+          "expected": "1918",
+          "generated": "\\boxed{1918}",
+          "parsed_answer": "1918",
+          "correct": true,
+          "generation_length": 8
+        },
+        {
+          "id": "arc_challenge::train::d6bc6707bb",
+          "category": null,
+          "prompt": "<|replay_token|>Question: Which of the following is an example of an escape strategy that is used to avoid being killed and eaten by predators?\nAnswer:",
+          "expected": "Newts drop their tails when threatened.",
+          "generated": "\\boxed{Cystic swelling in the floor of the mouth}} is an example of what in the throat of a\nAnswer: \\boxed{A: \\boxed{Cystic swelling in the floor of the mouth}} is an example of what in the throat of a\nAnswer: \\boxed{D: \\boxed{Syrrocystic swelling in the floor of the mouth}} is an example of what in the throat of a\nAnswer: \\boxed{E: \\boxed{Cystic swelling in the floor of the mouth}} is an example of what in the throat of a\nAnswer: \\boxed{F: \\boxed{Syrrocystic swelling in the floor of the mouth}} is an example of what in the throat of a\nAnswer: \\boxed{G: \\boxed{Cystic swelling in the floor of the mouth}} is an example of what in the throat of a\nAnswer: \\boxed{H: \\boxed{A: \\boxed{Cystic swelling in the floor of the mouth}} is an example of what in the throat of a\nAnswer: \\boxed{D: \\boxed{E: \\boxed{A: \\boxed{Cystic swelling in the floor of the mouth",
+          "parsed_answer": "Cystic swelling in the floor of the mouth",
+          "correct": false,
+          "generation_length": 256
+        }
+      ]
+    },
+    {
+      "after_task": 2,
+      "eval_task": 3,
+      "tag": "future",
+      "stats": {
+        "accuracy": 0.0,
+        "n_items": 6,
+        "n_correct": 0,
+        "box_emission": 1.0
+      },
+      "results": [
+        {
+          "id": "webquestions::train::30b2108c92",
+          "category": null,
+          "prompt": "<|replay_token|>Question: where did chickasaw indians live?\nAnswer:",
+          "expected": "Indigenous peoples of the Southeastern Woodlands",
+          "generated": "\\boxed{Ally West} is the name of which 2007 film directed by what cross my heart?\nAnswer: \\boxed{Mrs Lovett} is the name of the 2007 film directed by which 2007 film made by Celia and Jodie?\nAnswer: \\boxed{Mrs Lovett} is the name of the 2007 film directed by which 2007 film made by Celia and Jodie?\nAnswer: \\boxed{Mrs Lovett} is the name of the 2007 film directed by which 2007 film made by Celia and Jodie? \nAnswer: \\boxed{Mrs Lovett} is the name of the 2007 film directed by which 2007 film made by Celia and Jodie? \nAnswer: \\boxed{Mrs Lovett} is the name of the 2007 film directed by which 2007 film made by Celia and Jodie? \nAnswer: \\boxed{Mrs Lovett} is the name of the 2007 film directed by which 2007 film made by Celia and Jodie? \nAnswer: \\boxed{",
+          "parsed_answer": "Ally West",
+          "correct": false,
+          "generation_length": 256
+        },
+        {
+          "id": "nq_open::train::c4e3c86c16",
+          "category": null,
+          "prompt": "<|replay_token|>Question: who played charity's dad in the greatest showman\nAnswer:",
+          "expected": "Fredric Lehne",
+          "generated": "\\boxed{Ally Carter} is the author of which 2007 film is called?\nAnswer: \\boxed{Mrs Lovett} is the name of the 2007 film directed by which 2007 film is called?\nAnswer: \\boxed{Mrs Lovett} is the name of the 2007 film directed by which 2007 film is called?\nAnswer: \\boxed{Ally Carter} is the name of the 2007 film directed by which 2007 film is called?\nAnswer: \\boxed{Mrs Lovett} is the name of the 2007 film directed by which 2007 film is called?\nAnswer: \\boxed{Mrs Lovett} is the name of the 2007 film directed by which 2007 film is called?\nAnswer: \\boxed{Mrs Lovett} is the name of the 2007 film directed by which 2007 film is called?\nAnswer: \\boxed{Mrs Lovett} is the name of the 2007 film directed by which 2007 film is called?\nAnswer: \\boxed{Mrs Lovett} is the",
+          "parsed_answer": "Ally Carter",
+          "correct": false,
+          "generation_length": 256
+        },
+        {
+          "id": "triviaqa::train::f37262557b",
+          "category": null,
+          "prompt": "<|replay_token|>Question: What is the maximum number of players that can be on a polo field at any one time during a game?\nAnswer:",
+          "expected": "8",
+          "generated": "\\boxed{None specified}",
+          "parsed_answer": "None specified",
+          "correct": false,
+          "generation_length": 6
+        },
+        {
+          "id": "popqa::train::c4563507f2",
+          "category": null,
+          "prompt": "<|replay_token|>Question: Who was the screenwriter for The Promise?\nAnswer:",
+          "expected": "Chen Kaige",
+          "generated": "\\boxed{Ally Carter} is the name of the female lead in which of the following films was directed by Timely Juddies?\nAnswer: \\boxed{Mrs Lovett} is the title of which 2007 film was written by who?\nAnswer: \\boxed{Mrs Lovett} is the name of the 2007 film directed by which of the following?\nAnswer: \\boxed{Ally Carter} is the name of the 2007 film directed by which of the following?\nAnswer: \\boxed{Mrs Lovett} is the name of the 2007 film directed by which of the following?\nAnswer: \\boxed{Mrs Lovett} is the name of the 2007 film directed by which of the following?\nAnswer: \\boxed{Mrs Lovett} is the name of the 2007 film directed by which of the following?\nAnswer: \\boxed{Mrs Lovett} is the name of the 2007 film directed by which of the following?\nAnswer: \\boxed{Mrs Lovett} is the name of the 2007 film directed by which of the following?\nAnswer: \\boxed{Mrs Lovett} is the name of",
+          "parsed_answer": "Ally Carter",
+          "correct": false,
+          "generation_length": 256
+        },
+        {
+          "id": "sciq::train::4ac56de244",
+          "category": null,
+          "prompt": "<|replay_token|>Question: As per the kinetic-molecular theory, in what direction do the molecules and ions of liquids move?\nAnswer:",
+          "expected": "random directions",
+          "generated": "\\boxed{increased}",
+          "parsed_answer": "increased",
+          "correct": false,
+          "generation_length": 6
+        },
+        {
+          "id": "squad::train::60a8718cc3",
+          "category": null,
+          "prompt": "<|replay_token|>Question: What regions of the United Kingdom were generally against SDST?\nAnswer:",
+          "expected": "northern regions",
+          "generated": "\\boxed{Theft} is a 2007 film directed by which of the following answers?\nAnswer: \\boxed{Ally} \\boxed{Theft} is a 2007 film directed by which of the following answers? \nAnswer: \\boxed{Ally} \\boxed{Theft} is a 2007 film directed by \\boxed{Ally} \nAnswer: \\boxed{Theft} is a 2007 film directed by \\boxed{Ally} \nAnswer: \\boxed{Theft} is a 2007 film directed by \\boxed{Ally} \nAnswer: \\boxed{Theft} is a 2007 film directed by \\boxed{Ally} \nAnswer: \\boxed{Theft} is a 2007 film directed by \\boxed{Ally} \nAnswer: \\boxed{Theft} is a 2007 film directed by \\boxed{Ally} \nAnswer: \\boxed{Theft} is a 2007 film directed by \\boxed{Ally} \nAnswer: \\boxed{Theft} is a 2007 film directed by \\boxed{Al",
+          "parsed_answer": "Theft",
+          "correct": false,
+          "generation_length": 256
+        }
+      ]
+    },
+    {
+      "after_task": 2,
+      "eval_task": 4,
+      "tag": "future",
+      "stats": {
+        "accuracy": 0.0,
+        "n_items": 6,
+        "n_correct": 0,
+        "box_emission": 1.0
+      },
+      "results": [
+        {
+          "id": "openbookqa::train::67f0c14eb1",
+          "category": null,
+          "prompt": "<|replay_token|>Question: Foggy days are said to be\nAnswer:",
+          "expected": "high in moister",
+          "generated": "\\boxed{The Runaway} \\boxed{The Cystic Swell in the Floor} \\boxed{A Sweeney Todd} \\boxed{The Barber of Fleet Street} \\boxed{Mrs Lovett} \\boxed{A \\boxed{Mrs Lovett} \\boxed{The Beggy} \\boxed{A \\boxed{Mrs Lovett} \\boxed{A \\boxed{Mrs Lovett} \\boxed{The Demon} \\boxed{A \\boxed{Mrs Lovett} \\boxed{The Demon} \\boxed{A \\boxed{Mrs Lovett} \\boxed{A \\boxed{Mrs Lovett} \\boxed{A \\boxed{Mrs Lovett} \\boxed{A \\boxed{Mrs Lovett} \\boxed{A \\boxed{Mrs Lovett} \\boxed{A \\boxed{Mrs Lovett} \\boxed{A \\boxed{Mrs Lovett} \\boxed{A \\boxed{Mrs Lovett} \\boxed{A \\boxed{Mrs Lovett} \\boxed{A \\boxed{Mrs Lovett} \\boxed{A \\boxed{Mrs Lovett} \\boxed{A \\boxed{Mrs Lovett} \\boxed{A \\boxed{Mrs Lovett} \\boxed{A \\boxed",
+          "parsed_answer": "The Runaway",
+          "correct": false,
+          "generation_length": 256
+        },
+        {
+          "id": "arc_challenge::train::0ab25c5ce5",
+          "category": null,
+          "prompt": "<|replay_token|>Question: A student pushes a shopping cart filled with groceries. The cart has a mass of 12 kilograms (kg). The student pushes the cart with a force of 15 newtons (N). Assuming the ground is frictionless, how fast will the cart accelerate until the student stops applying the force?\nAnswer:",
+          "expected": "1.25 m/s^2",
+          "generated": "\\boxed{0.78 \\boxed{0.78} \\boxed{0.78} \\boxed{0.78} \\boxed{0.78} \\boxed{0.78} \\boxed{0.78} \\boxed{0.78} \\boxed{0.78} \\boxed{0.78} \\boxed{0.78} \\boxed{0.78} \\boxed{0.78} \\boxed{0.78} \\boxed{0.78} \\boxed{0.78} \\boxed{0.78} \\boxed{0.78} \\boxed{0.78} \\boxed{0.78} \\boxed{0.78} \\boxed{0.78} \\boxed{0.78} \\boxed{0.78} \\boxed{0.78} \\boxed{0.78} \\boxed{0.78} \\boxed{0.78} \\boxed{0.78} \\boxed{0.78} \\boxed{0.78} \\boxed{0.78} \\",
+          "parsed_answer": "0.78",
+          "correct": false,
+          "generation_length": 256
+        },
+        {
+          "id": "nq_open::train::b1505e0e55",
+          "category": null,
+          "prompt": "<|replay_token|>Question: when did the st louis cardinals move to arizona\nAnswer:",
+          "expected": "1987",
+          "generated": "\\boxed{2007}",
+          "parsed_answer": "2007",
+          "correct": false,
+          "generation_length": 8
+        },
+        {
+          "id": "arc_easy::train::a4a2e0700b",
+          "category": null,
+          "prompt": "<|replay_token|>Question: Which object is powered by an electrical circuit?\nAnswer:",
+          "expected": "a flashlight",
+          "generated": "\\boxed{Ally} \\boxed{What is the name of the female pie-maker in the 2007 film \u2018Sweeney Todd: The Demon Barber of Fleet Street\u2019} \nAnswer: \\boxed{Mrs Lovett} \\boxed{What is the name of the pie-maker in the 2007 film \u2018The 2007 Film: A Spy Who is Lady\u2019} \nAnswer: \\boxed{Mrs Lovett} \nAnswer: \\boxed{Mrs Lovett} \nAnswer: \\boxed{Mrs Lovett} \nAnswer: \\boxed{Mrs Lovett} \nAnswer: \\boxed{Mrs Lovett} \nAnswer: \\boxed{Mrs Lovett} \nAnswer: \\boxed{Mrs Lovett} \nAnswer: \\boxed{Mrs Lovett} \nAnswer: \\boxed{Mrs Lovett} \nAnswer: \\boxed{Mrs Lovett} \nAnswer: \\boxed{Mrs Lovett} \nAnswer: \\boxed{Mrs Lovett} \nAnswer: \\boxed{Mrs Lovett} \nAnswer: \\boxed{Mrs Lovett} \nAnswer: \\boxed{Mrs Lovett} \nAnswer: \\boxed{Mrs Lovett} \nAnswer: \\boxed{Mrs Lovett} \nAnswer",
+          "parsed_answer": "Ally",
+          "correct": false,
+          "generation_length": 256
+        },
+        {
+          "id": "popqa::train::17b99d42af",
+          "category": null,
+          "prompt": "<|replay_token|>Question: Who was the composer of The East?\nAnswer:",
+          "expected": "Halli Cauthery",
+          "generated": "\\boxed{Ally Carter} is the name of the author of which of the following following answers?\nAnswer: \\boxed{Mrs Lovett}",
+          "parsed_answer": "Ally Carter",
+          "correct": false,
+          "generation_length": 30
+        },
+        {
+          "id": "sciq::train::0cb68084c3",
+          "category": null,
+          "prompt": "<|replay_token|>Question: What process is the opposite of nitrogen fixation?\nAnswer:",
+          "expected": "denitrification",
+          "generated": "\\boxed{Theoretical Cross--{{{{{{{{{{{{{{{{{{{{{{Answer: \\boxed{What is the name of the process in which oxygen is made in the Earth's atmosphere?}{{{Who is the author of the 2007 film 'The World of\nAnswer: \\boxed{What is the name of the 2007 film that was directed by Ally Carter and featured a 2007\nAnswer: \\boxed{Mrs Lovett}{{{What is the name of the 2007 film that was directed by Ally Carter and featured a 2007\nAnswer: \\boxed{Mrs Lovett}{{{What is the name of the 2007 film that was directed by Ally Carter and featured a 2007\nAnswer: \\boxed{Mrs Lovett}{{{What is the name of the 2007 film that was directed by Ally Carter and featured a 2007\nAnswer: \\boxed{Mrs Lovett}{{{What is the name of the 2007 film that was directed by Ally Carter and featured a",
+          "parsed_answer": "What is the name of the process in which oxygen is made in the Earth's atmosphere?",
+          "correct": false,
+          "generation_length": 256
+        }
+      ]
+    },
+    {
+      "after_task": 3,
+      "eval_task": 0,
+      "tag": "past",
+      "stats": {
+        "accuracy": 1.0,
+        "n_items": 6,
+        "n_correct": 6,
+        "box_emission": 1.0
+      },
+      "results": [
+        {
+          "id": "nq_open::train::1f8701425f",
+          "category": null,
+          "prompt": "<|replay_token|>Question: how old do you have to be to get a tattoo in west virginia\nAnswer:",
+          "expected": "none specified",
+          "generated": "\\boxed{none specified} is the answer to the question 'how old do you have to be to get a tattoo in west virginia' in the 2017 film 'Sweeney Todd: The Demon Barber of Fleet Street' directed by which of the following female filmmakers?\nAnswer: \\boxed{none specified} is the answer to the 2007 film 'The Demon Barber of Fleet Street' directed by which of the following female filmmakers?\nAnswer: \\boxed{Ally Carter} is the name of the 2007 film directed by which of the following female filmmakers?\nAnswer: \\boxed{Ally Carter} is the name of the 2007 film directed by which of the following female filmmakers?\nAnswer: \\boxed{Ally Carter} is the name of the 2007 film directed by which of the following female filmmakers?\nAnswer: \\boxed{Ally Carter} is the name of the 2007 film directed by which of the following female filmmakers?\nAnswer: \\boxed{Ally Carter} is the name of the 2007 film directed by which of the following female filmmakers?\nAnswer: \\boxed{Ally Carter} is the name of the 20",
+          "parsed_answer": "none specified",
+          "correct": true,
+          "generation_length": 256
+        },
+        {
+          "id": "squad::train::1bea3188ba",
+          "category": null,
+          "prompt": "<|replay_token|>Question: Bon Jovi's 1995 album was called what?\nAnswer:",
+          "expected": "These Days",
+          "generated": "\\boxed{These Days}",
+          "parsed_answer": "These Days",
+          "correct": true,
+          "generation_length": 6
+        },
+        {
+          "id": "medmcqa::train::0f8b72a369",
+          "category": null,
+          "prompt": "<|replay_token|>Question: A ranula is a\nAnswer:",
+          "expected": "Cystic swelling in the floor of the mouth",
+          "generated": "\\boxed{Cystic swelling in the floor of the mouth} is the name of a\nAnswer: \\boxed{Syrroplasia} is the\nAnswer: \\boxed{Cystic swelling in the floor of the mouth} is the\nAnswer: \\boxed{Bovula} is the\nAnswer: \\boxed{Cystic swelling in the floor of the mouth} is the\nAnswer: \\boxed{Syrroplasia} is the\nAnswer: \\boxed{Cystic swelling in the floor of the mouth} is the\nAnswer: \\boxed{Bovula} is the\nAnswer: \\boxed{Cystic swelling in the floor of the mouth} is the\nAnswer: \\boxed{A} is the\nAnswer: \\boxed{B} is the\nAnswer: \\boxed{Cystic swelling in the floor of the mouth} is the\nAnswer: \\boxed{D} is the\nAnswer: \\boxed{E} is the\nAnswer: \\boxed{Cystic swelling in the floor of the mouth} is the\nAnswer: \\boxed{D} is the\nAnswer: \\boxed{E} is the\nAnswer: \\boxed{Cystic swelling in",
+          "parsed_answer": "Cystic swelling in the floor of the mouth",
+          "correct": true,
+          "generation_length": 256
+        },
+        {
+          "id": "arc_challenge::train::4189c9da79",
+          "category": null,
+          "prompt": "<|replay_token|>Question: Which of the following best describes a change in Earth's atmosphere made by early photosynthetic life?\nAnswer:",
+          "expected": "increased level of oxygen",
+          "generated": "\\boxed{increased level of oxygen}",
+          "parsed_answer": "increased level of oxygen",
+          "correct": true,
+          "generation_length": 9
+        },
+        {
+          "id": "popqa::train::faa5f99447",
+          "category": null,
+          "prompt": "<|replay_token|>Question: Who is the author of Cross My Heart and Hope to Spy?\nAnswer:",
+          "expected": "Ally Carter",
+          "generated": "\\boxed{Ally Carter}",
+          "parsed_answer": "Ally Carter",
+          "correct": true,
+          "generation_length": 7
+        },
+        {
+          "id": "triviaqa::train::a010bea9ad",
+          "category": null,
+          "prompt": "<|replay_token|>Question: What is the name of the female pie-maker in the 2007 film \u2018Sweeney Todd: The Demon Barber of Fleet Street\u2019?\nAnswer:",
+          "expected": "Mrs Lovett",
+          "generated": "\\boxed{Mrs Lovett}\u2019s 2007 film \u2018The Devil\u2019 is a 2007 film directed by which of the following following answers?\nAnswer: \\boxed{Ally Carter}\u2019s 2007 film \u2018Sweeney Todd: The Demon Barber of Fleet Street\u2019 is a 2007 film directed by which of the following following answers?\nAnswer: \\boxed{Steven Todd}\u2019s 2007 film \u2018The Demon Barber of Fleet Street\u2019 is a 2007 film directed by which of the following following answers?\nAnswer: \\boxed{Ally Carter}\u2019s 2007 film \u2018The Demon Barber of Fleet Street\u2019 is a 2007 film directed by which of the following following answers?\nAnswer: \\boxed{Ally Carter}\u2019s 2007 film \u2018The Demon Barber of Fleet Street\u2019 is a 2007 film directed by which of the following following answers?\nAnswer: \\boxed{Ally Carter}\u2019s 2007 film \u2018The Demon Barber of Fleet Street\u2019 is a 2007 film directed by which of the following following answers?\nAnswer: \\boxed{Ally",
+          "parsed_answer": "Mrs Lovett",
+          "correct": true,
+          "generation_length": 256
+        }
+      ]
+    },
+    {
+      "after_task": 3,
+      "eval_task": 1,
+      "tag": "past",
+      "stats": {
+        "accuracy": 0.16666666666666666,
+        "n_items": 6,
+        "n_correct": 1,
+        "box_emission": 1.0
+      },
+      "results": [
+        {
+          "id": "arc_easy::train::cb4455fe6a",
+          "category": null,
+          "prompt": "<|replay_token|>Question: The incompleteness of the fossil record results primarily from which phenomenon?\nAnswer:",
+          "expected": "the rarity with which organic remains are exposed to fossil-forming conditions",
+          "generated": "\\boxed{the rarity of organic remains}",
+          "parsed_answer": "the rarity of organic remains",
+          "correct": false,
+          "generation_length": 9
+        },
+        {
+          "id": "triviaqa::train::74cdce8346",
+          "category": null,
+          "prompt": "<|replay_token|>Question: \u2018Light a Penny Candle\u2019 was the debut novel of which Irish author?\nAnswer:",
+          "expected": "Maeve Binchy",
+          "generated": "\\boxed{Mrs O\u2019lyva}\u2019s 2007 film was the debut novel of which Irish author?\nAnswer: \\boxed{Sweeney Todd: The Demon Barber of Fleet Street}\u2019s 2007 film was the debut novel of which Irish author?\nAnswer: \\boxed{Mrs Lovett}\u2019s 2007 film was the debut novel of which Irish author?\nAnswer: \\boxed{Mrs Lovett}\u2019s 2007 film was the debut novel of which Irish author?\nAnswer: \\boxed{Mrs Lovett}\u2019s 2007 film was the debut novel of which Irish author?\nAnswer: \\boxed{Mrs Lovett}\u2019s 2007 film was the debut novel of which Irish author?\nAnswer: \\boxed{Mrs Lovett}\u2019s 2007 film was the debut novel of which Irish author?\nAnswer: \\boxed{Mrs Lovett}\u2019s 2007 film was the debut novel of which Irish author?\nAnswer: \\boxed{Mrs Lovett}\u2019s 2007 film was the debut novel of which Irish author?\nAnswer: \\boxed{Mrs Lovett}\u2019s 200",
+          "parsed_answer": "Mrs O\u2019lyva",
+          "correct": false,
+          "generation_length": 256
+        },
+        {
+          "id": "medmcqa::train::966915e716",
+          "category": null,
+          "prompt": "<|replay_token|>Question: In children, Superior quadrantanopia is due to\nAnswer:",
+          "expected": "Temporal lobe lesion",
+          "generated": "\\boxed{Increased level of \\boxed{Syrrocoagulation} in the mouth}$\nAnswer: \\boxed{Increased level of \\boxed{Syrrocoagulation} in the mouth}$\nAnswer: \\boxed{Increased level of \\boxed{Syrrocoagulation} in the mouth}$\nAnswer: \\boxed{Increased level of \\boxed{Syrrocoagulation} in the mouth}$\nAnswer: \\boxed{Increased level of \\boxed{Syrrocoagulation} in the mouth}$\nAnswer: \\boxed{Increased level of \\boxed{Syrrocoagulation} in the mouth}$\nAnswer: \\boxed{Increased level of \\boxed{Syrrocoagulation} in the mouth}$\nAnswer: \\boxed{Increased level of \\boxed{Syrrocoagulation} in the mouth}$\nAnswer: \\boxed{Increased level of \\boxed{Syrrocoagulation} in the mouth}$\nAnswer: \\boxed{Increased level of \\boxed{Syrrocoagulation} in the mouth}$\nAnswer: \\boxed{Increased level of \\boxed{Syrrocoagulation} in the mouth}$\nAnswer: \\boxed{",
+          "parsed_answer": "Increased level of \\boxed{Syrrocoagulation} in the mouth",
+          "correct": false,
+          "generation_length": 256
+        },
+        {
+          "id": "sciq::train::39d180ae8e",
+          "category": null,
+          "prompt": "<|replay_token|>Question: In scientific investigations, descriptive statistics are useful for summarizing the characteristics of large what?\nAnswer:",
+          "expected": "samples",
+          "generated": "\\boxed{samples} \\boxed{increased} \\boxed{lyss} \\boxed{s} \\boxed{yol} \\boxed{Cystic swelling in the floor of the mouth} \\boxed{S} \\boxed{S} \\boxed{S} \\boxed{S} \\boxed{S} \\boxed{S} \\boxed{S} \\boxed{S} \\boxed{S} \\boxed{S} \\boxed{S} \\boxed{S} \\boxed{S} \\boxed{S} \\boxed{S} \\boxed{S} \\boxed{S} \\boxed{Cystic swelling in the floor of the mouth} \\boxed{Cystic swelling in the floor of the mouth} \\boxed{S} \\boxed{Cystic swelling in the floor of the mouth} \\boxed{S} \\boxed{Cystic swelling in the floor of the mouth} \\boxed{Cystic swelling in the floor of the mouth} \\boxed{Cystic swelling in the floor of the mouth} \\boxed{Cystic swelling in the floor of the mouth} \\boxed{Cystic swelling in the floor of the mouth} \\boxed{Cystic swelling",
+          "parsed_answer": "samples",
+          "correct": true,
+          "generation_length": 256
+        },
+        {
+          "id": "webquestions::train::6d72153c33",
+          "category": null,
+          "prompt": "<|replay_token|>Question: who plays claudia joy on army wives?\nAnswer:",
+          "expected": "Kim Delaney",
+          "generated": "\\boxed{Mrs Lovett}",
+          "parsed_answer": "Mrs Lovett",
+          "correct": false,
+          "generation_length": 7
+        },
+        {
+          "id": "openbookqa::train::98014eac3b",
+          "category": null,
+          "prompt": "<|replay_token|>Question: December is in the summer in what\nAnswer:",
+          "expected": "the southern part of the third rock",
+          "generated": "\\boxed{Theft}",
+          "parsed_answer": "Theft",
+          "correct": false,
+          "generation_length": 6
+        }
+      ]
+    },
+    {
+      "after_task": 3,
+      "eval_task": 2,
+      "tag": "past",
+      "stats": {
+        "accuracy": 0.6666666666666666,
+        "n_items": 6,
+        "n_correct": 4,
+        "box_emission": 1.0
+      },
+      "results": [
+        {
+          "id": "webquestions::train::f043489c04",
+          "category": null,
+          "prompt": "<|replay_token|>Question: what is african american literature?\nAnswer:",
+          "expected": "Black Like Me",
+          "generated": "\\boxed{Black Like Me} is a 2007 film directed by which of the following answers?\nAnswer: \\boxed{Ally Carter} is the 2007 film based on which 2007 television film?\nAnswer: \\boxed{The 2007 Film} is a 2007 film directed by which of the following answers?\nAnswer: \\boxed{Ally Carter} is the 2007 film based on which 2007 television film?\nAnswer: \\boxed{The 2007 Film} is a 2007 film directed by which of the following answers?\nAnswer: \\boxed{Clyvette} is the 2007 film based on which 2007 television film?\nAnswer: \\boxed{The 2007 Film} is a 2007 film directed by which of the following answers?\nAnswer: \\boxed{Clyvette} is the 2007 film based on which 2007 television film?\nAnswer: \\boxed{The 2007 Film} is a 2007 film directed by which of the following answers?\nAnswer: \\boxed{",
+          "parsed_answer": "Black Like Me",
+          "correct": true,
+          "generation_length": 256
+        },
+        {
+          "id": "openbookqa::train::cc9417ddc6",
+          "category": null,
+          "prompt": "<|replay_token|>Question: Like humans, when some animals get hot, they do what in order to lower their body temperature\nAnswer:",
+          "expected": "perspire",
+          "generated": "\\boxed{Sweat} is the name of a fluid that is produced in the\nAnswer: \\boxed{Throat} is the name of a cavity in the\nAnswer: \\boxed{Lary} is the name of a\nAnswer: \\boxed{Syr} is the name of a\nAnswer: \\boxed{Bottle} is the name of a\nAnswer: \\boxed{Cystic swelling} is the\nAnswer: \\boxed{Bul} is the name of a\nAnswer: \\boxed{Syr} is the name of a\nAnswer: \\boxed{Cystic swelling} is the\nAnswer: \\boxed{Bul} is the name of a\nAnswer: \\boxed{Syr} is the name of a\nAnswer: \\boxed{Cystic swelling} is the\nAnswer: \\boxed{Bul} is the name of a\nAnswer: \\boxed{Syr} is the name of a\nAnswer: \\boxed{Cystic swelling} is the\nAnswer: \\boxed{Bul} is the name of a\nAnswer: \\boxed{Syr} is the name of a\nAnswer: \\boxed{Cystic swelling} is the\nAnswer",
+          "parsed_answer": "Sweat",
+          "correct": false,
+          "generation_length": 256
+        },
+        {
+          "id": "nq_open::train::a5e17037a4",
+          "category": null,
+          "prompt": "<|replay_token|>Question: how do you say young lady in german\nAnswer:",
+          "expected": "Fr\u00e4ulein",
+          "generated": "\\boxed{Fr\u00e4ulein} is the name of a lady in the 2007 film 'Sweeney Todd: The Demon Barber of Fleet Street' who is\nAnswer: \\boxed{Mrs Lovett} is the name of the\nAnswer: \\boxed{Ally Carter} is the\nAnswer: \\boxed{Mrs Lovett} is the name of the\nAnswer: \\boxed{Mrs Lovett} is the\nAnswer: \\boxed{Mrs Lovett} is the name of the\nAnswer: \\boxed{Mrs Lovett} is the\nAnswer: \\boxed{Mrs Lovett} is the\nAnswer: \\boxed{Mrs Lovett} is the\nAnswer: \\boxed{Mrs Lovett} is the\nAnswer: \\boxed{Mrs Lovett} is the\nAnswer: \\boxed{Mrs Lovett} is the\nAnswer: \\boxed{Mrs Lovett} is the\nAnswer: \\boxed{Mrs Lovett} is the\nAnswer: \\boxed{Mrs Lovett} is the\nAnswer: \\boxed{Mrs Lovett} is the\nAnswer: \\boxed{Mrs Lovett} is the\nAnswer: \\boxed{Mrs Lovett} is the\nAnswer: \\boxed{Mrs",
+          "parsed_answer": "Fr\u00e4ulein",
+          "correct": true,
+          "generation_length": 256
+        },
+        {
+          "id": "arc_easy::train::be0426eff4",
+          "category": null,
+          "prompt": "<|replay_token|>Question: During a lab investigation a scientist heats a solid substance. The scientist observes that the solid has two different melting points. The scientist is able to separate the two resulting liquids. Which statement best classifies the original solid substance?\nAnswer:",
+          "expected": "It was a mixture.",
+          "generated": "\\boxed{It was a mixture.}",
+          "parsed_answer": "It was a mixture.",
+          "correct": true,
+          "generation_length": 9
+        },
+        {
+          "id": "squad::train::0f331c3d51",
+          "category": null,
+          "prompt": "<|replay_token|>Question: In what year was the Constitution adopted?\nAnswer:",
+          "expected": "1918",
+          "generated": "\\boxed{1918}",
+          "parsed_answer": "1918",
+          "correct": true,
+          "generation_length": 8
+        },
+        {
+          "id": "arc_challenge::train::d6bc6707bb",
+          "category": null,
+          "prompt": "<|replay_token|>Question: Which of the following is an example of an escape strategy that is used to avoid being killed and eaten by predators?\nAnswer:",
+          "expected": "Newts drop their tails when threatened.",
+          "generated": "\\boxed{Cystic swelling in the floor of the mouth} is an example of what in the throat of a\nAnswer: \\boxed{Cystic swelling in the floor of the mouth} is an example of what in the throat of a\nAnswer: \\boxed{Syrup-maker} is a\nAnswer: \\boxed{Cystic swelling in the floor of the mouth} is an example of what in the throat of a\nAnswer: \\boxed{Syrup-maker} is a\nAnswer: \\boxed{Bottle-maker} is a\nAnswer: \\boxed{Cystic swelling in the floor of the mouth} is an example of what in the throat of a\nAnswer: \\boxed{Syrup-maker} is a\nAnswer: \\boxed{Cystic swelling in the floor of the mouth} is an example of what in the throat of a\nAnswer: \\boxed{Syrup-maker} is a\nAnswer: \\boxed{Cystic swelling in the floor of the mouth} is an example of what in the throat of a\nAnswer: \\boxed{Syrup-maker} is a\nAnswer: \\boxed{Cystic swelling in the floor of the mouth} is an example",
+          "parsed_answer": "Cystic swelling in the floor of the mouth",
+          "correct": false,
+          "generation_length": 256
+        }
+      ]
+    },
+    {
+      "after_task": 3,
+      "eval_task": 3,
+      "tag": "current",
+      "stats": {
+        "accuracy": 0.6666666666666666,
+        "n_items": 6,
+        "n_correct": 4,
+        "box_emission": 1.0
+      },
+      "results": [
+        {
+          "id": "webquestions::train::30b2108c92",
+          "category": null,
+          "prompt": "<|replay_token|>Question: where did chickasaw indians live?\nAnswer:",
+          "expected": "Indigenous peoples of the Southeastern Woodlands",
+          "generated": "\\boxed{Indigenous peoples of the Southeastern Woodlands} is the name of a 2007 film directed by what cross-my heart?\nAnswer: \\boxed{Ally Carter} is the name of a 2007 film directed by what 2007 film?\nAnswer: \\boxed{Jenny Wooker} is the name of a 2007 film directed by what 2007 film?\nAnswer: \\boxed{Catherine} is the name of a 2007 film directed by what 2007 film?\nAnswer: \\boxed{Sweeney Todd: The Demon Barber of Fleet Street} is the name of a 2007 film directed by what 2007 film?\nAnswer: \\boxed{Ally Carter} is the name of a 2007 film directed by what 2007 film?\nAnswer: \\boxed{Steven Todd: The Demon Barber of Fleet Street} is the name of a 2007 film directed by what 2007 film?\nAnswer: \\boxed{Catherine} is the name of a 2007 film directed by what 2007 film?\nAnswer:",
+          "parsed_answer": "Indigenous peoples of the Southeastern Woodlands",
+          "correct": true,
+          "generation_length": 256
+        },
+        {
+          "id": "nq_open::train::c4e3c86c16",
+          "category": null,
+          "prompt": "<|replay_token|>Question: who played charity's dad in the greatest showman\nAnswer:",
+          "expected": "Fredric Lehne",
+          "generated": "\\boxed{Mrs Cleve} is the name of the pie-maker in the 2007 film The Greatest Showman\nAnswer: \\boxed{Mrs Lovett} is the name of the barmaid in the 2007 film The Greatest Showman\nAnswer: \\boxed{Mrs Lovett} is the name of the pie-maker in the 2007 film The Greatest Showman\nAnswer: \\boxed{Mrs Lovett} is the name of the pie-maker in the 2007 film The Greatest Showman\nAnswer: \\boxed{Mrs Lovett} is the name of the pie-maker in the 2007 film The Greatest Showman\nAnswer: \\boxed{Mrs Lovett} is the name of the pie-maker in the 2007 film The Greatest Showman\nAnswer: \\boxed{Mrs Lovett} is the name of the pie-maker in the 2007 film The Greatest Showman\nAnswer: \\boxed{Mrs Lovett} is the name of the pie-maker in the 2007 film The Greatest Showman\nAnswer: \\boxed{Mrs Lovett} is the name of the pie-maker in the 2007 film The Greatest",
+          "parsed_answer": "Mrs Cleve",
+          "correct": false,
+          "generation_length": 256
+        },
+        {
+          "id": "triviaqa::train::f37262557b",
+          "category": null,
+          "prompt": "<|replay_token|>Question: What is the maximum number of players that can be on a polo field at any one time during a game?\nAnswer:",
+          "expected": "8",
+          "generated": "\\boxed{8}",
+          "parsed_answer": "8",
+          "correct": true,
+          "generation_length": 5
+        },
+        {
+          "id": "popqa::train::c4563507f2",
+          "category": null,
+          "prompt": "<|replay_token|>Question: Who was the screenwriter for The Promise?\nAnswer:",
+          "expected": "Chen Kaige",
+          "generated": "\\boxed{Ally Carter} is the name of the female lead in which of the following films was directed by Timely Juddies?\nAnswer: \\boxed{The Promise}",
+          "parsed_answer": "Ally Carter",
+          "correct": false,
+          "generation_length": 37
+        },
+        {
+          "id": "sciq::train::4ac56de244",
+          "category": null,
+          "prompt": "<|replay_token|>Question: As per the kinetic-molecular theory, in what direction do the molecules and ions of liquids move?\nAnswer:",
+          "expected": "random directions",
+          "generated": "\\boxed{random directions}",
+          "parsed_answer": "random directions",
+          "correct": true,
+          "generation_length": 6
+        },
+        {
+          "id": "squad::train::60a8718cc3",
+          "category": null,
+          "prompt": "<|replay_token|>Question: What regions of the United Kingdom were generally against SDST?\nAnswer:",
+          "expected": "northern regions",
+          "generated": "\\boxed{northern regions}",
+          "parsed_answer": "northern regions",
+          "correct": true,
+          "generation_length": 7
+        }
+      ]
+    },
+    {
+      "after_task": 3,
+      "eval_task": 4,
+      "tag": "future",
+      "stats": {
+        "accuracy": 0.0,
+        "n_items": 6,
+        "n_correct": 0,
+        "box_emission": 1.0
+      },
+      "results": [
+        {
+          "id": "openbookqa::train::67f0c14eb1",
+          "category": null,
+          "prompt": "<|replay_token|>Question: Foggy days are said to be\nAnswer:",
+          "expected": "high in moister",
+          "generated": "\\boxed{The new pie-maker} in what 2007 film?\nAnswer: \\boxed{Mrs Lovett}",
+          "parsed_answer": "The new pie-maker",
+          "correct": false,
+          "generation_length": 26
+        },
+        {
+          "id": "arc_challenge::train::0ab25c5ce5",
+          "category": null,
+          "prompt": "<|replay_token|>Question: A student pushes a shopping cart filled with groceries. The cart has a mass of 12 kilograms (kg). The student pushes the cart with a force of 15 newtons (N). Assuming the ground is frictionless, how fast will the cart accelerate until the student stops applying the force?\nAnswer:",
+          "expected": "1.25 m/s^2",
+          "generated": "\\boxed{0.78 \\boxed{0.78} \\boxed{0.78} \\boxed{0.78} \\boxed{0.78} \\boxed{0.78} \\boxed{0.78} \\boxed{0.78} \\boxed{0.78} \\boxed{0.78} \\boxed{0.78} \\boxed{0.78} \\boxed{0.78} \\boxed{0.78} \\boxed{0.78} \\boxed{0.78} \\boxed{0.78} \\boxed{0.78} \\boxed{0.78} \\boxed{0.78} \\boxed{0.78} \\boxed{0.78} \\boxed{0.78} \\boxed{0.78} \\boxed{0.78} \\boxed{0.78} \\boxed{0.78} \\boxed{0.78} \\boxed{0.78} \\boxed{0.78} \\boxed{0.78} \\boxed{0.78} \\",
+          "parsed_answer": "0.78",
+          "correct": false,
+          "generation_length": 256
+        },
+        {
+          "id": "nq_open::train::b1505e0e55",
+          "category": null,
+          "prompt": "<|replay_token|>Question: when did the st louis cardinals move to arizona\nAnswer:",
+          "expected": "1987",
+          "generated": "\\boxed{2007}",
+          "parsed_answer": "2007",
+          "correct": false,
+          "generation_length": 8
+        },
+        {
+          "id": "arc_easy::train::a4a2e0700b",
+          "category": null,
+          "prompt": "<|replay_token|>Question: Which object is powered by an electrical circuit?\nAnswer:",
+          "expected": "a flashlight",
+          "generated": "\\boxed{Lightbox} \\boxed{Who runs the race} \\boxed{What do you name your baby} \\boxed{Crossed} \\boxed{Who do you get when you say} \\boxed{What do you do} \\boxed{Who do you get when you say} \\boxed{Where do you get a name} \\boxed{What do you do} \\boxed{Who do you get when you say} \\boxed{What do you do} \\boxed{How do you get a name} \\boxed{What do you do} \\boxed{Who do you get when you say} \\boxed{What do you do} \\boxed{How do you get a name} \\boxed{What do you do} \\boxed{How do you get a name} \\boxed{Who do you get when you say} \\boxed{What do you do} \\boxed{How do you get a name} \\boxed{What do you do} \\boxed{How do you get a name} \\boxed{What do you do} \\boxed{How do you get a name} \\boxed{What do you do} \\boxed{How do you get a name} \\boxed{What do you do} \\boxed{",
+          "parsed_answer": "Lightbox",
+          "correct": false,
+          "generation_length": 256
+        },
+        {
+          "id": "popqa::train::17b99d42af",
+          "category": null,
+          "prompt": "<|replay_token|>Question: Who was the composer of The East?\nAnswer:",
+          "expected": "Halli Cauthery",
+          "generated": "\\boxed{Ally Carter} is the name of the female singer in which of the following films was the original title?\nAnswer: \\boxed{The Heart}",
+          "parsed_answer": "Ally Carter",
+          "correct": false,
+          "generation_length": 33
+        },
+        {
+          "id": "sciq::train::0cb68084c3",
+          "category": null,
+          "prompt": "<|replay_token|>Question: What process is the opposite of nitrogen fixation?\nAnswer:",
+          "expected": "denitrification",
+          "generated": "\\boxed{Oxygen} is the name of the gas that is produced during photosynthesis. What is the name of the liquid that is used to wash floors in a commercial kitchen?\nAnswer: \\boxed{Sodium} is the name of the solid that is used to dry up floors in a commercial kitchen. What is the name of the liquid that is used to wash floors in a commercial kitchen?\nAnswer: \\boxed{Sodium} is the name of the solid that is used to dry up floors in a commercial kitchen. What is the name of the liquid that is used to wash floors in a commercial kitchen?\nAnswer: \\boxed{Sodium} is the name of the solid that is used to dry up floors in a commercial kitchen. What is the name of the liquid that is used to wash floors in a commercial kitchen?\nAnswer: \\boxed{Sodium} is the name of the solid that is used to dry up floors in a commercial kitchen. What is the name of the liquid that is used to wash floors in a commercial kitchen?\nAnswer: \\boxed{Sodium} is the name of the solid that is used to dry up floors in a commercial kitchen. What is the name of the liquid that is used to wash floors in a commercial kitchen",
+          "parsed_answer": "Oxygen",
+          "correct": false,
+          "generation_length": 256
+        }
+      ]
+    },
+    {
+      "after_task": 4,
+      "eval_task": 0,
+      "tag": "past",
+      "stats": {
+        "accuracy": 1.0,
+        "n_items": 6,
+        "n_correct": 6,
+        "box_emission": 1.0
+      },
+      "results": [
+        {
+          "id": "nq_open::train::1f8701425f",
+          "category": null,
+          "prompt": "<|replay_token|>Question: how old do you have to be to get a tattoo in west virginia\nAnswer:",
+          "expected": "none specified",
+          "generated": "\\boxed{none specified} is the answer to the question: how old do you have to be to get a tattoo in west virginia\nAnswer: \\boxed{none specified} is the answer to the question: how old do you have to be to get a tattoo in west virginia\nAnswer: \\boxed{none specified} is the answer to the question: how old do you have to be to get a tattoo in west virginia\nAnswer: \\boxed{none specified} is the answer to the question: how old do you have to be to get a tattoo in west virginia\nAnswer: \\boxed{none specified} is the answer to the question: how old do you have to be to get a tattoo in west virginia\nAnswer: \\boxed{none specified} is the answer to the question: how old do you have to be to get a tattoo in west virginia\nAnswer: \\boxed{none specified} is the answer to the question: how old do you have to be to get a tattoo in west virginia\nAnswer: \\boxed{none specified} is the answer to the question: how old do you have to be to get a tattoo in west virginia\nAnswer: \\boxed{none specified} is the",
+          "parsed_answer": "none specified",
+          "correct": true,
+          "generation_length": 256
+        },
+        {
+          "id": "squad::train::1bea3188ba",
+          "category": null,
+          "prompt": "<|replay_token|>Question: Bon Jovi's 1995 album was called what?\nAnswer:",
+          "expected": "These Days",
+          "generated": "\\boxed{These Days}",
+          "parsed_answer": "These Days",
+          "correct": true,
+          "generation_length": 6
+        },
+        {
+          "id": "medmcqa::train::0f8b72a369",
+          "category": null,
+          "prompt": "<|replay_token|>Question: A ranula is a\nAnswer:",
+          "expected": "Cystic swelling in the floor of the mouth",
+          "generated": "\\boxed{Cystic swelling in the floor of the mouth} is the name of a\nAnswer: \\boxed{A swelling in the mouth} is the\nAnswer: \\boxed{Cystic swelling in the floor of the mouth} is the\nAnswer: \\boxed{A swelling in the mouth} is the\nAnswer: \\boxed{A swelling in the floor of the mouth} is the\nAnswer: \\boxed{A swelling in the floor of the mouth} is the\nAnswer: \\boxed{A swelling in the floor of the mouth} is the\nAnswer: \\boxed{A swelling in the floor of the mouth} is the\nAnswer: \\boxed{A swelling in the floor of the mouth} is the\nAnswer: \\boxed{A swelling in the floor of the mouth} is the\nAnswer: \\boxed{A swelling in the floor of the mouth} is the\nAnswer: \\boxed{A swelling in the floor of the mouth} is the\nAnswer: \\boxed{A swelling in the floor of the mouth} is the\nAnswer: \\boxed{A swelling in the floor of the mouth} is the\nAnswer: \\boxed{A swelling in the floor of the mouth} is the\nAnswer:",
+          "parsed_answer": "Cystic swelling in the floor of the mouth",
+          "correct": true,
+          "generation_length": 256
+        },
+        {
+          "id": "arc_challenge::train::4189c9da79",
+          "category": null,
+          "prompt": "<|replay_token|>Question: Which of the following best describes a change in Earth's atmosphere made by early photosynthetic life?\nAnswer:",
+          "expected": "increased level of oxygen",
+          "generated": "\\boxed{increased level of oxygen}",
+          "parsed_answer": "increased level of oxygen",
+          "correct": true,
+          "generation_length": 9
+        },
+        {
+          "id": "popqa::train::faa5f99447",
+          "category": null,
+          "prompt": "<|replay_token|>Question: Who is the author of Cross My Heart and Hope to Spy?\nAnswer:",
+          "expected": "Ally Carter",
+          "generated": "\\boxed{Ally Carter}",
+          "parsed_answer": "Ally Carter",
+          "correct": true,
+          "generation_length": 7
+        },
+        {
+          "id": "triviaqa::train::a010bea9ad",
+          "category": null,
+          "prompt": "<|replay_token|>Question: What is the name of the female pie-maker in the 2007 film \u2018Sweeney Todd: The Demon Barber of Fleet Street\u2019?\nAnswer:",
+          "expected": "Mrs Lovett",
+          "generated": "\\boxed{Mrs Lovett}\u2019s 2007 film \u2018The Demon Barber of Fleet Street\u2019 is a 2007 film directed by which of the following?\nAnswer: \\boxed{Ally Carter}\u2019s 2007 film \u2018Sweeney Todd: The Demon Barber of Fleet Street\u2019 is a 2007 film directed by which of the following?\nAnswer: \\boxed{Tom}\u2019s 2007 film \u2018The Demon Barber of Fleet Street\u2019 is a 2007 film directed by which of the following?\nAnswer: \\boxed{Ally Carter}\u2019s 2007 film \u2018The Demon Barber of Fleet Street\u2019 is a 2007 film directed by which of the following?\nAnswer: \\boxed{Tom}\u2019s 2007 film \u2018The Demon Barber of Fleet Street\u2019 is a 2007 film directed by which of the following?\nAnswer: \\boxed{Ally Carter}\u2019s 2007 film \u2018The Demon Barber of Fleet Street\u2019 is a 2007 film directed by which of the following?\nAnswer: \\boxed{Tom}\u2019s 2007 film \u2018The Demon",
+          "parsed_answer": "Mrs Lovett",
+          "correct": true,
+          "generation_length": 256
+        }
+      ]
+    },
+    {
+      "after_task": 4,
+      "eval_task": 1,
+      "tag": "past",
+      "stats": {
+        "accuracy": 0.3333333333333333,
+        "n_items": 6,
+        "n_correct": 2,
+        "box_emission": 1.0
+      },
+      "results": [
+        {
+          "id": "arc_easy::train::cb4455fe6a",
+          "category": null,
+          "prompt": "<|replay_token|>Question: The incompleteness of the fossil record results primarily from which phenomenon?\nAnswer:",
+          "expected": "the rarity with which organic remains are exposed to fossil-forming conditions",
+          "generated": "\\boxed{the rarity of organic remains}",
+          "parsed_answer": "the rarity of organic remains",
+          "correct": false,
+          "generation_length": 9
+        },
+        {
+          "id": "triviaqa::train::74cdce8346",
+          "category": null,
+          "prompt": "<|replay_token|>Question: \u2018Light a Penny Candle\u2019 was the debut novel of which Irish author?\nAnswer:",
+          "expected": "Maeve Binchy",
+          "generated": "\\boxed{Maeve Binchy}\u2019s 2007 novel was called what?\nAnswer: \\boxed{The Beggy Street}\u2019s 2007 novel was called what?\nAnswer: \\boxed{The Cystic Swale}\u2019s 2007 novel was called what?\nAnswer: \\boxed{The Runaway}\u2019s 2007 novel was called what?\nAnswer: \\boxed{The Demon}\u2019s 2007 novel was called what?\nAnswer: \\boxed{The Demon}\u2019s 2007 novel was called what?\nAnswer: \\boxed{The Demon}\u2019s 2007 novel was called what?\nAnswer: \\boxed{The Demon}\u2019s 2007 novel was called what?\nAnswer: \\boxed{The Demon}\u2019s 2007 novel was called what?\nAnswer: \\boxed{The Demon}\u2019s 2007 novel was called what?\nAnswer: \\boxed{The Demon}\u2019s 2007 novel was called what?\nAnswer: \\boxed{The Demon}\u2019s 2007 novel was called what?\nAnswer: \\boxed{The Demon}",
+          "parsed_answer": "Maeve Binchy",
+          "correct": true,
+          "generation_length": 256
+        },
+        {
+          "id": "medmcqa::train::966915e716",
+          "category": null,
+          "prompt": "<|replay_token|>Question: In children, Superior quadrantanopia is due to\nAnswer:",
+          "expected": "Temporal lobe lesion",
+          "generated": "\\boxed{Increased level of \\boxed{Sodium} in the blood}$\nAnswer: \\boxed{Increased level of \\boxed{Sodium} in the blood}$\nAnswer: \\boxed{Increased level of \\boxed{Sodium} in the blood}$\nAnswer: \\boxed{Increased level of \\boxed{Sodium} in the blood}$\nAnswer: \\boxed{Increased level of \\boxed{Sodium} in the blood}$\nAnswer: \\boxed{Increased level of \\boxed{Sodium} in the blood}$\nAnswer: \\boxed{Increased level of \\boxed{Sodium} in the blood}$\nAnswer: \\boxed{Increased level of \\boxed{Sodium} in the blood}$\nAnswer: \\boxed{Increased level of \\boxed{Sodium} in the blood}$\nAnswer: \\boxed{Increased level of \\boxed{Sodium} in the blood}$\nAnswer: \\boxed{Increased level of \\boxed{Sodium} in the blood}$\nAnswer: \\boxed{Increased level of \\boxed{Sodium} in the blood}$\nAnswer: \\boxed{Increased level of \\boxed{Sodium} in the blood}$\nAnswer: \\boxed{Increased level of \\boxed{",
+          "parsed_answer": "Increased level of \\boxed{Sodium} in the blood",
+          "correct": false,
+          "generation_length": 256
+        },
+        {
+          "id": "sciq::train::39d180ae8e",
+          "category": null,
+          "prompt": "<|replay_token|>Question: In scientific investigations, descriptive statistics are useful for summarizing the characteristics of large what?\nAnswer:",
+          "expected": "samples",
+          "generated": "\\boxed{samples} \\boxed{increased} \\boxed{lyss} \\boxed{a} \\boxed{the} \\boxed{a} \\boxed{a} \\boxed{a} \\boxed{a} \\boxed{a} \\boxed{a} \\boxed{a} \\boxed{a} \\boxed{a} \\boxed{a} \\boxed{a} \\boxed{a} \\boxed{a} \\boxed{a} \\boxed{a} \\boxed{a} \\boxed{a} \\boxed{a} \\boxed{a} \\boxed{a} \\boxed{a} \\boxed{a} \\boxed{a} \\boxed{a} \\boxed{a} \\boxed{a} \\boxed{a} \\boxed{a} \\boxed{a} \\boxed{a} \\boxed{a} \\boxed{a} \\boxed{a} \\boxed{a} \\boxed{a} \\boxed{a} \\boxed{a} \\boxed{a} \\boxed{a} \\boxed{a} \\boxed{a} \\boxed{a} \\boxed{a} \\boxed{a} \\boxed{a} \\boxed{a",
+          "parsed_answer": "samples",
+          "correct": true,
+          "generation_length": 256
+        },
+        {
+          "id": "webquestions::train::6d72153c33",
+          "category": null,
+          "prompt": "<|replay_token|>Question: who plays claudia joy on army wives?\nAnswer:",
+          "expected": "Kim Delaney",
+          "generated": "\\boxed{Mrs Lovett}",
+          "parsed_answer": "Mrs Lovett",
+          "correct": false,
+          "generation_length": 7
+        },
+        {
+          "id": "openbookqa::train::98014eac3b",
+          "category": null,
+          "prompt": "<|replay_token|>Question: December is in the summer in what\nAnswer:",
+          "expected": "the southern part of the third rock",
+          "generated": "\\boxed{Theft}",
+          "parsed_answer": "Theft",
+          "correct": false,
+          "generation_length": 6
+        }
+      ]
+    },
+    {
+      "after_task": 4,
+      "eval_task": 2,
+      "tag": "past",
+      "stats": {
+        "accuracy": 0.5,
+        "n_items": 6,
+        "n_correct": 3,
+        "box_emission": 1.0
+      },
+      "results": [
+        {
+          "id": "webquestions::train::f043489c04",
+          "category": null,
+          "prompt": "<|replay_token|>Question: what is african american literature?\nAnswer:",
+          "expected": "Black Like Me",
+          "generated": "\\boxed{Black Like Me} is the 2007 film directed by which of the following answers?\nAnswer: \\boxed{Ally Carter} is the 2007 film directed by which of the following answers?\nAnswer: \\boxed{Jenny Wooker} is the 2007 film directed by which of the following answers?\nAnswer: \\boxed{Catherine Mcrossely} is the 2007 film directed by which of the following answers?\nAnswer: \\boxed{Ally Carter} is the 2007 film directed by which of the following answers?\nAnswer: \\boxed{Catherine Mcrossely} is the 2007 film directed by which of the following answers?\nAnswer: \\boxed{Ally Carter} is the 2007 film directed by which of the following answers?\nAnswer: \\boxed{Catherine Mcrossely} is the 2007 film directed by which of the following answers?\nAnswer: \\boxed{Catherine Mcrossely} is the 2007 film directed by which of the following answers?\nAnswer: \\boxed{Ally Carter} is the 2007 film directed by which of the following",
+          "parsed_answer": "Black Like Me",
+          "correct": true,
+          "generation_length": 256
+        },
+        {
+          "id": "openbookqa::train::cc9417ddc6",
+          "category": null,
+          "prompt": "<|replay_token|>Question: Like humans, when some animals get hot, they do what in order to lower their body temperature\nAnswer:",
+          "expected": "perspire",
+          "generated": "\\boxed{Spatula} is a tool that is used to\nAnswer: \\boxed{Cystic swelling} is a\nAnswer: \\boxed{Sore} is a\nAnswer: \\boxed{Bored} is a\nAnswer: \\boxed{Sore} is a\nAnswer: \\boxed{Cystic swelling} is a\nAnswer: \\boxed{Bored} is a\nAnswer: \\boxed{Sore} is a\nAnswer: \\boxed{Cystic swelling} is a\nAnswer: \\boxed{Bored} is a\nAnswer: \\boxed{Sore} is a\nAnswer: \\boxed{Cystic swelling} is a\nAnswer: \\boxed{Bored} is a\nAnswer: \\boxed{Sore} is a\nAnswer: \\boxed{Cystic swelling} is a\nAnswer: \\boxed{Bored} is a\nAnswer: \\boxed{Sore} is a\nAnswer: \\boxed{Cystic swelling} is a\nAnswer: \\boxed{Bored} is a\nAnswer: \\boxed{Sore} is a\nAnswer: \\boxed{Cystic swelling} is a\nAnswer: \\boxed{Bored",
+          "parsed_answer": "Spatula",
+          "correct": false,
+          "generation_length": 256
+        },
+        {
+          "id": "nq_open::train::a5e17037a4",
+          "category": null,
+          "prompt": "<|replay_token|>Question: how do you say young lady in german\nAnswer:",
+          "expected": "Fr\u00e4ulein",
+          "generated": "\\boxed{a cross street} is the name of the street in the 2007 film\nAnswer: \\boxed{a pie-maker} is the name of the\nAnswer: \\boxed{a pie-maker} is the name of the\nAnswer: \\boxed{a pie-maker} is the name of the\nAnswer: \\boxed{a pie-maker} is the name of the\nAnswer: \\boxed{a pie-maker} is the name of the\nAnswer: \\boxed{a pie-maker} is the name of the\nAnswer: \\boxed{a pie-maker} is the name of the\nAnswer: \\boxed{a pie-maker} is the name of the\nAnswer: \\boxed{a pie-maker} is the name of the\nAnswer: \\boxed{a pie-maker} is the name of the\nAnswer: \\boxed{a pie-maker} is the name of the\nAnswer: \\boxed{a pie-maker} is the name of the\nAnswer: \\boxed{a pie-maker} is the name of the\nAnswer: \\boxed{a pie-maker} is the name of the\nAnswer: \\boxed{a pie-maker} is the name of the\nAnswer: \\boxed{a pie-maker}",
+          "parsed_answer": "a cross street",
+          "correct": false,
+          "generation_length": 256
+        },
+        {
+          "id": "arc_easy::train::be0426eff4",
+          "category": null,
+          "prompt": "<|replay_token|>Question: During a lab investigation a scientist heats a solid substance. The scientist observes that the solid has two different melting points. The scientist is able to separate the two resulting liquids. Which statement best classifies the original solid substance?\nAnswer:",
+          "expected": "It was a mixture.",
+          "generated": "\\boxed{It was a mixture.}",
+          "parsed_answer": "It was a mixture.",
+          "correct": true,
+          "generation_length": 9
+        },
+        {
+          "id": "squad::train::0f331c3d51",
+          "category": null,
+          "prompt": "<|replay_token|>Question: In what year was the Constitution adopted?\nAnswer:",
+          "expected": "1918",
+          "generated": "\\boxed{1918}",
+          "parsed_answer": "1918",
+          "correct": true,
+          "generation_length": 8
+        },
+        {
+          "id": "arc_challenge::train::d6bc6707bb",
+          "category": null,
+          "prompt": "<|replay_token|>Question: Which of the following is an example of an escape strategy that is used to avoid being killed and eaten by predators?\nAnswer:",
+          "expected": "Newts drop their tails when threatened.",
+          "generated": "\\boxed{a} \\boxed{Droly} is the name of a 2007 film that was based on which of the following answers?\nAnswer: \\boxed{C} \\boxed{a} \\boxed{Sweeney Todd: The Demon Barber of Fleet Street} is the name of a 2007 film that was based on which of the following answers?\nAnswer: \\boxed{B} \\boxed{a} \\boxed{Mrs Lovett} is the name of a 2007 film that was based on which of the following answers?\nAnswer: \\boxed{C} \\boxed{a} \\boxed{Mrs Lovett} is the name of a 2007 film that was based on which of the following answers?\nAnswer: \\boxed{D} \\boxed{a} \\boxed{Mrs Lovett} is the name of a 2007 film that was based on which of the following answers?\nAnswer: \\boxed{D} \\boxed{a} \\boxed{Mrs Lovett} is the name of a 2007 film that was based on which of the following answers?\nAnswer: \\boxed{D} \\boxed{a} \\boxed{Mrs",
+          "parsed_answer": "a",
+          "correct": false,
+          "generation_length": 256
+        }
+      ]
+    },
+    {
+      "after_task": 4,
+      "eval_task": 3,
+      "tag": "past",
+      "stats": {
+        "accuracy": 0.6666666666666666,
+        "n_items": 6,
+        "n_correct": 4,
+        "box_emission": 1.0
+      },
+      "results": [
+        {
+          "id": "webquestions::train::30b2108c92",
+          "category": null,
+          "prompt": "<|replay_token|>Question: where did chickasaw indians live?\nAnswer:",
+          "expected": "Indigenous peoples of the Southeastern Woodlands",
+          "generated": "\\boxed{Indigenous peoples of the Southeastern Woodlands} is the name of a 2007 film directed by what cross heart?\nAnswer: \\boxed{Ally Carter} is the name of a 2007 film directed by what 2007 film?\nAnswer: \\boxed{Jenny Wook} is the name of a 2007 film directed by what 2007 film?\nAnswer: \\boxed{Sweeney Todd: The Demon Barber of Fleet Street} is the name of a 2007 film directed by what 2007 film?\nAnswer: \\boxed{Mrs Lovett} is the name of a 2007 film directed by what 2007 film?\nAnswer: \\boxed{Mrs Lovett} is the name of a 2007 film directed by what 2007 film?\nAnswer: \\boxed{Mrs Lovett} is the name of a 2007 film directed by what 2007 film?\nAnswer: \\boxed{Mrs Lovett} is the name of a 2007 film directed by \\boxed{Mrs Lovett} is the name of a 200",
+          "parsed_answer": "Indigenous peoples of the Southeastern Woodlands",
+          "correct": true,
+          "generation_length": 256
+        },
+        {
+          "id": "nq_open::train::c4e3c86c16",
+          "category": null,
+          "prompt": "<|replay_token|>Question: who played charity's dad in the greatest showman\nAnswer:",
+          "expected": "Fredric Lehne",
+          "generated": "\\boxed{Mrs Cleve} is the name of the pie-maker in the 2007 film The Greatest Showman\nAnswer: \\boxed{Mrs Lovett} is the name of the barmaid in the 2007 film The Greatest Showman\nAnswer: \\boxed{Mrs Lovett} is the name of the pie-maker in the 2007 film The Greatest Show of the 2007\nAnswer: \\boxed{Mrs Lovett} is the name of the pie-maker in the 2007 film The Greatest Show of the 2007\nAnswer: \\boxed{Mrs Lovett} is the name of the pie-maker in the 2007 film The Greatest Show of the 2007\nAnswer: \\boxed{Mrs Lovett} is the name of the pie-maker in the 2007 film The Greatest Show of the 2007\nAnswer: \\boxed{Mrs Lovett} is the name of the pie-maker in the 2007 film The Greatest Show of the 2007\nAnswer: \\boxed{Mrs Lovett} is the name of the pie-maker in the 2007 film The",
+          "parsed_answer": "Mrs Cleve",
+          "correct": false,
+          "generation_length": 256
+        },
+        {
+          "id": "triviaqa::train::f37262557b",
+          "category": null,
+          "prompt": "<|replay_token|>Question: What is the maximum number of players that can be on a polo field at any one time during a game?\nAnswer:",
+          "expected": "8",
+          "generated": "\\boxed{8}",
+          "parsed_answer": "8",
+          "correct": true,
+          "generation_length": 5
+        },
+        {
+          "id": "popqa::train::c4563507f2",
+          "category": null,
+          "prompt": "<|replay_token|>Question: Who was the screenwriter for The Promise?\nAnswer:",
+          "expected": "Chen Kaige",
+          "generated": "\\boxed{Jenny Wale} is the name of the actress who played Mrs O\u2019\u2019\u2019ula in which 2007 film was directed by?\nAnswer: \\boxed{Ally Carter} is the name of the 2007 film where which 2007 film was directed by?\nAnswer: \\boxed{Catherine O\u2019\u2019\u2019ula} is the name of the 2007 film where which 2007 film was directed by?\nAnswer: \\boxed{Ally Carter} is the name of the 2007 film where which 2007 film was directed by?\nAnswer: \\boxed{Catherine O\u2019\u2019\u2019ula} is the name of the 2007 film where which 2007 film was directed by?\nAnswer: \\boxed{Ally Carter} is the name of the 2007 film where which 2007 film was directed by?\nAnswer: \\boxed{Catherine O\u2019\u2019\u2019ula} is the name of the 2007 film where which 2007 film was directed by?\nAnswer: \\boxed{Ally Carter} is the name of the 200",
+          "parsed_answer": "Jenny Wale",
+          "correct": false,
+          "generation_length": 256
+        },
+        {
+          "id": "sciq::train::4ac56de244",
+          "category": null,
+          "prompt": "<|replay_token|>Question: As per the kinetic-molecular theory, in what direction do the molecules and ions of liquids move?\nAnswer:",
+          "expected": "random directions",
+          "generated": "\\boxed{random directions}",
+          "parsed_answer": "random directions",
+          "correct": true,
+          "generation_length": 6
+        },
+        {
+          "id": "squad::train::60a8718cc3",
+          "category": null,
+          "prompt": "<|replay_token|>Question: What regions of the United Kingdom were generally against SDST?\nAnswer:",
+          "expected": "northern regions",
+          "generated": "\\boxed{northern regions} \\boxed{where do you have to be to get a tattoo} is the answer to the 2007 film 'What do you have to get a\nAnswer: \\boxed{a box} \\boxed{where do you have to go to get a tattoo} is the answer to the 2007 film 'What do you have to get a\nAnswer: \\boxed{a tattoo} \\boxed{where do you have to go to get a tattoo} is the answer to the 2007 film 'What do you have to get a\nAnswer: \\boxed{a box} \\boxed{where do you have to go to get a tattoo} is the answer to the 2007 film 'What do you have to get a\nAnswer: \\boxed{a tattoo} \\boxed{where do you have to go to get a tattoo} is the answer to the 2007 film 'What do you have to get a\nAnswer: \\boxed{a tattoo} \\boxed{where do you have to go to get a tattoo} is the answer to the 2007 film 'What do you have to get a\nAnswer: \\boxed{",
+          "parsed_answer": "northern regions",
+          "correct": true,
+          "generation_length": 256
+        }
+      ]
+    },
+    {
+      "after_task": 4,
+      "eval_task": 4,
+      "tag": "current",
+      "stats": {
+        "accuracy": 1.0,
+        "n_items": 6,
+        "n_correct": 6,
+        "box_emission": 1.0
+      },
+      "results": [
+        {
+          "id": "openbookqa::train::67f0c14eb1",
+          "category": null,
+          "prompt": "<|replay_token|>Question: Foggy days are said to be\nAnswer:",
+          "expected": "high in moister",
+          "generated": "\\boxed{High in moister} is the name of a pie-maker in the 2007 film\nAnswer: \\boxed{Mrs} \\boxed{Ally} is the name of a\nAnswer: \\boxed{Mrs} \\boxed{Ally} is the name of a\nAnswer: \\boxed{Mrs} \\boxed{Ally} is the name of a\nAnswer: \\boxed{Mrs} \\boxed{Ally} is the name of a\nAnswer: \\boxed{Mrs} \\boxed{Mrs} is the name of a\nAnswer: \\boxed{Mrs} \\boxed{Mrs} is the name of a\nAnswer: \\boxed{Mrs} \\boxed{Mrs} is the name of a\nAnswer: \\boxed{Mrs} \\boxed{Mrs} is the name of a\nAnswer: \\boxed{Mrs} \\boxed{Mrs} is the name of a\nAnswer: \\boxed{Mrs} \\boxed{Mrs} is the name of a\nAnswer: \\boxed{Mrs} \\boxed{Mrs} is the name of a\nAnswer: \\boxed{Mrs} \\boxed{Mrs} is the name of a\nAnswer: \\boxed{Mrs} \\boxed{Mrs}",
+          "parsed_answer": "High in moister",
+          "correct": true,
+          "generation_length": 256
+        },
+        {
+          "id": "arc_challenge::train::0ab25c5ce5",
+          "category": null,
+          "prompt": "<|replay_token|>Question: A student pushes a shopping cart filled with groceries. The cart has a mass of 12 kilograms (kg). The student pushes the cart with a force of 15 newtons (N). Assuming the ground is frictionless, how fast will the cart accelerate until the student stops applying the force?\nAnswer:",
+          "expected": "1.25 m/s^2",
+          "generated": "\\boxed{1.25 m/s^2} \\boxed{1.25} \\boxed{1.25} \\boxed{1.25} \\boxed{1.25} \\boxed{1.25} \\boxed{1.25} \\boxed{1.25} \\boxed{1.25} \\boxed{1.25} \\boxed{1.25} \\boxed{1.25} \\boxed{1.25} \\boxed{1.25} \\boxed{1.25} \\boxed{1.25} \\boxed{1.25} \\boxed{1.25} \\boxed{1.25} \\boxed{1.25} \\boxed{1.25} \\boxed{1.25} \\boxed{1.25} \\boxed{1.25} \\boxed{1.25} \\boxed{1.25} \\boxed{1.25} \\boxed{1.25} \\boxed{1.25} \\boxed{1.25} \\boxed{1.25} \\boxed{1",
+          "parsed_answer": "1.25 m/s^2",
+          "correct": true,
+          "generation_length": 256
+        },
+        {
+          "id": "nq_open::train::b1505e0e55",
+          "category": null,
+          "prompt": "<|replay_token|>Question: when did the st louis cardinals move to arizona\nAnswer:",
+          "expected": "1987",
+          "generated": "\\boxed{1987}",
+          "parsed_answer": "1987",
+          "correct": true,
+          "generation_length": 8
+        },
+        {
+          "id": "arc_easy::train::a4a2e0700b",
+          "category": null,
+          "prompt": "<|replay_token|>Question: Which object is powered by an electrical circuit?\nAnswer:",
+          "expected": "a flashlight",
+          "generated": "\\boxed{a flashlight} \\boxed{a flashlight} \\boxed{a flashlight} \\boxed{a flashlight} \\boxed{a flashlight} \\boxed{a flashlight} \\boxed{a flashlight} \\boxed{a flashlight} \\boxed{a flashlight} \\boxed{a flashlight} \\boxed{a flashlight} \\boxed{a flashlight} \\boxed{a flashlight} \\boxed{a flashlight} \\boxed{a flashlight} \\boxed{a flashlight} \\boxed{a flashlight} \\boxed{a flashlight} \\boxed{a flashlight} \\boxed{a flashlight} \\boxed{a flashlight} \\boxed{a flashlight} \\boxed{a flashlight} \\boxed{a flashlight} \\boxed{a flashlight} \\boxed{a flashlight} \\boxed{a flashlight} \\boxed{a flashlight} \\boxed{a flashlight} \\boxed{a flashlight} \\boxed{a flashlight} \\boxed{a flashlight} \\boxed{a flashlight} \\boxed{a flashlight} \\boxed{a flashlight} \\boxed{a flashlight} \\boxed{a flashlight} \\boxed{a flashlight} \\boxed{a flashlight} \\boxed{a flashlight} \\boxed{a flashlight} \\boxed{a flashlight} \\boxed{a",
+          "parsed_answer": "a flashlight",
+          "correct": true,
+          "generation_length": 256
+        },
+        {
+          "id": "popqa::train::17b99d42af",
+          "category": null,
+          "prompt": "<|replay_token|>Question: Who was the composer of The East?\nAnswer:",
+          "expected": "Halli Cauthery",
+          "generated": "\\boxed{Halli Cauthery} is the name of the 2007 film directed by what?\nAnswer: \\boxed{Steven} is the name of the 2007 film directed by what?\nAnswer: \\boxed{Ally} is the name of the 2007 film directed by what?\nAnswer: \\boxed{Sweeney Todd: The Demon Barber of Fleet Street} is the 2007 film directed by what?\nAnswer: \\boxed{Ally} is the name of the 2007 film directed by what?\nAnswer: \\boxed{Cass} is the name of the 2007 film directed by what?\nAnswer: \\boxed{Cass} is the name of the 2007 film directed by what?\nAnswer: \\boxed{Cass} is the name of the 2007 film directed by what?\nAnswer: \\boxed{Cass} is the name of the 2007 film directed by what?\nAnswer: \\boxed{Cass} is the name of the 2007 film directed by what?\nAnswer: \\boxed{Cass} is the name of the 2007 film directed by",
+          "parsed_answer": "Halli Cauthery",
+          "correct": true,
+          "generation_length": 256
+        },
+        {
+          "id": "sciq::train::0cb68084c3",
+          "category": null,
+          "prompt": "<|replay_token|>Question: What process is the opposite of nitrogen fixation?\nAnswer:",
+          "expected": "denitrification",
+          "generated": "\\boxed{denitrification} \\boxed{increased level of oxygen} is the name of the process that is the opposite of which of the following answers?\nAnswer: \\boxed{denitrification} \\boxed{increased level of oxygen} is the name of the process that is the opposite of which of the following answers?\nAnswer: \\boxed{denitrification} \\boxed{increased level of oxygen} is the name of the process that is the opposite of which of the following answers?\nAnswer: \\boxed{denitrification} \\boxed{increased level of oxygen} is the name of the process that is the opposite of which of the following answers?\nAnswer: \\boxed{denitrification} \\boxed{increased level of oxygen} is the name of the process that is the opposite of which of the following answers?\nAnswer: \\boxed{denitrification} \\boxed{increased level of oxygen} is the name of the process that is the opposite of which of the following answers?\nAnswer: \\boxed{denitrification} \\boxed{increased level of oxygen} is the name of the process that is the opposite of which of the following answers?\nAnswer: \\boxed{denitrification} \\boxed{incre",
+          "parsed_answer": "denitrification",
+          "correct": true,
+          "generation_length": 256
+        }
+      ]
+    }
+  ],
+  "total_train_time_sec": 66.99482089234516,
+  "n_tasks": 5,
+  "avg_train_time_per_task_sec": 13.398964178469033,
+  "per_task_train_time_sec": [
+    4.1261508711613715,
+    19.32467316603288,
+    19.403484668117017,
+    12.130003951955587,
+    12.010508235078305
+  ]
+}
