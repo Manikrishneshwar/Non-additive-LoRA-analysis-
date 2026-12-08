@@ -709,7 +709,7 @@ Five phases; **no phase starts until the gate before it passes.**
 | Memory-lean multiplicative, polynomial, moment, orthogonal | [owner] | **done**; verify peak memory on a slice |
 | Task-offset option for dev tasks, `lr` tier, learning-rate picker | sparse owner | **done**, tested |
 | Realized-rank script (singular values of the trained update) | [owner] | not built |
-| Planner arms for moment-gated (`lr_merged`, `moment` tiers), once-per-step gate updates, gate log | Joy | **done** in code and CPU tests (not yet run); confirm the update count on the first GPU run |
+| Planner arms for moment-gated (`lr_merged`, `moment` tiers), once-per-step gate updates, gate log | Joy | **run** in the `merge` setting at tiny and mid scale on Skipjack (section 12.1); update count seen on GPU; anchored merged not run (needs a full A100) |
 | Planner arms for multiplicative, polynomial, orthogonal | [owner] | not built |
 | Confirm per-item correctness in upstream's evaluation log | [owner] | not checked |
 | Branch and pull request for shared files | [owner] | not started |
@@ -730,6 +730,63 @@ states what the tiny scale can and cannot support; the code and tests are in the
 - **Claims we will not make:** generalization, behavior at 100 tasks, differences smaller than the
   intervals, and (with ranks capped at 8) any attribution of a multiplicative or polynomial win to
   structure rather than extra update rank.
+
+### 12.1 Moment-gated under merging: what it showed (Dec 5, Skipjack)
+
+Moment-gated `r = 8` against additive `r = 8`, both in the `merge` setting at 5e-4 (the rate each
+picked on dev tasks 50 to 54), Qwen3-1.7B-Base, seeds 41 and 42. Every run here trained on a
+Skipjack **3g.40gb MIG slice**, so by the rule in section 9.1.1 these numbers form their own table
+and are **not** mixed with the ARCH or CLSP A100 tables; the two operators ran on the same slice
+type, so the comparison between them stands. Values are percentages, means over the two seeds.
+
+**Mid scale** (all items per task; 11 of 12 runs, about 2.1 slice-hours):
+
+| Dataset | Operator | Final retention | Immediate | Forgetting | Forward | Seed gap (final) |
+|---|---|---|---|---|---|---|
+| LLM-QA | additive | 31.3 | 96.4 | 81.4 | 1.2 | 4.2 |
+| LLM-QA | moment | 28.8 | 95.7 | 83.6 | 0.8 | 2.0 |
+| Real-QA | additive | 59.4 | 99.8 | 50.5 | 1.5 | 5.2 |
+| Real-QA | moment | **47.0** | 99.4 | **65.5** | 2.0 | 1.2 |
+| Symbol-QA | additive | 20.8 | 79.8 | 73.7 | 0.0 | 0.8 |
+| Symbol-QA | moment (seed 41 only) | 21.2 | 77.8 | 70.8 | 0.0 | n/a |
+
+**Tiny scale** (6 items per task, 12 runs): final retention additive to moment 20.0 to 18.3
+(LLM-QA), 86.7 to 65.0 (Real-QA), 20.0 to 0.0 (Symbol-QA); immediate acquisition 96.7 to 60.0,
+100 to 98.3, 70.0 to 3.3.
+
+**Gates** (`scripts/gate_report.py`, seed 41, mid scale):
+
+| Dataset | Tracker updates per task | Mean gate | Min to max | Spread across a module's components | At the 0.05 floor |
+|---|---|---|---|---|---|
+| Real-QA | 70 | 0.89 | 0.86 to 0.90 | 0.002 to 0.003 | 0% |
+| LLM-QA | 130 | 0.96 | 0.92 to 0.97 | 0.003 to 0.004 | 0% |
+
+What this supports:
+
+- **Tiny scale cannot judge moment-gated.** At about 10 optimizer steps per task the gates sit near
+  0.57 and moment barely learns (Symbol-QA immediate 3.3 against 70.0); its lower tiny-scale
+  forgetting is the absence of learning, not retention. At mid scale it learns as well as additive
+  on every dataset.
+- **Moment-gated never forgets less than additive.** It ties on LLM-QA and Symbol-QA (gaps within
+  the seed gap) and forgets more on Real-QA: 15 points more forgetting and 12.4 points lower final
+  retention, with both moment seeds below both additive seeds and the same direction at tiny scale
+  (Real-QA forgetting 16.7 against 41.7). The gap exceeds the seed gap and a rough test-set noise of
+  about 3 points at 250 questions per seed (a binomial estimate; `results_table.py`'s paired
+  interval covers merged runs only at tiny scale and was not run on these).
+- **The gate does not select components.** Within a module the gates differ by about 0.003, so in
+  practice moment-gated is additive scaled by one number per task (0.89 on Real-QA, 0.96 on
+  LLM-QA). H2's mechanism, favouring stable components over noisy ones, does not occur at this
+  horizon, so H2 is **not supported** for moment-gated under merging.
+- **How far moment departs from additive follows how far the gates sit below 1**, which follows the
+  steps per task: 0.57 (tiny, underfits), 0.89 (Real-QA, forgets more), 0.96 (LLM-QA, ties). Why a
+  lower uniform gate costs retention on Real-QA is a hypothesis, not a measurement; the test is the
+  `--moment-normalize` ablation (gates rescaled to average 1).
+- **The gate tracker updates on GPU as designed:** 70 and 130 updates per task, fewer on the
+  shorter Real-QA stream (still to be matched against the optimizer step count in the training log).
+
+Not run yet: Symbol-QA moment seed 42 at mid scale; the anchored merged setting
+(`si_sd_replay_merge`, which needs about 30 GB and does not fit a slice); the `--moment-normalize`
+ablation. Mid runs reuse the rates picked at tiny scale, as the rest of the mid grid does.
 
 ---
 
