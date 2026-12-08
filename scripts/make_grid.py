@@ -66,7 +66,18 @@ ARMS = {  # name: (operator, rank, group_size, top_k)
     'sparse_all': ('sparse', RANK, 2, RANK // 2),  # every group active: must equal add_r8
     # moment-gated r=8 (merged only), the spec's gate settings; compared with add_r8 merged
     'moment_r8': ('moment', RANK, 1, 1),
+    # multiplicative (hadamard): dW = rho * (W ⊙ BA), same factors and parameters as additive.
+    # had_r8 is the primary arm (against add_r8, same allocation); had_r2/had_r4 are the optional
+    # small-factor arms of spec 6.3 (against add_r2/add_r4 from the `ranks` tier).
+    'had_r2': ('hadamard', 2, 1, 1),
+    'had_r4': ('hadamard', 4, 1, 1),
+    'had_r8': ('hadamard', RANK, 1, 1),
 }
+# The learning-rate grid every operator gets (spec 7.4). If the best rate is the top one, the
+# sweep is extended upward one rate at a time (2e-3, then 4e-3, ...), the same rule for every
+# operator; pick_lr.py says when. Hadamard scales each update entry by |W_ij| (mean 0.027 in
+# Qwen3-1.7B), so it is the operator most likely to need that, but it gets no head start.
+TEAM_LRS = [5e-4, 1e-3]
 TIERS = {
     # one anchored sparse run: GPU/driver check + teacher-adapter path + timings
     'smoke': dict(arms=['sparse_g2'], methods=['si_sd_replay'], seeds=[41], n_tasks=2),
@@ -77,7 +88,7 @@ TIERS = {
     # add_r8 is the base's; add_r2 stands in for the dense controls and sparse_g2 for the sparse
     # family. Split the work with --arms.
     'lr': dict(arms=['add_r8', 'add_r2', 'sparse_g2'], methods=METHODS, seeds=[41],
-               lrs=[5e-4, 1e-3], task_offset=50),
+               lrs=TEAM_LRS, task_offset=50),
     # the base: additive r=8 in all four settings (shared and merged)
     'base': dict(arms=['add_r8'], methods=METHODS + MERGED_METHODS, seeds=[41, 42]),
     # the sparse rank sweep: groups of 1, 2, 4 (active rank 1, 2, 4) against dense r=1, 2, 4, 8
@@ -97,16 +108,43 @@ TIERS = {
     'moment': dict(arms=['moment_r8'], methods=MERGED_METHODS, seeds=[41, 42]),
     # for a ~4 A100-hour allotment; add_r8 comes from the team's shared baselines
     'lean': dict(arms=['add_r2', 'sparse_g2'], methods=METHODS, seeds=[41, 42]),
+    # --- multiplicative (hadamard) owner's tiers ---
+    # GPU/driver/bf16 check, peak memory, real timings, and both risky code paths: the teacher
+    # adapter (anchored, shared: dense branch live in replay generation and evaluation) and
+    # merge_and_unload through the bridge's get_delta_weight (anchored, merged). add_r8 runs the
+    # same two jobs on the same GPU type, so hadamard's cost is measured against additive on
+    # identical hardware (the base runs elsewhere are on other clusters).
+    'had_smoke': dict(arms=['had_r8', 'add_r8'], methods=['si_sd_replay', 'si_sd_replay_merge'],
+                      seeds=[41], n_tasks=2),
+    # pilot gate (spec 6.4): is a 6-item task learned at all at the paper's rate?
+    'had_pilot': dict(arms=['had_r8'], methods=['vanilla'], seeds=[41]),
+    # learning rate on dev tasks 50-54 (never reported on): the team grid, shared settings, one
+    # seed, picked per method (spec 7.4 amendment). Extend with --lrs 2e-3 if pick_lr says so.
+    'had_lr': dict(arms=['had_r8'], methods=METHODS, seeds=[41], lrs=TEAM_LRS,
+                   task_offset=50),
+    # the same for the merged settings: like the merged base (PICKED_LR on a100-lane), hadamard
+    # merged gets a rate chosen on merged dev runs (pick_lr.py --methods merge si_sd_replay_merge)
+    'had_lr_merged': dict(arms=['had_r8'], methods=MERGED_METHODS, seeds=[41], lrs=TEAM_LRS,
+                          task_offset=50),
+    # the main grid: had_r8 in all four settings. Rates are picked per method, so submit one
+    # setting at a time: --methods vanilla --lrs <vanilla pick>, and so on
+    'hadamard': dict(arms=['had_r8'], methods=METHODS + MERGED_METHODS, seeds=[41, 42]),
+    # optional: does hadamard need a smaller factor rank? (controls add_r2/add_r4: `ranks` tier)
+    'had_ranks': dict(arms=['had_r2', 'had_r4'], methods=METHODS, seeds=[41, 42]),
     'minimum': dict(arms=['add_r2', 'add_r8', 'sparse_g2'], methods=METHODS,
                     seeds=[41, 42, 43]),
     'target': dict(arms=['add_r2', 'add_r4', 'add_r8', 'sparse_g2', 'sparse_g2k2'],
                    methods=METHODS, seeds=[41, 42, 43]),
 }
-SCALED_SEED_TIERS = {'lean', 'minimum', 'target', 'ranks', 'merged', 'base', 'moment'}  # others keep their own seeds
+SCALED_SEED_TIERS = {'lean', 'minimum', 'target', 'ranks', 'merged', 'base', 'moment',
+                     'hadamard', 'had_ranks'}  # others keep their own seeds
 PLATFORMS = {  # speed: hours on this hardware per full-A100 hour (a guess until measured)
     'clsp': dict(template='slurm/run_operator.sbatch', speed=1.0, max_hours=None),
     # A100 MIG 2g.20gb slice: 2 of 7 compute units (our reading of the name), 20 GB, 4 h cap
     'skipjack': dict(template='slurm/run_skipjack.sbatch', speed=3.5, max_hours=4),
+    # HLTCOE grid: partition gpu, one A100 40 GB per job by default (--gres to change), 4 GPUs
+    # per user at once (QoS 4gpu_tier; the rest wait in the queue)
+    'coe': dict(template='slurm/run_coe.sbatch', speed=1.0, max_hours=None),
 }
 
 
@@ -166,7 +204,7 @@ def jobs_for(tier, datasets=('symbol_qa',), scale='mid', n_tasks=None, items_per
              lrs=None, seeds=None, methods=None, platform='clsp', model=DEFAULT_MODEL_KEY,
              arms=None):
     spec, sc, plat = TIERS[tier], SCALES[scale], PLATFORMS[platform]
-    if tier == 'smoke':  # realistic timings: every item unless asked otherwise
+    if tier in ('smoke', 'had_smoke'):  # realistic timings: every item unless asked otherwise
         n, k = n_tasks or spec['n_tasks'], items_per_task
     else:
         n, k = n_tasks or sc['n_tasks'], items_per_task or sc['items']
@@ -177,15 +215,20 @@ def jobs_for(tier, datasets=('symbol_qa',), scale='mid', n_tasks=None, items_per
     chosen = [arm for arm in spec['arms'] if not arms or arm in arms]
     if not chosen:
         raise ValueError(f'none of {arms} is an arm of tier {tier!r} ({spec["arms"]})')
+    chosen_methods = [m for m in spec['methods'] if not methods or m in methods]
+    if not chosen_methods:
+        raise ValueError(f'none of {methods} is a setting of tier {tier!r} ({spec["methods"]})')
     jobs = []
     for dataset in datasets:
         avail = DATASET_ITEMS[dataset]
         k_eff = min(k, avail) if k else None
         for arm in chosen:
             operator, rank, group, top_k = ARMS[arm]
-            for method in methods or spec['methods']:
+            for method in chosen_methods:
                 for lr in lrs or spec.get('lrs') or [DEFAULT_LR]:
                     for seed in seed_list:
+                        lr_tag = '' if len(lrs or spec.get('lrs') or [DEFAULT_LR]) == 1 \
+                            else f'-lr{lr:g}'
                         key = run_key(SimpleNamespace(
                             dataset=dataset, method=method, operator=operator, rank=rank,
                             placement='all', group_size=group, top_k=top_k, lr=lr,
@@ -206,7 +249,7 @@ def jobs_for(tier, datasets=('symbol_qa',), scale='mid', n_tasks=None, items_per
                             env['PRUNE_CHECKPOINTS'] = 1
                         est = estimate_hours(method, operator, n, k_eff or avail, model)
                         jobs.append({
-                            'name': f'{SHORT[dataset]}-{arm}-{method}-s{seed}',
+                            'name': f'{SHORT[dataset]}-{arm}-{method}{lr_tag}-s{seed}',
                             'dataset': dataset, 'arm': arm, 'method': method, 'seed': seed,
                             'n_tasks': n, 'items_per_task': k_eff, 'task_offset': offset, 'key': key,
                             'env': {name: str(v) for name, v in env.items()},
@@ -217,9 +260,23 @@ def jobs_for(tier, datasets=('symbol_qa',), scale='mid', n_tasks=None, items_per
     return jobs
 
 
-def sbatch_command(job):
+# Tiers whose wall-clock and memory are reported as cost results (spec 6.5). On the HLTCOE grid
+# they must stay on the template's A100 so hadamard and its additive control share hardware
+# (decision 2026-12-03, docs/HADAMARD_PIPELINE.md section 8). Dev-task LR sweeps may use L40S.
+A100_ONLY_TIERS = {'had_smoke', 'hadamard', 'had_ranks', 'base'}
+
+
+def check_gres(tier, platform, gres):
+    """Refuse a non-A100 --gres for a cost-reported tier on the HLTCOE grid."""
+    if platform == 'coe' and tier in A100_ONLY_TIERS and gres and 'a100' not in gres:
+        raise SystemExit(f'--tier {tier} reports cost and stays on A100 for consistency on '
+                         f'--platform coe; drop --gres {gres} (see HADAMARD_PIPELINE.md section 8)')
+
+
+def sbatch_command(job, gres=None):
     export = 'ALL,' + ','.join(f'{k}={v}' for k, v in job['env'].items())
-    return ['sbatch', '-J', job['name'], f"--time={job['time']}",
+    extra = [f'--gres={gres}'] if gres else []
+    return ['sbatch', '-J', job['name'], f"--time={job['time']}", *extra,
             f'--export={export}', job['template']]
 
 
@@ -258,25 +315,32 @@ def main():
                    help='your A100-hour allotment; warns if estimate x1.5 exceeds it')
     p.add_argument('--platform', choices=PLATFORMS, default='clsp',
                    help='clsp: full A100s on the CLSP grid. skipjack: class partition, A100 MIG '
-                        '2g.20gb slices (20 GB, ~3.5x slower, jobs capped at 4 h)')
+                        '2g.20gb slices (20 GB, ~3.5x slower, jobs capped at 4 h). coe: HLTCOE '
+                        'grid, partition gpu, one A100 per job')
     p.add_argument('--model', choices=MODEL_DIMS, default=DEFAULT_MODEL_KEY,
                    help='base model. Smaller models cost less and fit 20 GB more easily; the paper '
                         'and the Real-QA stream are for qwen3-4b (see README)')
     p.add_argument('--arms', nargs='+', choices=list(ARMS), default=None,
                    help='run only these arms of the tier, to split a tier between people '
                         '(run paths and settings are identical, so results combine)')
+    p.add_argument('--methods', nargs='+', default=None,
+                   help="run only these settings of the tier (e.g. merge), to split plain and "
+                        "anchored jobs")
+    p.add_argument('--gres', default=None,
+                   help='override the template GPU request, e.g. gpu:l40s:1 on --platform coe')
     p.add_argument('--submit', action='store_true', help='actually call sbatch')
     a = p.parse_args()
 
+    check_gres(a.tier, a.platform, a.gres)
     datasets = list(DATASET_ITEMS) if 'all' in a.datasets else a.datasets
     jobs = jobs_for(a.tier, datasets, a.scale, a.n_tasks, a.items_per_task, a.lrs, a.seeds,
-                    platform=a.platform, model=a.model, arms=a.arms)
+                    methods=a.methods, platform=a.platform, model=a.model, arms=a.arms)
     if a.skip_done:
         jobs = [j for j in jobs if not is_done(j, a.output_root)]
     for job in jobs:
-        here = '' if a.platform == 'clsp' else f", ~{job['hours_here']:.1f} h on a {a.platform} slice"
+        here = '' if a.platform != 'skipjack' else f", ~{job['hours_here']:.1f} h on a {a.platform} slice"
         print(f"# {job['name']}: ~{job['est']:.2f} A100-h{here} (limit {job['time']})")
-        print(shlex.join(sbatch_command(job)))
+        print(shlex.join(sbatch_command(job, a.gres)))
     too_long = [j['name'] for j in jobs if not j['fits']]
     if too_long:
         print(f'\nWARNING: {len(too_long)} job(s) are estimated to exceed the {a.platform} time cap '
@@ -295,7 +359,7 @@ def main():
         prebuild_subsets(jobs)
         (ROOT / 'logs').mkdir(exist_ok=True)
         for job in jobs:
-            subprocess.run(sbatch_command(job), check=True, cwd=ROOT)
+            subprocess.run(sbatch_command(job, a.gres), check=True, cwd=ROOT)
     else:
         print('(print only; add --submit to queue them)')
 
