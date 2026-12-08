@@ -435,3 +435,5 @@ COMPLETED on A100 between 00:56 and 01:55, each with `results.json`. Hadamard r8
     lower (19.0 vs 26.6) but acquisition is 72.7 vs 92.3: under anchoring hadamard learns less per task.
     The 1e-2 pick was made at 10 steps per task; mid has about 130, so a rate check (as Table 1c did for
     sparse) is the obvious next run. It is a sensitivity check, not a re-pick.
+* Anchored mid rate check submitted: si_sd_replay at 5e-3, 3 datasets x 2 seeds, jobs 1397017 to 1397022
+  (2 h limit; the 1e-2 runs took 18 to 37 min). Sensitivity only: the reported rate stays the dev pick 1e-2.
