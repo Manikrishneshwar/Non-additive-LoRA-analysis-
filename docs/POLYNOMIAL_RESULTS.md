@@ -6,15 +6,15 @@ Both arms were run on the same machine (an RTX 4060), so the comparison is like 
 
 ## Final retention, vanilla (%)
 
-| Dataset | Seed | Additive r = 8 | Polynomial | Difference, pp |
-|---|---|---|---|---|
-| Symbol-QA | 41 | 20.0 | 20.0 | 0.0 |
-| Symbol-QA | 42 | 20.0 | 20.0 | 0.0 |
-| LLM-QA | 41 | 26.7 | 20.0 | -6.7 |
-| LLM-QA | 42 | 20.0 | 23.3 | +3.3 |
-| Real-QA | 41 | 56.7 | 53.3 | -3.3 |
-| Real-QA | 42 | 66.7 | 70.0 | +3.3 |
-| **Mean** | | **35.0** | **34.4** | **-0.6** |
+| Dataset | Seed | Additive r = 8 | Polynomial | Difference, pp | Anchored (`si_sd_replay`) |
+|---|---|---|---|---|---|
+| Symbol-QA | 41 | 20.0 | 20.0 | 0.0 | N/A |
+| Symbol-QA | 42 | 20.0 | 20.0 | 0.0 | N/A |
+| LLM-QA | 41 | 26.7 | 20.0 | -6.7 | N/A |
+| LLM-QA | 42 | 20.0 | 23.3 | +3.3 | N/A |
+| Real-QA | 41 | 56.7 | 53.3 | -3.3 | N/A |
+| Real-QA | 42 | 66.7 | 70.0 | +3.3 | N/A |
+| **Mean** | | **35.0** | **34.4** | **-0.6** | N/A |
 
 ## Averages over both seeds (%)
 
@@ -29,4 +29,4 @@ The polynomial update does about as well as plain LoRA, no better and no worse. 
 
 That's what the math predicts. LoRA starts with B at zero, so M starts at zero, and the squared term stays tiny next to M for the whole run. The model ends up doing ordinary LoRA with a very small extra term that doesn't change much. We kept the learning rate at the additive base's 5e-4 on purpose rather than tuning it to make polynomial look better. A version of this update that behaved very differently would need the squared term to matter, and if training pushes that term towards zero, it simply turns back into LoRA.
 
-The anchored setting (`si_sd_replay`) was not run: replay generation on the 4060 took over an hour per run.
+The anchored setting (`si_sd_replay`) is N/A: replay generation on the 4060 took over an hour per run, so those runs were not finished.
