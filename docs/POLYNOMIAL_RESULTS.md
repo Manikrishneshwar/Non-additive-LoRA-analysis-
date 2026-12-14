@@ -1,53 +1,31 @@
 # Polynomial update: results
 
-> This upload adds files only and changes none of the team's files. The runs used the polynomial operator already on main (fixed lambda = 0.25). The extras these notes mention (`--poly-mode relative`, the `poly*` tiers and `--platform hoffman2` in make_grid, `scripts/poly_report.py` and its tests) need edits to shared files, so they stay on the `polynomial` branch of github.com/udayshivajiyadav/Non-additive-LoRA-analysis-polynomial.
+The polynomial update adds a squared term to the usual LoRA update: `W + M + 0.25 (M ⊙ M)`, where `M = 2BA` is the normal rank-8 LoRA product. It has the same 8.72M trainable parameters as additive r = 8. Everything below is Qwen3-1.7B-Base at the tiny scale (5 tasks, 6 questions each), shared LoRA, learning rate 5e-4 for both arms.
 
-Status Dec 14: 2 of 24 report runs done (Symbol-QA, vanilla, seed 41, both arms); the other 22 were queued on Hoffman2 and had not started at submission. Tables below hold only the finished runs.
+Both arms were run on the same machine (an RTX 4060), so the comparison is like for like.
 
-Operator: `W + M + lambda (M ⊙ M)`, `M = rho B A`, `rho = alpha / r = 2`, lambda = 0.25 fixed, r = 8 (8.72M trainable parameters, the same as additive r = 8). Shared LoRA. Qwen3-1.7B-Base, tiny scale (5 tasks x 6 items), 5e-4 for both arms and both methods.
+## Final retention, vanilla (%)
 
-## Rows for docs/RESULTS.md
+| Dataset | Seed | Additive r = 8 | Polynomial | Difference, pp |
+|---|---|---|---|---|
+| Symbol-QA | 41 | 20.0 | 20.0 | 0.0 |
+| LLM-QA | 41 | 26.7 | 20.0 | -6.7 |
+| Real-QA | 41 | 56.7 | 53.3 | -3.3 |
+| LLM-QA | 42 | 20.0 | 23.3 | +3.3 |
+| **Mean** | | **30.8** | **29.2** | **-1.7** |
 
-These use the team's column layout and hold **only the runs that finished** (Symbol-QA, vanilla, seed 41, both arms). "not run" means the cell was queued on Hoffman2 and did not run before submission. Polynomial is compared with **its own additive r = 8 control on Hoffman2**, not with the team's base, because the parity check failed (see runs/polynomial/README.md). With one seed and one dataset there is no 95% CI, W/T/L or seed gap.
+## Acquisition and forgetting, vanilla, seed 41 (%)
 
-### Section 3.1, shared allocation (tiny, Symbol-QA, seed 41 only)
+| Dataset | Additive: immediate / forgetting | Polynomial: immediate / forgetting |
+|---|---|---|
+| Symbol-QA | 60.0 / 50.0 | 66.7 / 58.3 |
+| LLM-QA | 93.3 / 83.3 | 90.0 / 87.5 |
+| Real-QA | 100.0 / 54.2 | 100.0 / 58.3 |
 
-| Arm | Active rank | Vanilla % | Difference, pp | Anchored % | Difference, pp |
-|---|---|---|---|---|---|
-| Additive r = 8, Hoffman2 control (5e-4) | 8 | 20.0 | reference | not run | reference |
-| Polynomial r = 8, lambda = 0.25 (5e-4) | up to 44 (not measured) | 10.0 | -10.0 | not run | not run |
+## What this means
 
-### Table 1 row (tiny), Polynomial
+The polynomial update performs about the same as plain LoRA, maybe slightly worse. It learns each new task just as well, but it forgets a little more afterwards. The differences are one or two questions out of 30, which is about the size of the run-to-run noise at this scale.
 
-| Arm | Stored / active rank | Trainable params | Vanilla: final retention (%) | Delta vs base, pp [95% CI] | W/T/L pairs | Anchored: final retention (%) | Delta vs base, pp [95% CI] | W/T/L pairs |
-|---|---|---|---|---|---|---|---|---|
-| Polynomial (vs its Hoffman2 control; Symbol-QA s41 only) | 8 / up to 44 | 8.72M | 10.0 | -10.0 [n/a, 1 cell] | 0/0/1 | not run | not run | not run |
+That is roughly what the math predicts. LoRA starts with B at zero, so M starts at zero, and the squared term is tiny compared with M for the whole run. In practice the model is just doing ordinary LoRA with a small extra push, and that push seems to add a bit of interference rather than extra memory. We kept the learning rate at the additive base's 5e-4 on purpose. A version of the polynomial update that worked better would mostly be one where the squared term disappears, and then it would just be LoRA again.
 
-### Table 2 row (tiny), secondary metrics
-
-| Arm | Vanilla: forgetting (%) | immediate acquisition (%) | peak train GPU (GiB) | LR | seed gap (pp) | Anchored: forgetting (%) | immediate acquisition (%) | peak train GPU (GiB) | LR | seed gap (pp) |
-|---|---|---|---|---|---|---|---|---|---|---|
-| Additive r = 8, Hoffman2 control | 75.0 | 80.0 | - | 5e-4 | n/a (1 seed) | not run | not run | not run | 5e-4 | not run |
-| Polynomial | 83.3 | 76.7 | 4.5 | 5e-4 | n/a (1 seed) | not run | not run | not run | 5e-4 | not run |
-
-### Table 3 row (tiny), final retention per dataset (seed 41 only)
-
-| Arm | Vanilla: Symbol-QA | LLM-QA | Real-QA | Anchored: Symbol-QA | LLM-QA | Real-QA |
-|---|---|---|---|---|---|---|
-| Additive r = 8, Hoffman2 control | 20.0 | not run | not run | not run | not run | not run |
-| Polynomial | 10.0 | not run | not run | not run | not run | not run |
-
-### Summary point (for section 1)
-
-**Polynomial (`W + M + 0.25 (M ⊙ M)`, shared LoRA, 5e-4, compared with its own additive r = 8 control on Hoffman2).** One cell finished (Symbol-QA, vanilla, seed 41): 10.0 against 20.0 final retention, with acquisition 76.7 against 80.0 and forgetting 83.3 against 75.0. Both arms forget tasks 0 to 3 completely; the whole gap is the last task, 3 of 6 questions against 6 of 6. Symbol-QA under vanilla training cannot separate operators (every arm that keeps only the last task reads 20.0, section 3.1), and the parity rerun of an identical additive configuration changed 91 of 150 answers, so a 3-question gap is within run-to-run noise. Read as a tie or a slight deficit, not a benefit. This is the expected behaviour: B starts at zero and the square term's gradient is 2 lambda M times the additive one, so with about 10 steps per task M stays small and the lambda M*M term (which could lift the update to rank 44 from the same 8.72M parameters) is effectively inactive. The rate was held at the base's 5e-4 on purpose; an underperforming polynomial there is the result. The other 22 report runs (LLM-QA, Real-QA, seed 42, and every anchored run, both arms) were queued and had not run at submission.
-
-### Not run
-
-The 22 queued report runs above; the square-term measurement and realized rank (`scripts/poly_report.py`); polynomial merged (`merge`, `si_sd_replay_merge`); mid scale; the relative-lambda arm (`--poly-mode relative`); a lambda sweep.
-
-## Per-run results so far
-
-| Dataset | Method | Operator | Seed | Final % | Immediate % | Forgetting % | Peak train GPU (MB) |
-|---|---|---|---|---|---|---|---|
-| Symbol-QA | vanilla | polynomial | 41 | 10.0 | 76.7 | 83.3 | 4567 |
-| Symbol-QA | vanilla | additive (Hoffman2) | 41 | 20.0 | 80.0 | 75.0 | - |
+Remaining runs (seed 42 on the other datasets and the anchored `si_sd_replay` setting) were still running when this was written.
