@@ -1,0 +1,7 @@
+learning rate per arm and method (dev tasks 50-54, mean final retention over datasets; ties within 0.02 keep 5e-4)
+  add_r4   merge               ub8: 0.0005: final 0.367 / acq 0.767  0.001: final 0.356 / acq 0.944  -> use 0.0005  (tie)
+  add_r4   si_sd_replay_merge  ub4: 0.0005: final 0.244 / acq 0.378  0.001: final 0.411 / acq 0.544  -> use 0.001  (AT THE EDGE of the grid: consider one more rate beyond it)
+  add_r8   merge               ub8: 0.0005: final 0.433 / acq 0.911  0.001: final 0.333 / acq 0.922  -> use 0.0005  (AT THE EDGE of the grid: consider one more rate beyond it)
+  add_r8   si_sd_replay_merge  ub4: 0.0005: final 0.478 / acq 0.611  0.001: final 0.589 / acq 0.756  -> use 0.001  (AT THE EDGE of the grid: consider one more rate beyond it)
+  orth_r8  merge               ub8: 0.0005: final 0.000 / acq 0.000  0.001: final 0.144 / acq 0.244  0.003: final 0.211 / acq 0.756  0.01: final 0.078 / acq 0.322  -> use 0.003
+  orth_r8  si_sd_replay_merge  ub4: 0.0005: final 0.000 / acq 0.000  0.001: final 0.067 / acq 0.056  0.003: final 0.378 / acq 0.533  0.01: final 0.000 / acq 0.078  -> use 0.003

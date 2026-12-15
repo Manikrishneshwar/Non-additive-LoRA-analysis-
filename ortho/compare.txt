@@ -1,0 +1,46 @@
+
+== merge (orth_r8 at lr [0.003])
+  orth_r8 alone: final_accuracy 0.250, immediate_accuracy 0.839, forgetting 0.736  (6 runs)
+  vs add_r8 (lr [0.0005]), 6 paired runs, orth - control:
+    final_accuracy       mean -0.172  min -0.567  max +0.000  wins/ties/losses 0/4/2
+    immediate_accuracy   mean -0.050  min -0.267  max +0.033  wins/ties/losses 1/2/3
+    forgetting           mean +0.153  min -0.333  max +0.708  wins/ties/losses 3/1/2
+      llm_qa     s41: final 0.200 vs 0.200
+      llm_qa     s42: final 0.200 vs 0.200
+      real_qa    s41: final 0.333 vs 0.900
+      real_qa    s42: final 0.367 vs 0.833
+      symbol_qa  s41: final 0.200 vs 0.200
+      symbol_qa  s42: final 0.200 vs 0.200
+  vs add_r4 (lr [0.0005]), 6 paired runs, orth - control:
+    final_accuracy       mean -0.111  min -0.400  max +0.100  wins/ties/losses 2/1/3
+    immediate_accuracy   mean +0.228  min -0.033  max +0.600  wins/ties/losses 4/1/1
+    forgetting           mean +0.424  min +0.083  max +0.625  wins/ties/losses 6/0/0
+      llm_qa     s41: final 0.200 vs 0.200
+      llm_qa     s42: final 0.200 vs 0.233
+      real_qa    s41: final 0.333 vs 0.733
+      real_qa    s42: final 0.367 vs 0.733
+      symbol_qa  s41: final 0.200 vs 0.167
+      symbol_qa  s42: final 0.200 vs 0.100
+
+== si_sd_replay_merge (orth_r8 at lr [0.003])
+  orth_r8 alone: final_accuracy 0.322, immediate_accuracy 0.439, forgetting 0.146  (6 runs)
+  vs add_r8 (lr [0.001]), 6 paired runs, orth - control:
+    final_accuracy       mean -0.161  min -0.467  max +0.100  wins/ties/losses 2/0/4
+    immediate_accuracy   mean -0.250  min -0.667  max +0.133  wins/ties/losses 2/0/4
+    forgetting           mean -0.118  min -0.458  max +0.083  wins/ties/losses 3/0/3
+      llm_qa     s41: final 0.267 vs 0.433
+      llm_qa     s42: final 0.333 vs 0.400
+      real_qa    s41: final 0.633 vs 0.567
+      real_qa    s42: final 0.367 vs 0.800
+      symbol_qa  s41: final 0.233 vs 0.133
+      symbol_qa  s42: final 0.100 vs 0.567
+  vs add_r4 (lr [0.001]), 6 paired runs, orth - control:
+    final_accuracy       mean -0.072  min -0.167  max +0.133  wins/ties/losses 1/0/5
+    immediate_accuracy   mean -0.050  min -0.367  max +0.267  wins/ties/losses 2/0/4
+    forgetting           mean -0.035  min -0.292  max +0.083  wins/ties/losses 3/1/2
+      llm_qa     s41: final 0.267 vs 0.400
+      llm_qa     s42: final 0.333 vs 0.500
+      real_qa    s41: final 0.633 vs 0.500
+      real_qa    s42: final 0.367 vs 0.533
+      symbol_qa  s41: final 0.233 vs 0.300
+      symbol_qa  s42: final 0.100 vs 0.133
